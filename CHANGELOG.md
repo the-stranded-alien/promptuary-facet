@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 (2026-12-22)
+
+- 33 new sources: company engineering blogs, languages and browsers, researchers, security, and news for people who don't write code. Each feed was tested on 2026-12-22.
+- Reference pages (Techmeme, TLDR, world news coverage from GDELT) give a run hints about what matters today. Each hint needs an answer. Their headlines are never published or stored; the log keeps the link and the answer.
+- `checkRobots` runs before every source and every article, including the ones Hacker News links to. GitHub trending is now read from the address its robots.txt allows.
+- `npm run sources` shows what each source offered, what was picked, which ones fail or never help, and sites worth adding.
+- Short words in `include` and `exclude`, such as “AI”, now have to match the whole word.
+
 ## 1.3.0 (2026-12-22)
 
 - Facets: All, Frontier (AI), Plain English (for people who don't write code), Toolbox, Deep End and On Call. Tabs with counts at the top of every edition and the archive, keys 1 to 9, a link and an RSS feed for each (`/rss/frontier.xml`).

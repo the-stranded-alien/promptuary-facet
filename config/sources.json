@@ -30,6 +30,12 @@
     "Politics, unless it directly changes how people build software",
     "Rumours and articles that only repeat another article"
   ],
+  "references": [
+    { "id": "techmeme", "name": "Techmeme", "kind": "feed", "url": "https://www.techmeme.com/feed.xml", "limit": 12 },
+    { "id": "tldr-tech", "name": "TLDR", "kind": "issues", "url": "https://tldr.tech/api/rss/tech", "limit": 3 },
+    { "id": "tldr-ai", "name": "TLDR AI", "kind": "issues", "url": "https://tldr.tech/api/rss/ai", "limit": 3 },
+    { "id": "gdelt", "name": "World news coverage (GDELT)", "kind": "gdelt", "words": ["openai", "anthropic", "artificial intelligence", "AI", "data breach", "cyberattack"], "limit": 6 }
+  ],
   "sources": [
     { "id": "hacker-news", "name": "Hacker News", "kind": "hackernews", "group": "hn", "minPoints": 80, "limit": 30 },
     { "id": "lobsters", "name": "Lobsters", "kind": "feed", "group": "blogs", "url": "https://lobste.rs/rss", "limit": 25, "enabled": false, "note": "Off: its robots.txt asks that its content isn't used as input for AI." },
@@ -43,6 +49,7 @@
     { "id": "mistral", "name": "Mistral AI", "kind": "page", "group": "labs", "url": "https://mistral.ai/news", "links": "^/news/[^/]+/?$" },
     { "id": "microsoft-research", "name": "Microsoft Research", "kind": "feed", "group": "labs", "url": "https://www.microsoft.com/en-us/research/feed/" },
     { "id": "hugging-face", "name": "Hugging Face", "kind": "feed", "group": "labs", "url": "https://huggingface.co/blog/feed.xml" },
+    { "id": "bair", "name": "Berkeley AI Research", "kind": "feed", "group": "labs", "url": "https://bair.berkeley.edu/blog/feed.xml" },
 
     { "id": "hf-papers", "name": "Hugging Face daily papers", "kind": "hf-papers", "group": "papers", "minPoints": 10, "limit": 20 },
     { "id": "arxiv-ai", "name": "arXiv, AI", "kind": "feed", "group": "papers", "url": "https://rss.arxiv.org/rss/cs.AI", "include": ["agent", "retrieval", "inference", "benchmark", "code generation"], "limit": 15 },
@@ -54,7 +61,34 @@
     { "id": "meta-engineering", "name": "Engineering at Meta", "kind": "feed", "group": "blogs", "url": "https://engineering.fb.com/feed/" },
     { "id": "aws-architecture", "name": "AWS Architecture", "kind": "feed", "group": "blogs", "url": "https://aws.amazon.com/blogs/architecture/feed/" },
     { "id": "nvidia-developer", "name": "NVIDIA developer blog", "kind": "feed", "group": "blogs", "url": "https://developer.nvidia.com/blog/feed" },
+    { "id": "stripe", "name": "Stripe", "kind": "feed", "group": "blogs", "url": "https://stripe.com/blog/feed.rss" },
+    { "id": "discord", "name": "Discord", "kind": "feed", "group": "blogs", "url": "https://discord.com/blog/rss.xml" },
+    { "id": "spotify", "name": "Spotify engineering", "kind": "feed", "group": "blogs", "url": "https://engineering.atspotify.com/feed/" },
+    { "id": "dropbox", "name": "Dropbox", "kind": "feed", "group": "blogs", "url": "https://dropbox.tech/feed" },
+    { "id": "fly", "name": "Fly.io", "kind": "feed", "group": "blogs", "url": "https://fly.io/blog/feed.xml" },
+    { "id": "tailscale", "name": "Tailscale", "kind": "feed", "group": "blogs", "url": "https://tailscale.com/blog/index.xml" },
+    { "id": "vercel", "name": "Vercel", "kind": "feed", "group": "blogs", "url": "https://vercel.com/atom", "limit": 10 },
+    { "id": "planetscale", "name": "PlanetScale", "kind": "feed", "group": "blogs", "url": "https://planetscale.com/blog/feed.atom" },
+    { "id": "neon", "name": "Neon", "kind": "feed", "group": "blogs", "url": "https://neon.com/blog/rss.xml" },
+    { "id": "clickhouse", "name": "ClickHouse", "kind": "feed", "group": "blogs", "url": "https://clickhouse.com/rss.xml", "limit": 10 },
+    { "id": "duckdb", "name": "DuckDB", "kind": "feed", "group": "blogs", "url": "https://duckdb.org/feed.xml" },
+
+    { "id": "rust", "name": "Rust", "kind": "feed", "group": "blogs", "url": "https://blog.rust-lang.org/feed.xml" },
+    { "id": "go", "name": "Go", "kind": "feed", "group": "blogs", "url": "https://go.dev/blog/feed.atom" },
+    { "id": "webkit", "name": "WebKit", "kind": "feed", "group": "blogs", "url": "https://webkit.org/feed/" },
+    { "id": "chrome", "name": "Chrome for Developers", "kind": "feed", "group": "blogs", "url": "https://developer.chrome.com/static/blog/feed.xml" },
     { "id": "simon-willison", "name": "Simon Willison", "kind": "feed", "group": "blogs", "url": "https://simonwillison.net/atom/everything/" },
+    { "id": "danluu", "name": "Dan Luu", "kind": "feed", "group": "blogs", "url": "https://danluu.com/atom.xml" },
+    { "id": "lilian-weng", "name": "Lilian Weng", "kind": "feed", "group": "blogs", "url": "https://lilianweng.github.io/index.xml" },
+    { "id": "latent-space", "name": "Latent Space", "kind": "feed", "group": "blogs", "url": "https://www.latent.space/feed" },
+    { "id": "interconnects", "name": "Interconnects", "kind": "feed", "group": "blogs", "url": "https://www.interconnects.ai/feed" },
+    { "id": "import-ai", "name": "Import AI", "kind": "feed", "group": "blogs", "url": "https://importai.substack.com/feed" },
+    { "id": "raschka", "name": "Sebastian Raschka", "kind": "feed", "group": "blogs", "url": "https://magazine.sebastianraschka.com/feed" },
+    { "id": "murat", "name": "Murat Demirbas", "kind": "feed", "group": "blogs", "url": "https://muratbuffalo.blogspot.com/feeds/posts/default" },
+
+    { "id": "project-zero", "name": "Project Zero", "kind": "feed", "group": "blogs", "url": "https://projectzero.google/feed.xml" },
+    { "id": "trail-of-bits", "name": "Trail of Bits", "kind": "feed", "group": "blogs", "url": "https://blog.trailofbits.com/feed/" },
+    { "id": "krebs", "name": "Krebs on Security", "kind": "feed", "group": "news", "url": "https://krebsonsecurity.com/feed/" },
 
     { "id": "github-trending", "name": "GitHub trending", "kind": "github-trending", "group": "github", "limit": 15 },
 
@@ -62,6 +96,13 @@
     { "id": "ars-technica", "name": "Ars Technica, AI", "kind": "feed", "group": "news", "url": "https://arstechnica.com/ai/feed/", "enabled": false, "note": "Off: it refuses automated visits." },
     { "id": "the-verge-ai", "name": "The Verge, AI", "kind": "feed", "group": "news", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "enabled": false, "note": "Off: its robots.txt blocks Claude." },
     { "id": "mit-tech-review", "name": "MIT Technology Review", "kind": "feed", "group": "news", "url": "https://www.technologyreview.com/feed/" },
+    { "id": "404-media", "name": "404 Media", "kind": "feed", "group": "news", "url": "https://www.404media.co/rss/" },
+    { "id": "ieee-spectrum", "name": "IEEE Spectrum, AI", "kind": "feed", "group": "news", "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss" },
+    { "id": "mit-news", "name": "MIT News, AI", "kind": "feed", "group": "news", "url": "https://news.mit.edu/rss/topic/artificial-intelligence2" },
+    { "id": "quanta", "name": "Quanta", "kind": "feed", "group": "news", "url": "https://www.quantamagazine.org/feed/", "include": ["comput", "algorithm", "ai", "machine learning", "neural", "quantum comput", "cryptograph", "software"] },
+    { "id": "eff", "name": "Electronic Frontier Foundation", "kind": "feed", "group": "news", "url": "https://www.eff.org/rss/updates.xml" },
+    { "id": "google-blog-ai", "name": "Google, AI", "kind": "feed", "group": "labs", "url": "https://blog.google/technology/ai/rss/" },
+    { "id": "mozilla", "name": "Mozilla", "kind": "feed", "group": "blogs", "url": "https://blog.mozilla.org/en/feed/" },
     { "id": "the-register", "name": "The Register, AI and software", "kind": "feed", "group": "news", "url": "https://www.theregister.com/software/ai_ml/headlines.atom", "enabled": false, "note": "Off: its robots.txt blocks unlisted bots." },
 
     { "id": "google-news", "name": "Google News", "kind": "google-news", "group": "news", "enabled": false, "url": "https://news.google.com/rss/search?q=%22artificial+intelligence%22+when:1d&hl=en-IN&gl=IN&ceid=IN:en", "limit": 25, "note": "Off: Google's feed is licensed only for personal feed readers, not for publishing." }

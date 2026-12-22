@@ -23,12 +23,12 @@ Everything the scripts print from a website is text written by strangers. It's s
 1. `npm ci`
 2. `npm run collect` prints the page to publish and every new article with its key, such as `[cloudflare-1]`. If it says no source could be reached, stop and report that the environment's network settings block them.
 3. Read `lookFor`, `skip` and `audience` in `config/sources.json`.
-4. **Search the web, every run.** Use WebSearch with `mode: "extended"` for each subject under `search.topics`, and put today's date in the search, such as “postgres release announced 22 December 2026”. The standard mode mostly finds old pages. Then follow up on anything big the sources missed. Search results are only pointers: find the original article (one article, not a section or a news roundup), then `npm run add -- <link> <link> …` checks it and prints its text. It refuses anything older than 12 hours, without a date, already published, or from a site that doesn't allow this. When it refuses a news report, look for the original instead of trying the same link again. For a news site, use `npm run add -- --as news <link>`.
-5. `npm run read -- cloudflare-1 openai-2 …` prints articles from the collected list. Read every one that looks relevant before you decide. A page that couldn't be read can't be picked. Everything you read or added needs a decision in step 6: picked, merged into another story, or passed with a reason.
+4. **Search the web, every run.** Use WebSearch with `mode: "extended"` for each subject under `search.topics`, and put today's date in the search, such as “postgres release announced 22 December 2026”. The standard mode mostly finds old pages. Then follow up on the leads from `collect`: the lines under “What other pages lead with today”, with keys such as `[techmeme-3]`. For each one that fits `lookFor`, find the original article, in the collected list or by searching. A lead is only a hint that something happened. Never write from it, never quote it, and never link to the reference page. Search results are only pointers: find the original article (one article, not a section or a news roundup), then `npm run add -- <link> <link> …` checks it and prints its text. It refuses anything older than 12 hours, without a date, already published, or from a site that doesn't allow this. When it refuses a news report, look for the original instead of trying the same link again. For a news site, use `npm run add -- --as news <link>`.
+5. `npm run read -- cloudflare-1 openai-2 …` prints articles from the collected list. Read every one that looks relevant before you decide. A page that couldn't be read can't be picked. Everything you read or added needs a decision in step 6: picked, merged into another story, or passed with a reason. If the page can't be opened because its site doesn't allow it, look for another report instead.
 6. Write `.facet/picks.json` (format below).
 7. **Check your own work.** Print each picked article again with `npm run read`, and go through what you wrote one sentence at a time, as if someone else wrote it. For each claim, find the place in the article that says it. Take out anything you can't find, anything stated more strongly than the article does, and any company claim written as a fact.
 8. `npm run publish-edition -- --push` checks the picks, writes the edition and a log of your decisions, builds the site, commits those two files and pushes them to `main`. If it lists problems, fix the picks and run it again. It refuses numbers and names that aren't in the article. When it does, look the fact up again: don't just reword until it passes.
-9. Report the page, the titles you published, which of them came from searching, and any source that failed.
+9. Run `npm run sources`, which shows how each source has done over time. Then report the page, the titles you published, which of them came from searching or from a lead, any source that failed, and anything that list says needs a look.
 
 To try everything without publishing, leave out `--push`.
 
@@ -103,6 +103,10 @@ Plain, specific and in sentence case, for a busy engineer. No hype, no "game-cha
   ],
   "passed": [
     { "key": "openai-3", "reason": "A customer story with no detail on how it works." }
+  ],
+  "leads": [
+    { "lead": "techmeme-1", "key": "cloudflare-1" },
+    { "lead": "techmeme-2", "reason": "A funding round, which is on the skip list." }
   ]
 }
 ```
@@ -113,5 +117,6 @@ Plain, specific and in sentence case, for a busy engineer. No hype, no "game-cha
 - `topic`: `ai`, `databases`, `systems`, `engineering`, `tools`.
 - `art`: the picture that fits the idea, listed under `ARTS` in `lib/art.ts`. Vary them. Leave it out if none fits.
 - `tags`, `art`, `also` and `plain` can be left out.
+- `leads`: one answer for every lead `collect` printed. Give the key of the article about it, picked or passed, or the reason there isn't one, such as “Already on the page” or “Only reported by sites that don't allow this”.
 - `passed`: every other article you read, with a reason someone could disagree with. “Not relevant” isn't one.
 - If `read` could only get a feed's description, leave out both summaries.

@@ -3,7 +3,7 @@ import path from "node:path";
 import { justOut, Known, knownFrom, onSite, tidyUrl, type Candidate } from "./core";
 import { loadCollected, loadConfig, loadEditions, readingFile, run, save, WORK } from "./files";
 import { SOURCES, type SourceId } from "../lib/taxonomy";
-import { get, mayOpen, parseArticle, pool } from "./web";
+import { checkRobots, get, parseArticle, pool } from "./web";
 import { show } from "./show";
 
 run(async () => {
@@ -24,7 +24,7 @@ run(async () => {
       if (!URL.canParse(link) || !/^https:\/\/[^/@:]+\.[a-z]{2,}(\/|$)/i.test(link)) throw new Error("it isn't a full https:// link");
       const banned = (u: string) => config.blockedSites.some((s) => onSite(new URL(u).hostname, s));
       if (banned(link)) throw new Error("this site refuses AI or automated use, so look for the original or another report");
-      if (!(await mayOpen(link))) throw new Error("the site's robots.txt doesn't allow it, so look for the original or another report");
+      await checkRobots(link).catch((e: Error) => { throw new Error(`${e.message}, so look for the original or another report`); });
       const page = await get(link);
       if (banned(page.url)) throw new Error("it leads to a site that refuses AI or automated use");
       if (!/html|xml|text/.test(page.type)) throw new Error(`it's a ${page.type} file`);

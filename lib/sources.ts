@@ -33,6 +33,16 @@ const sourceSchema = z.discriminatedUnion("kind", [
   z.strictObject({ ...base, kind: z.literal("google-news"), url }),
 ]);
 
+/** Pages that say what matters today. A run uses them only as pointers to look for the original. */
+const referenceBase = { id: base.id, name: base.name, limit: z.number().int().min(1).max(20).default(6), note: z.string().optional() };
+const referenceSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ ...referenceBase, kind: z.literal("feed"), url }),
+  /** A newsletter whose issue titles are its top stories, split by commas. Only the newest issue counts. */
+  z.strictObject({ ...referenceBase, kind: z.literal("issues"), url }),
+  /** News coverage worldwide. Only events that several outlets report, with one of these words in the headline. */
+  z.strictObject({ ...referenceBase, kind: z.literal("gdelt"), words: z.array(z.string().trim().min(1)).min(1) }),
+]);
+
 export const configSchema = z.strictObject({
   timezone: z.string().refine((tz) => { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch { return false; } }, "Not a time zone, such as Asia/Kolkata"),
   /** How old an item from a source below may be. */
@@ -44,10 +54,12 @@ export const configSchema = z.strictObject({
   audience: z.string().trim().min(1),
   lookFor: z.array(z.string().trim().min(1)).min(1),
   skip: z.array(z.string().trim().min(1)),
+  references: z.array(referenceSchema).default([]),
   sources: z.array(sourceSchema).min(1).refine((l) => new Set(l.map((s) => s.id)).size === l.length, "Two sources have the same id"),
 });
 export type FacetConfig = z.infer<typeof configSchema>;
 export type SourceConfig = FacetConfig["sources"][number];
+export type ReferenceConfig = FacetConfig["references"][number];
 
 export function parseConfig(text: string): FacetConfig {
   let raw: unknown;

@@ -12,7 +12,10 @@ export interface Collected {
   day: string; at: string; candidates: Candidate[];
   /** How many new articles each source offered, and the ones that couldn't be reached. */
   offered?: Record<string, number>; failed?: string[];
+  /** What the reference pages lead with. Pointers only: nothing on Facet comes from them. */
+  leads?: Lead[];
 }
+export interface Lead { key: string; title: string; url: string }
 
 /**
  * Which day's page a run writes to. A run just before midnight writes tomorrow's page, and a late start
@@ -69,7 +72,8 @@ export function knownFrom(editions: EditionFile[]): Known {
   return k;
 }
 
-const word = (w: string) => new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "iu");
+// Matches from the start of a word, so “agent” finds “agents”. Very short ones, such as “AI”, have to be the whole word.
+const word = (w: string) => new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}${w.length < 4 ? "(?![\\p{L}\\p{N}])" : ""}`, "iu");
 export function wanted(i: Item, rules: { include?: string[]; exclude?: string[] }): boolean {
   const text = `${i.title} ${i.excerpt}`;
   return (!rules.include || rules.include.some((w) => word(w).test(text))) && !rules.exclude?.some((w) => word(w).test(text));
@@ -142,6 +146,26 @@ export function sameEvent(items: { key: string; title: string }[]): string[][] {
     if (near.length) groups.push([a.key, ...near.map((b) => b.key)]);
   });
   return groups;
+}
+
+/** The stories in a newsletter's issue title, such as “Claude blocks research 🛑, building hardware in Shenzhen 🛠️”. */
+export const topStories = (title: string) => title.split(/,\s+/).map((s) => s.replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "").trim()).filter((s) => s.length > 3);
+
+/** Events that three outlets report, with at least two headlines of their own, most reported first. One syndicated text doesn't count. */
+export function sharedNews<T extends { title: string; url: string; domain: string }>(articles: T[], about: string[]): { title: string; url: string }[] {
+  const byTitle = new Map<string, { title: string; url: string; sites: Set<string> }>();
+  for (const a of articles) {
+    const title = a.title.replace(/\s+([,.:;!?’'])/g, "$1").replace(/\s+-\s+/g, "-").replace(/\s*(\||\s–\s).*$/, "").replace(/\s+/g, " ").trim();
+    if (!wanted({ title, url: a.url, published: null, excerpt: "", authors: [] }, { include: about })) continue;
+    const same = words(title).join(" ");
+    const e = byTitle.get(same) ?? { title, url: a.url, sites: new Set<string>() };
+    e.sites.add(a.domain);
+    byTitle.set(same, e);
+  }
+  const all = [...byTitle.values()];
+  return sameEvent(all.map((a, n) => ({ key: String(n), title: a.title })))
+    .map((g) => { const same = g.map((k) => all[Number(k)]); return { ...same[0], sites: new Set(same.flatMap((a) => [...a.sites])).size }; })
+    .filter((g) => g.sites >= 3).sort((a, b) => b.sites - a.sites).map(({ title, url }) => ({ title, url }));
 }
 
 const NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred".split(" ");
@@ -217,6 +241,8 @@ export const picksSchema = z.strictObject({
   stories: z.array(pickSchema),
   /** Every article that was read and not picked, with the reason. */
   passed: z.array(z.strictObject({ key: z.string(), reason })).default([]),
+  /** One answer for every lead from the reference pages: the article about it, or why there isn't one. */
+  leads: z.array(z.union([z.strictObject({ lead: z.string(), key: z.string() }), z.strictObject({ lead: z.string(), reason: z.string().trim().min(5).max(200) })])).default([]),
 });
 export type Picks = z.infer<typeof picksSchema>;
 /** What was read for a story: the whole article, or only the feed's description. */
@@ -224,8 +250,10 @@ export interface Reading { full: boolean; url: string; text: string }
 /** What a run decided and why, kept in content/runs/ so a bad pick can be traced. */
 export interface RunLog {
   day: string; at: string; offered: Record<string, number>; failed: string[];
-  picked: { id: string; source: string; url: string; because: string; impact: number; importance: number; also: string[] }[];
+  picked: { id: string; source: string; url: string; because: string; impact: number; importance: number; also: { source: string; url: string }[] }[];
   passed: { source: string; title: string; url: string; reason: string }[];
+  /** Only the link to the reference page is kept, never its headline. */
+  leads?: { lead: string; url: string; result: "picked" | "passed" | "none"; reason?: string }[];
 }
 type Result = { edition: EditionFile; log: RunLog; problems: [] } | { edition: null; problems: string[] };
 
@@ -286,7 +314,7 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
       whyRead: p.whyRead, ...(p.summary ? { summary: p.summary } : {}), ...(p.plain ? { plain: p.plain } : {}), scores: p.scores, importance,
       ...(c.published ? { published: c.published } : {}), ...(also.length ? { also: also.map((a) => ({ url: a.url, name: domainOf(a.url) })) } : {}), ...(discussionUrl ? { discussionUrl } : {}),
     });
-    picked.push({ id, source: c.source, url, because: p.relevant.because, impact: p.impact, importance, also: also.map((a) => a.url) });
+    picked.push({ id, source: c.source, url, because: p.relevant.because, impact: p.impact, importance, also: also.map((a) => ({ source: a.source, url: a.url })) });
   }
 
   const passed: RunLog["passed"] = [];
@@ -299,6 +327,20 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
   const open = [...readings.keys()].filter((k) => byKey.has(k) && !used.has(k));
   if (open.length) problems.push(`You read ${open.join(", ")} but didn't decide. Pick each one, list it under a story's “also”, or list it under “passed” with the reason.`);
 
+  const leads: NonNullable<RunLog["leads"]> = [];
+  const chosen = new Set(picks.stories.flatMap((p) => [p.key, ...p.also]));
+  const answers = new Map(picks.leads.map((l) => [l.lead, l]));
+  for (const l of answers.keys()) if (!collected.leads?.some((x) => x.key === l)) problems.push(`“${l}” under “leads” isn't one of the leads.`);
+  const unanswered: string[] = [];
+  for (const { key: lead, url } of collected.leads ?? []) {
+    const a = answers.get(lead);
+    if (!a) unanswered.push(lead);
+    else if ("reason" in a) leads.push({ lead, url, result: "none", reason: a.reason });
+    else if (!used.has(a.key)) problems.push(`“${lead}” points to “${a.key}”, which you neither picked nor passed.`);
+    else leads.push({ lead, url, result: chosen.has(a.key) ? "picked" : "passed" });
+  }
+  if (unanswered.length) problems.push(`These leads have no answer: ${unanswered.join(", ")}. Under “leads”, give the key of the article about each, or the reason there isn't one.`);
+
   if (problems.length) return { edition: null, problems };
   const { edition, issues } = checkEdition({
     date: collected.day,
@@ -307,5 +349,29 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     stories: [...(existing?.stories ?? []), ...stories],
   });
   if (!edition) return { edition: null, problems: issues.map(describeIssue) };
-  return { edition, log: { day: collected.day, at: collected.at, offered: collected.offered ?? {}, failed: collected.failed ?? [], picked, passed }, problems: [] };
+  return { edition, log: { day: collected.day, at: collected.at, offered: collected.offered ?? {}, failed: collected.failed ?? [], picked, passed, ...(leads.length ? { leads } : {}) }, problems: [] };
+}
+
+export interface SourceRow { id: string; runs: number; offered: number; picked: number; merged: number; passed: number; failed: number; say: string }
+/**
+ * How each source has done over the logged runs, with a word about the ones that need a look, the sites that
+ * searching keeps finding, and how many of the reference pages' leads became stories.
+ */
+export function sourceReport(logs: RunLog[], sources: { id: string }[]): { rows: SourceRow[]; found: { site: string; picked: number }[]; leads: { picked: number; passed: number; none: number } } {
+  const runs = [...logs].sort((a, b) => a.at.localeCompare(b.at));
+  const sum = (f: (r: RunLog) => number) => runs.reduce((n, r) => n + f(r), 0);
+  const rows = sources.map(({ id }): SourceRow => {
+    const asked = runs.filter((r) => id in r.offered || r.failed.includes(id));
+    const row = { id, runs: asked.length, offered: sum((r) => r.offered[id] ?? 0), picked: sum((r) => r.picked.filter((p) => p.source === id).length), merged: sum((r) => r.picked.flatMap((p) => p.also).filter((a) => a.source === id).length), passed: sum((r) => r.passed.filter((p) => p.source === id).length), failed: asked.filter((r) => r.failed.includes(id)).length };
+    const last = asked.slice(-3);
+    const say = last.length === 3 && last.every((r) => r.failed.includes(id)) ? "Failed in its last 3 runs. Check its address, or turn it off."
+      : asked.length >= 14 && row.offered >= 20 && !row.picked && !row.merged ? "Nothing picked in a week or more. Consider turning it off."
+      : asked.length >= 60 && !row.offered ? "Nothing new in a month." : "";
+    return { ...row, say };
+  });
+  const sites = new Map<string, number>();
+  for (const p of runs.flatMap((r) => r.picked.filter((x) => x.source === "web"))) { const site = new URL(p.url).hostname.replace(/^www\./, ""); sites.set(site, (sites.get(site) ?? 0) + 1); }
+  const leads = { picked: 0, passed: 0, none: 0 };
+  for (const l of runs.flatMap((r) => r.leads ?? [])) leads[l.result]++;
+  return { rows: rows.sort((a, b) => Number(!a.say) - Number(!b.say) || b.picked - a.picked || b.offered - a.offered), found: [...sites].map(([site, picked]) => ({ site, picked })).filter((s) => s.picked >= 3).sort((a, b) => b.picked - a.picked), leads };
 }

@@ -20,6 +20,8 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
 
 `config/sources.json` is the only file to edit when you want different stories.
 
+- **See how each source is doing** with `npm run sources`. It points out the ones that fail or never give a story, and sites worth adding.
+- **Reference pages** under `references` only hint at what matters today. Their headlines are never published.
 - **Add a source** to `sources`. `kind` says how to read it:
   - `feed`: any RSS or Atom address. Use this whenever a site has one.
   - `page`: a page that lists articles and has no feed. `links` is a pattern for the article paths, such as `^/news/[^/]+$`. Articles without a findable date are skipped.

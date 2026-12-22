@@ -1,7 +1,16 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.3.0";
+export const APP_VERSION = "1.4.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.4.0",
+    date: "2026-12-22",
+    notes: [
+      "33 new sources, from Stripe, Rust and Project Zero to Krebs on Security, 404 Media and the EFF",
+      "Each run now checks what other pages lead with, then finds and reads the original, so big stories are less likely to be missed",
+      "Every site's rules for automated visitors are checked before anything on it is opened",
+    ],
+  },
   {
     version: "1.3.0",
     date: "2026-12-22",

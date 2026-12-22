@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyPicks, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, targetDay, tidyUrl, wanted, type Collected, type Item, type Picks, type Reading } from "@/pipeline/core";
+import { applyPicks, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, sharedNews, sourceReport, targetDay, tidyUrl, topStories, wanted, type Collected, type Item, type Picks, type Reading, type RunLog } from "@/pipeline/core";
 import { parseArticle, parseFeed } from "@/pipeline/web";
 import { parseConfig } from "@/lib/sources";
 import type { EditionFile } from "@/lib/schema";
@@ -104,6 +104,38 @@ describe("reading feeds and pages", () => {
   it("gives paper authors in reading order", () => expect(parseArticle('<html><head><meta name="citation_author" content="Zhang, Hengbin"></head><body>x</body></html>').authors).toEqual(["Hengbin Zhang"]));
 });
 
+describe("hints from reference pages", () => {
+  it("splits a newsletter's issue title into its stories", () => expect(topStories("Claude blocks research 🛑, building hardware in Shenzhen 🛠️")).toEqual(["Claude blocks research", "building hardware in Shenzhen"]));
+  it("keeps only events that three outlets wrote about themselves", () => {
+    const a = (title: string, domain: string) => ({ title, domain, url: `https://${domain}/a` });
+    expect(sharedNews([
+      a("Congress passes AI chip export restrictions", "a.com"), a("Congress passes AI chip export bill , 90 - 8", "b.com"), a("AI chip export restrictions pass Congress", "c.com"),
+      a("AI startup raises money today", "a.com"), a("AI startup raises money today", "b.com"), a("AI startup raises money today", "c.com"),
+      a("Airline strike grounds thousands of flights", "a.com"), a("Airline strike grounds hundreds of flights", "b.com"), a("Airline strike grounds many flights", "c.com"),
+    ], ["AI"])).toEqual([{ title: "Congress passes AI chip export restrictions", url: "https://a.com/a" }]);
+  });
+});
+
+describe("the source report", () => {
+  const log = (n: number, more: Partial<RunLog>): RunLog => ({ day: "2026-12-22", at: new Date(Date.UTC(2026, 11, 1 + n)).toISOString(), offered: {}, failed: [], picked: [], passed: [], ...more });
+  const pick = (source: string, url: string, also: { source: string; url: string }[] = []) => ({ id: "x", source, url, because: "x", impact: 5, importance: 5, also });
+  it("counts what each source gave, and points out the ones that need a look", () => {
+    const logs = Array.from({ length: 14 }, (_, n) => log(n, { offered: n < 11 ? { good: 1, dull: 2, broken: 1 } : { good: 1, dull: 2 }, failed: n < 11 ? [] : ["broken"], picked: n ? [] : [pick("good", "https://good.com/1", [{ source: "merged", url: "https://m.com/1" }])] }));
+    const { rows } = sourceReport(logs, [{ id: "good" }, { id: "dull" }, { id: "broken" }, { id: "merged" }, { id: "new" }]);
+    const row = (id: string) => rows.find((r) => r.id === id)!;
+    expect(row("good")).toMatchObject({ runs: 14, offered: 14, picked: 1, say: "" });
+    expect(row("merged").merged).toBe(1);
+    expect(row("dull").say).toContain("Nothing picked");
+    expect(row("broken")).toMatchObject({ failed: 3, say: expect.stringContaining("last 3 runs") });
+    expect(row("new")).toMatchObject({ runs: 0, say: "" });
+  });
+  it("names sites that searching keeps finding, and counts leads", () => {
+    const { found, leads } = sourceReport([log(1, { picked: ["1", "2", "3"].map((n) => pick("web", `https://www.new.com/${n}`)), leads: [{ lead: "t-1", url: "https://t.com", result: "picked" }, { lead: "t-2", url: "https://t.com", result: "none", reason: "Funding" }] })], []);
+    expect(found).toEqual([{ site: "new.com", picked: 3 }]);
+    expect(leads).toEqual({ picked: 1, passed: 0, none: 1 });
+  });
+});
+
 describe("checking facts against the article", () => {
   const article = "JFrog counted 9,112 malicious skills in nine days. Speed rose 4.47x on the Galaxy S26, and 1,300,000 people use macOS. A large language model wrote Git 2.98.1. In 2024 it cost $12.50.";
   it("accepts the same facts said another way", () => {
@@ -151,6 +183,15 @@ describe("adding picks to an edition", () => {
     expect(go([pick({ key: "hn-2", title: "Something else altogether" })], { editions: [r.edition!] }).problems.join()).toMatch(/already published/);
     const { log } = go([pick()]) as { log: { picked: unknown[]; passed: unknown[] } };
     expect(log).toMatchObject({ picked: [{ because: "Explains how to stay safe with less writing." }], passed: [{ url: "https://example.com/b", reason: "Nothing new for our readers." }] });
+  });
+  it("needs an answer for every lead, and keeps the link but not the headline", () => {
+    const leads = [{ key: "t-1", title: "Someone else's headline", url: "https://t.com/1" }, { key: "t-2", title: "Another headline", url: "https://t.com/2" }];
+    const answer = (l: unknown[]) => applyPicks({ collected: { ...collected, leads }, readings, editions: [], picks: picksSchema.parse({ edition, stories: [pick()], passed: [pass("hn-2")], leads: l }) });
+    expect(answer([{ lead: "t-1", key: "hn-1" }]).problems.join()).toMatch(/no answer: t-2/);
+    expect(answer([{ lead: "t-1", key: "nope" }, { lead: "t-2", reason: "A funding round." }]).problems.join()).toMatch(/neither picked nor passed/);
+    const r = answer([{ lead: "t-1", key: "hn-1" }, { lead: "t-2", reason: "A funding round." }]);
+    expect(r).toMatchObject({ problems: [], log: { leads: [{ lead: "t-1", result: "picked" }, { lead: "t-2", result: "none", reason: "A funding round." }] } });
+    expect(JSON.stringify(r)).not.toContain("headline");
   });
   it("needs a yes to every relevance question", () => {
     expect(() => go([pick({ relevant: { useful: true, new: false, substance: true, because: "It's a nice article." } })])).toThrow(/has to be yes/);

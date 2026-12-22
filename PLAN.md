@@ -89,15 +89,15 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [x] The scheduled run writes the plain-language version for stories that matter to everyone, and looks for news non-technical readers care about (1.4 adds sources for it).
 - [x] An edition with nothing for a facet says so, and offers the last one that had something.
 
-### 1.4 More sources, and a sense of the day
+### 1.4 More sources, and a sense of the day (done 2026-12-22)
 
 - [ ] **Reference pages** tell a run what matters today. They are used only as hints: Facet looks for the original article, reads it and writes from that. Nothing is copied or credited from the reference page itself.
   - Start with Hacker News, Techmeme (its robots file allows Claude; read its terms first), GDELT (open for any use with credit, but noisy) and what the best newsletters link to.
   - **Not Google News.** Its feed forbids any use beyond a personal feed reader, and its robots file blocks bots, so even taking hints from it isn't allowed. The references above do the same job.
 - [x] **Searching the web** (done in 1.0.1): every run searches for articles from the last 12 hours, then `npm run add -- <link>` puts the original through the same checks as everything else.
-- [ ] **26 new sources.** On 2026-12-22 their feeds worked and no robots file blocked us: Stripe, Discord, Spotify, Fly.io, Tailscale, Vercel, PlanetScale, Neon, ClickHouse, DuckDB, Rust, Go, WebKit, Chrome, Dan Luu, Lilian Weng, Latent Space, Interconnects, Import AI, Sebastian Raschka, Quanta, Project Zero, Trail of Bits, Krebs on Security, Berkeley AI Research, Murat Demirbas.
-- [ ] `collect` checks each site's `robots.txt` itself and skips a source that starts refusing.
-- [ ] A small source report: what each source offered, what was picked, and which ones are failing or never useful.
+- [x] **26 new sources.** On 2026-12-22 their feeds worked and no robots file blocked us: Stripe, Discord, Spotify, Fly.io, Tailscale, Vercel, PlanetScale, Neon, ClickHouse, DuckDB, Rust, Go, WebKit, Chrome, Dan Luu, Lilian Weng, Latent Space, Interconnects, Import AI, Sebastian Raschka, Quanta, Project Zero, Trail of Bits, Krebs on Security, Berkeley AI Research, Murat Demirbas.
+- [x] `collect` checks each site's `robots.txt` itself and skips a source that starts refusing.
+- [x] A small source report: what each source offered, what was picked, and which ones are failing or never useful.
 - **Done when:** a week of runs misses no story that most of the references led with, unless the relevance gate rejected it.
 
 ### 1.5 A real front page

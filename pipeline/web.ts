@@ -2,8 +2,8 @@
 import { Readability } from "@mozilla/readability";
 import { XMLParser } from "fast-xml-parser";
 import { parseHTML } from "linkedom";
-import type { SourceConfig } from "../lib/sources";
-import { robotsAllow, type Item } from "./core";
+import type { ReferenceConfig, SourceConfig } from "../lib/sources";
+import { robotsAllow, sharedNews, topStories, type Item } from "./core";
 
 const AGENT = "Mozilla/5.0 (compatible; FeedReader/1.0)";
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -27,13 +27,16 @@ export async function get(url: string): Promise<{ text: string; url: string; typ
   throw new Error(e.cause?.code ? `${e.message} (${e.cause.code})` : e.message);
 }
 
-/** Whether the site lets an assistant open this page. No robots.txt means yes; a site that can't answer means no. */
-export async function mayOpen(url: string): Promise<boolean> {
+const robots = new Map<string, Promise<string | null>>();
+/** Throws when the site doesn't let an assistant open this page. No robots.txt means yes; a site that can't answer means no. */
+export async function checkRobots(url: string): Promise<void> {
   const u = new URL(url);
-  try {
-    const { text, type } = await get(`${u.origin}/robots.txt`);
-    return /html/.test(type) || robotsAllow(text, u.pathname + u.search);
-  } catch (e) { return /^HTTP 4(?!29)/.test((e as Error).message); }
+  if (!robots.has(u.origin)) robots.set(u.origin, get(`${u.origin}/robots.txt`).then(
+    ({ text, type }) => (/html/.test(type) ? null : text),
+    (e: Error) => { if (/^HTTP 4(?!29)/.test(e.message)) return null; throw new Error(`its robots.txt couldn't be read (${e.message})`); },
+  ));
+  const text = await robots.get(u.origin)!;
+  if (text !== null && !robotsAllow(text, u.pathname + u.search)) throw Object.assign(new Error("its robots.txt doesn't allow this"), { refused: true });
 }
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();
@@ -89,6 +92,27 @@ export async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>
   return out;
 }
 
+const HN = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60";
+const HF_PAPERS = "https://huggingface.co/api/daily_papers?limit=60";
+// Shows the day by default. The address with “?since=” isn't allowed by robots.txt.
+const TRENDING = "https://github.com/trending";
+/** The address a source is read from. */
+export const addressOf = (s: SourceConfig) => ("url" in s ? s.url : s.kind === "hackernews" ? HN : s.kind === "hf-papers" ? HF_PAPERS : TRENDING);
+
+/** What a reference page leads with now. */
+export async function listLeads(r: ReferenceConfig): Promise<{ title: string; url: string }[]> {
+  if (r.kind === "gdelt") {
+    const query = `(${r.words.map((w) => (/\s/.test(w) ? `"${w}"` : w)).join(" OR ")}) sourcelang:english`;
+    const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}&mode=artlist&maxrecords=250&timespan=12h&sort=hybridrel&format=json`;
+    await checkRobots(url);
+    return sharedNews((JSON.parse((await get(url)).text) as { articles?: { title: string; url: string; domain: string }[] }).articles ?? [], r.words).slice(0, r.limit);
+  }
+  await checkRobots(r.url);
+  const items = parseFeed((await get(r.url)).text, r.url);
+  if (r.kind === "feed") return items.slice(0, r.limit).map(({ title, url }) => ({ title, url }));
+  return items.slice(0, 1).flatMap((i) => topStories(i.title).map((title) => ({ title, url: i.url }))).slice(0, r.limit);
+}
+
 /** Everything a source lists now, before any filtering by age or history. */
 export async function listItems(s: SourceConfig): Promise<Item[]> {
   switch (s.kind) {
@@ -99,17 +123,17 @@ export async function listItems(s: SourceConfig): Promise<Item[]> {
       return parseFeed(xml, s.url).map((i, n) => ({ ...i, title: i.title.replace(/ - [^-]+$/, ""), excerpt: "", publisher: hosts[n] }));
     }
     case "hackernews": {
-      const { hits } = JSON.parse((await get("https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60")).text) as { hits: { title: string; url?: string; points: number; objectID: string; created_at: string }[] };
+      const { hits } = JSON.parse((await get(HN)).text) as { hits: { title: string; url?: string; points: number; objectID: string; created_at: string }[] };
       return hits.filter((h) => h.url && h.points >= s.minPoints).sort((a, b) => b.points - a.points)
         .map((h) => ({ title: h.title, url: h.url!, published: day(h.created_at), excerpt: "", authors: [], points: h.points, discussionUrl: `https://news.ycombinator.com/item?id=${h.objectID}` }));
     }
     case "hf-papers": {
-      const rows = JSON.parse((await get("https://huggingface.co/api/daily_papers?limit=60")).text) as { publishedAt: string; paper: { id: string; title: string; summary: string; upvotes: number; authors: { name: string }[]; submittedOnDailyAt?: string } }[];
+      const rows = JSON.parse((await get(HF_PAPERS)).text) as { publishedAt: string; paper: { id: string; title: string; summary: string; upvotes: number; authors: { name: string }[]; submittedOnDailyAt?: string } }[];
       return rows.filter((r) => r.paper.upvotes >= s.minPoints).sort((a, b) => b.paper.upvotes - a.paper.upvotes)
         .map(({ publishedAt, paper: p }) => ({ title: clean(p.title), url: `https://arxiv.org/abs/${p.id}`, published: day(p.submittedOnDailyAt ?? publishedAt), excerpt: clean(p.summary).slice(0, 700), authors: p.authors.map((a) => a.name), points: p.upvotes }));
     }
     case "github-trending": {
-      const { document } = parseHTML((await get("https://github.com/trending?since=daily")).text);
+      const { document } = parseHTML((await get(TRENDING)).text);
       return [...document.querySelectorAll("article")].flatMap((a): Item[] => {
         const path = a.querySelector("h2 a")?.getAttribute("href");
         return path && /^\/[^/]+\/[^/]+$/.test(path) ? [{ title: path.slice(1), url: `https://github.com${path}`, published: null, excerpt: clean(a.querySelector("p")?.textContent ?? ""), authors: [path.split("/")[1]] }] : [];

@@ -16,6 +16,7 @@ import { ReadingButton } from "./ReadingOptions";
 import { StoryMenu } from "./StoryMenu";
 import { isTyping } from "./ui";
 import { useDrag } from "./useDrag";
+import { Unbroken } from "./Unbroken";
 
 const Paragraphs = ({ text }: { text: string }) => text.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>);
 
@@ -67,7 +68,7 @@ export function StoryBody({ story, day, related, panel, aside, onLeave, onPrevio
         <span>{typeLabel(story.type)}</span>
         {story.published && <span>Published {shortDate(story.published.slice(0, 10))}</span>}
       </p>
-      <Title className="f-read-title">{story.title}</Title>
+      <Title className="f-read-title"><Unbroken>{story.title}</Unbroken></Title>
       {story.gist && <p className="f-read-gist">{story.gist}</p>}
       <p className="f-story-by"><span className="f-mono">{site}</span>{story.authors.length > 0 && <span>{byline(story.authors)}</span>}</p>
       <div className="f-read-actions">

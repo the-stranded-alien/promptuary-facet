@@ -61,7 +61,7 @@ You give `impact` and `original`. The script adds how much it's being discussed,
 
 Readers can choose a facet and see only those stories, so `type`, `topic` and `tags` decide who finds a story. Choose them with care.
 
-- `tags`, only when they fit: `security` (a hole, an attack, or protecting against one), `reliability` (outages, postmortems, keeping systems up), `breaking` (people have to change something or it stops working). Stories with a tag show up in On Call.
+- `tags`, only when they fit: `security` (a hole, an attack, or protecting against one), `reliability` (outages, postmortems, keeping systems up), `breaking` (people have to change something or it stops working; it never means “breaking news”). Stories with a tag show up in Security and outages.
 - `plain`: the same story for a curious person who doesn't write code. Add it when the story touches something they use, or their money, privacy, safety, work or health, or when it's news about AI that people will be talking about. Leave it out for everything else: a new database index doesn't need one. Aim to find at least a few in every run, by searching for them too, but don't force it.
   - Write it fresh. No jargon, no unexplained acronyms, no version numbers unless people see them in the app. Say what it means for them. Short words, short sentences.
   - It has the same rules: only facts from the article, your own words, and whose claim it is.
@@ -72,7 +72,7 @@ Plain, specific and in sentence case, for a busy engineer. No hype, no "game-cha
 
 - **title**: say what it is in your own words. Keep the names people would search for.
 - **whyRead**: one to three sentences, 40 to 320 characters. Usually starts "Read this to…", "Read this if…" or "Read this before…".
-- **gist**: one sentence, 30 to 130 characters, that says what happened or what they found, for someone who reads nothing else. “The day in 30 seconds” is made of the top three. Not a teaser, and not the title again: “JFrog found about 9,100 malicious agent skills that steal passwords on Windows.”
+- **gist**: one sentence, 30 to 130 characters, that says what happened or what they found, for someone who reads nothing else. It's shown under the headline when a story is opened, and “The day in 30 seconds” in the email is made of the top three. Not a teaser, and not the title again: “JFrog found about 9,100 malicious agent skills that steal passwords on Windows.”
 - **summary**: one or two short paragraphs, split by a blank line (`\n\n`), 80 to 1200 characters. Say what they did, what they found and where it falls short.
 - Use only facts from the text you read. Say whose claim it is: "the company measured", "the authors report". If you saw only an abstract, say so.
 - Never copy sentences. Twelve words in a row from the article are refused.

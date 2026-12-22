@@ -17,7 +17,7 @@ The feature list was inspired by The Daily Diff (tdd.cat). No code, text, artwor
 ## Live since 2026-12-22
 
 - [x] Repo, GitHub Pages, DNS record, and the scheduled task at 11:59 and 23:59 India time.
-- [ ] Review or replace the 21 starter stories (20 and 21 December, and the first 8 on the 22nd). Their links work, but the summaries and scores are drafts.
+- [x] The 21 starter stories are gone. Every day from 1 November 2026 has real stories, put together afterwards with `npm run backfill`.
 - [ ] On the hub, move Facet out of "Planned" and add a `/facet/` page.
 
 ## The road to 2.0
@@ -76,12 +76,12 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 
 | Facet | For | What's in it |
 |---|---|---|
-| **All** (default) | Everyone | Every story, by importance |
-| **Frontier** | People who follow AI | Models, research, agents and AI tools only |
+| **All stories** (default) | Everyone | Every story, by importance |
+| **AI** (was Frontier) | People who follow AI | Models, research, agents and AI tools only |
 | **Plain English** | People who don't write code | AI and tech news that affects everyone, with its own title, reason and summary in everyday words |
-| **Toolbox** | Builders | Releases, tools and guides to use this week |
-| **Deep End** | Engineers with an hour | Papers, deep dives and case studies, by depth |
-| **On Call** | People who keep things running | Security, outages, postmortems and breaking changes |
+| **New tools** (was Toolbox) | Builders | Releases, tools and guides to use this week |
+| **Long reads** (was Deep End) | Engineers with an hour | Papers, deep dives and case studies, by depth |
+| **Security and outages** (was On Call) | People who keep things running | Security, outages, postmortems and breaking changes |
 
 - [x] A switcher at the top of every edition, a key for it, and a link for each facet, so it can be bookmarked and shared.
 - [x] Settings → Your facet sets the default for this device, and lets you make your own from topics, types, sources and words to always show or always hide.
@@ -154,6 +154,9 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [x] Speed: 95 or more in Lighthouse on a mid-range phone, and an archive that stays quick after a year. Two runs a day add up to about 4,000 stories, so the search index is split by year.
 - [x] Keep the site under GitHub Pages' 1 GB. Every page carries the list of all editions, and a story page takes about 100 KB, so at 20 stories a day it would fill up within months. Pages should carry only the newest editions and load the rest.
 - [x] A weekly edition every Sunday: the week's ten most important stories.
+- [x] A bolder look (requested 2026-12-22): a band in the facet's colour with a pattern of cubes, facets as coloured tabs, pictures on solid topic colours and a headline typeface with character. No sections above the stories.
+- [x] Simpler facet names. The ids and links stay the same.
+- [x] Full screen, beside the theme button, with the Z key.
 - [x] Email layout that matches the new design, with phone sizes and dark colours.
 - [ ] Test the email in Gmail, Outlook and Apple Mail. So far it was only looked at in Chrome.
 - [x] A last review of every page, state and message at every size, then fix all of it.

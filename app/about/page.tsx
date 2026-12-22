@@ -31,6 +31,7 @@ export default function Page() {
         <h2>How stories are chosen</h2>
         <p>We choose the sources: engineering blogs, AI labs, research papers, Hacker News and a few news sites. We also look at what other pages lead with, only to know what to look for. We never copy from them. Twice a day an AI model, Claude, goes through what&apos;s new there, opens the articles that look useful, and writes the reason to read and the summary in its own words. A story has to be useful, new and backed by real detail. There&apos;s no minimum or maximum per day. Several articles about one event become one story.</p>
         <p>A script refuses numbers and names that aren&apos;t in the article. No person checks a story before it&apos;s published, so a summary can still be wrong. Every story links to the original. Trust that over our notes.</p>
+        <p>Facet started on 22 December 2026. The editions from 1 November to 21 December were put together afterwards, with the same rules, from articles published on those days.</p>
         <h2>How stories are ordered</h2>
         <p>The most important story comes first. Importance is worked out from how much it changes for readers (35%), how much it&apos;s being discussed (30%), whether it comes from the people who did the work (20%) and how new it is (15%). Filter lets you sort by date, depth, usefulness or novelty instead. The scores behind those are the AI&apos;s opinion, from 1 to 10.</p>
         <h2>Ways to read</h2>

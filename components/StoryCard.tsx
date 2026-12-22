@@ -14,6 +14,7 @@ import { StoryArt } from "./StoryArt";
 import { useDrag } from "./useDrag";
 import { StoryMenu } from "./StoryMenu";
 import { StoryLink } from "./StoryPanel";
+import { Unbroken } from "./Unbroken";
 
 /** lead: a big picture beside the text. need: a picture above it. brief: a small picture. line: one line. The picture is a face in the topic's colour. */
 export type StoryLook = "lead" | "need" | "brief" | "line";
@@ -49,7 +50,7 @@ export function StoryCard({ story, day, look, note, preview, active, under, shad
         {note && <span className="note">{note}</span>}
       </div>
       <Title className="f-story-title">
-        <a href={story.url} target="_blank" rel="noopener noreferrer" data-print-url onClick={opened} onAuxClick={(e) => { if (e.button === 1) opened(); }}>{story.title}</a>
+        <a href={story.url} target="_blank" rel="noopener noreferrer" data-print-url onClick={opened} onAuxClick={(e) => { if (e.button === 1) opened(); }}><Unbroken>{story.title}</Unbroken></a>
       </Title>
       <p className="f-story-by"><span className="f-mono">{domainOf(story.url)}</span>{story.authors.length > 0 && <span>{byline(story.authors)}</span>}</p>
       <p className="f-story-why" data-closed={line || undefined}>{story.whyRead}</p>

@@ -6,10 +6,10 @@ export const RELEASES: Release[] = [
     version: "2.0.0",
     date: "2026-12-22",
     notes: [
-      "The week in ten stories: the ones that mattered most, finished every Sunday, with its own feed.",
-      "Faster everywhere: pages open at once, even on a slower phone, and stay light as the archive grows.",
-      "Stories, days and saves move in a way that shows what changed. Nothing moves if your device asks for less motion.",
-      "The email from Compose now looks like the site, on phones and in dark mode too.",
+      "A new look: a colour for every facet, pictures in full colour and bolder headlines. The facets have simpler names too.",
+      "Editions for every day since 1 November, put together afterwards from what came out on each day. The first sample stories are gone.",
+      "The week in ten stories, finished every Sunday, with its own feed. Pages open faster and the email matches the site.",
+      "Full screen: use the button beside the theme, or press Z.",
     ],
   },
   {

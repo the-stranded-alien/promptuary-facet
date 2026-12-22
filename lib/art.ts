@@ -1,6 +1,6 @@
 /**
  * Story pictures, built from the shape in the Promptuary logo: an isometric box.
- * They are drawn like a fine engraving: thin outlines, shading made of lines, and one solid block.
+ * They are drawn as solid shaded blocks in the colours of the story's topic, with one block in a contrasting colour.
  * Each scene is a list of boxes, so the pictures are original, tiny, themeable and sharp at any size.
  * Tones: a = the story's colour, b = the one part that matters, c = quiet.
  */

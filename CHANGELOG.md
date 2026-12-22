@@ -2,6 +2,10 @@
 
 ## 2.0.0 (2026-12-22)
 
+- New look. The top of an edition is one slim band in the facet's colour (`components/Masthead.tsx`, `components/FacetPattern.tsx`) with the facets as tabs under it. Pictures are solid blocks on the topic's colour, and headlines are in Bricolage Grotesque. Nothing sits above the lead story.
+- Simpler facet names: AI, Plain English, New tools, Long reads, Security and outages. Their ids, links and feeds are the same.
+- Editions for every day from 1 November to 21 December 2026, put together afterwards with `npm run backfill`. Each story is on the day its article came out and passed the same checks. The 21 sample stories are removed, so links and saved items for them no longer lead anywhere.
+- Full screen: a button beside the theme, the Z key and ⌘K. It's hidden where the browser can't do it.
 - `/week/` shows the ten most important stories since Monday, and every past week with more than ten keeps a page. It follows the reader's facet. `/rss/weekly.xml` has the finished weeks.
 - Pages carry the newest 14 editions and load the rest when needed. Search is split by year (`/search/<year>.json`). The archive shows three months at a time.
 - `scripts/finish.ts` runs after the build: it removes duplicate files and turns stories older than 90 days into small pages that lead to their place in the edition. A made-up year of 365 editions with 25 stories each takes about 520 MB, plus PDFs.

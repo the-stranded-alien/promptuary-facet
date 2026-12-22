@@ -11,7 +11,7 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
 - **Editions** laid out like a front page: a lead story, then “Need to know”, “Worth your time” and “In brief”. Filter by topic, source and type, or sort by depth, usefulness or novelty.
 - **Facets** show only what a reader cares about, such as AI, tools or plain-English news. Readers can make their own.
 - **A page for every story**, and **the week in ten stories** at `/week/`, finished every Sunday.
-- **Original pictures** that show each story's idea, drawn from isometric blocks like the Promptuary cube. No image files.
+- **Original pictures** that show each story's idea, built from solid blocks like the Promptuary cube, in the topic's colours. No image files.
 - **Archive** with a calendar and full search.
 - **Reading list and private notes** with version history, Markdown export, and backup and restore.
 - **Compose** builds an edition in a form, then exports JSON for the site and HTML or plain text for email, laid out like the site.
@@ -47,6 +47,17 @@ npm run publish-edition -- --push   # the same, then commit and push
 The scripts refuse stories that weren't collected and read, were published before (by link, paper number or title), or copy the article's sentences. Articles found by searching must also be from the last 12 hours. They never change stories that are already published.
 
 Before you add a source, check that its `robots.txt` and terms allow this use. Google News (licensed for personal feed readers only), Lobsters, The Verge, The Register and Ars Technica are in the file but switched off, each with the reason in `note`.
+
+## Past days
+
+`npm run backfill` puts together editions for days that have none, with the same checks as a scheduled run. A story only goes on the day its article came out. The editions from 1 November to 21 December 2026 were made this way.
+
+```bash
+npm run backfill -- collect 2026-11-01 2026-12-21   # what every source published in those days
+npm run backfill -- list 2026-11-01 2026-11-03      # the titles, by day
+npm run backfill -- read <key>                      # open articles, one command at a time
+npm run backfill -- publish picks.json              # check the picks and write the editions
+```
 
 ## Write an edition yourself
 

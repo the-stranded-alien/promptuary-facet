@@ -1,0 +1,69 @@
+# Promptuary Facet
+
+The Promptuary newsletter: engineering and AI reading worth your time, with the reason to read each piece.
+Stories are chosen and summarised by Claude, twice a day, from the sources in `config/sources.json`.
+Part of [Promptuary](https://promptuary.in), the unified hub for AI skills, knowledge, and dev tools.
+
+A static site. There are no accounts, no server and no tracking. Reading lists, notes and drafts are saved in the reader's own browser.
+
+## What it does
+
+- **Editions** laid out like a front page: a lead story, three ranked stories beside it, then features and briefs. Filter by topic, source and type, or sort by depth, usefulness or novelty.
+- **Original pictures** that show each story's idea, drawn from isometric blocks like the Promptuary cube. No image files.
+- **Archive** with a calendar and full search.
+- **Reading list and private notes** with version history, Markdown export, and backup and restore.
+- **Compose** builds an edition in a form, then exports JSON for the site and HTML or plain text for email.
+- **On-device AI** (optional, in browsers that have it) summarises an edition and drafts text in Compose.
+- RSS, Markdown and JSON versions of every edition, print and PDF, offline reading, light, dark and high contrast.
+
+## Sources and the twice-daily run
+
+`config/sources.json` is the only file to edit when you want different stories.
+
+- **Add a source** to `sources`. `kind` says how to read it:
+  - `feed`: any RSS or Atom address. Use this whenever a site has one.
+  - `page`: a page that lists articles and has no feed. `links` is a pattern for the article paths, such as `^/news/[^/]+$`. Articles without a findable date are skipped.
+  - `hackernews`, `hf-papers`, `github-trending`: built in. `minPoints` sets how popular an item must be, for the first two.
+- **Per source:** `limit`, `maxAgeHours`, and `include` or `exclude` words. `"enabled": false` switches one off.
+- **For all:** `lookFor`, `skip` and `audience` describe what's relevant, in plain words. `storiesPerRun`, `maxPerSource` and `maxAgeHours` set the limits.
+
+`group` is the label shown on the site: `blogs`, `labs`, `papers`, `github`, `hn` or `news`.
+
+A Claude scheduled task runs at 11:59 and 23:59 India time and follows `.claude/skills/publish-edition/SKILL.md`. The first adds to today's page, the second starts tomorrow's. Each run pushes to `main`, and GitHub deploys it. By hand:
+
+```bash
+npm run collect                     # what's new, and which page it's for
+npm run read -- cloudflare-1        # open articles by key
+npm run publish-edition             # check .facet/picks.json, write the edition, build
+npm run publish-edition -- --push   # the same, then commit and push
+```
+
+The scripts refuse stories that weren't collected and read, were published before (by link, paper number or title), copy the article's sentences, or go over the limits. They never change stories that are already published.
+
+Google News is in the file but switched off: its feed is licensed for personal feed readers only, not for publishing.
+
+## Write an edition yourself
+
+1. Open `/compose/`, start a new edition and add stories. Drafts save as you type.
+2. Choose **Export JSON for the site** and put the file in `content/editions/`. Its name must be its date: `2026-12-25.json`.
+3. Run `npm run check && npm run build`. An invalid edition fails the build with the file name and the problem.
+4. For email, choose **Copy email HTML** and replace `{{unsubscribe_url}}` with your sending service's own tag.
+
+Story ids must be unique across all editions, and shouldn't change once published: saved stories and notes use them.
+
+`content/stats.jsonl` is optional. Each line, such as `{"date":"2026-12-22","inputTokens":1200,"outputTokens":300,"costUsd":0.02}`, adds AI cost charts to the Stats page.
+
+## Develop
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm run check          # lint, types, unit tests (incl. content validation)
+npm run build          # static export to out/
+npm run test:browser   # builds e2e/content into out-test/, then Playwright in real Chrome + axe
+npm run preview        # serve out/ on http://127.0.0.1:4330
+```
+
+Stack: Next.js (App Router, static export), Tailwind v4 with the Promptuary tokens (`styles/`), IconPark icons via `icons.tsx`, IndexedDB via `idb`, ECharts on the Stats page, Inter and JetBrains Mono self-hosted by `next/font`.
+
+`.github/workflows/deploy.yml` deploys to GitHub Pages from `main` after lint, tests, build and browser tests pass. Domain: `public/CNAME`.

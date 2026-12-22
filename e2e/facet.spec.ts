@@ -1,0 +1,244 @@
+import fs from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const DAY = "2026-12-22";
+const THEMES = [["light", false], ["dark", false], ["light", true], ["dark", true]] as const;
+const PAGES = ["/", "/2026-12-21/", "/archive/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/nope/"];
+
+async function axe(page: Page) {
+  await page.waitForTimeout(450); // let entrance animations settle
+  const r = await new AxeBuilder({ page }).analyze();
+  return r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).slice(0, 3).join(", ")}`);
+}
+const ready = async (page: Page, path = "/") => {
+  await page.goto(path);
+  await expect(page.locator(".f-story-actions button").first()).toBeEnabled();
+};
+const prefs = (page: Page, theme: string, highContrast: boolean) => page.addInitScript((p) => localStorage.setItem("facet-prefs", JSON.stringify(p)), { theme, highContrast });
+
+for (const [theme, hc] of THEMES) {
+  test(`${theme}${hc ? " high contrast" : ""}: no axe violations, console errors or unmapped icon colours`, async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors: string[] = [];
+    page.on("console", (m) => { if (m.type() === "error" && !m.location().url.includes("/nope/")) errors.push(m.text()); });
+    page.on("pageerror", (e) => errors.push(e.message));
+    await prefs(page, theme, hc);
+    for (const path of PAGES) {
+      await page.goto(path);
+      await expect(page.locator("main h1")).toBeVisible();
+      if (path === "/stats/") await expect(page.locator(".f-chart svg")).toHaveCount(4);
+      expect(await axe(page), path).toEqual([]);
+      const unmapped = await page.evaluate(() => [...document.querySelectorAll(".ip *")].some((el) => /rgb\(10, 11, [1-4]\)/.test(getComputedStyle(el).fill + getComputedStyle(el).stroke)));
+      expect(unmapped, path).toBe(false);
+    }
+    // Views with content and open dialogs.
+    await ready(page);
+    await page.getByRole("button", { name: /^Save to reading list/ }).first().click();
+    await page.getByRole("button", { name: "Show summary" }).first().click();
+    await page.getByRole("button", { name: /^Add note/ }).first().click();
+    await page.getByRole("textbox").fill("A note");
+    expect(await axe(page), "note").toEqual([]);
+    await page.getByRole("button", { name: "Done" }).click();
+    await page.goto("/reading-list/");
+    await expect(page.locator(".f-list li")).toHaveCount(1);
+    expect(await axe(page), "list").toEqual([]);
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    for (const tab of ["Appearance", "Features", "Storage", "About", "Versions"]) {
+      await page.getByRole("tab", { name: tab }).click();
+      expect(await axe(page), tab).toEqual([]);
+    }
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("ControlOrMeta+k");
+    await page.getByRole("combobox").fill("raft");
+    await expect(page.getByRole("option").first()).toContainText("consensus");
+    expect(await axe(page), "palette").toEqual([]);
+    await page.keyboard.press("Escape");
+    await page.goto("/compose/");
+    await page.getByRole("button", { name: "New edition" }).click();
+    expect(await axe(page), "compose").toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("filter, sort and expand", async ({ page }) => {
+  await ready(page);
+  const cards = page.locator(".f-story");
+  await expect(cards).toHaveCount(8);
+  await expect(cards.first()).toContainText("Top pick");
+  await page.getByRole("button", { name: /^GitHub/ }).click();
+  await expect(cards).toHaveCount(2);
+  await page.getByLabel("Type").selectOption("opinion");
+  await expect(page.getByRole("heading", { name: "No stories match these filters" })).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(cards).toHaveCount(8);
+  const topic = page.getByRole("button", { name: "Databases 3" });
+  await topic.click();
+  await expect(topic).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(3);
+  await topic.click();
+  await expect(cards).toHaveCount(8);
+  await page.getByLabel("Sort by").selectOption("utility");
+  await expect(cards.first()).toContainText("Use the index, Luke");
+});
+
+test("save, note, read and keep it after a reload, with undo and history", async ({ page, context }) => {
+  await context.route(/^https:\/\/(?!127)/, (r) => r.fulfill({ body: "ok", contentType: "text/html" }));
+  await ready(page);
+  await page.keyboard.press("j");
+  await expect(page.locator(".f-story").first()).toBeFocused();
+  await page.keyboard.press("b");
+  await expect(page.getByRole("button", { name: /^Remove from reading list/ })).toHaveCount(1);
+  await page.keyboard.press("n");
+  const box = page.getByRole("dialog").getByRole("textbox");
+  await box.fill("First");
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: /^Edit note/ }).click();
+  await box.fill("Second");
+  await page.getByText("Earlier versions (1)").click();
+  await page.getByRole("button", { name: "Restore" }).click();
+  await expect(box).toHaveValue("First");
+  await page.keyboard.press("Escape");
+  const popup = context.waitForEvent("page");
+  await page.locator(".f-story-title a").first().click();
+  await (await popup).close();
+  await expect(page.getByText("1 of 8 read")).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText("1 of 8 read")).toBeVisible();
+  await page.goto("/reading-list/");
+  await page.getByRole("button", { name: /^Read / }).click();
+  await expect(page.locator(".f-list .note")).toHaveText("First");
+  await page.getByRole("button", { name: /^Remove from reading list/ }).click();
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.locator(".f-list li")).toHaveCount(1);
+});
+
+test("back up, clear, restore", async ({ page }) => {
+  await ready(page);
+  await page.getByRole("button", { name: /^Save to reading list/ }).first().click();
+  await page.keyboard.press(",");
+  await page.getByRole("tab", { name: "Storage" }).click();
+  const dl = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export" }).click();
+  const path = await (await dl).path();
+  await page.getByRole("button", { name: "Clear…" }).click();
+  await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
+  await page.getByRole("button", { name: "Clear everything" }).click();
+  await expect(page.getByText("0 saved stories")).toBeVisible();
+  await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: fs.readFileSync(path) });
+  await expect(page.getByText("1 saved story ·")).toBeVisible();
+  await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: Buffer.from("junk") });
+  await expect(page.getByText("This file isn't a Facet backup")).toBeVisible();
+});
+
+test("compose an edition, keep the draft, export JSON and email", async ({ page }) => {
+  await page.goto("/compose/");
+  await page.getByRole("button", { name: "New edition" }).click();
+  await page.getByLabel("Title", { exact: true }).first().fill("My edition");
+  await page.getByLabel("Date").fill("2026-12-25");
+  await page.getByLabel("Link", { exact: true }).fill("https://github.com/duckdb/duckdb");
+  await expect(page.getByLabel("Source")).toHaveValue("github");
+  await expect(page.getByLabel("Title", { exact: true }).nth(1)).toHaveValue("duckdb");
+  await expect(page.getByRole("button", { name: /Export JSON/ })).toBeDisabled();
+  await page.getByLabel("Why read this").fill("Because it's fast.");
+  await expect(page.getByText("Draft saved on this device")).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: /^Continue/ }).click();
+  await expect(page.getByLabel("Why read this")).toHaveValue("Because it's fast.");
+  const dl = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Export JSON/ }).click();
+  const file = await dl;
+  expect(file.suggestedFilename()).toBe("2026-12-25.json");
+  expect(JSON.parse(fs.readFileSync(await file.path(), "utf8"))).toMatchObject({ title: "My edition", stories: [{ id: "duckdb", source: "github" }] });
+  await page.getByRole("button", { name: "Preview" }).click();
+  await expect(page.getByText("Because it's fast.")).toBeVisible();
+  await page.getByRole("button", { name: "Email", exact: true }).click();
+  await expect(page.frameLocator("iframe").getByRole("heading", { name: "My edition" })).toBeVisible();
+  await expect(page.frameLocator("iframe").getByText("Edition 4")).toBeVisible();
+  await page.getByRole("button", { name: "Delete draft" }).click();
+  await page.getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByRole("heading", { name: "My edition" })).toBeVisible();
+});
+
+test("on-device AI: hidden without it, works with it, and switches off", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.assign(window, { Summarizer: { availability: async () => "available", create: async () => ({ summarize: async () => "A short summary.", destroy() {} }) } });
+  });
+  await ready(page);
+  await page.getByRole("button", { name: "Summarise this edition" }).click();
+  await expect(page.getByText("A short summary.")).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await page.keyboard.press(",");
+  await page.getByRole("tab", { name: "Features" }).click();
+  await page.getByRole("switch", { name: "On-device AI" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("A short summary.")).toBeHidden();
+});
+
+test("archive search and links to a story", async ({ page }) => {
+  await page.goto("/archive/");
+  await page.getByLabel("Search stories").fill("sqlite tested");
+  await page.getByRole("link", { name: "How SQLite is tested" }).click();
+  await expect(page).toHaveURL(`/${DAY}/#how-sqlite-is-tested`);
+  await expect(page.locator("#how-sqlite-is-tested")).toBeInViewport();
+});
+
+test("works offline after the first visit", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await context.setOffline(true);
+  await page.goto("/2026-12-20/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Systems that hold up");
+  await expect(page.locator(".f-story-actions button").first()).toBeEnabled(); // scripts loaded too
+  await page.getByRole("link", { name: "Archive", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Archive");
+});
+
+test("fits every width, and menus stay on screen", async ({ page }) => {
+  for (const width of [1280, 1100, 900, 390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of PAGES) {
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${path} at ${width}`).toBeLessThanOrEqual(0);
+      const overlap = await page.evaluate(() => {
+        const r = [...document.querySelectorAll(".f-header > *")].map((e) => e.getBoundingClientRect()).filter((x) => x.width);
+        return r.some((x, i) => i > 0 && x.left < r[i - 1].right - 1);
+      });
+      expect(overlap, `header on ${path} at ${width}`).toBe(false);
+      const gap = await page.evaluate(() => { const h = document.querySelector(".f-header")!.getBoundingClientRect(); const p = parseFloat(getComputedStyle(document.querySelector(".f-header")!).paddingRight); return h.right - p - document.querySelector(".f-header-end")!.getBoundingClientRect().right; });
+      expect(Math.abs(gap), `header actions sit at the right on ${path} at ${width}`).toBeLessThanOrEqual(1);
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Pages" }).click();
+  const box = (await page.getByRole("menu").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Pages" })).toBeFocused();
+  await page.goto("/compose/");
+  await page.getByRole("button", { name: "New edition" }).click();
+  await expect(page.getByLabel("Date")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("asks nothing of any other site", async ({ page }) => {
+  const outside: string[] = [];
+  page.on("request", (r) => { if (!/^(http:\/\/127\.0\.0\.1:4330|data:|blob:)/.test(r.url())) outside.push(r.url()); });
+  for (const path of PAGES) { await page.goto(path); await page.waitForLoadState("networkidle"); }
+  expect(outside).toEqual([]);
+});
+
+test("prints summaries in light colours", async ({ page }) => {
+  await prefs(page, "dark", false);
+  await ready(page);
+  await page.evaluate(() => dispatchEvent(new Event("beforeprint")));
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".f-summary").first()).toBeVisible();
+  await expect(page.locator(".f-header")).toBeHidden();
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
+});

@@ -1,0 +1,60 @@
+import { z } from "zod";
+import { SOURCES, type SourceId } from "./taxonomy";
+
+const groups = SOURCES.map((s) => s.id) as [SourceId, ...SourceId[]];
+const regex = z.string().refine((s) => { try { new RegExp(s); return true; } catch { return false; } }, "Not a valid pattern");
+const url = z.string().refine((s) => /^https:\/\//.test(s) && URL.canParse(s), "Use a full https:// address");
+
+const base = {
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Use lowercase letters, numbers and single dashes"),
+  name: z.string().trim().min(1),
+  /** The label the story gets on the site. */
+  group: z.enum(groups),
+  enabled: z.boolean().default(true),
+  /** The most items to consider in one run. */
+  limit: z.number().int().min(1).max(100).default(12),
+  /** Overrides the shared maxAgeHours. */
+  maxAgeHours: z.number().positive().optional(),
+  /** Keep only items whose title or description has one of these words, or drop items that do. */
+  include: z.array(z.string().trim().min(1)).optional(),
+  exclude: z.array(z.string().trim().min(1)).optional(),
+  note: z.string().optional(),
+};
+const points = { minPoints: z.number().int().nonnegative().default(0) };
+
+const sourceSchema = z.discriminatedUnion("kind", [
+  /** RSS or Atom. Use this for anything that has a feed. */
+  z.strictObject({ ...base, kind: z.literal("feed"), url }),
+  /** A page that lists articles and has no feed. `links` is a pattern for the article paths. */
+  z.strictObject({ ...base, kind: z.literal("page"), url, links: regex }),
+  z.strictObject({ ...base, ...points, kind: z.literal("hackernews") }),
+  z.strictObject({ ...base, ...points, kind: z.literal("hf-papers") }),
+  z.strictObject({ ...base, kind: z.literal("github-trending") }),
+  z.strictObject({ ...base, kind: z.literal("google-news"), url }),
+]);
+
+export const configSchema = z.strictObject({
+  timezone: z.string().refine((tz) => { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch { return false; } }, "Not a time zone, such as Asia/Kolkata"),
+  storiesPerRun: z.strictObject({ min: z.number().int().min(1), max: z.number().int().min(1).max(20) }).refine((v) => v.min <= v.max, "min can't be more than max"),
+  maxPerSource: z.number().int().min(1),
+  maxAgeHours: z.number().positive(),
+  audience: z.string().trim().min(1),
+  lookFor: z.array(z.string().trim().min(1)).min(1),
+  skip: z.array(z.string().trim().min(1)),
+  sources: z.array(sourceSchema).min(1).refine((l) => new Set(l.map((s) => s.id)).size === l.length, "Two sources have the same id"),
+});
+export type FacetConfig = z.infer<typeof configSchema>;
+export type SourceConfig = FacetConfig["sources"][number];
+
+export function parseConfig(text: string): FacetConfig {
+  let raw: unknown;
+  try { raw = JSON.parse(text); } catch (e) { throw new Error(`config/sources.json: not valid JSON (${(e as Error).message})`); }
+  const r = configSchema.safeParse(raw);
+  if (r.success) return r.data;
+  const list = (raw as { sources?: { id?: string }[] }).sources;
+  throw new Error(r.error.issues.map((i) => {
+    const [a, n, ...rest] = i.path;
+    const where = a === "sources" && typeof n === "number" ? [`source “${list?.[n]?.id ?? n + 1}”`, ...rest].join(", ") : i.path.join(".");
+    return `config/sources.json: ${where}: ${i.message}`;
+  }).join("\n"));
+}

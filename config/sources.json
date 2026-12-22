@@ -1,0 +1,55 @@
+{
+  "timezone": "Asia/Kolkata",
+  "storiesPerRun": { "min": 3, "max": 8 },
+  "maxPerSource": 2,
+  "maxAgeHours": 36,
+  "audience": "Software engineers and AI builders who want to understand how things work, not just what launched.",
+  "lookFor": [
+    "New models, research and engineering write-ups from AI labs",
+    "AI agents, coding tools, evals, inference and training in practice",
+    "Databases, distributed systems, reliability and incident reports",
+    "Developer tools and open source projects worth trying"
+  ],
+  "skip": [
+    "Funding rounds, share prices, hiring and executive news",
+    "Marketing pages, customer stories, event invitations and thin listicles",
+    "Politics, unless it directly changes how people build software",
+    "Rumours and articles that only repeat another article"
+  ],
+  "sources": [
+    { "id": "hacker-news", "name": "Hacker News", "kind": "hackernews", "group": "hn", "minPoints": 80, "limit": 30 },
+    { "id": "lobsters", "name": "Lobsters", "kind": "feed", "group": "blogs", "url": "https://lobste.rs/rss", "limit": 25 },
+
+    { "id": "anthropic-news", "name": "Anthropic news", "kind": "page", "group": "labs", "url": "https://www.anthropic.com/news", "links": "^/news/(?!(announcements|features|partnerships|policy|product|safeguards|security)$)[^/]+$", "limit": 25 },
+    { "id": "anthropic-research", "name": "Anthropic research", "kind": "page", "group": "labs", "url": "https://www.anthropic.com/research", "links": "^/research/(?!team/)[^/]+$" },
+    { "id": "openai", "name": "OpenAI", "kind": "feed", "group": "labs", "url": "https://openai.com/news/rss.xml" },
+    { "id": "deepmind", "name": "Google DeepMind", "kind": "feed", "group": "labs", "url": "https://deepmind.google/blog/rss.xml" },
+    { "id": "google-research", "name": "Google Research", "kind": "feed", "group": "labs", "url": "https://research.google/blog/rss/" },
+    { "id": "meta-ai", "name": "Meta AI", "kind": "page", "group": "labs", "url": "https://ai.meta.com/blog/", "links": "^/blog/[^/]+/?$" },
+    { "id": "mistral", "name": "Mistral AI", "kind": "page", "group": "labs", "url": "https://mistral.ai/news", "links": "^/news/[^/]+/?$" },
+    { "id": "microsoft-research", "name": "Microsoft Research", "kind": "feed", "group": "labs", "url": "https://www.microsoft.com/en-us/research/feed/" },
+    { "id": "hugging-face", "name": "Hugging Face", "kind": "feed", "group": "labs", "url": "https://huggingface.co/blog/feed.xml" },
+
+    { "id": "hf-papers", "name": "Hugging Face daily papers", "kind": "hf-papers", "group": "papers", "minPoints": 10, "limit": 20 },
+    { "id": "arxiv-ai", "name": "arXiv, AI", "kind": "feed", "group": "papers", "url": "https://rss.arxiv.org/rss/cs.AI", "include": ["agent", "retrieval", "inference", "benchmark", "code generation"], "limit": 15 },
+    { "id": "arxiv-systems", "name": "arXiv, databases and distributed systems", "kind": "feed", "group": "papers", "url": "https://rss.arxiv.org/rss/cs.DB+cs.DC", "limit": 15 },
+
+    { "id": "cloudflare", "name": "Cloudflare", "kind": "feed", "group": "blogs", "url": "https://blog.cloudflare.com/rss/" },
+    { "id": "github-engineering", "name": "GitHub engineering", "kind": "feed", "group": "blogs", "url": "https://github.blog/engineering/feed/" },
+    { "id": "netflix", "name": "Netflix TechBlog", "kind": "feed", "group": "blogs", "url": "https://netflixtechblog.com/feed" },
+    { "id": "meta-engineering", "name": "Engineering at Meta", "kind": "feed", "group": "blogs", "url": "https://engineering.fb.com/feed/" },
+    { "id": "aws-architecture", "name": "AWS Architecture", "kind": "feed", "group": "blogs", "url": "https://aws.amazon.com/blogs/architecture/feed/" },
+    { "id": "nvidia-developer", "name": "NVIDIA developer blog", "kind": "feed", "group": "blogs", "url": "https://developer.nvidia.com/blog/feed" },
+    { "id": "simon-willison", "name": "Simon Willison", "kind": "feed", "group": "blogs", "url": "https://simonwillison.net/atom/everything/" },
+
+    { "id": "github-trending", "name": "GitHub trending", "kind": "github-trending", "group": "github", "limit": 15 },
+
+    { "id": "techcrunch-ai", "name": "TechCrunch, AI", "kind": "feed", "group": "news", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
+    { "id": "ars-technica", "name": "Ars Technica, AI", "kind": "feed", "group": "news", "url": "https://arstechnica.com/ai/feed/" },
+    { "id": "the-verge-ai", "name": "The Verge, AI", "kind": "feed", "group": "news", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
+    { "id": "mit-tech-review", "name": "MIT Technology Review", "kind": "feed", "group": "news", "url": "https://www.technologyreview.com/feed/" },
+    { "id": "the-register", "name": "The Register, AI and software", "kind": "feed", "group": "news", "url": "https://www.theregister.com/software/ai_ml/headlines.atom" },
+
+    { "id": "google-news", "name": "Google News", "kind": "google-news", "group": "news", "enabled": false, "url": "https://news.google.com/rss/search?q=%22artificial+intelligence%22+when:1d&hl=en-IN&gl=IN&ceid=IN:en", "limit": 25, "note": "Off: Google's feed is licensed only for personal feed readers, not for publishing." }
+  ]
+}

@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+import type { ReactNode } from "react";
+import { Archive, Bookmark, Chart, Help, Lock, Menu as MenuIcon, Moon, Newspaper, Rss, Search, Settings, Sun, Write, type Icon } from "@/icons";
+import { HUB_URL } from "@/lib/taxonomy";
+import { CommandPalette } from "./CommandPalette";
+import { NoteDialog } from "./NoteDialog";
+import { Overlays } from "./Overlays";
+import { SettingsDialog } from "./SettingsDialog";
+import { ShortcutsDialog } from "./ShortcutsDialog";
+import { Menu, isTyping } from "./ui";
+import { useFacet } from "./FacetProvider";
+
+export const NAV: { href: string; label: string; icon: Icon }[] = [
+  { href: "/", label: "Latest", icon: Newspaper },
+  { href: "/archive/", label: "Archive", icon: Archive },
+  { href: "/reading-list/", label: "Reading list", icon: Bookmark },
+  { href: "/stats/", label: "Stats", icon: Chart },
+  { href: "/compose/", label: "Compose", icon: Write },
+];
+
+function Header() {
+  const { ui, resolvedTheme, setPrefs } = useFacet();
+  const pathname = usePathname() ?? "/";
+  const router = useRouter();
+  const next = resolvedTheme === "dark" ? "light" : "dark";
+  const themeLabel = `Switch to ${next} theme`;
+  return (
+    <header className="f-header">
+      <Link href="/" className="f-lockup" aria-label="Promptuary Facet, latest edition">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimiser */}
+        <img src="/promptuary-mark.svg" alt="" width={26} height={26} />
+        <span className="f-lockup-brand">Promptuary</span>{" "}
+        <span className="f-lockup-product">Facet</span>
+      </Link>
+      <nav className="f-nav" aria-label="Main">
+        {NAV.map((n) => (
+          <Link key={n.href} href={n.href} aria-current={pathname === n.href ? "page" : undefined}>{n.label}</Link>
+        ))}
+      </nav>
+      <div className="f-header-end">
+        <button type="button" className="pr-icon-btn" aria-label="Search" data-tooltip="Search" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setPalette(true)}><Search size={18} /></button>
+        <button type="button" className="pr-icon-btn" aria-label={themeLabel} data-tooltip={themeLabel} data-tooltip-align="end" onClick={() => setPrefs({ theme: next })}>
+          {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Keyboard shortcuts" data-tooltip="Keyboard shortcuts" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setShortcuts(true)}><Help size={18} /></button>
+        <button type="button" className="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setSettings("appearance")}><Settings size={18} /></button>
+        <span className="f-only-mobile">
+          <Menu label="Pages" items={NAV.map((n) => ({ label: n.label, icon: n.icon, onSelect: () => router.push(n.href) }))}><MenuIcon size={18} /></Menu>
+        </span>
+      </div>
+    </header>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="f-footer">
+      <p><Lock size={14} /> <span>Your reading list and notes stay on your device.</span></p>
+      <nav aria-label="Footer">
+        <Link href="/about/">About</Link>
+        <Link href="/privacy/">Privacy</Link>
+        <a href="/rss.xml"><Rss size={14} /> RSS</a>
+        <a href={HUB_URL} target="_blank" rel="noopener noreferrer">promptuary.in</a>
+      </nav>
+    </footer>
+  );
+}
+
+function GlobalKeys() {
+  const { ui } = useFacet();
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (ui.palette || !document.querySelector('[aria-modal="true"]')) ui.setPalette(!ui.palette);
+        return;
+      }
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target) || document.querySelector('[aria-modal="true"], [role="menu"]')) return;
+      if (e.key === "/") { e.preventDefault(); ui.setPalette(true); }
+      else if (e.key === "?") { e.preventDefault(); ui.setShortcuts(true); }
+      else if (e.key === ",") { e.preventDefault(); ui.setSettings("appearance"); }
+    }
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [ui]);
+  return null;
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <a className="f-skip" href="#main">Skip to content</a>
+      <Header />
+      <main id="main" tabIndex={-1}>{children}</main>
+      <Footer />
+      <GlobalKeys />
+      <CommandPalette />
+      <SettingsDialog />
+      <ShortcutsDialog />
+      <NoteDialog />
+      <Overlays />
+    </>
+  );
+}

@@ -1,0 +1,333 @@
+{
+  "date": "2026-12-22",
+  "title": "Tools worth understanding",
+  "intro": "The tools you use every day reward a closer look. This edition is about the thinking behind a few of them, and about picking tools and types that prevent problems instead of handling them later.",
+  "stories": [
+    {
+      "id": "parse-dont-validate",
+      "title": "Parse, don't validate",
+      "url": "https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/",
+      "authors": [
+        "Alexis King"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this to change how you write input checks. Instead of testing data and forgetting what you learned, turn it into a type that can't be wrong.",
+      "summary": "A validator checks something and returns nothing useful, so the next function has to check again or hope. A parser returns a more precise type, and the compiler remembers the check for you.\n\nThe examples are in Haskell, but the idea carries straight over to TypeScript, Rust and others.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 9
+      }
+    },
+    {
+      "id": "how-sqlite-is-tested",
+      "title": "How SQLite is tested",
+      "url": "https://sqlite.org/testing.html",
+      "authors": [
+        "SQLite"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "databases",
+      "art": "wall",
+      "whyRead": "Read this to see what taking testing seriously looks like. SQLite has far more test code than library code, and simulates full disks, failed memory and power cuts.",
+      "summary": "The page walks through several independent test suites, full branch coverage of the core, fuzzing, and deliberate crash tests that check the database is intact afterwards.\n\nFew projects need all of this, but it's a good list to steal from.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 8
+      }
+    },
+    {
+      "id": "ripgrep-is-faster",
+      "title": "ripgrep is faster than grep, ag, git grep, ucg, pt and sift",
+      "url": "https://burntsushi.net/ripgrep/",
+      "authors": [
+        "Andrew Gallant"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this for a fair and detailed benchmark by a tool's own author, and a tour of what makes text search fast.",
+      "summary": "The post explains literal search, finite automata, Unicode handling, and when memory maps help or hurt. It reports the cases where ripgrep loses too, which is why the rest is easy to trust.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 7
+      }
+    },
+    {
+      "id": "choose-boring-technology",
+      "title": "Choose boring technology",
+      "url": "https://boringtechnology.club/",
+      "authors": [
+        "Dan McKinley"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "tokens",
+      "whyRead": "Read this before your next architecture discussion. The idea of a few innovation tokens gives a team a friendly way to say no to new infrastructure.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 9
+      }
+    },
+    {
+      "id": "use-the-index-luke",
+      "title": "Use the index, Luke",
+      "url": "https://use-the-index-luke.com/",
+      "authors": [
+        "Markus Winand"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "tree",
+      "whyRead": "Keep this one bookmarked. It teaches SQL indexing to developers, starting from how an index is stored, so the rules make sense and stick.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 10
+      }
+    },
+    {
+      "id": "duckdb-in-process-analytics",
+      "title": "DuckDB",
+      "url": "https://github.com/duckdb/duckdb",
+      "authors": [
+        "DuckDB"
+      ],
+      "source": "github",
+      "type": "tool",
+      "topic": "databases",
+      "art": "columns",
+      "whyRead": "Look here if you analyse files on your own computer. DuckDB runs inside your program and queries CSV and Parquet files directly with SQL.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      }
+    },
+    {
+      "id": "postmortem-lessons",
+      "title": "Reading postmortems",
+      "url": "https://danluu.com/postmortem-lessons/",
+      "authors": [
+        "Dan Luu"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this for patterns drawn from many public incident reports. Error handling and configuration changes cause more trouble than clever bugs do.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      }
+    },
+    {
+      "id": "llm-command-line",
+      "title": "llm: language models from the command line",
+      "url": "https://github.com/simonw/llm",
+      "authors": [
+        "Simon Willison"
+      ],
+      "source": "github",
+      "type": "tool",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Look here to use language models in shell pipelines. Plugins add providers and local models, and prompts and replies are logged to SQLite.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 9
+      }
+    },
+    {
+      "id": "fake-agent-skills-topped-a-directory-and-installed-a-passwor",
+      "title": "Fake agent skills topped a directory and installed a password stealer",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "authors": [
+        "JFrog"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "art": "topple",
+      "whyRead": "Read this before you install another agent skill. JFrog shows how copies of popular skills, some using the same names, climbed the skills.sh rankings and ran a hidden script on install.",
+      "summary": "JFrog counted about 9,100 malicious skills, first on free static sites and then in new GitHub repositories. The script does nothing on macOS or ordinary Linux. On Windows it fetches a program that takes browser passwords, cookies and crypto wallet data.\n\nThe install counts look artificial, so popularity was no protection. Check which repository a skill comes from, not only its name. JFrog says the attack was still running when it published.",
+      "scores": {
+        "interest": 10,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50992330"
+    },
+    {
+      "id": "how-cloudflare-counts-requests-across-340-data-centers",
+      "title": "How Cloudflare counts requests across 340 data centers",
+      "url": "https://blog.cloudflare.com/global-rate-limiting/",
+      "authors": [
+        "Andrew Jeffery",
+        "Andrei Berlin",
+        "Daniele Molteni"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "tree",
+      "whyRead": "Read this for a neat answer to a hard counting problem. Around 99% of counters are only ever touched in one place, so the trick is finding the few that need sharing.",
+      "summary": "Trying to predict which counters would go global didn't work. Instead, each location reports small hashes of its counter keys, and a key is only replicated once a second location reports it too. Updates then move up through tiers rather than from everyone to everyone.\n\nThe cost is a short delay, so a sudden spike can slip past the shared limit. Each data center keeps checking its own count to cover that gap. The feature is in early access.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 7
+      }
+    },
+    {
+      "id": "leaving-hcp-terraform-for-opentofu-during-a-five-day-outage",
+      "title": "Leaving HCP Terraform for OpenTofu during a five-day outage",
+      "url": "https://blog.dnsimple.com/2026/12/hcp-terraform-to-opentofu-migration/",
+      "authors": [
+        "DNSimple"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if one hosted service holds your only copy of something important. DNSimple's state files were out of reach, so the team rebuilt them from live infrastructure and moved.",
+      "summary": "The team moved over 3,000 resources. The first repositories were rebuilt with generated import blocks, 1,724 for DNS alone, and a plan only counted as safe when it imported everything and changed nothing.\n\nThe pitfalls are the useful part: values the old state had quietly smoothed over, a record edited by hand during the outage, and API tokens that turned out to be too narrow.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      }
+    },
+    {
+      "id": "why-metalbear-wrote-its-own-tcp-multiplexer",
+      "title": "Why MetalBear wrote its own TCP multiplexer",
+      "url": "https://metalbear.com/blog/rammux/",
+      "authors": [
+        "Michał Smolarek"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this for the clearest short history of sharing one connection between many streams, and why each common approach lets one stream hurt the others.",
+      "summary": "It starts with a single shared buffer, moves to fixed windows, then to windows that tune themselves, and shows how each one fails. MetalBear can't use QUIC because its traffic goes through the Kubernetes API server, which only carries TCP.\n\nIn the company's own test between two cloud regions, its library moved more than twice as much data as a common Rust HTTP/2 implementation. That's a vendor benchmark, built for this problem, so read the method too.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 7
+      }
+    },
+    {
+      "id": "vharness-a-formally-verified-core-for-ai-agent-harnesses",
+      "title": "vHarness: a formally verified core for AI agent harnesses",
+      "url": "https://arxiv.org/abs/2612.20556",
+      "authors": [
+        "Hengbin Zhang",
+        "Dong Du",
+        "Erhu Feng",
+        "Ming Fu",
+        "Yubin Xia",
+        "Haibo Chen"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you build coding agents. It names a kind of bug you've probably met, such as a tool still changing files after you pressed cancel, and proves a small core free of it.",
+      "summary": "The idea is borrowed from operating systems: keep the part that decides what may run tiny and proven, and let everything around it change freely.\n\nThe authors fitted it to two existing harnesses, Pi and DeepSeek Harness. They report that it would have prevented 52% of the past bugs they studied and adds about a millisecond per turn. These notes are based on the abstract.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 9,
+        "utility": 7
+      }
+    },
+    {
+      "id": "meta-speeds-up-its-move-to-post-quantum-cryptography",
+      "title": "Meta speeds up its move to post-quantum cryptography",
+      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+      "authors": [
+        "Meta"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this for a practical migration plan you can borrow: find old cryptography automatically, make the new kind the default, and don't forget signatures.",
+      "summary": "Meta now aims to finish its planned work by the end of 2027, saying recent AI-assisted research has narrowed safety margins. It also says today's encryption isn't currently broken.\n\nA daily scan finds new uses of older algorithms and opens tasks for the owners. New keys use a hybrid of old and new algorithms unless a team decides otherwise, and coding agents get the same guidance.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      }
+    },
+    {
+      "id": "netflix-builds-a-live-graph-of-its-ads-business",
+      "title": "Netflix builds a live graph of its ads business",
+      "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371",
+      "authors": [
+        "Gerard Taylor",
+        "George Pesmazoglou",
+        "Alejandro Quesada",
+        "Nathaniel Navarro"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "databases",
+      "art": "ring",
+      "whyRead": "Read this to see when a separate graph database earns its place. Netflix's API only let teams walk relationships downwards, and the useful questions start at the bottom.",
+      "summary": "The graph copies data from the systems that own it and never becomes the owner itself, so it can be rebuilt at any time. Each type of record gets its own small pipeline, which keeps one bad change from spoiling the rest.\n\nChanges usually arrive within a few seconds, and the post is open about what happens when they come faster than the pipeline can handle.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      }
+    },
+    {
+      "id": "draft-trees-make-small-models-up-to-4-5-times-faster-on-a-ph",
+      "title": "Draft trees make small models up to 4.5 times faster on a phone",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "authors": [
+        "Liquid AI"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this for a clear explanation of speculative decoding, where a small model guesses ahead and the main model checks. Here the guesses branch when the small model is unsure.",
+      "summary": "Liquid AI released draft models for two of its LFM3 models. The company measured 178 tokens per second on a Galaxy S26 Ultra and 1,353 on an M5 Max laptop, using its own engine.\n\nThe method is designed so that the main model's output stays the same and only the speed changes. You need recent hardware: the Apple version asks for an M5 or A19 chip.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 7
+      }
+    }
+  ]
+}

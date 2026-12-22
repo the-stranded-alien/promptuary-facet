@@ -1,0 +1,88 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { Contrast, Help, Moon, Newspaper, Search, Settings, Sun, TypeIcon } from "@/icons";
+import { shortDate } from "@/lib/format";
+import { searchDocs } from "@/lib/search";
+import { NAV } from "./AppShell";
+import { useFacet } from "./FacetProvider";
+import { Dialog, Kbd } from "./ui";
+import { useSearchDocs } from "./useSearchDocs";
+
+interface Option { id: string; group: string; title: string; detail?: string; end?: string; icon: React.ReactNode; run: () => void }
+
+export function CommandPalette() {
+  const { ui } = useFacet();
+  const input = useRef<HTMLInputElement>(null);
+  return (
+    <Dialog open={ui.palette} onClose={() => ui.setPalette(false)} title="Search Facet" bare className="f-palette" initialFocus={input}>
+      <Palette input={input} />
+    </Dialog>
+  );
+}
+
+function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> }) {
+  const { ui, editions, resolvedTheme, prefs, setPrefs } = useFacet();
+  const router = useRouter();
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const list = useRef<HTMLUListElement>(null);
+  const listId = useId();
+  const docs = useSearchDocs(true);
+
+  const options = useMemo<Option[]>(() => {
+    const q = query.trim().toLowerCase();
+    const has = (s: string) => !q || s.toLowerCase().includes(q);
+    const go = (href: string) => () => router.push(href);
+    const next = resolvedTheme === "dark" ? "light" : "dark";
+    return [
+      ...(q && Array.isArray(docs) ? searchDocs(docs, q, 20) : []).map((d) => ({ id: `s:${d.id}`, group: "Stories", title: d.title, detail: d.why, end: shortDate(d.day), icon: <TypeIcon type={d.type} size={16} />, run: go(`/${d.day}/#${d.id}`) })),
+      ...editions.filter((e) => has(`${e.title} edition ${e.number} ${e.date} ${shortDate(e.date)}`)).slice(0, 5).map((e) => ({ id: `e:${e.date}`, group: "Editions", title: e.title, end: shortDate(e.date), icon: <Newspaper size={16} />, run: go(`/${e.date}/`) })),
+      ...NAV.filter((n) => has(n.label)).map((n) => ({ id: n.href, group: "Pages", title: n.label, icon: <n.icon size={16} />, run: go(n.href) })),
+      ...[
+        { id: "theme", title: `Switch to ${next} theme`, icon: next === "light" ? <Sun size={16} /> : <Moon size={16} />, run: () => setPrefs({ theme: next }) },
+        { id: "hc", title: prefs.highContrast ? "Turn off high contrast" : "Turn on high contrast", icon: <Contrast size={16} />, run: () => setPrefs({ highContrast: !prefs.highContrast }) },
+        { id: "settings", title: "Open settings", end: ",", icon: <Settings size={16} />, run: () => ui.setSettings("appearance") },
+        { id: "keys", title: "Keyboard shortcuts", end: "?", icon: <Help size={16} />, run: () => ui.setShortcuts(true) },
+      ].filter((a) => has(a.title)).map((a) => ({ ...a, group: "Actions" })),
+    ];
+  }, [query, docs, editions, resolvedTheme, prefs.highContrast, setPrefs, ui, router]);
+
+  const current = Math.min(active, Math.max(0, options.length - 1));
+  useEffect(() => { list.current?.querySelector(`[data-index="${current}"]`)?.scrollIntoView({ block: "nearest" }); }, [current]);
+  const choose = (i: number) => { const o = options[i]; if (o) { ui.setPalette(false); o.run(); } };
+
+  return (
+    <>
+      <div className="f-palette-input">
+        <Search size={18} />
+        <input ref={input} value={query} role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-label="Search Facet"
+          aria-activedescendant={options[current] ? `${listId}-${current}` : undefined} placeholder="Search stories, editions and pages…" autoComplete="off" spellCheck={false}
+          onChange={(e) => { setQuery(e.target.value); setActive(0); }}
+          onKeyDown={(e) => {
+            const n = Math.max(1, options.length);
+            if (e.key === "ArrowDown") { e.preventDefault(); setActive((current + 1) % n); }
+            else if (e.key === "ArrowUp") { e.preventDefault(); setActive((current - 1 + n) % n); }
+            else if (e.key === "Enter") { e.preventDefault(); choose(current); }
+          }} />
+        <Kbd>Esc</Kbd>
+      </div>
+      {options.length ? (
+        <ul ref={list} id={listId} role="listbox" aria-label="Results" className="f-palette-list">
+          {options.map((o, i) => (
+            <li key={o.id} role="presentation">
+              {o.group !== options[i - 1]?.group && <div className="f-eyebrow f-palette-group" role="presentation">{o.group}</div>}
+              <div id={`${listId}-${i}`} data-index={i} role="option" aria-selected={i === current} className="f-opt" onMouseMove={() => { if (i !== current) setActive(i); }} onClick={() => choose(i)}>
+                {o.icon}
+                <span className="body"><span className="t">{o.title}</span>{o.detail && <span className="d">{o.detail}</span>}</span>
+                {o.end && <span className="end">{o.end}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : <div id={listId} role="listbox" aria-label="Results" className="f-palette-empty"><div role="option" aria-selected="false">{docs === null ? "Loading…" : `Nothing matches “${query}”. Try fewer words.`}</div></div>}
+      {docs === "failed" && <p className="f-palette-foot">Story search needs a connection the first time. Editions and pages still work.</p>}
+    </>
+  );
+}

@@ -1,0 +1,53 @@
+import { longDate, byline } from "./format";
+import { rank } from "./rank";
+import type { Edition } from "./schema";
+import { SITE_NAME, SITE_URL, TAGLINE, sourceLabel, typeLabel } from "./taxonomy";
+
+export const escapeXml = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const escapeMd = (s: string) => s.replace(/([\\[\]*_`<>])/g, "\\$1");
+const mdUrl = (u: string) => u.replace(/\(/g, "%28").replace(/\)/g, "%29").replace(/\s/g, "%20");
+
+export function editionMarkdown(e: Edition): string {
+  const stories = rank(e.stories).map((s, i) => [
+    `## ${i + 1}. [${escapeMd(s.title)}](${mdUrl(s.url)})`,
+    `*${[typeLabel(s.type), sourceLabel(s.source), escapeMd(byline(s.authors))].filter(Boolean).join(" · ")}*`,
+    `**Why read this:** ${s.whyRead}`,
+    s.summary,
+    s.discussionUrl && `[Discussion](${mdUrl(s.discussionUrl)})`,
+  ].filter(Boolean).join("\n\n"));
+  return [`# ${e.title}`, `${SITE_NAME} · Edition ${e.number} · ${longDate(e.date)}`, e.intro, ...stories, `---\n\n${SITE_URL}/${e.date}/`].filter(Boolean).join("\n\n") + "\n";
+}
+
+export function rss(editions: Edition[]): string {
+  const items = editions.slice(0, 30).map((e) => {
+    const html = (e.intro ? `<p>${escapeXml(e.intro)}</p>` : "") + "<ol>" + rank(e.stories).map((s) => `<li><p><a href="${escapeXml(s.url)}">${escapeXml(s.title)}</a></p><p>${escapeXml(s.whyRead)}</p></li>`).join("") + "</ol>";
+    return `<item><title>${escapeXml(e.title)}</title><link>${SITE_URL}/${e.date}/</link><guid isPermaLink="true">${SITE_URL}/${e.date}/</guid><pubDate>${new Date(`${e.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escapeXml(html)}</description></item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${SITE_NAME}</title><link>${SITE_URL}/</link><description>${escapeXml(TAGLINE)}</description><language>en</language><atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>${items.join("")}</channel></rss>\n`;
+}
+
+export function llmsTxt(editions: Edition[]): string {
+  return `# ${SITE_NAME}\n\n> ${TAGLINE}\n\nEvery edition is available as Markdown. The latest one is also at ${SITE_URL}/latest.json.\n\n## Editions\n\n${editions.map((e) => `- [${escapeMd(e.title)}](${SITE_URL}/md/${e.date}.md): ${longDate(e.date)}, ${e.stories.length} stories`).join("\n")}\n`;
+}
+
+/** JSON-LD for an edition page. "<" is escaped so content can't close the script tag. */
+export function editionJsonLd(e: Edition): string {
+  const url = `${SITE_URL}/${e.date}/`;
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "PublicationIssue", "@id": `${url}#issue`, url, issueNumber: String(e.number), name: e.title, datePublished: e.date, description: e.intro,
+        isPartOf: { "@type": "Periodical", name: SITE_NAME, url: `${SITE_URL}/`, publisher: { "@type": "Organization", name: "Promptuary", url: "https://promptuary.in/" } },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Facet", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Archive", item: `${SITE_URL}/archive/` },
+          { "@type": "ListItem", position: 3, name: e.title, item: url },
+        ],
+      },
+    ],
+  }).replace(/</g, "\\u003c");
+}

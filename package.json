@@ -1,0 +1,49 @@
+{
+  "name": "promptuary-facet",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/serve-out.mjs 4330",
+    "preview": "node scripts/serve-out.mjs 4330",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "FACET_CONTENT=e2e/content next build && playwright test",
+    "collect": "tsx pipeline/collect.ts",
+    "read": "tsx pipeline/read.ts",
+    "publish-edition": "tsx pipeline/publish.ts",
+    "check": "npm run lint && next typegen && tsc --noEmit && npm test"
+  },
+  "dependencies": {
+    "@icon-park/react": "^1.4.2",
+    "animejs": "^4.5.0",
+    "echarts": "^6.1.0",
+    "fflate": "^0.8.4",
+    "idb": "^8.0.4",
+    "next": "^16.1.6",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@mozilla/readability": "^0.6.0",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.1.6",
+    "fake-indexeddb": "^6.2.9",
+    "fast-xml-parser": "^5.12.1",
+    "linkedom": "^0.18.15",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}

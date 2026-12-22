@@ -5,7 +5,7 @@
     "bair": 1,
     "clickhouse": 2,
     "techcrunch-ai": 3,
-    "hacker-news": 30
+    "hacker-news": 31
   },
   "failed": [],
   "picked": [
@@ -61,6 +61,15 @@
       "because": "A small technical rule that decides whether free models stay easy to get.",
       "impact": 4,
       "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "linux-now-runs-on-m4-macs-games-included",
+      "source": "hacker-news",
+      "url": "https://gravitylinux.org/blog/m4-release/",
+      "because": "A large step for running something other than macOS on recent Macs, with an honest list of what doesn't work.",
+      "impact": 6,
+      "importance": 8,
       "also": []
     }
   ],

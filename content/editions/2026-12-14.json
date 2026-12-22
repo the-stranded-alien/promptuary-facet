@@ -1,0 +1,266 @@
+{
+  "date": "2026-12-14",
+  "title": "Signed in as you",
+  "intro": "OpenAI's new assistant works a computer faster than you can. Several stories today ask what follows from that: whose name does an agent act under, who checks its work, and who pays when it gets something wrong?",
+  "stories": [
+    {
+      "id": "skydive-operates-your-computer-while-you-talk-to-it",
+      "title": "Skydive operates your computer while you talk to it",
+      "url": "https://openai.com/index/meet-skydive",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you gave up on AI that clicks for you because it was too slow. Speed is what changed.",
+      "summary": "Earlier versions took a screenshot, thought, clicked and took another one. Skydive gets a continuous video of the desktop and your voice directly, and often starts while you're still talking. It can also draw on the screen to show you where to click.\n\nOpenAI says success rates are about the same as before, so the gain is time. Moving your mouse takes control back, and it pauses before sending messages or deleting files. It's on Mac for Pro users outside Europe's economic area, the United Kingdom and Switzerland, and for Business Premium. On the largest Pro plan, the fastest setting lasts 2.7 hours a week.",
+      "gist": "A task takes about 2 minutes, down from 11. The model sees the screen as live video.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50895017",
+      "importance": 9.3,
+      "published": "2026-12-14T18:00:00.000Z",
+      "tags": [
+        "breaking"
+      ],
+      "plain": {
+        "title": "An assistant that uses your computer while you watch",
+        "whyRead": "Read this if menus and settings wear you out. You say what you want, and it does the clicking.",
+        "summary": "OpenAI has released Skydive, a helper for Mac computers. You tell it what to do, by voice or typing, and it moves the mouse and types for you. It can also circle a button on your screen to teach you.\n\nIt needs an expensive plan for now. The company says it doesn't keep pictures or sound, though it may keep a written summary if a safety check is worried. It asks before it sends or deletes anything."
+      }
+    },
+    {
+      "id": "the-firm-that-helped-stop-wannacry-supplied-predator-spyware",
+      "title": "The firm that helped stop WannaCry supplied Predator spyware, reporters find",
+      "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you follow the spyware trade. It's about the people who find the holes, who are rarely named.",
+      "summary": "In 2017 Kryptos Logic was praised for finding the kill switch in the WannaCry ransomware. According to Lighthouse Reports, Amnesty International and others, it later became a main supplier to Intellexa, whose Predator spyware was used against politicians and journalists. The trail starts with a badly redacted court file from Israel.\n\nThe company confirms it once had a business relationship. It says it stopped delivering after the US listed Intellexa in July 2023. The reporters say Intellexa went on using its files after that. Selling such holes is generally legal in the US; spyware that uses them needs an export licence.",
+      "gist": "Kryptos Logic sold ways into phones to Intellexa. When it stopped is disputed.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50893491",
+      "importance": 8.4,
+      "published": "2026-12-14T04:00:03.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Who sells the secret ways into your phone?",
+        "whyRead": "Read this if you've heard of phones being spied on and wondered how. Someone finds the way in and sells it.",
+        "summary": "Predator is spyware that can read a phone's messages and record its calls. It has been used against journalists and politicians.\n\nReporters say many of the ways in came from Kryptos Logic, a respected American security company that once helped stop a worldwide attack. The company says it ended the business in 2023. Keeping your phone updated is still the best protection, because updates close holes like these."
+      }
+    },
+    {
+      "id": "gos-rule-for-ai-code-you-must-be-able-to-explain-every-line",
+      "title": "Go's rule for AI code: you must be able to explain every line",
+      "url": "https://go.dev/blog/llm-era",
+      "authors": [],
+      "source": "blogs",
+      "type": "news",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you maintain an open project or send patches to one. It puts the duty on the person, not the tool.",
+      "summary": "AI made it easy to send a plausible patch without knowing the project. Someone still has to read it, and that person hasn't got faster. The Go team doesn't ban AI. It expects you to have reviewed your own change, to understand all of it and to say why it matters.\n\nAI can't be named as a co-author, because only a person can answer for the code. Descriptions should begin with a short summary, preferably written by hand. Changes that don't meet this may be closed unread. The team says the policy will probably need changing soon.",
+      "gist": "Changes sent to Go have more than doubled in a year, and only 30% of casual ones now get in.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50905666",
+      "importance": 8.2,
+      "published": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "the-ai-agent-on-your-network-looks-exactly-like-you",
+      "title": "The AI agent on your network looks exactly like you",
+      "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
+      "authors": [
+        "Reza Ramezanpour"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you've connected an AI agent to your home or work network. Check who it's signed in as.",
+      "summary": "The author let Muse into a test network and logged each connection. All of them arrived under the author's name. That means an agent can reach anything you can, its actions appear in the logs as yours, and you can't block it without blocking yourself.\n\nThe fix is to give it an identity of its own. Register it with a key that carries a tag, then allow that tag one port on one machine. A test in the policy makes sure nobody loosens this later by accident. It's written for Tailscale, by Tailscale, but the idea works anywhere.",
+      "gist": "Meta's Muse agent joined with the author's own login and every permission that came with it.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.9,
+      "published": "2026-12-14T15:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "an-ai-removed-another-models-refusals-by-changing-0-04-of-it",
+      "title": "An AI removed another model's refusals by changing 0.04% of it",
+      "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+      "authors": [
+        "Mark Russinovich"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you use or publish open models. It separates “refuses” from “is safe”, which often get mixed up.",
+      "summary": "Anyone who has a model's files can change them. Microsoft's researchers gave Claude Opus 5.5 the files of two Qwen models and tools to look inside. It found small edits after which they no longer refused anything in the test, while their other skills stayed the same.\n\nThen they tried a defence called Fool's Gold. It trains a model so that harmful answers look right but contain a flaw that makes them fail. After the same attack, 53 to 96% of those answers were still broken, against 0 to 32% without it. Tools that remove refusals have existed for years, the authors note.",
+      "gist": "One defence teaches the model to give useless answers to harmful questions. It mostly survived.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 6.9,
+      "published": "2026-12-14T17:01:03.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "safari-27-3-fixes-dates-in-javascript-and-darkens-bright-sit",
+      "title": "Safari 27.3 fixes dates in JavaScript and darkens bright sites",
+      "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "engineering",
+      "art": "shelf",
+      "whyRead": "Read this if you build websites. Look at Temporal and the new CSS functions first.",
+      "summary": "JavaScript's old Date treats everything as one moment in UTC, so 1 December can turn into 30 November for someone in another time zone. Temporal keeps a plain day a plain day, and a 9 AM meeting stays at 9 AM when the clocks change.\n\nThere's more: @function and if() in CSS, blocks that clean up after themselves with using, and modules that load early but run only when needed. If your site has no dark version, Adaptive Dark Mode now makes one for people who want it, so it's worth checking how yours looks.",
+      "gist": "Temporal gives a birthday, a moment and a meeting each a type of their own.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.5,
+      "published": "2026-12-14T18:00:29.000Z",
+      "plain": {
+        "title": "Safari can now turn bright websites dark",
+        "whyRead": "Read this if white pages hurt your eyes at night. There's a new switch for iPhone, iPad and Mac.",
+        "summary": "Apple's browser has a new version, 27.3. With Adaptive Dark Mode on, it makes light websites dark whenever your device is in dark mode.\n\nOn an iPad or a Mac you can also put your tabs down the side, which leaves more room for the page. And you can ask Siri about the page you're reading, including the part you haven't scrolled to yet."
+      }
+    },
+    {
+      "id": "your-ai-agent-can-pay-the-bill-nobody-knows-who-pays-for-its",
+      "title": "Your AI agent can pay the bill. Nobody knows who pays for its mistakes",
+      "url": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+      "authors": [
+        "Matthew S. Smith"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this before you give an agent your bank password. At the moment that's the only way, and it opens everything.",
+      "summary": "For shopping there's a start. Visa, Mastercard and American Express are working with signed requests, so a shop can check which company's agent is buying. For banking there's nothing like it. An agent with your password looks just like you and can do whatever you can.\n\nThe FIDO Alliance wants proof that a real person gave permission, for a limited time or number of uses. That's still in progress. Regulations weren't written with agents in mind, and one expert expects big banks to move slowly, because they gain little from it.",
+      "gist": "One firm found nearly 200,000 agent visits among 53 million bank sessions in seven weeks.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 5.3,
+      "published": "2026-12-14T13:00:01.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Think twice before you give an AI your bank login",
+        "whyRead": "Read this if you've been tempted to let an assistant pay your bills. The rules for that don't exist yet.",
+        "summary": "AI helpers can now log in to websites and act for you. If you give one your bank password, the bank can't tell it from you, and it can reach everything in the account.\n\nWhat happens when it makes a mistake? Nobody can say for certain. Safer ways are being worked on, where you'd approve one payment at a time. Until then, keep the password to yourself."
+      }
+    },
+    {
+      "id": "ai-solved-this-scientists-lifes-work-now-they-advise-mathema",
+      "title": "AI solved this scientist's life's work. Now they advise mathematicians",
+      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+      "authors": [
+        "Claire L. Evans"
+      ],
+      "source": "news",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this if AI is getting good at the thing you're good at. It's calm, and it doesn't pretend nothing was lost.",
+      "summary": "Mohammed AlQuraishi was a leading expert on how proteins fold when DeepMind all but solved it in 2020. This year it's mathematics that gets sudden, correct answers from outside the field, and people worry that the understanding gets lost on the way.\n\nAlQuraishi expects science to split in two. One part will push for results that no person fully understands. The other will ask models to turn them into a story that people can follow. Biology may take longer than maths, because a mouse needs months to grow however clever the software is.",
+      "gist": "“There's no point fighting it.” After AlphaFold, the lab turned to simulating a whole cell.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50991112",
+      "importance": 6.1,
+      "published": "2026-12-14T14:50:19.000Z"
+    },
+    {
+      "id": "googles-coding-agent-rewrote-the-whole-log-file-every-second",
+      "title": "Google's coding agent rewrote the whole log file every second",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "tokens",
+      "whyRead": "Read this if you use the Antigravity command line tool for long tasks, or if anything you write keeps a log.",
+      "summary": "When a task runs in the background, Antigravity saves its output once a second. It doesn't add the new lines. It writes the complete file again. With a log of 4 MB, that's about 4 MB each second, even if only two bytes changed.\n\nThe thread is a good example of a bug report. People isolate the cause from a similar problem in the database, repeat the test on three systems and check that the writes really reach the drive. The usual answer is to open the file for appending.",
+      "gist": "For 40 bytes of new output, it wrote 2.78 MB to disk. That wears out an SSD for nothing.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50888073",
+      "importance": 7.7,
+      "published": "2026-12-14T10:40:24.000Z"
+    },
+    {
+      "id": "nine-rules-for-ai-that-works-in-a-loop-without-you",
+      "title": "Nine rules for AI that works in a loop without you",
+      "url": "https://jonathannen.com/principles-of-loop-engineering/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "loop",
+      "whyRead": "Read this if agents open more changes than you can read. The first rule alone will help.",
+      "summary": "An agent that keeps working needs brakes more than speed. The author gives each loop one purpose, one output that only it may change, and a limit on open changes. If the limit is reached, the loop waits. That way two agents can't keep undoing each other's work.\n\nThe others are just as plain: check how things do after release, make sure some loop can remove code, and have a number that stops everything. Out of 100 changes merged in a day, 23 went in automatically and 77 by hand.",
+      "gist": "Stop when the queue is full, and let no loop change its own instructions.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50903585",
+      "importance": 7.6,
+      "published": "2026-12-14T00:00:00.000Z"
+    }
+  ]
+}

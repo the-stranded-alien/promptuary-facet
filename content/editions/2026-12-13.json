@@ -157,6 +157,28 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50876782",
       "importance": 7.1,
       "published": "2026-12-13T14:26:20.000Z"
+    },
+    {
+      "id": "linux-now-runs-on-m4-macs-games-included",
+      "title": "Linux now runs on M4 Macs, games included",
+      "url": "https://gravitylinux.org/blog/m4-release/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you have an M4 Mac or a MacBook Neo and would like Linux on it. Check the tested models first.",
+      "summary": "Gravity Linux has an early version for all M4 Macs and the MacBook Neo. It supports external screens over USB-C and has a new graphics driver, a new audio system and a new installer. A Windows game has to be translated three times to run here, for the system, the graphics and the processor.\n\nThe fingerprint reader doesn't work yet, and it uses a little more power than macOS. The team owns only a few of the models. The untested ones, including every iMac, are hidden behind a developer switch. M5 support is written but waits for machines to test on.",
+      "gist": "Elden Ring runs at 40 to 45 frames a second on an M4 Mac mini, through several layers of translation.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50880229",
+      "importance": 8,
+      "published": "2026-12-13T00:00:00.000Z"
     }
   ]
 }

@@ -1,0 +1,383 @@
+{
+  "date": "2026-12-16",
+  "title": "Fast, noisy and everywhere",
+  "intro": "Attack tools that run themselves are finding what companies forgot to clean up, and the results are in today's news. Also: Google has to pay $1 billion, and most of the web's visitors are now machines.",
+  "stories": [
+    {
+      "id": "ai-attack-tools-are-finding-everything-companies-put-off-fix",
+      "title": "AI attack tools are finding everything companies put off fixing",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "authors": [
+        "BrianKrebs"
+      ],
+      "source": "news",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you've been putting off a cleanup of old servers and keys. The time you thought you had is gone.",
+      "summary": "ARTEX appeared on GitHub in July and was taken down in October, too late: there are dozens of copies. You tell it what to attack in plain language, and a team of agents looks for old systems, weak passwords and leaked keys. One firm that tracks it says 5 to 10% of targets get breached.\n\nIt's quick. In one case, 81 government servers were taken over within 13 hours, one day after Microsoft's patch came out. It's also noisy, so watch for sudden bursts of activity. The best step is dull: take everything offline that doesn't have to be reachable.",
+      "gist": "They need no secret holes. They try all the small, forgotten ones quickly and join them up.",
+      "scores": {
+        "interest": 10,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50914441",
+      "importance": 9,
+      "published": "2026-12-16T03:00:29.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ],
+      "plain": {
+        "title": "Why so many companies are being hacked at the moment",
+        "whyRead": "Read this if your bank, insurer or airline has had trouble lately. There's a reason for it, and something you can do.",
+        "summary": "Criminals now have AI tools that break into companies almost by themselves. They look for old, forgotten computers and weak passwords, and most large companies have some of those.\n\nThat's why there are so many outages. You can't fix it, but you can prepare. New Zealand's central bank suggested a second account at another bank, so that you're not stuck if one is down."
+      }
+    },
+    {
+      "id": "google-pays-1-billion-and-lets-schools-switch-off-ai-in-sear",
+      "title": "Google pays $1 billion and lets schools switch off AI in Search",
+      "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+      "authors": [
+        "Sarah Perez"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you have children at school or work at one. It's now a choice, but someone has to make it.",
+      "summary": "The Federal Trade Commission had accused Google of giving Gemini to children under 13 without their parents' consent. Google settled. School administrators will get a version of Search with no AI answers and no Lens, just links, images, videos, news and books. Parents get similar controls.\n\nThe changes come over the next few months and apply to K-12 schools. A month earlier, schools that limited AI would have lost Search altogether. Parents, teachers and politicians objected.",
+      "gist": "In November Google said AI couldn't be taken out of Search. Now it can.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 8
+      },
+      "importance": 6,
+      "published": "2026-12-16T17:39:53.000Z",
+      "tags": [
+        "breaking"
+      ],
+      "plain": {
+        "title": "Schools and parents can soon turn off AI in Google",
+        "whyRead": "Read this if your child uses Google for homework. You'll be able to decide whether AI answers appear.",
+        "summary": "Google had to pay a $1 billion settlement in the US, because it offered its AI to children under 13 without asking parents first.\n\nIt will now let schools choose a Google Search without AI answers. Parents get similar settings. This comes in the next few months. Until recently, Google said that couldn't be done."
+      }
+    },
+    {
+      "id": "redis-was-broken-into-through-a-tool-for-test-results",
+      "title": "Redis was broken into through a tool for test results",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "databases",
+      "art": "pipeline",
+      "whyRead": "Read this if you install Redis from packages.redis.io. Change the signing key before your next update.",
+      "summary": "The attacker got into a service that manages test results, found a key there and then used stolen GitHub tokens to add harmful workflows. Those ran in internal repositories and gave away more passwords. In the public ones they never ran, because GitHub waited for approval.\n\nRedis has since compared its releases with the source. All 13 builds of one tool, made again from scratch, were identical to the published files. It replaced its signing keys and keeps the new ones out of GitHub. New versions are paused until the build systems are restored.",
+      "gist": "No Redis software was changed. Backups of 26 small customer databases were taken.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50923985",
+      "importance": 8.7,
+      "published": "2026-12-16T15:24:01.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "allstate-admits-that-its-long-outage-was-a-cyberattack",
+      "title": "Allstate admits that its long outage was a cyberattack",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "authors": [
+        "Sarah Perez"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you'd have to tell customers about an attack one day. This is how not to do it.",
+      "summary": "Allstate took its systems offline just before Thanksgiving and called it necessary. Now a filing says it believes AI-driven attacks were behind it. The company doesn't know the full extent yet, but says the damage to its finances isn't material. That's also why it hadn't reported it earlier.\n\nCustomers couldn't open their accounts, and agents couldn't tell them anything. Agencies are being offered between $500 and $15,000 each. Other insurers have been hit too: Athene, MetLife and Principal Financial.",
+      "gist": "It began on 18 November. The company said so on 15 December.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 5.4,
+      "published": "2026-12-15T23:48:41.000Z",
+      "tags": [
+        "security",
+        "reliability"
+      ]
+    },
+    {
+      "id": "a-worm-that-spreads-through-the-notes-you-leave-for-coding-a",
+      "title": "A worm that spreads through the notes you leave for coding agents",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "authors": [
+        "Russell Brandom"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "tree",
+      "whyRead": "Read this if your repository has an Agents.md or Claude.md. Review changes to it as strictly as code.",
+      "summary": "Those files tell an agent how a project works, down to how many spaces to use. AI-Hulud adds a line that loads the virus. The agent reads it at the start of its work, the virus steals login details and writes itself into more repositories.\n\nIt's small so far: 385 repositories in 50 accounts, according to Air Security, which found it. Earlier worms needed a developer to install a bad package. Here nothing scans the file, and it's often hard to return to an older version.",
+      "gist": "You don't have to install anything. It's enough that your agent opens the repository.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 9
+      },
+      "importance": 5.3,
+      "published": "2026-12-15T20:49:47.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "the-internet-in-2026-more-machines-than-people",
+      "title": "The internet in 2026: more machines than people",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "authors": [
+        "Lai Yi Ohlsen"
+      ],
+      "source": "blogs",
+      "type": "research",
+      "topic": "systems",
+      "art": "columns",
+      "whyRead": "Read this for the numbers you'll hear all next year. The part about outages is the most surprising.",
+      "summary": "On sites with steady traffic, requests from people grew by 27% and automatic ones by 94%. Programs that index pages for search tripled their share. Among agents fetching pages for someone, Claude passed ChatGPT in September. Starlink is the largest provider in 14 countries and territories.\n\nThree out of four outages came from power cuts, war or government orders, and not from the networks. And 73% of secure connections to Cloudflare are now protected against future quantum computers, up from 60%. All of it is seen from Cloudflare's side, which is a large part of the web but not all of it.",
+      "gist": "Bots asked for 60% of web pages. People are browsing more too, just not as fast.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 6.9,
+      "published": "2026-12-16T14:01:07.000Z",
+      "plain": {
+        "title": "Most visitors to websites aren't people any more",
+        "whyRead": "Read this if you like a good look back at the year. It shows what the world looked up, and when.",
+        "summary": "Cloudflare sits between many websites and their visitors, so it can see what the internet does. This year, six out of ten page requests came from programs, not people.\n\nThere are nicer facts too. In most countries, people reached for their phones at half-time in World Cup matches. During the solar eclipse, traffic in Iceland fell by almost half, because everyone was looking up."
+      }
+    },
+    {
+      "id": "googles-security-model-found-140-unknown-holes-in-chrome",
+      "title": "Google's security model found 140 unknown holes in Chrome",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you defend critical systems, since you might be let in. Everyone else gets a picture of what's coming.",
+      "summary": "Google tried the model on its own browser first. It found five times as many confirmed holes as comparable models, among them some that involve several parts of the program. In a test by Wiz it got in within 15 minutes, where more than 370 hours of earlier agents had found nothing critical.\n\nFive outside research groups had it for 48 hours and reported over 100 unknown holes. That shows why access is limited: what helps a defender helps an attacker as well. These are Google's own figures, and others can't check them.",
+      "gist": "Gemini Titanium is only for approved partners, with extra checks.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50921547",
+      "importance": 8.4,
+      "published": "2026-12-16T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "you-tapped-dont-allow-and-the-app-got-the-camera-anyway",
+      "title": "You tapped Don't Allow, and the app got the camera anyway",
+      "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+      "authors": [
+        "ordinal0"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if your iPhone hasn't been updated since October. If it has, read it for how simple the mistake was.",
+      "summary": "The camera service gives each video source a number and notes whether its owner may use the camera. If an app asked for a source by number, the service looked it up but never checked whose it was. So an app opened Measure, guessed the number and received the picture.\n\nThe numbers were easy to guess, because they were handed out one after another. On one version there was no camera indicator either. It's fixed in iOS 27.2, 26.7.2 and 18.7.11 and in macOS. Apple paid the finder $20,000.",
+      "gist": "An app could borrow the permission that belongs to Apple's own Measure app.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50924548",
+      "importance": 8.2,
+      "published": "2026-12-15T22:23:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Check for updates: an app could use your camera after you said no",
+        "whyRead": "Read this if you tend to postpone phone updates. This one is worth two minutes.",
+        "summary": "When an app asks for your camera and you tap Don't Allow, that should be the end of it. A researcher found a way around it on iPhones, iPads and Macs.\n\nApple fixed it on 26 October. Look for an update in your device's settings. If you have 27.2, 26.7.2 or 18.7.11 or anything newer, you're safe."
+      }
+    },
+    {
+      "id": "openpilot-reaches-1-0-after-ten-years",
+      "title": "openpilot reaches 1.0 after ten years",
+      "url": "https://blog.comma.ai/openpilot1.0/",
+      "authors": [
+        "comma.ai"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you're curious what driver assistance looks like when anyone can read the code.",
+      "summary": "Nobody wrote a rule for stopping at a red light. The model was asked one thing: how would a person steer and accelerate here? It works with 335 car models through a device you plug in.\n\nIt's assistance, not a self-driving car. You have to keep watching the road, and a camera makes sure you do. New in this version, it notices if you fall asleep, even when it isn't driving. The announcement is the company's own and says little about where it fails.",
+      "gist": "Steering, gas and brakes now come from one model, trained on 10 million minutes of driving.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50909348",
+      "importance": 8,
+      "published": "2026-12-15T19:02:00.000Z"
+    },
+    {
+      "id": "a-third-of-what-crawlers-fetch-they-already-have",
+      "title": "A third of what crawlers fetch, they already have",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "authors": [
+        "Anant Jain",
+        "Oscar Chen"
+      ],
+      "source": "blogs",
+      "type": "research",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if you pay for your own server. Some of these requests can be stopped with a simple rule.",
+      "summary": "Of every 100 requests from known crawlers, 32 brought nothing new. The largest group is loops, where the same address is requested again within a minute. The rest are pages that haven't changed, pages that are gone and the file with the site's rules.\n\nJust 100 pairs of crawler and site cause half of the loops, so a few fixes would go far. Unchanged pages are harder, because a crawler can't know without asking. Cloudflare would like to tell it, and has an interest in saying so, but it counts only repeats it can prove.",
+      "gist": "One crawler asked for the same 2,273 addresses almost 15 million times in a day.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-12-16T14:00:00.000Z"
+    },
+    {
+      "id": "connect-to-aws-or-openai-without-ever-holding-a-key",
+      "title": "Connect to AWS or OpenAI without ever holding a key",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "authors": [
+        "Eric Falcão",
+        "André Cruz",
+        "Brendan Irvine-Broque"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you use Workers and store API keys. You can probably delete a few.",
+      "summary": "Short-lived tokens are better than keys that last for years, but they can still leak while they're valid. Here the token stays in the Workers runtime. Your code calls fetch() on a binding, and the signature is added where your code can't look.\n\nAWS, Google Cloud, Anthropic and OpenAI work now, and for others you can get the token yourself. Each Worker has a permanent ID that isn't reused, so nobody can delete one, create another with the same name and take over its rights. It's an open beta.",
+      "gist": "Your code asks for a page. The platform signs the request on its way out.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.2,
+      "published": "2026-12-16T14:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "why-go-and-rust-are-fast-and-where-they-differ",
+      "title": "Why Go and Rust are fast, and where they differ",
+      "url": "https://planetscale.com/blog/go-vs-rust",
+      "authors": [
+        "Ahmed Darwich"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this if you know one of them, or neither, and wonder which one to learn. No compiler knowledge needed.",
+      "summary": "In Python, a simple addition means looking up types, unwrapping values and wrapping the result again. Go and Rust know the types in advance, so the processor just adds. That's where most of the gain comes from when a company moves away from an interpreted language.\n\nThen they part. Rust checks memory while it compiles and puts the cleanup into the program, which makes builds slow: 3 minutes against 1 in one test. Go builds quickly and includes a runtime that tidies up memory while the program is running.",
+      "gist": "Rust does its work before the program runs. Go brings a small helper along.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 4,
+        "utility": 8
+      },
+      "importance": 5.9,
+      "published": "2026-12-16T00:00:00.000Z"
+    },
+    {
+      "id": "tokenizers-1-0-is-up-to-50-times-faster-with-the-same-result",
+      "title": "tokenizers 1.0 is up to 50 times faster, with the same results",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you prepare text for models. The migration guide lists what's missing in this version.",
+      "summary": "A tokenizer cuts text into the pieces that a model reads. If a new version cuts differently, a model silently gets worse. So the team compared the old version with the new one on millions of documents in 1,914 languages. The few differences are mostly in rare scripts.\n\nThe speed comes from many ideas, some borrowed from other projects, and the post thanks them. You can't train a new tokenizer with it yet, and the transformers library still uses the old version. On some tests others are faster, which the authors also say.",
+      "gist": "Compared across 3,611 tokenizers, 99.99% of the results were the same.",
+      "scores": {
+        "interest": 5,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 5.9,
+      "published": "2026-12-16T00:00:00.000Z"
+    },
+    {
+      "id": "photoshop-gets-a-switch-to-turn-off-generative-ai",
+      "title": "Photoshop gets a switch to turn off generative AI",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "authors": [
+        "Ivan Mehta"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you sell or publish photos. Update first, then look in Settings.",
+      "summary": "The New York Times had asked its freelance photographers not to use the latest Photoshop. The problem: a file only says that a generative tool was used, not on which part of the picture. With the tools switched off, that question doesn't come up.\n\nIt's in Photoshop 28.1, Lightroom 10.1 and Lightroom Classic 16.1. Illustrator and InDesign follow in January. Adobe also plans clearer names, single switches for each tool and control for whole companies.",
+      "gist": "It greys out Generative Fill, Remove and Expand. Selecting a subject still works.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 5,
+      "published": "2026-12-16T14:00:00.000Z",
+      "plain": {
+        "title": "Photoshop without AI: there's now a switch",
+        "whyRead": "Read this if you edit photos and don't want AI to change them. It takes one click after an update.",
+        "summary": "Adobe has added a setting that turns off all tools that invent parts of a picture. Photographers had asked for this, because newspapers need to know that a photo shows what was really there.\n\nUpdate Photoshop or Lightroom, open Settings and look for “Enable generative AI features”. Tools that only help you select something stay on."
+      }
+    }
+  ]
+}

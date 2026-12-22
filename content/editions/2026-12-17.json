@@ -1,0 +1,341 @@
+{
+  "date": "2026-12-17",
+  "title": "Any user can become root",
+  "intro": "A Linux hole from 2018 has a public exploit, and a popular database tool accepted the password “md5”. Update first, then read about new open models from Mistral and hundreds of biology ideas from Claude.",
+  "stories": [
+    {
+      "id": "dirty-wrap-any-user-can-take-over-linux-systems-since-2018",
+      "title": "Dirty Wrap: any user can take over Linux systems since 2018",
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "authors": [
+        "Juan Agustin Niccolini"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you run Linux where other people or programs can log in. Update today, or use the workaround.",
+      "summary": "The flaw is in the part of the kernel that encrypts connections. It can be tricked into writing into the stored copy of a file, and if that file is a program that runs as root, the attacker becomes root. CVE-2026-145930 affects versions from 4.20 on, and some older ones where the code was added later, such as RHEL 8.10.\n\nEvery supported kernel series got a fixed version on 14 December, for example 6.12.122 or 7.3.9. If you can't update, stop the tls module from loading, as the message describes. An ordinary blacklist entry isn't enough.",
+      "gist": "It changes programs in memory that the user may only read. It can also get out of a container.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50928210",
+      "importance": 9,
+      "published": "2026-12-17T00:04:32.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "mistral-5-open-models-that-do-more-with-less",
+      "title": "Mistral 5: open models that do more with less",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you'd like to run a capable model yourself. Read the licence too, if your company is large.",
+      "summary": "There are two, both early versions made together with NVIDIA. Nano runs on a single Hopper GPU. Flash has 422 billion parameters and, according to Mistral, keeps up with the newest models from DeepSeek, GLM and Qwen while being a good deal smaller.\n\nMistral also tested them on 200 real changes from its own code. A year ago its models solved 6% of them, and Flash solves 77%. The weights can be downloaded and are free unless you earn a lot of money with them. These are the company's own figures, so wait for others.",
+      "gist": "Nano has 95 billion parameters but uses only 7 billion at a time.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50940325",
+      "importance": 9.3,
+      "published": "2026-12-17T12:00:06.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "claude-has-hundreds-of-ideas-about-biology-anthropic-pays-to",
+      "title": "Claude has hundreds of ideas about biology. Anthropic pays to test them",
+      "url": "https://www.anthropic.com/conjectures",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if you work in biology, because you can apply. Otherwise read it for the sharks.",
+      "summary": "Thousands of agents searched public DNA data for anything unusual. Other agents criticised each find, repeated the analysis and looked up what was known. What was left went to scientists, who asked more questions. Hundreds of ideas are now in an open catalogue with their evidence.\n\nSome would change textbooks, such as genetic code that's read eight letters at a time. Anthropic is clear that these aren't discoveries yet: some will turn out false, and others may already be known. It has early lab results in favour of four.",
+      "gist": "Sharks may have a whole family of smell genes that nobody had noticed.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50938868",
+      "importance": 8.9,
+      "published": "2026-12-17T17:05:34.000Z",
+      "plain": {
+        "title": "AI had hundreds of ideas about nature. Now people check them",
+        "whyRead": "Read this if you like animals or medicine. The ideas range from sharks to hummingbirds.",
+        "summary": "Scientists at Anthropic let its AI search through huge public collections of DNA. It noticed things that people had missed. Sharks may have hundreds of extra genes for smelling. Hummingbirds may lack a part of the immune system that other land animals have.\n\nNone of this is proven. The company has published the list and offers up to $100 million to researchers who want to test the ideas."
+      }
+    },
+    {
+      "id": "1passwords-menu-let-any-website-guess-your-name-and-email",
+      "title": "1Password's menu let any website guess your name and email",
+      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this if you use 1Password in a browser. Update, then turn off one setting. It takes a minute.",
+      "summary": "A website can't read the menu that 1Password shows. But it could type into its own field and see whether the menu got shorter. That tells it whether something you've saved contains those letters, and it can try the next one. In about 15 seconds it had the first and last four digits of three cards. You wouldn't notice anything.\n\nCard digits and names are fixed in version 8.12.50.20. Email addresses still leak by default, because 1Password decided to keep the search. Turn off “Show emails and usernames in autofill suggestions”.",
+      "gist": "Passwords weren't leaked. A page could tell from the menu's height whether a guess was right.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50939439",
+      "importance": 8.6,
+      "published": "2026-12-17T00:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Do you use 1Password? Change one setting",
+        "whyRead": "Read this if you have 1Password in your browser. Your passwords are fine, but a small leak is still open.",
+        "summary": "Researchers found that a website could work out your name, your email address and parts of your card numbers while 1Password was unlocked.\n\nUpdate the browser extension first; that fixes most of it. Then open its settings, go to Autofill & save, and turn off “Show emails and usernames in autofill suggestions”. That closes the rest."
+      }
+    },
+    {
+      "id": "pgbouncer-let-some-users-in-with-the-password-md5",
+      "title": "PgBouncer let some users in with the password “md5”",
+      "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "databases",
+      "art": "gate",
+      "whyRead": "Read this if you run PgBouncer. Update to 1.26.2 now, then check which accounts have expired passwords.",
+      "summary": "If the database returned no password for a user, PgBouncer stored the word md5 in its place and then accepted that word as correct. This goes back to version 1.6.0 and needs the auth_query setting. An attacker would only have to know the name of such an account.\n\nThe update fixes ten problems. One let a user's data end up in someone else's connection, and with it run commands as another user. Another let a client stop the service for everybody. Session pooling, which is the default, isn't affected by the mix-up of connections.",
+      "gist": "It hit accounts whose password had expired, which you'd expect to be the safest.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50928992",
+      "importance": 8.3,
+      "published": "2026-12-17T01:12:08.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "a-vpn-company-leaves-canada-because-of-its-new-surveillance",
+      "title": "A VPN company leaves Canada because of its new surveillance law",
+      "url": "https://windscribe.com/blog/windscribe-is-leaving-canada/",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you use a VPN or run an online service in Canada. It explains what the law allows.",
+      "summary": "Windscribe has always answered requests from the police the same way: there are no records. It has received 671 since 2018. Under the new law, the government could order it to start keeping them. The parts that matter here aren't in force yet, and there'd have to be an order first.\n\nThe company doesn't want to wait for that. It hasn't said where it's going, and says nothing changes for customers. This is its own view and also good publicity, but opponents of the bill included Apple and Meta.",
+      "gist": "Bill C-22 can require six months of records about users, and forbid companies to say so.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50926931",
+      "importance": 8.4,
+      "published": "2026-12-16T22:01:13.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Canada's new law makes a privacy company move away",
+        "whyRead": "Read this if you use a VPN or live in Canada. The new rules could reach many online services.",
+        "summary": "A VPN hides what you do online from others. Windscribe, one of these companies, keeps no records about its users.\n\nCanada has passed a law under which the government can order companies to keep such records for up to six months, and to stay silent about it. Windscribe is moving to another country before that can happen. If you use it, you don't need to do anything."
+      }
+    },
+    {
+      "id": "google-switched-off-two-peoples-company-at-1-57-in-the-morni",
+      "title": "Google switched off two people's company at 1:57 in the morning",
+      "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if your business runs with one cloud company. Then do the backup you've been meaning to do.",
+      "summary": "Two people in Riga make a voice agent that opens parking barriers over the phone. Google suspended their project because it suspected a breach of its Gemini terms, without saying what. Backups and passwords were in the same place, so they were locked as well.\n\nBy 9:02 the first gate opened again, on Azure. The customer lists came from old spreadsheets and the logs of a coding assistant, and the billing came from email. Two hours after the story appeared on Hacker News, someone at Google restored it. The reason is still unknown.",
+      "gist": "The suspicion was about one AI service. The database, logins and website went too.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50938539",
+      "importance": 8.1,
+      "published": "2026-12-17T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "what-changes-in-go-now-that-common-encryption-looks-weaker",
+      "title": "What changes in Go now that common encryption looks weaker",
+      "url": "https://go.dev/blog/go-256ecc-pqc",
+      "authors": [
+        "Filippo Valsorda",
+        "Neal Patel"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you ship anything in Go. Update to 1.27.5 or 1.26.12, on your build servers as well.",
+      "summary": "After the NSA's advice on 2 December to move faster, Go now prefers methods that hold up better against the new findings. Downloads of Go modules are checked with a second, quantum-safe signature. Older versions still work, but shouldn't be trusted forever.\n\nA client spends 26 to 33% more processor time on a modern connection, and more than double on an older one. If you've set the list of curves yourself, remove it, because it can switch the protection off. For public certificates there's nothing to do yet.",
+      "gist": "Connections use a stronger method by default. It costs clients more computing time.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.3,
+      "published": "2026-12-17T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "when-discord-is-overloaded-typing-indicators-go-first",
+      "title": "When Discord is overloaded, typing indicators go first",
+      "url": "https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong",
+      "authors": [
+        "Will Hughes"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if your service treats every request alike when it's in trouble. Ranking them is less work than it sounds.",
+      "summary": "Discord used to block addresses by hand during an outage. Now each of its 1,700 endpoints belongs to a feature, and each feature has a rank from S to E. Sending a message matters more than showing that someone is typing. Around each call is a guard that counts failures and drops low ranks before higher ones.\n\nTo test it, they slowly took servers away. Nothing failed; everything just got slower, and the guards didn't react. So slowness now counts as a failure too. About 4 million requests a day are dropped automatically.",
+      "gist": "Each request carries a rank. If something struggles, the lowest ranks are dropped.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 6.3,
+      "published": "2026-12-17T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "researchers-cant-properly-test-whether-chatbots-harm-people",
+      "title": "Researchers can't properly test whether chatbots harm people",
+      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "authors": [
+        "Tim Fernholz"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this if you assume that someone independent checks chatbots for their effect on mental health.",
+      "summary": "Transluce, a nonprofit lab, asked what outside testers need. The main thing is to be allowed to test the same app that people use, automatically and at scale. Companies block that to stop others copying their models. The rule keeps out the testers too.\n\nLabs do let in outsiders they've chosen, mostly to look for models that disobey. The effect on people gets less attention, and there the companies could be held liable. An earlier test found that safeguards added in the app didn't make chatbots safer. The lab wants legal protection for testing in good faith.",
+      "gist": "The apps forbid automatic testing. Trying things by hand doesn't show enough.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 5.3,
+      "published": "2026-12-17T15:21:16.000Z"
+    },
+    {
+      "id": "google-asks-you-to-sign-in-after-page-three",
+      "title": "Google asks you to sign in after page three",
+      "url": "https://www.seroundtable.com/google-search-login-30-results-42783.html",
+      "authors": [
+        "Barry Schwartz"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you check your site's position in Google. Numbers past 30 may be old ones.",
+      "summary": "Google says it wants to make sure you're human. The article assumes it's meant to stop programs that copy search results, AI bots above all. Google has tried several things against them this year.\n\nThe companies that track rankings handle it differently. Some show the last known position for everything after 30, which gets older every day. Others have paused part of their data. If a number in such a tool hasn't moved for days, that may be why.",
+      "gist": "Since 16 December, results after the first 30 need a Google account. Mobile isn't affected.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50928360",
+      "importance": 6.2,
+      "published": "2026-12-16T20:48:00.000Z"
+    },
+    {
+      "id": "opencode-leaves-electron-for-rust",
+      "title": "OpenCode leaves Electron for Rust",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if you use OpenCode, or if you're deciding how to build a desktop app.",
+      "summary": "Many desktop apps contain a complete copy of Chromium, because that's the easiest way to make one app for every system. OpenCode 2.6 is now a native program built with Rune, and the same code also runs in your browser. The move from the old version happens by itself.\n\nSome defaults changed too. Long sessions with Claude are now shortened at about 367,000 tokens, down from 850,000, and helpers may start helpers of their own. Both affect what you pay, so look at the settings. The speed claims are the makers' own.",
+      "gist": "On Windows it needs as little as 40 MB of memory, plus 90 MB for graphics.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50936753",
+      "importance": 7.8,
+      "published": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "id": "searching-by-meaning-without-building-an-index",
+      "title": "Searching by meaning without building an index",
+      "url": "https://clickhouse.com/blog/vector-search-without-a-vector-index-quantized-codecs-in-clickhouse",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "search",
+      "whyRead": "Read this if you add new text all day and want to search it by meaning straight away.",
+      "summary": "To find similar posts, a database compares long lists of numbers. An index makes that fast but takes a lot of work to build, again and again as data arrives. ClickHouse can now store a tiny code next to each list. It scans the codes, picks 50 candidates and compares only those in full.\n\nWith 300,000 posts, that took 52 milliseconds, against 315 for checking everything and 9.5 with an index. All three found the same ten. So an index still wins if your data rarely changes.",
+      "gist": "Keep 52 bytes of a 1,536-byte vector, make a shortlist, then check only that.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-12-17T10:40:34.000Z"
+    }
+  ]
+}

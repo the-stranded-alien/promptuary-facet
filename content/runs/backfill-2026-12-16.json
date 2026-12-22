@@ -1,0 +1,179 @@
+{
+  "day": "2026-12-16",
+  "at": "2026-12-16T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "openai": 2,
+    "deepmind": 1,
+    "google-research": 1,
+    "hugging-face": 2,
+    "cloudflare": 3,
+    "github-engineering": 1,
+    "nvidia-developer": 3,
+    "fly": 1,
+    "tailscale": 2,
+    "vercel": 11,
+    "planetscale": 1,
+    "clickhouse": 5,
+    "duckdb": 1,
+    "chrome": 1,
+    "simon-willison": 5,
+    "latent-space": 2,
+    "krebs": 1,
+    "techcrunch-ai": 12,
+    "404-media": 2,
+    "ieee-spectrum": 1,
+    "mozilla": 1,
+    "hf-papers": 4,
+    "hacker-news": 38
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "ai-attack-tools-are-finding-everything-companies-put-off-fix",
+      "source": "krebs",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "because": "Explains the wave of outages and breaches of recent weeks, with figures and what to look for.",
+      "impact": 9,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "google-pays-1-billion-and-lets-schools-switch-off-ai-in-sear",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+      "because": "The largest settlement so far about children's data, and it changes a product that most schools use.",
+      "impact": 8,
+      "importance": 6,
+      "also": []
+    },
+    {
+      "id": "redis-was-broken-into-through-a-tool-for-test-results",
+      "source": "hacker-news",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "because": "Redis is nearly everywhere, and there's one thing you need to do if you install it from their site.",
+      "impact": 8,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "allstate-admits-that-its-long-outage-was-a-cyberattack",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+      "because": "A large insurer kept quiet for weeks, while customers and agents were left guessing.",
+      "impact": 7,
+      "importance": 5.4,
+      "also": []
+    },
+    {
+      "id": "a-worm-that-spreads-through-the-notes-you-leave-for-coding-a",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
+      "because": "Attacks a file that agents read automatically and that hardly anyone checks.",
+      "impact": 7,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "the-internet-in-2026-more-machines-than-people",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/radar-2026-year-in-review/",
+      "because": "One of the few broad views of the whole internet, based on real traffic.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "googles-security-model-found-140-unknown-holes-in-chrome",
+      "source": "hacker-news",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "because": "Strong results on real software, and a sign that the most capable models won't be open to everyone.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "you-tapped-dont-allow-and-the-app-got-the-camera-anyway",
+      "source": "hacker-news",
+      "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+      "because": "A clear explanation of a serious hole that Apple has already fixed, so you can check that you're safe.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "openpilot-reaches-1-0-after-ten-years",
+      "source": "hacker-news",
+      "url": "https://blog.comma.ai/openpilot1.0/",
+      "because": "Open software that steers real cars, and it learned to do it only by watching people.",
+      "impact": 6,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "a-third-of-what-crawlers-fetch-they-already-have",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/crawler-waste-freshness/",
+      "because": "Careful measurement of something that costs every website money.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "connect-to-aws-or-openai-without-ever-holding-a-key",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "because": "Removes a whole kind of leak, because your code never sees the secret.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "why-go-and-rust-are-fast-and-where-they-differ",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/go-vs-rust",
+      "because": "A clear, friendly explanation that takes neither side.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "tokenizers-1-0-is-up-to-50-times-faster-with-the-same-result",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "because": "Nearly every open model uses this library, and the checking was done with unusual care.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "photoshop-gets-a-switch-to-turn-off-generative-ai",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "because": "Photographers asked for it because they have to be able to say that a picture is real.",
+      "impact": 5,
+      "importance": 5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time",
+      "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+      "reason": "Its robots.txt doesn't allow reading it."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Privacy and Security Notice: Health100 Personal Health Records Privacy Policy",
+      "url": "https://www.health100.com/phr_privacy_policy",
+      "reason": "The page has almost no text."
+    },
+    {
+      "source": "hacker-news",
+      "title": "AI was cheap until we couldn't work without it",
+      "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+      "reason": "Gathers prices and reports from other sites; the original announcements are better."
+    }
+  ]
+}

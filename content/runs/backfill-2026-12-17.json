@@ -1,0 +1,169 @@
+{
+  "day": "2026-12-17",
+  "at": "2026-12-17T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 2,
+    "deepmind": 1,
+    "google-research": 1,
+    "mistral": 1,
+    "hugging-face": 3,
+    "meta-engineering": 1,
+    "nvidia-developer": 5,
+    "stripe": 1,
+    "discord": 1,
+    "dropbox": 1,
+    "tailscale": 1,
+    "vercel": 4,
+    "neon": 1,
+    "clickhouse": 2,
+    "rust": 1,
+    "go": 1,
+    "webkit": 1,
+    "chrome": 1,
+    "simon-willison": 4,
+    "latent-space": 4,
+    "techcrunch-ai": 16,
+    "mit-tech-review": 3,
+    "404-media": 6,
+    "ieee-spectrum": 1,
+    "eff": 3,
+    "google-blog-ai": 3,
+    "hf-papers": 5,
+    "hacker-news": 50
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "dirty-wrap-any-user-can-take-over-linux-systems-since-2018",
+      "source": "hacker-news",
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "because": "Works on six major distributions as they come, the code is public and the fix is available.",
+      "impact": 9,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "mistral-5-open-models-that-do-more-with-less",
+      "source": "mistral",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "because": "A strong open model that fits on one graphics processor, and prices that put pressure on everyone.",
+      "impact": 8,
+      "importance": 9.3,
+      "also": []
+    },
+    {
+      "id": "claude-has-hundreds-of-ideas-about-biology-anthropic-pays-to",
+      "source": "hacker-news",
+      "url": "https://www.anthropic.com/conjectures",
+      "because": "Offers up to $100 million for finding out whether AI's ideas are right, and calls them unproven.",
+      "impact": 8,
+      "importance": 8.9,
+      "also": []
+    },
+    {
+      "id": "1passwords-menu-let-any-website-guess-your-name-and-email",
+      "source": "hacker-news",
+      "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+      "because": "Affects a popular password manager, and one part of it is still open unless you change a setting.",
+      "impact": 8,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "pgbouncer-let-some-users-in-with-the-password-md5",
+      "source": "hacker-news",
+      "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+      "because": "Sits in front of many Postgres databases, and some of the ten holes need no login.",
+      "impact": 8,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "a-vpn-company-leaves-canada-because-of-its-new-surveillance",
+      "source": "hacker-news",
+      "url": "https://windscribe.com/blog/windscribe-is-leaving-canada/",
+      "because": "The first clear consequence of a law that lets the government order companies to record data in secret.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "google-switched-off-two-peoples-company-at-1-57-in-the-morni",
+      "source": "hacker-news",
+      "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+      "because": "An honest hour-by-hour account of losing everything at one provider, and of what saved the rest.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "what-changes-in-go-now-that-common-encryption-looks-weaker",
+      "source": "go",
+      "url": "https://go.dev/blog/go-256ecc-pqc",
+      "because": "Tells you exactly what to update and what it costs, for a language that much of the internet runs on.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "when-discord-is-overloaded-typing-indicators-go-first",
+      "source": "discord",
+      "url": "https://discord.com/blog/how-discord-sheds-the-right-traffic-when-things-go-wrong",
+      "because": "A simple idea carried through a whole company, with the test that showed what was missing.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "researchers-cant-properly-test-whether-chatbots-harm-people",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "because": "More than a billion people use these products, and only their makers can check them thoroughly.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "google-asks-you-to-sign-in-after-page-three",
+      "source": "hacker-news",
+      "url": "https://www.seroundtable.com/google-search-login-30-results-42783.html",
+      "because": "Changes how far you can search without an account, and breaks tools that many websites rely on.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "opencode-leaves-electron-for-rust",
+      "source": "hacker-news",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "because": "A real product gives up shipping a browser with each copy, and says what that saves.",
+      "impact": 5,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "searching-by-meaning-without-building-an-index",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/vector-search-without-a-vector-index-quantized-codecs-in-clickhouse",
+      "because": "Explains a clever trick step by step and shows where it's slower as well as where it wins.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Unshredding the Epstein Files",
+      "url": "https://thijs.net/posts/epstein-files-unshredded",
+      "reason": "Rebuilds evidence from a criminal case, with thousands of placements still provisional and victims involved."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Bill C-22's passage is a generational mistake",
+      "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+      "reason": "Its subject is covered with the story about Windscribe."
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "date": "2026-12-15",
+  "title": "A hole in every iPhone, and no fix",
+  "intro": "Someone waited five months for Apple to fix a serious problem and then published it. Also today: a MacBook gives away what you type by shaking, and AI was used to trick people into a war.",
+  "stories": [
+    {
+      "id": "an-iphone-hole-is-public-and-apple-hasnt-fixed-it",
+      "title": "An iPhone hole is public, and Apple hasn't fixed it",
+      "url": "https://github.com/lostfnm/hotd0g",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you look after iPhones, or if you run a programme that pays for bug reports. The reason it came out is a lesson too.",
+      "summary": "Apps on an iPhone are supposed to stay in their own box. This flaw lets one out. A system service for Shortcuts hands over access without checking who's asking, although a very similar function next to it does check. A second bug widens the reach to photos and other apps' data.\n\nThe author reported it in July and says the planned date for a fix disappeared. Others had found it too, and the reward goes only to someone who keeps quiet. So they published it, knowing the risk. Until there's an update, be careful which apps you install.",
+      "gist": "An app can read and change other apps' files. Passwords in the Keychain stay out of reach.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50906571",
+      "importance": 9.7,
+      "published": "2026-12-15T16:03:32.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ],
+      "plain": {
+        "title": "iPhone problem without a fix: be picky about new apps",
+        "whyRead": "Read this if you install a lot of apps. Until Apple sends an update, that's where the risk is.",
+        "summary": "A researcher has shown that an app can get at the files of other apps on an iPhone, which should be impossible. Your saved passwords aren't affected.\n\nApple was told five months ago and hasn't fixed it. An app has to be on your phone to use this, so don't install ones you don't know for now, and take the next update as soon as it arrives."
+      }
+    },
+    {
+      "id": "your-macbook-shakes-when-you-type-and-any-app-can-read-that",
+      "title": "Your MacBook shakes when you type, and any app can read that",
+      "url": "https://github.com/ds-kimi/keytremor",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this if you thought a password was safe as long as nobody could see the keyboard.",
+      "summary": "Each key moves the laptop a little differently. The sensor inside measures that 800 times a second, and a small neural network turns it back into letters. No microphone, no camera, no permission. A language model then fixes the mistakes.\n\nIt's one person on one laptop, trained on that person's own typing, all recorded within about an hour. The author warns against taking comfort in this, since much of the signal comes from where a key sits, which is the same on every MacBook of a model. A small tool lists which programs are reading the sensor.",
+      "gist": "The motion sensor gives away 87.9% of what's typed. macOS doesn't ask before an app reads it.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50896804",
+      "importance": 8,
+      "published": "2026-12-14T20:43:21.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A laptop can hear you type without a microphone",
+        "whyRead": "Read this if you like surprising science. It's also a good reason to be careful with unknown Mac apps.",
+        "summary": "Newer MacBooks can sense movement. Every key you press shakes the computer a tiny bit, and each key does it differently. A researcher taught a program to turn those shakes back into letters, and it got nearly nine out of ten right.\n\nIt has only been tried on one person so far. But a Mac doesn't ask you before an app uses the sensor, so Apple may want to change that."
+      }
+    },
+    {
+      "id": "ai-was-used-to-trick-job-seekers-into-fighting-for-russia",
+      "title": "AI was used to trick job seekers into fighting for Russia",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "authors": [],
+      "source": "labs",
+      "type": "incident",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if you work on abuse or trust at any online service. Each step looked like ordinary office work.",
+      "summary": "People in countries such as Zimbabwe, the Democratic Republic of Congo and Ecuador were offered jobs as drivers or plumbers. According to the records, they were meant for the front. The group used Facebook and WhatsApp to find them, and Claude for the rest: a database, scripts, travel routes, payroll and an app that followed each recruit's phone.\n\nOne request at a time, it looked like a small software company. The first account to be flagged had been active for about three and a half months. Anthropic, OpenAI and Meta have closed the accounts and shared what they know. This is the companies' own account.",
+      "gist": "52 people at a software company in Moscow ran it. At least 15 people did travel.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.6,
+      "published": "2026-12-15T00:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Fake jobs abroad led to the front line",
+        "whyRead": "Read this if someone you know is looking for work abroad through social media. The offers looked normal.",
+        "summary": "A group in Moscow offered people in poorer countries work as drivers or plumbers, with good pay. In truth they were to be sent to fight in Ukraine. At least 15 people went to Russia.\n\nThe group used AI for its paperwork and social media to find people. The accounts are closed now. If an offer hides the destination or wants an app on your phone, ask someone you trust before you go."
+      }
+    },
+    {
+      "id": "nvidia-is-said-to-stop-selling-some-chips-to-china",
+      "title": "Nvidia is said to stop selling some chips to China",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "authors": [
+        "Rebecca Bellan"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you follow where AI chips go. Note that it rests on unnamed sources.",
+      "summary": "Reuters reports that Nvidia is pausing sales of four chips it's still allowed to sell. It also dropped a plan to send a small number of a newer one, partly because it would have been over the limit. ByteDance, Alibaba and Tencent were waiting for it.\n\nTwo weeks earlier its chief executive had defended selling to China. There are investigations into whether stronger chips were diverted there. Nvidia hadn't answered when this was published, so treat it as a report, not an announcement.",
+      "gist": "The sales would be legal. Chinese firms had put aside over $35 billion for one of the chips.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 5.6,
+      "published": "2026-12-15T15:11:14.000Z"
+    },
+    {
+      "id": "how-netflix-put-its-ai-agents-in-a-box-without-annoying-anyo",
+      "title": "How Netflix put its AI agents in a box without annoying anyone",
+      "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+      "authors": [
+        "Alex Burnos",
+        "Ian Haken",
+        "Josh Leder",
+        "Justice Cassel",
+        "Scott Behrens"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if your company lets people choose their own agents. It works with all of them and doesn't pick one.",
+      "summary": "Netflix wraps each agent in a sandbox that the operating system provides, on the same computer where people already work. Its network traffic goes through a proxy that knows which agent it is, records what it does and can forbid single requests.\n\nThe launch scripts start the box by default, so nobody has to do anything. When something broke, people could switch it off if they said why, and those reasons became the list of things to fix. A full virtual machine would be safer, the authors say, but fewer people would use it.",
+      "gist": "The agent never holds a real password. A proxy outside the box adds its identity.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.9,
+      "published": "2026-12-15T18:05:53.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "why-oxide-still-has-people-review-code",
+      "title": "Why Oxide still has people review code",
+      "url": "https://rfd.shared.oxide.computer/rfd/0801",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "agreement",
+      "whyRead": "Read this if your team wonders whether anyone needs to read code that a machine wrote.",
+      "summary": "Oxide builds hardware and software, and writes down how it works. This paper asks what review is for. If it were only about mistakes, correct code would need none. But review also spreads knowledge, so that more than one person can stand behind the work.\n\nIt starts with the author: read your own work thoroughly before you ask someone else to. Reviewers should ask whether something is wrong or simply not how they'd do it. And everyone should watch for needless complexity, which matters more now that a model can produce so much of it.",
+      "gist": "Finding mistakes comes third. Responsibility and teamwork come first.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50895419",
+      "importance": 7.7,
+      "published": "2026-12-14T19:25:33.000Z"
+    },
+    {
+      "id": "make-images-video-and-music-in-the-browser-on-your-own-compu",
+      "title": "Make images, video and music in the browser, on your own computer",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you'd like image generation in a web app without paying for a server. Try the demo first.",
+      "summary": "Hugging Face made its popular Python library for image models work in JavaScript. The names and calls are nearly the same, so an example can be carried over almost line by line. The models don't have to be converted, and there's no key and no server.\n\nThe first visit downloads several gigabytes, and Chrome or Edge is recommended for now. The fastest mode needs an experimental browser setting. It's a preview, so the authors advise fixing the exact version you build with.",
+      "gist": "Diffusers.js runs eight families of models with WebGPU, loaded straight from the Hub.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "one-call-to-an-ai-service-added-75-mb-to-a-go-program",
+      "title": "One call to an AI service added 75 MB to a Go program",
+      "url": "https://jo3-l.dev/posts/chonky-sdk/",
+      "authors": [
+        "Joseph Liu"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "smaller",
+      "whyRead": "Read this if your Go program is bigger than you'd expect. The cause may be a package you'd never suspect.",
+      "summary": "Go normally leaves out code that's never called. That stops working when a program looks up a method by a name that isn't known in advance, and html/template does this. From then on every public method stays, including about 500 from the OpenAI and Anthropic libraries. Only one was used.\n\nWithout the templates they still added 8 MB and 25 MB, because they register all their types at the start. The author thinks companies with such good coding models could fix that.",
+      "gist": "The HTML template package looks up methods by name, so the linker has to keep all of them.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50906767",
+      "importance": 7.2,
+      "published": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "why-downloads-of-open-ai-models-seem-to-have-collapsed",
+      "title": "Why downloads of open AI models seem to have collapsed",
+      "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "authors": [
+        "Nathan Lambert"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you compare models by their downloads on Hugging Face. What's being counted has changed.",
+      "summary": "A download used to be counted each time a program loaded a model, even one it already had. New versions of the common libraries check first. Many downloads come from automatic tests, so the numbers dropped, while real use is still growing, in the author's view.\n\nThe other trend is real: small versions made to run on your own computer have grown all year, and December should be a record. The change will take another 6 to 12 months to reach everyone, so older comparisons need care.",
+      "gist": "The numbers fell by 40 to 50%, mostly because loading a saved copy no longer counts.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-12-15T12:02:51.000Z"
+    },
+    {
+      "id": "useful-ai-on-a-phone-with-buttons-and-8-mb-of-memory",
+      "title": "Useful AI on a phone with buttons and 8 MB of memory",
+      "url": "https://spectrum.ieee.org/tiny-ai-models-china-startup",
+      "authors": [
+        "Astin Wu"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you think AI needs a huge computer. Here it's many tiny networks, each with one job.",
+      "summary": "PMAOS, a startup with people in Shenzhen and the United States, puts hundreds of very small networks on simple 2G phones. More than 20 of them clean up the sound of a call. One recognises whether you're in a car or a café and picks the right one. For harder questions the phone asks a large model over the network.\n\nThe company says it has orders for 8 million phones. It hopes to use the same system in cheap robots, which is still an idea. Most of the figures are the company's own.",
+      "gist": "The phone wakes a small model when it's needed and puts it back to sleep.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 5,
+      "published": "2026-12-15T13:00:01.000Z",
+      "plain": {
+        "title": "AI for phones that cost very little",
+        "whyRead": "Read this if you like technology that isn't only for people with the newest phone.",
+        "summary": "Billions of people don't use mobile internet, often because a smartphone costs too much. A small company has found a way to put simple AI on basic phones with buttons.\n\nIt makes calls clearer in noisy places and photos sharper, and it can answer spoken questions. The trick is to use many tiny programs, each good at one thing, and wake only the one that's needed."
+      }
+    },
+    {
+      "id": "apple-holds-back-the-siri-features-that-listen-to-conversati",
+      "title": "Apple holds back the Siri features that listen to conversations",
+      "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/",
+      "authors": [
+        "Sarah Perez"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you were looking forward to Recap, or if you were worried by it. Neither is over.",
+      "summary": "Both use an Apple Watch to write down what's said around you. Recap turns it into a summary, and Live Rewind lets you look back at the last few moments. Apple says the sound itself isn't saved. It's delaying them to refine them after comments from customers and others.\n\nWhat did arrive: Siri can now do things inside Apple's own apps, such as sorting photos or moving emails, and it speaks four more languages. The Health app has a new design with a “Health Age”.",
+      "gist": "Siri Recap and Live Rewind stay in the test versions. The rest of 27.3 is out.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 4.6,
+      "published": "2026-12-14T19:32:28.000Z",
+      "plain": {
+        "title": "Apple waits with the watch that listens along",
+        "whyRead": "Read this if someone near you wears an Apple Watch. A feature that writes down conversations is on hold.",
+        "summary": "Apple built a feature that uses the watch to write down and sum up what people around you say. The idea was controversial. Apple has now left it out of the latest update and wants to improve it first.\n\nThe update itself is out. Siri can now sort your photos or move emails if you ask, and it understands more languages, Turkish and Vietnamese among them."
+      }
+    }
+  ]
+}

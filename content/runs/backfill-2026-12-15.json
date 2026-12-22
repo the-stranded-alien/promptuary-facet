@@ -1,0 +1,142 @@
+{
+  "day": "2026-12-15",
+  "at": "2026-12-15T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 2,
+    "anthropic-research": 2,
+    "openai": 5,
+    "deepmind": 3,
+    "hugging-face": 4,
+    "github-engineering": 1,
+    "netflix": 2,
+    "nvidia-developer": 2,
+    "stripe": 1,
+    "fly": 1,
+    "vercel": 8,
+    "planetscale": 1,
+    "clickhouse": 3,
+    "duckdb": 1,
+    "chrome": 2,
+    "simon-willison": 3,
+    "latent-space": 1,
+    "interconnects": 1,
+    "techcrunch-ai": 9,
+    "404-media": 2,
+    "ieee-spectrum": 2,
+    "eff": 1,
+    "google-blog-ai": 3,
+    "mozilla": 1,
+    "hf-papers": 8,
+    "hacker-news": 23
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "an-iphone-hole-is-public-and-apple-hasnt-fixed-it",
+      "source": "hacker-news",
+      "url": "https://github.com/lostfnm/hotd0g",
+      "because": "Affects iOS 15 to 27.3, and working code is available to anyone.",
+      "impact": 9,
+      "importance": 9.7,
+      "also": []
+    },
+    {
+      "id": "your-macbook-shakes-when-you-type-and-any-app-can-read-that",
+      "source": "hacker-news",
+      "url": "https://github.com/ds-kimi/keytremor",
+      "because": "Turns a known idea into something you can measure on your own laptop, with its limits stated clearly.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "ai-was-used-to-trick-job-seekers-into-fighting-for-russia",
+      "source": "anthropic-news",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "because": "Shows a whole operation from the inside, and why no single company could see it.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "nvidia-is-said-to-stop-selling-some-chips-to-china",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "because": "Would reverse what the company has argued for years, and it affects who can train and run AI.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "how-netflix-put-its-ai-agents-in-a-box-without-annoying-anyo",
+      "source": "netflix",
+      "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+      "because": "Solves the hard part, which is getting people to use a safe setup, and is open about what it doesn't protect.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "why-oxide-still-has-people-review-code",
+      "source": "hacker-news",
+      "url": "https://rfd.shared.oxide.computer/rfd/0801",
+      "because": "A thoughtful document about the purpose of review, written for a team and not for applause.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "make-images-video-and-music-in-the-browser-on-your-own-compu",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "because": "Free and open, and nothing you type leaves your device. That wasn't possible at this speed before.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "one-call-to-an-ai-service-added-75-mb-to-a-go-program",
+      "source": "hacker-news",
+      "url": "https://jo3-l.dev/posts/chonky-sdk/",
+      "because": "Explains clearly why unused code sometimes can't be removed, which is useful beyond this case.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "why-downloads-of-open-ai-models-seem-to-have-collapsed",
+      "source": "interconnects",
+      "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "because": "Stops you drawing the wrong conclusion from a number that's quoted everywhere.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "useful-ai-on-a-phone-with-buttons-and-8-mb-of-memory",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/tiny-ai-models-china-startup",
+      "because": "Goes the opposite way from everyone else, for people the industry usually forgets.",
+      "impact": 5,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "apple-holds-back-the-siri-features-that-listen-to-conversati",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/",
+      "because": "A company delays a finished feature after people objected, which is rare enough to notice.",
+      "impact": 5,
+      "importance": 4.6,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "github-engineering",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "reason": "The makers compare their own product with a rival, using estimated energy figures."
+    }
+  ]
+}

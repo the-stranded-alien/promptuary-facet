@@ -1,0 +1,135 @@
+{
+  "day": "2026-12-14",
+  "at": "2026-12-14T18:30:00.000Z",
+  "offered": {
+    "openai": 6,
+    "microsoft-research": 1,
+    "bair": 2,
+    "cloudflare": 2,
+    "meta-engineering": 2,
+    "nvidia-developer": 2,
+    "stripe": 1,
+    "discord": 1,
+    "tailscale": 1,
+    "vercel": 6,
+    "neon": 1,
+    "clickhouse": 1,
+    "go": 1,
+    "webkit": 1,
+    "interconnects": 1,
+    "techcrunch-ai": 4,
+    "ieee-spectrum": 2,
+    "mit-news": 1,
+    "quanta": 1,
+    "eff": 2,
+    "hf-papers": 4,
+    "hacker-news": 35
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "skydive-operates-your-computer-while-you-talk-to-it",
+      "source": "openai",
+      "url": "https://openai.com/index/meet-skydive",
+      "because": "Changes what using a computer through AI feels like: it watches the screen live and doesn't stop to take pictures.",
+      "impact": 8,
+      "importance": 9.3,
+      "also": []
+    },
+    {
+      "id": "the-firm-that-helped-stop-wannacry-supplied-predator-spyware",
+      "source": "hacker-news",
+      "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+      "because": "Follows the supply chain of spyware one step further back than usual, with court papers and analysis of the code.",
+      "impact": 8,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "gos-rule-for-ai-code-you-must-be-able-to-explain-every-line",
+      "source": "go",
+      "url": "https://go.dev/blog/llm-era",
+      "because": "A clear policy from a major project, with the numbers that led to it. Others will copy it.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "the-ai-agent-on-your-network-looks-exactly-like-you",
+      "source": "tailscale",
+      "url": "https://tailscale.com/blog/ai-agents-tailscale-identity-tags-policy",
+      "because": "Shows with a simple test what an agent may do by default, and gives a policy that limits it.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "an-ai-removed-another-models-refusals-by-changing-0-04-of-it",
+      "source": "microsoft-research",
+      "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+      "because": "Shows that refusing isn't a strong protection for open models, and tests one that holds up better.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "safari-27-3-fixes-dates-in-javascript-and-darkens-bright-sit",
+      "source": "webkit",
+      "url": "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+      "because": "90 new features, several of which let you delete code or a library.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "your-ai-agent-can-pay-the-bill-nobody-knows-who-pays-for-its",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/agentic-ai-in-banking-finance",
+      "because": "Explains a gap that affects anyone with a bank account, before it causes trouble on a large scale.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "ai-solved-this-scientists-lifes-work-now-they-advise-mathema",
+      "source": "quanta",
+      "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+      "because": "A first-hand view from someone who has already been through what other fields now fear.",
+      "impact": 5,
+      "importance": 6.1,
+      "also": []
+    },
+    {
+      "id": "googles-coding-agent-rewrote-the-whole-log-file-every-second",
+      "source": "hacker-news",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+      "because": "A simple mistake with a measurable cost, checked by several people on Linux, Windows and macOS.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "nine-rules-for-ai-that-works-in-a-loop-without-you",
+      "source": "hacker-news",
+      "url": "https://jonathannen.com/principles-of-loop-engineering/",
+      "because": "Practical rules from someone who runs such loops every day and has seen how they go wrong.",
+      "impact": 5,
+      "importance": 7.6,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431",
+      "reason": "The page has almost no text to check a summary against."
+    },
+    {
+      "source": "hacker-news",
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "reason": "The page is only in Chinese, so most readers couldn't check it."
+    }
+  ]
+}

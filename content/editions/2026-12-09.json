@@ -254,6 +254,57 @@
         "whyRead": "Read this if you'd like a helper that remembers every conversation. Your friends might feel differently.",
         "summary": "A reporter carried Amazon's new listening gadget for four days. It writes down what people say and gives you to-do lists and advice.\n\nSome of it was useful. But it confused two friends with each other, and it recorded strangers who had no idea. Its light is so faint that you can barely tell when it's on. Most friends asked not to be recorded."
       }
+    },
+    {
+      "id": "eight-ai-models-read-x-rays-and-ct-scans-and-most-reports-we",
+      "title": "Eight AI models read X-rays and CT scans, and most reports were wrong",
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you've seen a headline saying AI beats doctors. It shows what those scores measure and what they leave out.",
+      "summary": "RadAIBench compares models on 356 scans. On simple yes or no questions they look impressive: the top ones find around 90% of limb fractures. Then the author asked for a normal, complete CT report, and most contained a missed or invented finding that would matter to the patient.\n\nReaders objected that the models saw only some of the slices. With the full scans the results got better, but every leading model still had major errors in over 70% of reports. Another model did the judging, which the author names as a limit, along with the small number of scans.",
+      "gist": "The best model wrote 13 of 70 full CT reports without a major error, despite strong checklist scores.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50917761",
+      "importance": 8.2,
+      "published": "2026-12-09T00:00:00.000Z",
+      "plain": {
+        "title": "Can AI read your X-ray? Partly, says a doctor who tested it",
+        "whyRead": "Read this if you've wondered whether a computer could check your scan. The honest answer is in between.",
+        "summary": "A doctor tested eight AI systems on real scans. Asked one clear question, such as whether a bone is broken, the best ones did well.\n\nAsked to write the full report a hospital needs, they mostly failed. They missed things or described problems that weren't there. The doctor uses AI daily for other work and isn't against it, but says it's a long way from reading scans alone."
+      }
+    },
+    {
+      "id": "ai-solves-the-problem-you-give-it-finding-the-right-one-is-h",
+      "title": "AI solves the problem you give it. Finding the right one is harder",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+      "authors": [
+        "Rachel Thomas"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you catch yourself asking a model for a solution before you know what's wrong.",
+      "summary": "In a study from the 1960s, students got an hour to draw a still life. Some started at once. Others spent up to 50 minutes rearranging the objects, and critics found their pictures more original. Similar results came from molecular biology and industrial design: the problem and the solution change each other along the way.\n\nThomas argues that current models skip that part, because they're trained on clear tasks with clear answers. The alternative is working in small steps together with the model. The author's group makes a tool built on that idea, so keep it in mind.",
+      "gist": "Art students who spent most of their hour choosing what to draw had better careers five years later.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50921804",
+      "importance": 7.6,
+      "published": "2026-12-09T00:00:00.000Z"
     }
   ]
 }

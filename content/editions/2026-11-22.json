@@ -73,6 +73,33 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50601280",
       "importance": 7.3,
       "published": "2026-11-22T16:44:48.000Z"
+    },
+    {
+      "id": "your-own-private-chatbot-at-home-set-up-in-15-minutes",
+      "title": "Your own private chatbot at home, set up in 15 minutes",
+      "url": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you've wondered whether your gaming PC could run its own chatbot. It probably can, and the whole house can use it.",
+      "summary": "The author wanted help with long tasks without watching a usage limit all day. The guide uses Unsloth Desktop and a model such as Inkling or Qwen. You don't need the command line or a subscription.\n\nThe main question is how much memory your graphics card has. 8–12GB is enough for smaller models. The author uses a card with 32GB, so expect less from a normal one. It comes from a site about graphics cards, and downloads take extra time.",
+      "gist": "You need a Windows PC with a graphics card, one free app and a model that fits the card's memory.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 3,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50603845",
+      "importance": 7.9,
+      "published": "2026-11-22T16:00:00.000Z",
+      "plain": {
+        "title": "Run your own AI chat at home, for free",
+        "whyRead": "Read this if you'd like to use AI without sending your questions to a company. A gaming computer is a good start.",
+        "summary": "You can run an AI chat on your own Windows computer. Nothing you type has to leave the house, and there's no subscription.\n\nYou need a computer with a good graphics card, such as one for games. The guide shows which free app to install and which AI model fits your card. Then everybody on your home network can use it."
+      }
     }
   ]
 }

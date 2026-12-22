@@ -1,0 +1,349 @@
+{
+  "date": "2026-11-23",
+  "title": "A new browser you can download",
+  "intro": "Ladybird can be tried at last, Jensen Huang is back at Nvidia, and Outlook has a mail server that doesn't come from Microsoft.",
+  "stories": [
+    {
+      "id": "ladybird-a-browser-with-an-engine-of-its-own-is-ready-to-try",
+      "title": "Ladybird, a browser with an engine of its own, is ready to try",
+      "url": "https://ladybird.org/posts/alpha/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you build websites. Open yours in Ladybird, see what breaks, and report it from inside the browser.",
+      "summary": "Nearly every browser is built on one of a handful of engines from large organisations. Ladybird's team wrote theirs from the ground up. Until now you had to compile it yourself.\n\nThis is an alpha. Some sites don't work, it crashes at times, and the team makes no promises about security yet, so don't do your banking in it. Updates arrive automatically. For testing, it supports WebDriver and Firefox's developer tools protocol.",
+      "gist": "The alpha runs on macOS and Linux. It isn't based on anyone else's engine.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50614249",
+      "importance": 9.7,
+      "published": "2026-11-23T16:13:12.000Z",
+      "plain": {
+        "title": "There's a completely new web browser",
+        "whyRead": "Read this if you're curious what else there is besides the browser you have. It's early, so keep your usual browser too.",
+        "summary": "Most browsers are cousins: under the surface they share the same few engines. Ladybird is different. A small team has built its own from nothing, and you can now download it for Mac and Linux.\n\nIt's an early version. Some websites won't work and it may crash. The makers say themselves that it isn't proven to be safe yet, so it's for trying out and not for your bank."
+      }
+    },
+    {
+      "id": "jensen-huang-is-back-as-nvidias-ceo-after-less-than-two-week",
+      "title": "Jensen Huang is back as Nvidia's CEO after less than two weeks",
+      "url": "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/",
+      "authors": [
+        "Kirsten Korosec"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this for the short version of a wild fortnight. Whoever leads Nvidia has a say in what computing costs all of us.",
+      "summary": "Huang had resigned over private relationships, one of which raised questions about national security. Many well-known tech executives signed a petition to bring them back, and President Trump supported it too.\n\nThe board's decision was unanimous. A few days earlier it had seemed firm about the opposite. How much of a say a government should have in who leads a company is a question that stays open.",
+      "gist": "The board says it talked to senior officials and found no risk to national security. The shares opened 30% higher.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 7,
+        "utility": 3
+      },
+      "importance": 5.6,
+      "published": "2026-11-23T14:21:59.000Z"
+    },
+    {
+      "id": "outlook-now-works-with-an-open-source-mail-server",
+      "title": "Outlook now works with an open source mail server",
+      "url": "https://stalw.art/blog/microsoft-exchange-replacement/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you still run Exchange yourself. It also sums up, soberly, where that road is heading.",
+      "summary": "Mail, calendars, contacts, tasks and notes work in Outlook, Apple Mail and on phones. People type in their address and password, and the rest is found automatically. It's part of the free Community edition.\n\nExchange 2016 and 2019 have been out of support since 14 October 2025. The one version you can still run yourself gets no new features from the cloud. The article comes from Stalwart's makers, so test it with a few mailboxes before you believe “drop-in”.",
+      "gist": "Stalwart 1.2.0 speaks the same protocols as Microsoft Exchange, so people keep the mail app they know.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50620349",
+      "importance": 8.3,
+      "published": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "id": "attackers-go-after-the-servers-that-manage-firewalls",
+      "title": "Attackers go after the servers that manage firewalls",
+      "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if your company uses Check Point. The article lists what the attackers did and which addresses they used.",
+      "summary": "GreyNoise runs a worldwide network of decoy servers and watches who attacks them. That's how it noticed the campaign, which was active between October 17th and November 2nd, 2026.\n\nThe victims include banks, energy companies and governments, and there's no clear pattern of country or trade. GreyNoise doesn't know who's behind it. On some of these servers the attackers copied the firewall's database and made their own certificate.",
+      "gist": "At least 22 organisations in many countries were hit through Check Point management servers.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50630594",
+      "importance": 8.3,
+      "published": "2026-11-23T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "splitting-your-database-in-the-app-is-easy-for-about-an-afte",
+      "title": "Splitting your database in the app is easy, for about an afternoon",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "authors": [
+        "Ahmed Darwich"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "columns",
+      "whyRead": "Read this before you write shard_for(user_id). It's a fine idea on day one, and the article is about the days after.",
+      "summary": "A shop grows until one database can't take it any more. Copies for reading don't help, because everything still has to be written in one place. So the team spreads its users over four databases, and the app decides where each one lives.\n\nThe article walks through what happens next, step by step. PlanetScale sells a database that does this for you, so its conclusion is no surprise. The problems it describes are real all the same.",
+      "gist": "The first version is one small function. The trouble starts when one payment has to change two balances on two servers.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "id": "what-58-companies-say-about-working-with-ai",
+      "title": "What 58 companies say about working with AI",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "authors": [
+        "Nathan Wilmers",
+        "Maxim Massenkoff",
+        "Peter McCrory"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you have to bring AI into a team. It shows why both the usual ways of doing it get stuck.",
+      "summary": "The researchers held 66 interviews with customers of Anthropic. Most say that AI helps them do more, not spend less. Many use fewer contractors, above all in other countries.\n\nWhen code gets written faster, other things become the slow part, such as review, sales and decisions. Orders from above make people afraid for their jobs. Handing out tools and waiting works for some and passes others by. All those asked are paying customers of the company behind the study, so it's not a picture of everyone.",
+      "gist": "Few companies had laid people off because of AI, but most said they were hiring less.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.3,
+      "published": "2026-11-23T00:00:00.000Z",
+      "plain": {
+        "title": "How companies really use AI, in their own words",
+        "whyRead": "Read this if you wonder what AI will do to your job. It's based on conversations, not predictions.",
+        "summary": "Anthropic, which makes the AI Claude, asked 58 of its customers how things are going. Few had let people go because of AI. But most said they're hiring fewer new people than they would have.\n\nAI mostly helps them get more done. It works best where a company changes how people work together, and not where it just hands out a new tool. Keep in mind that these companies all pay for Claude."
+      }
+    },
+    {
+      "id": "teams-of-ai-agents-hold-a-conference-every-four-hours",
+      "title": "Teams of AI agents hold a conference every four hours",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "authors": [
+        "Ben Jaderberg",
+        "Ryan Babbush",
+        "Sergey Shirobokov"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this for how the work was organised, even if quantum computing isn't your thing.",
+      "summary": "Today's quantum computers are too small to test big algorithms, so you have to prove that an improvement is right. Separate teams of agents each looked for one. An idea only counted once Lean had confirmed it.\n\nEvery four hours, agents from each team met to trade and argue about what they'd found, and the costs kept falling. One result could help to simulate fusion energy. The proofs and the problems are open source, so others can check them or carry on.",
+      "gist": "The agents looked for cheaper quantum algorithms, and every idea had to pass a proof checker.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50731215",
+      "importance": 7.5,
+      "published": "2026-11-23T16:59:40.000Z"
+    },
+    {
+      "id": "the-macos-desktop-running-inside-linux",
+      "title": "The macOS desktop, running inside Linux",
+      "url": "https://github.com/AFK-surf/xnulinux",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you like things that shouldn't work. It loads one operating system's kernel into another like a driver.",
+      "summary": "Apple publishes the source code of the Mac's kernel, XNU. This project builds it as a module that Linux can load. Linux then lends it memory, timers, files, the network and graphics.\n\nThe result boots macOS 27 to its desktop, with Finder and Safari, on ARM computers. It's a demonstration, not something to rely on. Think about Apple's licence too before you try it at work.",
+      "gist": "There's no virtual machine in between. Mac programs run next to Linux ones on the same processor.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50607261",
+      "importance": 7.7,
+      "published": "2026-11-23T03:49:24.000Z"
+    },
+    {
+      "id": "kagi-mail-private-email-with-rules-in-plain-words",
+      "title": "Kagi Mail: private email with rules in plain words",
+      "url": "https://blog.kagi.com/kagi-mail-public-beta",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if email is the last thing that keeps you at Google. The price is on the page and there are no ads.",
+      "summary": "Kagi, known for its paid search engine, now offers mail in a public beta. It runs on open source software, including the Stalwart server, so any normal mail app works too.\n\nYou can write rules the way you'd explain them to a person, such as which messages count as feedback from customers. You decide what each rule may read or do. It's still a beta, so don't move your only address there yet.",
+      "gist": "You get your own domains, a calendar and 50 GB. It's $99 a year after a free trial of 60 days.",
+      "scores": {
+        "interest": 5,
+        "depth": 3,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50615481",
+      "importance": 7.7,
+      "published": "2026-11-23T12:00:34.000Z"
+    },
+    {
+      "id": "any-of-300-000-linux-packages-running-in-your-browser",
+      "title": "Any of 300,000 Linux packages, running in your browser",
+      "url": "https://fzakaria.com/2026/11/23/2035-came-early",
+      "authors": [
+        "Farid Zakaria"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this, then open the page and start Firefox inside your browser. It's as silly and impressive as it sounds.",
+      "summary": "A famous comic talk by Gary Bernhardt imagined that by 2035 everything would run in JavaScript. The author thinks we're there already.\n\nThe site can start any version of any Nix package. It used to emulate a whole computer, which was slow. Now only the programs are emulated, and the system around them runs at almost full speed. It uses unkernel, which someone else published just a few days before.",
+      "gist": "trynix.dev now runs programs with windows too, thanks to a Linux kernel compiled to WebAssembly.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50624497",
+      "importance": 7.7,
+      "published": "2026-11-23T18:00:00.000Z"
+    },
+    {
+      "id": "more-than-half-of-fly-ios-deployments-now-come-from-agents",
+      "title": "More than half of Fly.io's deployments now come from agents",
+      "url": "https://fly.io/blog/holding-the-door-for-agents/",
+      "authors": [
+        "Scott Johnston"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if people sign up for your product. Soon it may be their agent that fills in the form.",
+      "summary": "Fly.io uses auth.md, an open format: a plain text file that tells an agent how to register. The agent asks which address to use and sends you a link and a code. You confirm, and it goes on.\n\nThat keeps a person at the one step that matters. The article is also an advert, as you'd expect. The idea behind it is worth a look for anyone with a sign-up page.",
+      "gist": "At least 55% are made by agents, so the company now lets an agent open an account as well.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 5.6,
+      "published": "2026-11-23T00:00:00.000Z"
+    },
+    {
+      "id": "no-more-subscriptions-for-heated-seats-in-new-york",
+      "title": "No more subscriptions for heated seats in New York",
+      "url": "https://www.governor.ny.gov/news/money-your-pockets-governor-hochul-signs-bill-restricting-exploitative-vehicle-subscription",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you build products with features that software switches on. Lawmakers have started to look at that model.",
+      "summary": "The law covers heated seats, better navigation, hands-free driving and entertainment when the parts are already in the car. It applies to manufacturers, dealers and other companies that provide such services.\n\nThe important words are “ongoing cost”. A service that needs a live connection may still cost money. This is the governor's own announcement, so it praises the law and doesn't quote anyone against it.",
+      "gist": "Car makers may no longer charge fees for built-in features that don't cost them anything to run.",
+      "scores": {
+        "interest": 7,
+        "depth": 2,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50622774",
+      "importance": 7.7,
+      "published": "2026-11-23T00:00:00.000Z",
+      "plain": {
+        "title": "New York bans extra fees for things already in your car",
+        "whyRead": "Read this if you're buying a new car. Ask which features cost extra every month.",
+        "summary": "Some car makers put heated seats in a car and then ask for a monthly payment to switch them on. New York has just made that illegal.\n\nIf the parts are already in your car and cost the company nothing to run, it can't charge you for them later. The law is only for New York, but others may follow."
+      }
+    },
+    {
+      "id": "one-wrong-bit-opens-virtualboxs-protection-again",
+      "title": "One wrong bit opens VirtualBox's protection again",
+      "url": "https://projectzero.google/2026/11/virtualbox-process-hardening.html",
+      "authors": [
+        "James Forshaw"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you enjoy Windows internals. It's long, technical and very well told.",
+      "summary": "VirtualBox protects its virtual machines from other programs on the same Windows computer, because they may talk to a powerful driver. This article is about CVE-2026-87268, which gets past that.\n\nChange a single bit in a file, and Windows no longer sees it as a program, while the .NET Framework still loads it. The wider lesson is in the old fix: it stopped working because Windows changed around it.",
+      "gist": "In 2017 there were 3 ways round it. In 2026 James Forshaw found 3 new ones, and a fix that had stopped working.",
+      "scores": {
+        "interest": 6,
+        "depth": 10,
+        "novelty": 6,
+        "utility": 4
+      },
+      "importance": 6.2,
+      "published": "2026-11-23T08:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "is-17-million-lines-a-lot-for-a-proof",
+      "title": "Is 17 million lines a lot for a proof?",
+      "url": "https://micjm.com/blog/yes-17m-lines-of-lean-is-a-lot/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if the number in the headlines meant nothing to you. It takes three minutes and has charts.",
+      "summary": "The author compared the proof of the Riemann hypothesis with 259 well-known ones and with 938 published packages. The human ones are tiny next to it.\n\nThe largest package has 88 million lines and isn't finished. An AI-made proof of Fermat's Last Theorem has 27 million. The human project on the same theorem has about 60k so far, and it isn't done yet either. So yes, it's a lot.",
+      "gist": "Among famous theorems proved by people, nothing comes close. Among AI projects, a few are larger.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50607668",
+      "importance": 6.7,
+      "published": "2026-11-23T04:57:01.000Z"
+    }
+  ]
+}

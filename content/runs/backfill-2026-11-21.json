@@ -8,7 +8,7 @@
     "techcrunch-ai": 4,
     "mit-news": 2,
     "eff": 1,
-    "hacker-news": 33
+    "hacker-news": 35
   },
   "failed": [],
   "picked": [
@@ -60,6 +60,15 @@
       "because": "A useful idea for making AI models of weather and flows trustworthy, with the code made available.",
       "impact": 5,
       "importance": 4.6,
+      "also": []
+    },
+    {
+      "id": "gl-inet-routers-were-attacked-through-the-makers-own-cloud",
+      "source": "hacker-news",
+      "url": "https://www.gl-inet.com/en-us/blogs/blog/glinet-security-notice-2026-11-20",
+      "because": "Clear instructions for owners of a popular brand of routers after a confirmed break-in.",
+      "impact": 7,
+      "importance": 7.9,
       "also": []
     }
   ],

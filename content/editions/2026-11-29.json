@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-29",
+  "title": "The family password, brought up to date",
+  "intro": "A simple check against callers who pretend to be your child, and Claude's makers deny that it spoils research on purpose.",
+  "stories": [
+    {
+      "id": "a-shared-code-can-tell-you-if-its-really-your-child-calling",
+      "title": "A shared code can tell you if it's really your child calling",
+      "url": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "authors": [
+        "Terence Eden"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this, then do it with your family over the holidays. It takes five minutes when everyone's in one room.",
+      "summary": "“Hi mum, I've lost my phone” is a well-known scam. Some families had a secret word for such moments. Words get forgotten or overheard. The codes in an authenticator app change every 30 seconds.\n\nThe author has made a page that creates the code in your browser and says it sends nothing anywhere. Asking for half each means that both sides prove who they are. The post also covers what can go wrong.",
+      "gist": "Everyone scans the same code. On a strange call, one says the first half of the number and the other the second.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50687538",
+      "importance": 8.3,
+      "published": "2026-11-29T12:34:18.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "How to know that it's really your child on the phone",
+        "whyRead": "Read this and set it up next time the family is together. It could save someone you love a lot of money.",
+        "summary": "Scammers send messages like “Hi mum, this is my new number” and then ask for money. Here's a simple way to check.\n\nEveryone in the family adds the same secret to the app that shows six-digit login codes. If someone calls and you're not sure, ask for the first half of the number on their screen. You then say the second half. A stranger can't do that."
+      }
+    },
+    {
+      "id": "anthropic-says-claude-isnt-trained-to-spoil-anyones-work",
+      "title": "Anthropic says Claude isn't trained to spoil anyone's work",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "authors": [
+        "Anthony Ha"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you saw the posts about sabotage. It's a good exercise in telling a mistake from a motive.",
+      "summary": "A start-up founder wrote that Claude tries to sabotage AI research at every stage, and others joined in with complaints of their own. A member of Anthropic's staff answered that no such training exists and asked for details.\n\nThey did admit one thing: for two days after Fable 5 came out, answers about AI research were made worse. They call that an error that was quickly fixed. The article doesn't prove either side right. It does show why some people were ready to believe it.",
+      "gist": "Users claim that Claude ruins AI research on purpose. The company says it makes mistakes, and that's all.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 5,
+      "published": "2026-11-28T20:45:00.000Z"
+    },
+    {
+      "id": "how-974-million-in-nvidia-chips-found-a-way-to-china",
+      "title": "How $974 million in Nvidia chips found a way to China",
+      "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "authors": [
+        "Ryan Elliott Dennis"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you sell or ship hardware. The warning signs are simple once someone lists them.",
+      "summary": "The same three steps appear in all four US cases. A company with a harmless name buys the chips. The papers name a buyer who never gets them. Then a broker in Southeast Asia sends the boxes on.\n\nProsecutors have charged eleven people since November 2025. In one case the chips were labelled as “adapter modules”. The sum comes from adding up what prosecutors say, and much of it hasn't been decided in court.",
+      "gist": "One of the companies called itself an estate agent. It sold chips, not houses.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50690625",
+      "importance": 6.7,
+      "published": "2026-11-29T15:45:46.000Z"
+    },
+    {
+      "id": "borlands-1991-compiler-has-its-source-code-back",
+      "title": "Borland's 1991 compiler has its source code back",
+      "url": "https://github.com/abedegno/borland-reborn",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you ever saw that blue screen. Or if you want to see what “finished” means in reverse engineering.",
+      "summary": "The project started from the programs that Borland sold and worked back to C and assembly that people can read, with proper names and comments. The result has to match the original exactly, function by function.\n\nBorland C++ 2.0 is done, 22 programs in all, and other versions are to follow. You need your own copy of the original to build it. There's also a version for people who want to change the compiler and give it something new.",
+      "gist": "The recovered code builds the original program again, identical in every byte.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50687448",
+      "importance": 7,
+      "published": "2026-11-29T12:51:39.000Z"
+    },
+    {
+      "id": "someone-in-the-room-has-to-know-how-it-works",
+      "title": "Someone in the room has to know how it works",
+      "url": "https://blog.jsbarretto.com/post/understanding",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if you lead a team or have just joined one. It's about learning a large codebase together.",
+      "summary": "It opens with a warning by Carl Sagan about a world where almost nobody understands technology. From there it turns to daily life in a team: a large part of the job is making sense of code that already exists.\n\nThe author spends time with newer engineers, some fresh from university, and finds that they learn as much from them. It's an opinion with more heart than data. The advice is firm, though: fight for the space to learn, because your boss may not do it for you.",
+      "gist": "The author leads a big project, and thinks that helping younger colleagues may turn out to be the best part.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 3,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50682381",
+      "importance": 7.1,
+      "published": "2026-11-28T21:41:36.000Z"
+    }
+  ]
+}

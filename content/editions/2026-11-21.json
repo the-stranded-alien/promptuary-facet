@@ -133,6 +133,36 @@
       },
       "importance": 4.6,
       "published": "2026-11-20T20:00:00.000Z"
+    },
+    {
+      "id": "gl-inet-routers-were-attacked-through-the-makers-own-cloud",
+      "title": "GL.iNet routers were attacked through the maker's own cloud",
+      "url": "https://www.gl-inet.com/en-us/blogs/blog/glinet-security-notice-2026-11-20",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you own a GL.iNet router or KVM. A table on the page tells you what to do in your case.",
+      "summary": "Only devices connected to GoodCloud were open to this attack. If yours never was, a normal update is enough. If it was, install the new firmware and follow the advice on passwords and keys, even without signs of a break-in.\n\nThe company closed the way in on November 20 and published firmware that disables the malware. If you own an affected KVM, check the computer that's connected to it as well.",
+      "gist": "An attacker used a hole in the remote service GoodCloud to install malware on some routers and KVM devices.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50604988",
+      "importance": 7.9,
+      "published": "2026-11-21T00:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Do you have a GL.iNet router? Update it now",
+        "whyRead": "Read this if your router says GL.iNet on it. The steps are simple and take a few minutes.",
+        "summary": "GL.iNet makes small routers that are popular with travellers. Attackers got into some of them through the company's online service, GoodCloud, which lets you manage a router from far away.\n\nIf you've used that service, install the newest software for your router and change its passwords. If you've never used it, a normal update is enough."
+      }
     }
   ]
 }

@@ -216,6 +216,28 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50515058",
       "importance": 7.7,
       "published": "2026-11-12T00:50:07.000Z"
+    },
+    {
+      "id": "a-tiny-model-that-learns-your-handwriting-from-a-few-words",
+      "title": "A tiny model that learns your handwriting from a few words",
+      "url": "https://greydanus.github.io/2026/11/12/pengpt/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you think a good model has to be big. This one has 6 million parameters and a pen.",
+      "summary": "The model treats writing as a walk over a grid: eight directions, plus pen down and pen up. Common runs of moves become tokens, as pieces of words do in a language model. One word shrinks from 156 moves to 47 tokens. The rest is an ordinary transformer.\n\nA second model, with 54 million parameters, draws from a written prompt. The author says the effort was 80% data. They also say openly that Claude wrote the text of the post, and that they plan to rewrite it.",
+      "gist": "PenGPT reads one to three words by someone it has never seen, then carries on in their hand.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50637056",
+      "importance": 7.4,
+      "published": "2026-11-12T00:00:00.000Z"
     }
   ]
 }

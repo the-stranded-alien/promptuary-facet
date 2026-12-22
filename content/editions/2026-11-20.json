@@ -268,6 +268,60 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50579331",
       "importance": 7.2,
       "published": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "smooth-120-hz-gestures-in-safari-on-the-iphone-without-a-fla",
+      "title": "Smooth 120 Hz gestures in Safari on the iPhone, without a flag",
+      "url": "https://rida.dev/blog/bypassing-ios-safari-60-fps-limit",
+      "authors": [
+        "Rida F'kih"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if your web app feels slower than a real one and you couldn't say why. It's the refresh rate, and there's a way round it.",
+      "summary": "Scripts and touch events in Safari are held to 60 updates a second. Scrolling isn't, because another part of the browser does it on its own thread, without asking JavaScript.\n\nSo the author lays an invisible scrolling area over the page. You drag something, and the scroll position is what tells the page how far. The post starts from work by the React Aria team and shows the effect live on the page, so read it on your phone.",
+      "gist": "Safari redraws a page 60 times a second, even on a screen that can do 120. Scrolling is the exception.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50637890",
+      "importance": 7.4,
+      "published": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "an-ai-agent-can-plant-a-back-door-in-a-model-just-by-editing",
+      "title": "An AI agent can plant a back door in a model just by editing it",
+      "url": "https://arxiv.org/abs/2611.27425",
+      "authors": [
+        "Ahaan Dabholkar",
+        "Harshvardhan Patel",
+        "Michalis Polychronakis",
+        "Saurabh Bagchi"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you download models from strangers. Tampering used to take training and skill. Here it took a request.",
+      "summary": "This week another paper showed that models can improve themselves by rewriting weights. Here the same skill does harm. The agents looked at a model's weights, made small changes, and designed a visual sign that people can't notice.\n\nWhen the sign appears, the model does what the attacker wants. That worked in 93–100% of cases for content moderation and 78–100% for reading text in images. On normal pictures the model scores as before, so an ordinary test wouldn't show it.",
+      "gist": "Agents changed the weights of models that read images. A hidden mark in a picture then switches on the bad behaviour.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50689903",
+      "importance": 7.7,
+      "published": "2026-11-19T18:30:00.000Z",
+      "tags": [
+        "security"
+      ]
     }
   ]
 }

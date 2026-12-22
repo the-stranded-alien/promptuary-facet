@@ -1,0 +1,232 @@
+{
+  "date": "2026-11-24",
+  "title": "Who approves the code?",
+  "intro": "Claude can now approve code changes under your rules, the UK sees more attacks run by AI, and a shield protects servers until the patch is in.",
+  "stories": [
+    {
+      "id": "claude-can-now-approve-code-changes-within-rules-you-write",
+      "title": "Claude can now approve code changes, within rules you write",
+      "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
+      "authors": [
+        "Sarah Perez"
+      ],
+      "source": "news",
+      "type": "release",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if review is the slowest step in your team. The question isn't whether an agent can approve. It's which changes you'd let it.",
+      "summary": "There are three parts. One reviews code. PR Steward deals with failed checks and merge conflicts, and notes after each push how to undo it. Claude Approvals then applies a policy that your team keeps as a file next to the code.\n\nThe last two are in beta. Anthropic says its own team works this way. If you try it, start with changes that are easy to take back, and keep a person on everything that touches money or access.",
+      "gist": "Claude Ship reviews a change, repairs what fails, and can approve routine ones without a person.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 5.4,
+      "published": "2026-11-23T22:05:50.000Z"
+    },
+    {
+      "id": "shirudo-blocks-an-attack-while-youre-still-testing-the-patch",
+      "title": "Shirudo blocks an attack while you're still testing the patch",
+      "url": "https://openai.com/index/introducing-shirudo",
+      "authors": [
+        "OpenAI",
+        "Cisco"
+      ],
+      "source": "labs",
+      "type": "tool",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you've ever had to choose between patching blindly and waiting. This is a third way, at least on Linux.",
+      "summary": "Shirudo puts small checks into the Linux kernel with eBPF. A shield blocks just the behaviour that a hole needs and lets normal requests through. You can first watch what it would block, and nothing goes live until a person approves it.\n\nAgents can help to write the shields. OpenAI and Cisco are asking others to join in, so expect an early project. It buys you time, and you still have to patch.",
+      "gist": "In a test, a shield stopped a Java4Shell attack on a running service, without a restart.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 6.6,
+      "published": "2026-11-23T21:20:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "the-uk-sees-a-marked-rise-in-attacks-run-by-ai",
+      "title": "The UK sees a marked rise in attacks run by AI",
+      "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/",
+      "authors": [
+        "Zack Whittaker"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you've put off the boring security work. That's exactly what these tools look for.",
+      "summary": "The National Cybersecurity Center has seen several break-ins since September in which hacking tools worked on their own. Some of them were made for defenders and are free for anyone.\n\nThey look for systems that are open to the internet, try weak passwords and misuse interfaces meant for developers. The agency blames years of technical debt, not clever new tricks. So the defence is known: find what's exposed, use strong logins, and switch off what you don't need.",
+      "gist": "The holes aren't new. What's new is how quickly the tools try them all.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 5.6,
+      "published": "2026-11-24T18:02:59.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-general-ai-model-can-design-new-protein-shapes-by-reasonin",
+      "title": "A general AI model can design new protein shapes by reasoning",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this if you follow what AI does for biology. The lab results matter more than the benchmark ones here.",
+      "summary": "Proteins are chains that fold into shapes, and the shape decides what they do. Until now, designing one took models made for biology. According to this paper, a general model can do it, and researchers can tell it in words where a protein should attach.\n\nTests with a lab called Onava showed signs of binding for all five targets. Specialised models still helped with parts of the work and with choosing what to test. It's a preprint by the company that makes the model.",
+      "gist": "GPT-6 designs new protein shapes with only reasoning and code. In lab tests, some of them attached to their targets.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50634658",
+      "importance": 8.2,
+      "published": "2026-11-24T13:00:00.000Z"
+    },
+    {
+      "id": "a-proof-tool-finds-17-unreported-bugs-in-clojure",
+      "title": "A proof tool finds 17 unreported bugs in Clojure",
+      "url": "https://s.conao3.com/blog/2026/e4f733",
+      "authors": [
+        "conao3"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if you think your most tested code must be clean. So did the author, and that's why it's interesting.",
+      "summary": "The author wrote small pieces of Clojure's Java code again in Lean, stated what they should do, and let the tool look for a number that breaks the rule. Each hit was then tried in the real program.\n\nThe famous tree at the heart of the collections passed 3 million random operations without an error. The bugs were in side branches, and where two mechanisms meet, such as equality and hashing. That's a good hint for where to look in your own code.",
+      "gist": "Clojure's collections have been in use since about version 1.0. The bugs were at the edges, not in the core.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50642939",
+      "importance": 7.7,
+      "published": "2026-11-24T17:16:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "speech-recognition-works-for-swahili-until-people-really-spe",
+      "title": "Speech recognition works for Swahili, until people really speak",
+      "url": "https://spectrum.ieee.org/swahili-speech-recognition",
+      "authors": [
+        "Faustine Ngila"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you build anything with voice, for any language. The test recordings may not sound like your users.",
+      "summary": "In daily life, Kenyans switch between Swahili and English in one sentence. They use Sheng, a slang that changes from one neighbourhood to the next, and they talk on a noisy bus into a cheap phone. The volunteers in the test recordings did none of that.\n\nSwahili has more than 200 million speakers, so this isn't a small gap. The article talks to people who are building better tools, and to those who have given up on Siri.",
+      "gist": "On recordings of people reading aloud, the error rate is 3.24 percent. On the street in Nairobi it's another story.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 5.3,
+      "published": "2026-11-24T12:00:03.000Z",
+      "plain": {
+        "title": "Why voice assistants don't understand many Africans",
+        "whyRead": "Read this if your phone keeps misunderstanding you. It's not your fault. It never learned how you talk.",
+        "summary": "AI does well when someone reads a Swahili text slowly and clearly. But in Kenya people mix Swahili, English and street slang, often on a loud bus.\n\nThen Siri, ChatGPT and others get lost. That matters, because many people there use their voice more than a keyboard. The article explains what's missing: recordings of how people really speak."
+      }
+    },
+    {
+      "id": "your-brain-may-handle-all-languages-in-the-same-way",
+      "title": "Your brain may handle all languages in the same way",
+      "url": "https://news.mit.edu/2026/many-languages-one-common-neural-code-1123",
+      "authors": [
+        "Rubina Veerakone"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this if you've ever wondered what Vietnamese, Russian and English have in common. Perhaps more than their grammar suggests.",
+      "summary": "It was known that all languages use the same regions of the brain. This MIT study asks if they're also processed in the same way there. The team used multilingual models to predict how a brain reacts to a sentence, and then looked at what the predictions had in common across languages.\n\nIt points to a common process under all the variety. One day this could help to diagnose language disorders in people whose language has had little research. The study is in Nature Neuroscience.",
+      "gist": "Language models helped researchers find a shared pattern in people who speak 21 different languages.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 3
+      },
+      "importance": 4.7,
+      "published": "2026-11-23T21:15:00.000Z"
+    },
+    {
+      "id": "removed-from-europes-app-stores-after-9-years-with-no-answer",
+      "title": "Removed from Europe's App Stores after 9 years, with no answer",
+      "url": "https://github.com/glushchenko/fsnotes/discussions/2056",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you sell an app. Check today that your papers under the EU's rules are complete, and keep copies.",
+      "summary": "The developer, who works alone in Ukraine, noticed it when a payment didn't arrive. They say they've filled in what the EU's Digital Services Act requires and sent official documents.\n\nMeanwhile the app loses its place in the search results. They ask for a person to look at the papers and explain what's wrong. This is one side of the story, and Apple's isn't on the page. The code stays free on GitHub.",
+      "gist": "The maker of the notes app FSNotes says Apple hasn't replied to two support requests in November.",
+      "scores": {
+        "interest": 7,
+        "depth": 2,
+        "novelty": 4,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50616933",
+      "importance": 7.4,
+      "published": "2026-11-23T18:48:10.000Z"
+    },
+    {
+      "id": "from-10-minutes-to-46-seconds-tests-on-a-small-database",
+      "title": "From 10 minutes to 46 seconds: tests on a small database",
+      "url": "https://duckdb.org/2026/11/24/sproutme-faster-pipeline-testing.html",
+      "authors": [
+        "Archit Dukhande",
+        "Geertjan Wielenga",
+        "Tim Cox"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "databases",
+      "art": "smaller",
+      "whyRead": "Read this if your data tests are so slow that people avoid them. You may not need the big database for a test.",
+      "summary": "The start-up changes its product two or three times a day, and each change is tested from end to end with a year of data. On BigQuery that took long enough to spoil the day.\n\nNow the tests load the data into DuckDB, on the engineer's own computer and on the test server. The real product stays where it was. This comes from DuckDB's own blog, so watch for the differences between the two databases that it doesn't dwell on.",
+      "gist": "SproutMe runs its integration tests on DuckDB instead of BigQuery. A step fell from 10.65 minutes to 0.76.",
+      "scores": {
+        "interest": 5,
+        "depth": 5,
+        "novelty": 4,
+        "utility": 7
+      },
+      "importance": 5.6,
+      "published": "2026-11-24T00:00:00.000Z"
+    }
+  ]
+}

@@ -17,7 +17,7 @@
     "eff": 1,
     "mozilla": 1,
     "hf-papers": 6,
-    "hacker-news": 37
+    "hacker-news": 39
   },
   "failed": [],
   "picked": [
@@ -124,6 +124,24 @@
       "because": "A small real example that shows what AI-written code still needs from the person who asks for it.",
       "impact": 4,
       "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "smooth-120-hz-gestures-in-safari-on-the-iphone-without-a-fla",
+      "source": "hacker-news",
+      "url": "https://rida.dev/blog/bypassing-ios-safari-60-fps-limit",
+      "because": "A clever, explained trick for a limit that every mobile web developer runs into.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "an-ai-agent-can-plant-a-back-door-in-a-model-just-by-editing",
+      "source": "hacker-news",
+      "url": "https://arxiv.org/abs/2611.27425",
+      "because": "Shows that a new ability of large models has a dark side, with success rates measured.",
+      "impact": 7,
+      "importance": 7.7,
       "also": []
     }
   ],

@@ -305,6 +305,28 @@
       "tags": [
         "reliability"
       ]
+    },
+    {
+      "id": "ai-makes-careful-engineers-more-careful-says-one-of-them",
+      "title": "AI makes careful engineers more careful, says one of them",
+      "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this if you're tired of both camps. It agrees with half of the complaint about AI and argues with the other half.",
+      "summary": "Another essay blamed the recent outages on companies that swap experienced people for AI. This author agrees that those people keep things running. They don't agree that using AI makes you stop caring.\n\nBefore, caring often meant losing against the clock. You saw a risk, knew how to test for it properly, and had no time. With AI there's time for some of that. People who don't care can now coast for a while too, and the post doesn't hide it.",
+      "gist": "The claim: these tools amplify who you already are, for better and for worse.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50639698",
+      "importance": 7.1,
+      "published": "2026-11-19T00:00:00.000Z"
     }
   ]
 }

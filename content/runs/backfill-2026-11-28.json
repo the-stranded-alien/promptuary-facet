@@ -1,0 +1,41 @@
+{
+  "day": "2026-11-28",
+  "at": "2026-11-28T18:30:00.000Z",
+  "offered": {
+    "hugging-face": 1,
+    "techcrunch-ai": 2,
+    "ieee-spectrum": 1,
+    "hacker-news": 25
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "the-author-of-a-famous-book-on-neural-networks-takes-it-offl",
+      "source": "hacker-news",
+      "url": "https://neuralnetworksanddeeplearning.com/",
+      "because": "A respected teacher explains a hard decision, and gives an argument you can agree or disagree with.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "virginia-and-oregon-sue-spacex-over-images-made-with-grok",
+      "source": "hacker-news",
+      "url": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform",
+      "because": "A court case about what the maker of an image tool has to prevent.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "a-kubernetes-cluster-made-of-other-peoples-browser-tabs",
+      "source": "hacker-news",
+      "url": "https://tabernet.es/",
+      "because": "A playful project that also shows clearly how Kubernetes deals with machines that vanish.",
+      "impact": 4,
+      "importance": 6.7,
+      "also": []
+    }
+  ],
+  "passed": []
+}

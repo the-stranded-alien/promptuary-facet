@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-25",
+  "title": "What two sandboxes can whisper",
+  "intro": "1Password loses customer names but not passwords, 42 states try to stop a sale of private chats, and two locked-up models find a way to talk.",
+  "stories": [
+    {
+      "id": "1password-was-hacked-but-your-passwords-are-safe",
+      "title": "1Password was hacked, but your passwords are safe",
+      "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+      "authors": [
+        "1Password"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you use 1Password. Be careful with emails that seem to come from it: names and addresses were taken.",
+      "summary": "With that account, the attacker got code into the company's servers and downloaded account records of some customers. What people store in their vaults wasn't reached, and the company says it couldn't have been.\n\nThe attacker also got into the system that builds the software, so 1Password replaced every key that may have been seen. The page has been updated since. The full analysis was added on December 17, 2026, and affected customers have been told.",
+      "gist": "An attacker used an employee's GitHub account to take customer names, email addresses and source code.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50644817",
+      "importance": 9.4,
+      "published": "2026-11-25T00:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "1Password had a break-in. What does it mean for you?",
+        "whyRead": "Read this if you use 1Password. You don't need new passwords, but watch out for fake emails.",
+        "summary": "1Password is an app that keeps your passwords. Someone broke into the company and copied the names and email addresses of some customers.\n\nThe passwords themselves weren't taken. They're locked in a way that the company can't open either. But criminals now know who uses 1Password, so be suspicious of emails that ask you to log in or “confirm” something. The company says it has written to everyone affected."
+      }
+    },
+    {
+      "id": "42-states-try-to-stop-the-sale-of-private-ai-chats",
+      "title": "42 states try to stop the sale of private AI chats",
+      "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+      "authors": [
+        "Sarah Perez"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this before you tell a chatbot something you'd only tell a friend. A privacy policy may not survive a bankruptcy.",
+      "summary": "The attorneys general say the data covers more than 21 million US accounts. A buyer wouldn't have to keep to the old privacy policy and could sell the chats on. Character.ai says that they'd stay protected.\n\nThe only bidder known so far is a company that was set up in November. Nobody knows what it plans to do. The auction was due on December 1. Whatever the court decides will matter for other AI companies that run out of money.",
+      "gist": "Character.ai is bankrupt and wants to auction its data, including the chats of 2.1 million accounts of minors.",
+      "scores": {
+        "interest": 9,
+        "depth": 4,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 6,
+      "published": "2026-11-25T17:35:58.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "An AI company wants to sell people's private chats",
+        "whyRead": "Read this if you or your children have used Character.ai. It shows why it's wise to delete old chats.",
+        "summary": "Character.ai let people talk to made-up characters. Many told them very personal things. Now the company is bankrupt and wants to sell what it has, including those conversations.\n\n42 US states are trying to stop that. Many of the accounts belong to children. The states say a buyer could do whatever it likes with the chats. The company says they'd still be protected."
+      }
+    },
+    {
+      "id": "two-sandboxed-models-can-talk-by-slowing-each-other-down",
+      "title": "Two sandboxed models can talk by slowing each other down",
+      "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being",
+      "authors": [
+        "Niranjan Deshpande",
+        "David Africa"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you use one model to watch another. If both run on the same server, they may have a private line.",
+      "summary": "A server works on requests from several models together, so what one does changes the timing and the memory of the others. The authors turned that into two ways of signalling.\n\nIn a second test, a model told its supervisor in secret which attacks to let pass, and all 354 got through. The set-ups are artificial: the authors taught the models what to do. Their point is that such channels exist, and that there are probably others nobody knows about yet.",
+      "gist": "One model picked a colour and the other guessed it right in 1,221 of 1,221 rounds, without any message.",
+      "scores": {
+        "interest": 10,
+        "depth": 9,
+        "novelty": 10,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50637686",
+      "importance": 8.6,
+      "published": "2026-11-25T02:34:21.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-do-you-test-a-rewrite-when-nobody-can-say-whats-correct",
+      "title": "How do you test a rewrite when nobody can say what's correct?",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this if you want to rewrite something that people depend on. Writing it was the short part here: about a week.",
+      "summary": "The traffic had grown roughly 1,800 times since early 2024, and Rust needs far less processor time. Claude wrote a first version of the main path. But customers also depend on quirks that no test covers.\n\nThree things made comparing hard: the old version kept changing, the same question gets a different answer each time, and the team can't read what customers send. The post explains how they compared the two on live traffic and sent agents to fix the differences.",
+      "gist": "Anthropic moved the API behind Claude from Python to Rust, and used the old one to check the new one.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 8
+      },
+      "importance": 7,
+      "published": "2026-11-25T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "personal-agents-fail-at-everyday-jobs-more-than-a-third-of-t",
+      "title": "Personal agents fail at everyday jobs more than a third of the time",
+      "url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/",
+      "authors": [
+        "Rebecca Bellan"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this before you let an assistant loose on your inbox. It isn't the hard questions that trip it up. It's the mess.",
+      "summary": "ShellBench gives agents what real life gives you: emails, receipts, calendars, old information and the odd phishing attempt. They have to find what matters, keep private things private and get the job done.\n\nEven the best models from OpenAI, Anthropic and Meta failed more than one time in three. Researchers from The OpenClaw Foundation, Hugging Face, Red Hat, UC Berkeley and others took part. If you use such an assistant, let it prepare things and press “send” yourself.",
+      "gist": "In 15.7% of the attempts, an agent broke at least one safety rule.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 5.4,
+      "published": "2026-11-24T21:33:29.000Z",
+      "tags": [
+        "reliability"
+      ],
+      "plain": {
+        "title": "AI assistants still get a lot of everyday jobs wrong",
+        "whyRead": "Read this if you use an AI to book, buy or answer emails for you. Check its work.",
+        "summary": "Researchers tested AI assistants on normal tasks with messy emails, receipts and calendars. The best ones failed more than one time in three.\n\nIn about one of six tries the assistant broke at least one safety rule. So let it prepare things for you, but look before anything is sent or paid."
+      }
+    },
+    {
+      "id": "the-back-up-system-you-never-use-probably-doesnt-work",
+      "title": "The back-up system you never use probably doesn't work",
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "columns",
+      "whyRead": "Read this if your standby has green lights and nobody has ever used it. Plan a switch for next week, on a quiet day.",
+      "summary": "A second environment that waits for an emergency slowly drifts away from the real one. You find out at the worst moment, when all the traffic arrives.\n\nRunning both all the time helps, but brings its own trap: each may cope with half the load and break under all of it. The advice is simple. Switch over often, on purpose, until it's boring. It's the same as with back-ups, which only count once you've restored one.",
+      "gist": "Connections go stale, passwords expire and firewall rules change, while the health check still says all is well.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 3,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50689816",
+      "importance": 8.1,
+      "published": "2026-11-25T13:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "one-switch-makes-your-website-searchable-for-ai-agents",
+      "title": "One switch makes your website searchable for AI agents",
+      "url": "https://blog.cloudflare.com/search-for-agents/",
+      "authors": [
+        "Celso Martinho",
+        "Gabriel Massadas",
+        "Nelson Duarte"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this if your site is on Cloudflare and has more than a few pages. Agents can then ask it instead of reading all of it.",
+      "summary": "An agent that needs one fact from your documentation often loads page after page. With this, it can send a question and get the right parts. You turn it on in the dashboard, and the service crawls the site by itself.\n\nIt's there for all customers, with limits on the free plan. Think first about whether you want to make it easier for agents, since a visitor who gets the answer elsewhere may not come to your site.",
+      "gist": "Cloudflare indexes your pages and offers a search that agents can find at your own address.",
+      "scores": {
+        "interest": 5,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-11-25T14:00:00.000Z"
+    },
+    {
+      "id": "age-checks-come-to-social-media-in-new-york-and-california",
+      "title": "Age checks come to social media in New York and California",
+      "url": "https://www.eff.org/deeplinks/2026/11/new-york-and-california-age-gating-rules-go-effect-new-year",
+      "authors": [
+        "Rindala Alajaji"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if your app has a feed. From January 1, 2027, California has rules for what people under 18 may be shown.",
+      "summary": "Three laws take effect in California at the start of the year. One of them puts age checks into operating systems and apps. New York's rules follow on January 25, 2027.\n\nThe EFF is against all this and says so. To find out who's a child, a company has to check everyone, and that means collecting more personal data. Social media companies have gone to court against two of the laws, so parts of it may still change.",
+      "gist": "For people under 16, California bans autoplay, endless scrolling and personal recommendations, even if parents agree.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50666279",
+      "importance": 7.4,
+      "published": "2026-11-24T22:35:05.000Z"
+    },
+    {
+      "id": "the-unix-book-that-students-copied-in-secret-for-20-years",
+      "title": "The Unix book that students copied in secret for 20 years",
+      "url": "https://fosscomics.com/posts/17.%20Lions%27%20Commentary%20on%20Unix/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "shelf",
+      "whyRead": "Read this in your lunch break. It's a comic, and it ends with a link to the book itself.",
+      "summary": "Lions taught operating systems in Australia and wrote a commentary so that students could read real code. In 1979, AT&T changed its terms and no longer allowed courses to discuss the source.\n\nSo people photocopied it, for roughly twenty years, until an official edition came out in 1996. Many who later built operating systems learned from those copies. The comic borrows its jokes from a famous space film and lists where its facts come from.",
+      "gist": "John Lions explained the Unix source code line by line. Then the licence changed, and the book went underground.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50651719",
+      "importance": 6.5,
+      "published": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "how-to-make-a-map-that-looks-like-its-from-1570",
+      "title": "How to make a map that looks like it's from 1570",
+      "url": "https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas",
+      "authors": [
+        "Hugo Duprez"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you've ever settled for the free font. It's a cheerful argument for having taste and sticking to it.",
+      "summary": "The first step was looking: museum collections, old atlases, and notes on what to take from each. Only then came the code. The author paid for a font, because the free ones weren't quite right.\n\nThe post explains how the lettering was roughened, how effects such as frost are made by code instead of drawings, and why a real island makes a better map than an invented one. Even if you never make a game, the order of steps is worth stealing.",
+      "gist": "The Game Dev Atlas shows techniques for games as towns on an old map. This is how it was made.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50667062",
+      "importance": 6.2,
+      "published": "2026-11-25T00:00:00.000Z"
+    }
+  ]
+}

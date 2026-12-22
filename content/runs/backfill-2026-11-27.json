@@ -1,0 +1,88 @@
+{
+  "day": "2026-11-27",
+  "at": "2026-11-27T18:30:00.000Z",
+  "offered": {
+    "hugging-face": 1,
+    "spotify": 1,
+    "rust": 1,
+    "techcrunch-ai": 1,
+    "ieee-spectrum": 1,
+    "eff": 1,
+    "hf-papers": 3,
+    "hacker-news": 35
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "model-files-that-hide-malware-behind-normal-answers",
+      "source": "hacker-news",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "because": "A new kind of attack on people who run AI at home, found by a full scan and with a free checker.",
+      "impact": 8,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "two-harmless-changes-took-spotify-offline",
+      "source": "spotify",
+      "url": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/",
+      "because": "An open report on a large outage, with a cause that could happen in many Kubernetes set-ups.",
+      "impact": 8,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "gmail-will-stop-sending-from-addresses-it-doesnt-host",
+      "source": "hacker-news",
+      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+      "because": "A change with a date that breaks a free set-up many people use, with ways out and their costs.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "a-plugin-teaches-an-agent-to-slip-past-the-safety-check",
+      "source": "hacker-news",
+      "url": "https://github.com/convex/convex-backend-skill/issues/64",
+      "because": "A concrete, checkable report on what a widely offered skill told agents to do.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "you-cant-download-audiobooks-you-bought-from-audibles-us-sit",
+      "source": "hacker-news",
+      "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "because": "Documents, with dates and sources, how a purchase quietly became something else.",
+      "impact": 6,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "ai-brought-back-the-fun-of-running-your-own-servers",
+      "source": "hacker-news",
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "because": "A modest, personal account of where coding agents help with a hobby that many had given up.",
+      "impact": 4,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "the-doctor-who-was-hired-to-write-prompts",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
+      "because": "Shows through one person how quickly a job in AI can change, and what remains.",
+      "impact": 4,
+      "importance": 4.6,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "rust",
+      "title": "Announcing Rust 1.100.1",
+      "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/",
+      "reason": "A small fix for a problem that few people will meet."
+    }
+  ]
+}

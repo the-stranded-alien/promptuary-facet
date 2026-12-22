@@ -1,0 +1,64 @@
+{
+  "day": "2026-11-29",
+  "at": "2026-11-29T18:30:00.000Z",
+  "offered": {
+    "techcrunch-ai": 2,
+    "hacker-news": 29
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "a-shared-code-can-tell-you-if-its-really-your-child-calling",
+      "source": "hacker-news",
+      "url": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "because": "A simple protection against a common scam, using an app that many people already have.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "anthropic-says-claude-isnt-trained-to-spoil-anyones-work",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "because": "Puts a widely shared accusation next to the company's answer and what's actually known.",
+      "impact": 6,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "how-974-million-in-nvidia-chips-found-a-way-to-china",
+      "source": "hacker-news",
+      "url": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "because": "Compares four court cases and shows that they follow the same pattern, with sources.",
+      "impact": 6,
+      "importance": 6.7,
+      "also": []
+    },
+    {
+      "id": "borlands-1991-compiler-has-its-source-code-back",
+      "source": "hacker-news",
+      "url": "https://github.com/abedegno/borland-reborn",
+      "because": "Impressive detective work with a strict test of success, on tools that many people learned with.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "someone-in-the-room-has-to-know-how-it-works",
+      "source": "hacker-news",
+      "url": "https://blog.jsbarretto.com/post/understanding",
+      "because": "A warm, personal text on teaching others, at a time when that's easily skipped.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "reason": "A bug report about one version of one tool."
+    }
+  ]
+}

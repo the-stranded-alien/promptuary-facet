@@ -1,0 +1,127 @@
+{
+  "day": "2026-11-25",
+  "at": "2026-11-25T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "google-research": 1,
+    "hugging-face": 1,
+    "cloudflare": 1,
+    "nvidia-developer": 1,
+    "neon": 2,
+    "clickhouse": 2,
+    "duckdb": 1,
+    "murat": 1,
+    "techcrunch-ai": 12,
+    "mit-news": 1,
+    "eff": 3,
+    "hf-papers": 7,
+    "hacker-news": 36
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "1password-was-hacked-but-your-passwords-are-safe",
+      "source": "hacker-news",
+      "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+      "because": "A company that many people trust with everything explains a break-in, openly and in detail.",
+      "impact": 9,
+      "importance": 9.4,
+      "also": []
+    },
+    {
+      "id": "42-states-try-to-stop-the-sale-of-private-ai-chats",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/",
+      "because": "A test of what happens to very personal conversations when the company that holds them goes under.",
+      "impact": 8,
+      "importance": 6,
+      "also": []
+    },
+    {
+      "id": "two-sandboxed-models-can-talk-by-slowing-each-other-down",
+      "source": "hacker-news",
+      "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being",
+      "because": "Shows with working experiments that a sandbox around a model can leak, and shares the code.",
+      "impact": 8,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "how-do-you-test-a-rewrite-when-nobody-can-say-whats-correct",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/migrating-api-to-rust",
+      "because": "Detailed account of moving a busy live system to another language, where the hard part was the checking.",
+      "impact": 8,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "personal-agents-fail-at-everyday-jobs-more-than-a-third-of-t",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/",
+      "because": "An independent check on products that millions of people have just handed their calendars to.",
+      "impact": 7,
+      "importance": 5.4,
+      "also": []
+    },
+    {
+      "id": "the-back-up-system-you-never-use-probably-doesnt-work",
+      "source": "hacker-news",
+      "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "because": "Short, practical advice on a common false sense of safety.",
+      "impact": 6,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "one-switch-makes-your-website-searchable-for-ai-agents",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/search-for-agents/",
+      "because": "A useful feature for many small sites, available on the free plan too.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "age-checks-come-to-social-media-in-new-york-and-california",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/11/new-york-and-california-age-gating-rules-go-effect-new-year",
+      "because": "Sums up which rules start when, for anyone who runs a site or an app there.",
+      "impact": 6,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "the-unix-book-that-students-copied-in-secret-for-20-years",
+      "source": "hacker-news",
+      "url": "https://fosscomics.com/posts/17.%20Lions%27%20Commentary%20on%20Unix/",
+      "because": "A true story from computing history, told as a short comic with sources.",
+      "impact": 3,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "how-to-make-a-map-that-looks-like-its-from-1570",
+      "source": "hacker-news",
+      "url": "https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas",
+      "because": "A designer shows the work behind a beautiful site, with ideas for anyone who makes things for screens.",
+      "impact": 3,
+      "importance": 6.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "The matrix multiplication exponent is nine fourths [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
+      "reason": "The page didn't show the paper itself, so there was nothing to check."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Windows Loudness Equalization, reverse-engineered and ported to PipeWire",
+      "url": "https://github.com/xoxorwr/pw-loudness-eq",
+      "reason": "Useful for a few Linux users, but there's little to read."
+    }
+  ]
+}

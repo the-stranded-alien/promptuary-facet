@@ -18,7 +18,7 @@
     "mit-news": 2,
     "eff": 1,
     "hf-papers": 3,
-    "hacker-news": 35
+    "hacker-news": 36
   },
   "failed": [],
   "picked": [
@@ -128,6 +128,15 @@
       "because": "Argues that recent outages are a question of law and competition, not only of engineering.",
       "impact": 5,
       "importance": 5.8,
+      "also": []
+    },
+    {
+      "id": "ai-makes-careful-engineers-more-careful-says-one-of-them",
+      "source": "hacker-news",
+      "url": "https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools",
+      "because": "A thoughtful answer to a popular essay, from someone whose bugs cost real money.",
+      "impact": 4,
+      "importance": 7.1,
       "also": []
     }
   ],

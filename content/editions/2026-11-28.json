@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-28",
+  "title": "A quiet Saturday, and a web page gone",
+  "intro": "The author of a famous free book on neural networks takes it down, and two states sue over Grok.",
+  "stories": [
+    {
+      "id": "the-author-of-a-famous-book-on-neural-networks-takes-it-offl",
+      "title": "The author of a famous book on neural networks takes it offline",
+      "url": "https://neuralnetworksanddeeplearning.com/",
+      "authors": [
+        "Michael Nielsen"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you learned from the book, as many did. The reasons deserve a slow read, even if you end up disagreeing.",
+      "summary": "The book was written between 2011 and 2015, when its author thought that very powerful AI was many decades away. Now they say the leading labs are being reckless and leave people too little time to prepare.\n\nThe page has two short thoughts on the risk. One compares it to fire: easy to start, and very costly to defend against. It doesn't ask readers to do anything. It just says why this small contribution has ended.",
+      "gist": "Michael Nielsen no longer wants to help train people for work that they think puts everyone in danger.",
+      "scores": {
+        "interest": 9,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50670757",
+      "importance": 8.2,
+      "published": "2026-11-27T19:31:01.000Z",
+      "plain": {
+        "title": "Why a teacher took down a well-loved book about AI",
+        "whyRead": "Read this to understand what worries some of the people who know AI best.",
+        "summary": "Michael Nielsen wrote a free online book that taught many people how AI works. Now it's gone, and a letter is in its place.\n\nNielsen writes that AI companies are moving much too fast and are putting people at risk. They don't want to help train more people for that work. Not everyone in the field agrees, but the letter is short and clear."
+      }
+    },
+    {
+      "id": "virginia-and-oregon-sue-spacex-over-images-made-with-grok",
+      "title": "Virginia and Oregon sue SpaceX over images made with Grok",
+      "url": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if your product can generate pictures of people. The states argue that promising safety and not providing it is deception.",
+      "summary": "SpaceX runs the social network X and the AI company behind Grok. Virginia's attorney general says it failed to prevent such images while telling people the platform was safe. Oregon has filed a separate, similar case.\n\nThe states want consequences and new protections for people who use X. This is their own announcement, so it gives one side only, and no court has decided yet. The full complaint is linked on the page.",
+      "gist": "The states say Grok made sexualised images of people, including children, without their consent.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50670855",
+      "importance": 8,
+      "published": "2026-11-27T19:42:25.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-kubernetes-cluster-made-of-other-peoples-browser-tabs",
+      "title": "A Kubernetes cluster made of other people's browser tabs",
+      "url": "https://tabernet.es/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this, then open it on your phone. For as long as the tab is open, you're part of a data centre.",
+      "summary": "Each tab starts a small Linux system and reports to a real Kubernetes control plane. That one hands out work as it would to any server. A single extra line in the settings says that a job belongs on a tab.\n\nThe page shows which tabs have joined and where the jobs go. It's a toy, and a good one. Seeing work jump from a closed tab to another explains more than many diagrams. Joining downloads about 5 MB and uses one processor core.",
+      "gist": "Open the page and your phone gets a small job to run. Close it, and the job moves to someone else.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50672521",
+      "importance": 6.7,
+      "published": "2026-11-27T23:00:30.000Z"
+    }
+  ]
+}

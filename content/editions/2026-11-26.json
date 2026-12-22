@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-26",
+  "title": "Three dollars for a Treasury address",
+  "intro": "Forgotten addresses on the US Treasury's sites could be taken over for $3, and Google tells agents which door to use for Gmail.",
+  "stories": [
+    {
+      "id": "researchers-took-over-us-treasury-addresses-for-3-each",
+      "title": "Researchers took over US Treasury addresses for $3 each",
+      "url": "https://www.intruder.io/research/taking-over-us-treasury-subdomains-for-3-each",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "search",
+      "whyRead": "Read this if you use AWS and have ever deleted a server. Is there still a DNS record that points to it?",
+      "summary": "When you release an address at AWS, someone else can receive it. If your DNS still sends visitors there, that person can run a site under your name and steal logins.\n\nThe researchers asked for addresses, checked them against a list of known names, and gave them back, again and again. They covered less than 1% of the range and still found US Treasury sites, which they reported. The way to be safe is dull and quick: go through your DNS records and delete those that lead nowhere.",
+      "gist": "A name that points to an address you gave back will soon point to whoever gets that address next.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50638478",
+      "importance": 8.2,
+      "published": "2026-11-26T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "google-tells-ai-agents-which-door-to-use-for-gmail",
+      "title": "Google tells AI agents which door to use for Gmail",
+      "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if your agent touches Google Workspace. You have until 1 February 2027, and sending mail isn't in the box.",
+      "summary": "The rule covers any tool that is an AI agent or is driven by one, and forbids hiding that. The tools for sending and replying exist, but Google says that only partners can have them. Ordinary scripts and back-ups aren't affected.\n\nThere are also rules for what an agent may remember. Google can limit how long certain data is kept to 30 days, and that includes embeddings and user profiles. If you break the terms, your access can be cut or your account suspended.",
+      "gist": "From then on, agents must use Google's MCP servers. The one for Gmail can search and draft, but it can't send.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50653477",
+      "importance": 8.5,
+      "published": "2026-11-26T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "ubuntu-is-slow-with-some-serious-security-fixes",
+      "title": "Ubuntu is slow with some serious security fixes",
+      "url": "https://www.openwall.com/lists/oss-security/2026/11/25/9",
+      "authors": [
+        "Hanno Böck"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you run Ubuntu servers. Look up the three numbers and see where your version stands today.",
+      "summary": "The hole is called NoisyTCP (CVE-2026-99288) and can be reached over the network. A second one, CVE-2026-99312, lets a virtual machine break out on AMD processors. The message says that it had no fix either.\n\nThe author, writing to a public security list, adds an earlier case that took several weeks. This describes the state on 25 November 2026, and fixes may have arrived since. Ubuntu's own pages show the current state.",
+      "gist": "Nine days after details of a hole in Linux's network code came out, Ubuntu had no fix. Others had one on day one.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50647181",
+      "importance": 8,
+      "published": "2026-11-25T20:38:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "postgres-finally-lets-you-argue-with-its-query-planner",
+      "title": "Postgres finally lets you argue with its query planner",
+      "url": "https://clickhouse.com/blog/pg-plan-advice-postgresql-19",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "tree",
+      "whyRead": "Read this if one slow query keeps ruining your week. The new tool may help, and it won't stop you from making things worse.",
+      "summary": "For years, the project's view was that a bad plan is a bug to be fixed, not something to work around. Version 19 adds two extensions that let you give advice after all, without changing your SQL.\n\nIt really is advice. Postgres rules out the options you didn't choose, and if yours can't work, it's ignored. Nobody checks whether it's good. The article shows examples and where it goes wrong, so test first and write down why you added it.",
+      "gist": "You can now tell Postgres 19 how to run a query, for one session or for one query every time.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.2,
+      "published": "2026-11-25T20:49:01.000Z"
+    },
+    {
+      "id": "postgresql-in-one-file-that-starts-when-you-need-it",
+      "title": "PostgreSQL in one file that starts when you need it",
+      "url": "https://progrium.github.io/minipg/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "databases",
+      "art": "smaller",
+      "whyRead": "Read this if starting a Postgres server just for a few tests has always felt like too much trouble.",
+      "summary": "You type one command, and it opens a database or creates it. Data, settings, password and the Postgres version are all in one folder, which you can copy like any other when it isn't running.\n\nInside is the normal Postgres 18, which runs without Docker or a Linux system around it. There's a demo in the browser. The maker warns that it's early and in some set-ups about 2x slower, and says not to trust it with data you can't recreate.",
+      "gist": "With minipg, a folder is a database. The server starts by itself and stops when nothing is happening.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50650892",
+      "importance": 7.3,
+      "published": "2026-11-26T03:00:48.000Z"
+    },
+    {
+      "id": "the-riemann-proof-shrinks-from-17-million-lines-to-76-000",
+      "title": "The Riemann proof shrinks from 17 million lines to 76,000",
+      "url": "https://github.com/lsernau/grh-lean",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you followed the news about the proof. The notes at the bottom are the most interesting part.",
+      "summary": "A team at Anthropic worked with Claude to shorten the proof by Levent Alpöge. A computer with 12 cores can check it in one to two hours.\n\nThe page is careful: only machines have checked this, and no paper comes with it. So it's the same truth in a smaller box. Whether it also holds an idea that people can learn from is for mathematicians to find out, and 300,000 lines is a more reasonable place to start.",
+      "gist": "There's also a longer version, made for reading, with about 300,000 lines. No mathematician has read it through yet.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50648050",
+      "importance": 7.8,
+      "published": "2026-11-25T21:48:10.000Z"
+    },
+    {
+      "id": "86-design-guides-from-the-1980s-to-today-in-one-place",
+      "title": "86 design guides, from the 1980s to today, in one place",
+      "url": "https://aresluna.org/ui-style-guides/",
+      "authors": [
+        "Marcin Wichary"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you design anything with buttons. Pick a system you've never heard of and see what they worried about.",
+      "summary": "The collection begins in the early 1980s and includes systems that failed, such as PenPoint for early tablets. Marcin Wichary gathered the files, scanned some of them, and made copies of small websites that might vanish.\n\nThe guides are grouped by era, and the important ones are marked. You can download everything as one archive. It's a good reminder that most of today's questions about interfaces have been asked before.",
+      "gist": "Companies once wrote thick books on how a button should behave. Many were hard to find until now.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50649834",
+      "importance": 7.5,
+      "published": "2026-11-26T00:40:00.000Z"
+    },
+    {
+      "id": "heavy-chatgpt-users-may-run-into-limits-sooner",
+      "title": "Heavy ChatGPT users may run into limits sooner",
+      "url": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/",
+      "authors": [
+        "Jagmeet Singh"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you use ChatGPT for long tasks. Chats and work will soon draw from the same budget.",
+      "summary": "OpenAI says most people won't notice, but a small share of the heaviest users may reach their limit earlier. Talks with the quick Instant model don't count and stay unlimited, even after you've used up the rest.\n\nThe change started with a few Pro subscribers, and the shared limits are planned for December. So if you're on a plan with limits, use Instant for the small things.",
+      "gist": "OpenAI is joining Chat and Work into one, with one meter for both.",
+      "scores": {
+        "interest": 5,
+        "depth": 2,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 4.3,
+      "published": "2026-11-25T20:03:27.000Z",
+      "plain": {
+        "title": "ChatGPT will count your use differently",
+        "whyRead": "Read this if you pay for ChatGPT and use it a lot.",
+        "summary": "ChatGPT has two sides: one for chatting and one for bigger jobs. Until now, each had its own limit. Soon they'll share one.\n\nOpenAI says that only very heavy users will notice. Quick questions to the Instant model stay unlimited, so use that one for small things."
+      }
+    }
+  ]
+}

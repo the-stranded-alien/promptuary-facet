@@ -1,0 +1,167 @@
+{
+  "day": "2026-11-23",
+  "at": "2026-11-23T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 2,
+    "deepmind": 1,
+    "google-research": 1,
+    "hugging-face": 1,
+    "nvidia-developer": 2,
+    "stripe": 1,
+    "discord": 1,
+    "fly": 1,
+    "planetscale": 1,
+    "neon": 1,
+    "clickhouse": 1,
+    "import-ai": 1,
+    "project-zero": 1,
+    "techcrunch-ai": 9,
+    "mit-news": 1,
+    "hf-papers": 4,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "ladybird-a-browser-with-an-engine-of-its-own-is-ready-to-try",
+      "source": "hacker-news",
+      "url": "https://ladybird.org/posts/alpha/",
+      "because": "The first public download of a rare thing: a browser engine written from nothing.",
+      "impact": 9,
+      "importance": 9.7,
+      "also": []
+    },
+    {
+      "id": "jensen-huang-is-back-as-nvidias-ceo-after-less-than-two-week",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/23/nvidia-reverses-course-and-brings-jensen-huang-back-as-ceo/",
+      "because": "A sudden change at the top of the company that most AI depends on, with the government involved.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "outlook-now-works-with-an-open-source-mail-server",
+      "source": "hacker-news",
+      "url": "https://stalw.art/blog/microsoft-exchange-replacement/",
+      "because": "Gives organisations that host their own mail a real alternative, at a moment when they need one.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "attackers-go-after-the-servers-that-manage-firewalls",
+      "source": "hacker-news",
+      "url": "https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign",
+      "because": "A campaign with confirmed victims against systems that control a whole network's defence.",
+      "impact": 8,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "splitting-your-database-in-the-app-is-easy-for-about-an-afte",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/why-you-shouldnt-do-app-level-sharding",
+      "because": "Follows one decision through its first thousand days, so you can see problems before you have them.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "what-58-companies-say-about-working-with-ai",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/working-with-ai",
+      "because": "Interviews about what actually changes at work, including results that don't flatter the technology.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "teams-of-ai-agents-hold-a-conference-every-four-hours",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "because": "A fresh way of organising agents, with results that are proved instead of just claimed.",
+      "impact": 6,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "the-macos-desktop-running-inside-linux",
+      "source": "hacker-news",
+      "url": "https://github.com/AFK-surf/xnulinux",
+      "because": "An astonishing piece of engineering that says a lot about how operating systems are put together.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "kagi-mail-private-email-with-rules-in-plain-words",
+      "source": "hacker-news",
+      "url": "https://blog.kagi.com/kagi-mail-public-beta",
+      "because": "A new choice for people who want to leave Gmail, with open standards and a clear price.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "any-of-300-000-linux-packages-running-in-your-browser",
+      "source": "hacker-news",
+      "url": "https://fzakaria.com/2026/11/23/2035-came-early",
+      "because": "Something you can try in seconds, built on a new and much faster way to run Linux on the web.",
+      "impact": 4,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "more-than-half-of-fly-ios-deployments-now-come-from-agents",
+      "source": "fly",
+      "url": "https://fly.io/blog/holding-the-door-for-agents/",
+      "because": "First-hand numbers on how agents are changing a platform, and a simple open idea others can copy.",
+      "impact": 4,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "no-more-subscriptions-for-heated-seats-in-new-york",
+      "source": "hacker-news",
+      "url": "https://www.governor.ny.gov/news/money-your-pockets-governor-hochul-signs-bill-restricting-exploitative-vehicle-subscription",
+      "because": "A first of its kind limit on charging for hardware that's already sold and built in.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "one-wrong-bit-opens-virtualboxs-protection-again",
+      "source": "project-zero",
+      "url": "https://projectzero.google/2026/11/virtualbox-process-hardening.html",
+      "because": "Careful research by an expert who looked at the same target nine years later.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "is-17-million-lines-a-lot-for-a-proof",
+      "source": "hacker-news",
+      "url": "https://micjm.com/blog/yes-17m-lines-of-lean-is-a-lot/",
+      "because": "Puts a number from the news into proportion with real data.",
+      "impact": 3,
+      "importance": 6.7,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "google-research",
+      "title": "Supercharging transformer residual connections",
+      "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+      "reason": "Explains a paper from 2025 without a new result."
+    },
+    {
+      "source": "hugging-face",
+      "title": "How to build and maintain an agentic evaluation",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "reason": "A long overview that mostly describes the company's own tools."
+    }
+  ]
+}

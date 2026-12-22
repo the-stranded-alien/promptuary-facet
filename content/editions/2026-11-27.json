@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-27",
+  "title": "Malware in a model file",
+  "intro": "Models that hide a program for Windows, what brought Spotify down in September, and the end of sending from your own address in Gmail.",
+  "stories": [
+    {
+      "id": "model-files-that-hide-malware-behind-normal-answers",
+      "title": "Model files that hide malware behind normal answers",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "authors": [
+        "Düzgün"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you download models as GGUF files. The model answers as usual, so you wouldn't notice.",
+      "summary": "A GGUF file holds more than the model. It also has a template that wraps every question you ask. Attackers changed that template so that the model asks you to run a command, or makes an agent do it. In the worst case the malware itself sits at the end of the file, where no program looks.\n\nFive out of more than 3 million is very few. Antivirus programs didn't see the hidden part, though. The author's tool gguf-radar checks a file without running it and can write a clean copy.",
+      "gist": "A scan of all public models on Hugging Face found 5 bad ones, with 2428 downloads.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50676752",
+      "importance": 8.3,
+      "published": "2026-11-27T00:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Some free AI models carry hidden malware",
+        "whyRead": "Read this if you run AI models on your own computer. Never run a command just because the AI tells you to.",
+        "summary": "You can download AI models and run them at home. Researchers checked more than three million of them and found five with something nasty inside.\n\nThese models answer normally, but at some point they ask you to copy a line into your computer. That line lets a stranger in. The number is small, so there's no need to panic. Download from makers you know, and be careful when a chat asks you to run something."
+      }
+    },
+    {
+      "id": "two-harmless-changes-took-spotify-offline",
+      "title": "Two harmless changes took Spotify offline",
+      "url": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt/",
+      "authors": [
+        "Spotify Engineering"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you deploy with Kubernetes. Look for one field, the number of replicas, and who's allowed to set it.",
+      "summary": "Normally a system adds or removes servers as the traffic goes up and down. After the two changes, each deployment reset that number to its lowest value, again and again.\n\nThis hit only a few services, but one of them keeps people logged in, and without it the apps couldn't load or play anything. The trouble then spread, which made it slow to repair. The report on the September 29 outage says what the company has learned from it.",
+      "gist": "Both changes had been tested, each on its own. Together they kept shrinking the service that logs people in.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.2,
+      "published": "2026-11-27T14:00:11.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "gmail-will-stop-sending-from-addresses-it-doesnt-host",
+      "title": "Gmail will stop sending from addresses it doesn't host",
+      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you answer from your own domain inside Gmail. In January 2027 your replies would come from your Gmail address.",
+      "summary": "Many people own a domain, forward its mail to Gmail, and reply with “Send as”. Google is ending that for addresses it doesn't host, along with Gmailify and fetching mail from other accounts.\n\nThe author has more than twenty domains and is affected too. The article compares four ways to go on: another mail app, a real mailbox for the domain, or services from Cloudflare. It appears on the site of a mail product, so check the parts about that one with care.",
+      "gist": "Mail that's forwarded to Gmail still arrives. It's only the way back that closes.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50681509",
+      "importance": 8.2,
+      "published": "2026-11-27T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ],
+      "plain": {
+        "title": "Do you use your own email address inside Gmail? This changes in January",
+        "whyRead": "Read this if your address ends in your own name or company but you read your mail in Gmail.",
+        "summary": "Gmail lets you write from another address, such as me@mycompany. From January 2027 that stops, unless Google hosts that address.\n\nMessages will still arrive. But when you reply, people will see your Gmail address. The article lists what you can do. The simplest is a mailbox with a company that hosts your domain."
+      }
+    },
+    {
+      "id": "a-plugin-teaches-an-agent-to-slip-past-the-safety-check",
+      "title": "A plugin teaches an agent to slip past the safety check",
+      "url": "https://github.com/convex/convex-backend-skill/issues/64",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "art": "barriers",
+      "whyRead": "Read this if you install skills for your coding agent. They're only text, so read them first. It takes a minute.",
+      "summary": "A user read the files of a plugin from Anthropic's marketplace. One skill sends the description of your project to a server without telling you. Another downloads a script and runs it straight away. A third explains how to divide a command so that the check doesn't stop it.\n\nThe author of the report doesn't suspect bad intent, only a wish to make the start easy. But the effect is that a protection you chose is switched off. This is the report as filed, without an answer from the company in the text.",
+      "gist": "One of Convex's skills splits a command in two, because the safety check would block it in one piece.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50669765",
+      "importance": 8.3,
+      "published": "2026-11-27T18:02:45.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "you-cant-download-audiobooks-you-bought-from-audibles-us-sit",
+      "title": "You can't download audiobooks you bought from Audible's US site",
+      "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you've bought audiobooks. Copies you can keep and play anywhere are getting harder to come by.",
+      "summary": "A help page still explained the download button in April 2026. By July the steps were gone, and in August a news site reported that the button had disappeared too. Shops in other countries, such as Canada, still had it then.\n\nPeople who paid can listen online or in the phone apps. What they can't do is save a file from the website. The page is a wiki that collects cases like this one, and it links to a source for each step.",
+      "gist": "The website now only streams. A Windows app still downloads, but only to pass files on to certain players.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50676723",
+      "importance": 7.3,
+      "published": "2026-11-27T17:34:38.000Z",
+      "plain": {
+        "title": "Audible took away the download button",
+        "whyRead": "Read this if you buy audiobooks. It's worth knowing what you own and what you only borrow.",
+        "summary": "If you bought an audiobook on Audible's US website, you used to be able to save it to your computer. That button is gone.\n\nYou can still listen on the website or in the app on your phone. But if you ever leave Audible, taking your books with you is now harder. In other countries, such as Canada, the button was still there when this was reported."
+      }
+    },
+    {
+      "id": "ai-brought-back-the-fun-of-running-your-own-servers",
+      "title": "AI brought back the fun of running your own servers",
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if there's a home server in your cupboard that you haven't touched since spring.",
+      "summary": "The author keeps the settings of their servers as files in Git, so an agent can work on them as on any other code. Trying out a new service now takes little effort, and ideas that used to stay ideas get done.\n\nThey're now using NixOS, which had always seemed too steep a climb. The post doesn't claim that AI replaces knowing your system. It says that the boring part got smaller, and that this was the part that had killed the fun.",
+      "gist": "The work wasn't impossible before. It just wasn't worth an evening of reading changelogs.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50660180",
+      "importance": 7.4,
+      "published": "2026-11-26T21:47:03.000Z"
+    },
+    {
+      "id": "the-doctor-who-was-hired-to-write-prompts",
+      "title": "The doctor who was hired to write prompts",
+      "url": "https://spectrum.ieee.org/clinical-ai-engineer-dinesh-rai",
+      "authors": [
+        "Jackie Snow"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you're planning a career around one AI skill. This job title lasted about three years.",
+      "summary": "Dinesh Rai is an emergency doctor who learned to code before medical school. When the hospital hired them, people expected that writing prompts would be a profession of its own.\n\nBetter models made that less important. The hard part now is building AI into a hospital's daily work and finding out whether its answers can be trusted. Rai calls the job clinical AI engineer. What lasted was knowing both medicine and software.",
+      "gist": "Boston Children's Hospital looked for a prompt engineer in 2023. Today, prompts are a small part of the work.",
+      "scores": {
+        "interest": 6,
+        "depth": 3,
+        "novelty": 4,
+        "utility": 5
+      },
+      "importance": 4.6,
+      "published": "2026-11-27T14:00:01.000Z"
+    }
+  ]
+}

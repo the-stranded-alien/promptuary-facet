@@ -1,0 +1,116 @@
+{
+  "day": "2026-11-24",
+  "at": "2026-11-24T18:30:00.000Z",
+  "offered": {
+    "openai": 6,
+    "deepmind": 1,
+    "nvidia-developer": 4,
+    "discord": 1,
+    "clickhouse": 3,
+    "duckdb": 1,
+    "techcrunch-ai": 12,
+    "ieee-spectrum": 1,
+    "mit-news": 1,
+    "mozilla": 1,
+    "hf-papers": 9,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "claude-can-now-approve-code-changes-within-rules-you-write",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
+      "because": "Moves a decision that people have always made to an agent, and shows how the limits are set.",
+      "impact": 7,
+      "importance": 5.4,
+      "also": []
+    },
+    {
+      "id": "shirudo-blocks-an-attack-while-youre-still-testing-the-patch",
+      "source": "openai",
+      "url": "https://openai.com/index/introducing-shirudo",
+      "because": "An open source answer to the days between a known hole and a tested update.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "the-uk-sees-a-marked-rise-in-attacks-run-by-ai",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/",
+      "because": "A warning from a national authority with a practical message: the basics matter more now.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "a-general-ai-model-can-design-new-protein-shapes-by-reasonin",
+      "source": "openai",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
+      "because": "Suggests that a general model can do work that needed specialised ones, with first tests in a lab.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "a-proof-tool-finds-17-unreported-bugs-in-clojure",
+      "source": "hacker-news",
+      "url": "https://s.conao3.com/blog/2026/e4f733",
+      "because": "Shows how to use a proof tool on an old, trusted library, with a method you can copy.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "speech-recognition-works-for-swahili-until-people-really-spe",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/swahili-speech-recognition",
+      "because": "Shows with voices from Kenya why good benchmark numbers can hide who's left out.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "your-brain-may-handle-all-languages-in-the-same-way",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/2026/many-languages-one-common-neural-code-1123",
+      "because": "A surprising use of language models: as a measuring tool for the human brain.",
+      "impact": 5,
+      "importance": 4.7,
+      "also": []
+    },
+    {
+      "id": "removed-from-europes-app-stores-after-9-years-with-no-answer",
+      "source": "hacker-news",
+      "url": "https://github.com/glushchenko/fsnotes/discussions/2056",
+      "because": "A first-hand account of what depending on one store can mean for a small developer.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "from-10-minutes-to-46-seconds-tests-on-a-small-database",
+      "source": "duckdb",
+      "url": "https://duckdb.org/2026/11/24/sproutme-faster-pipeline-testing.html",
+      "because": "A simple change with a measured effect that other data teams can copy.",
+      "impact": 4,
+      "importance": 5.6,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "openai",
+      "title": "How iFood scales coding agents across 15,000 repositories",
+      "url": "https://openai.com/business/customer-stories/ifood",
+      "reason": "A customer story without details that others could use."
+    },
+    {
+      "source": "openai",
+      "title": "Searching for distant planets with Astra",
+      "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+      "reason": "Nice, but the planets haven't been confirmed yet."
+    }
+  ]
+}

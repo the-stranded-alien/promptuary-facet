@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Contrast, Cube, Help, Moon, Newspaper, Search, Settings, Sun, TypeIcon } from "@/icons";
+import { Contrast, Cube, ExitFullScreen, FullScreen, Help, Moon, Newspaper, Search, Settings, Sun, TypeIcon } from "@/icons";
 import { shortDate } from "@/lib/format";
 import { ALL, fromDoc, inFacet } from "@/lib/facets";
 import { searchDocs, type SearchDoc } from "@/lib/search";
@@ -12,6 +12,7 @@ import { THEMES } from "@/lib/themes";
 import { NAV } from "./AppShell";
 import { useFacet } from "./FacetProvider";
 import { Dialog, Kbd } from "./ui";
+import { toggleFullScreen, useFullScreen } from "./useFullScreen";
 import { useEditions, useSearchDocs } from "./useSearchDocs";
 
 interface Option { id: string; group: string; title: string; detail?: string; end?: string; icon: React.ReactNode; run: () => void }
@@ -29,6 +30,7 @@ export function CommandPalette() {
 function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> }) {
   const { ui, theme, prefs, highContrast, setHighContrast, setPrefs, facet, facets, setFacet } = useFacet();
   const router = useRouter();
+  const full = useFullScreen();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const list = useRef<HTMLUListElement>(null);
@@ -55,11 +57,12 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
         // Every theme, once someone looks for one.
         ...THEMES.filter((t) => t.id !== theme.id && (q || t.id === (theme.dark ? prefs.day : prefs.night))).map((t) => ({ id: `theme-${t.id}`, title: `Switch to ${t.label} theme`, end: t.id === (theme.dark ? prefs.day : prefs.night) ? "t" : undefined, icon: t.dark ? <Moon size={16} /> : <Sun size={16} />, run: () => setPrefs({ theme: t.id, [t.dark ? "night" : "day"]: t.id }) })),
         { id: "hc", title: highContrast ? "Turn off high contrast" : "Turn on high contrast", end: "c", icon: <Contrast size={16} />, run: () => setHighContrast(!highContrast) },
+        ...(full === "none" ? [] : [{ id: "full", title: full === "on" ? "Exit full screen" : "Full screen", end: "z", icon: full === "on" ? <ExitFullScreen size={16} /> : <FullScreen size={16} />, run: () => void toggleFullScreen() }]),
         { id: "settings", title: "Open settings", end: ",", icon: <Settings size={16} />, run: () => ui.setSettings("appearance") },
         { id: "keys", title: "Keyboard shortcuts", end: "?", icon: <Help size={16} />, run: () => ui.setShortcuts(true) },
       ].filter((a) => has(a.title)).map((a) => ({ ...a, group: "Actions" })),
     ];
-  }, [query, docs, editions, theme, prefs.day, prefs.night, highContrast, setHighContrast, setPrefs, ui, router, facet, facets, setFacet]);
+  }, [query, docs, editions, theme, prefs.day, prefs.night, highContrast, setHighContrast, setPrefs, ui, router, facet, facets, setFacet, full]);
 
   const current = Math.min(active, Math.max(0, options.length - 1));
   useEffect(() => { list.current?.querySelector(`[data-index="${current}"]`)?.scrollIntoView({ block: "nearest" }); }, [current]);

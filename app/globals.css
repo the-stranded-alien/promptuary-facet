@@ -342,6 +342,8 @@ body:has(.f-mast) .f-header::before { display: none; }
 @media (max-width: 760px) { .f-footer .f-foot-art { display: none; } }
 /* The name, as big as the page. */
 .f-footer .f-wordmark { flex: 1 0 100%; height: .8em; overflow: hidden; margin-bottom: var(--space-6); font-family: var(--font-display); font-weight: 800; font-size: clamp(120px, 27vw, 380px); line-height: .8; letter-spacing: -.07em; color: var(--lift); user-select: none; }
+/* Set before the first paint, so the header never moves. */
+[data-nofs] .f-fullscreen { display: none; }
 @media (min-width: 861px) { .f-only-mobile { display: none !important; } }
 @media (min-width: 641px) { .f-only-sm { display: none !important; } }
 @media (max-width: 860px) { .f-nav { display: none; } }

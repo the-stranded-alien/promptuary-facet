@@ -660,6 +660,24 @@ test("themes: by the clock, by the device, and one you pick", async ({ page }) =
   await expect(root).toHaveClass(/theme-ink/);
 });
 
+test("full screen: a button, a key, and nothing where the browser can't do it", async ({ page }) => {
+  await ready(page);
+  const full = () => page.evaluate(() => !!document.fullscreenElement);
+  await page.getByRole("button", { name: "Full screen", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Exit full screen" })).toBeVisible();
+  expect(await full()).toBe(true);
+  // Another page keeps it.
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Archive" }).click();
+  await expect(page).toHaveURL(/archive/);
+  expect(await full()).toBe(true);
+  await page.keyboard.press("z");
+  await expect(page.getByRole("button", { name: "Full screen", exact: true })).toBeVisible();
+  expect(await full()).toBe(false);
+  await page.addInitScript(() => Object.defineProperty(document, "fullscreenEnabled", { value: false }));
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Full screen", exact: true })).toBeHidden();
+});
+
 test("high contrast follows the device until you choose, and works in every theme", async ({ page }) => {
   const root = page.locator("html");
   await page.emulateMedia({ contrast: "more" });

@@ -80,6 +80,8 @@ import {
   Write as ParkWrite,
   SettingConfig as ParkSettingConfig,
   FontSize as ParkFontSize,
+  FullScreen as ParkFullScreen,
+  OffScreen as ParkOffScreen,
   Platte as ParkPlatte,
 } from "@icon-park/react";
 
@@ -127,6 +129,8 @@ export const Brain = make(p(ParkBrain), "Brain");
 export const Branch = make(p(ParkBranch), "Branch");
 export const Warning = make(p(ParkCaution), "Warning");
 export const Check = make(p(ParkCheck), "Check");
+export const FullScreen = make(p(ParkFullScreen), "FullScreen");
+export const ExitFullScreen = make(p(ParkOffScreen), "ExitFullScreen");
 export const CheckCircle = make(p(ParkCheckOne), "CheckCircle");
 export const X = make(p(ParkClose), "X");
 export const XCircle = make(p(ParkCloseOne), "XCircle");

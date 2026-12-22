@@ -8,7 +8,7 @@ export function ShortcutsDialog() {
   const { ui } = useFacet();
   const mod = useModKey();
   const groups: { title: string; rows: [string, string[]][] }[] = [
-    { title: "Everywhere", rows: [["Search", [mod, "K"]], ["Search (when not typing)", ["/"]], ["Settings", [","]], ["Switch between day and night theme", ["T"]], ["High contrast on or off", ["C"]], ["Keyboard shortcuts", ["?"]], ["Close a dialog or menu", ["Esc"]]] },
+    { title: "Everywhere", rows: [["Search", [mod, "K"]], ["Search (when not typing)", ["/"]], ["Settings", [","]], ["Switch between day and night theme", ["T"]], ["High contrast on or off", ["C"]], ["Full screen on or off", ["Z"]], ["Keyboard shortcuts", ["?"]], ["Close a dialog or menu", ["Esc"]]] },
     { title: "In an edition", rows: [["Choose a facet", ["1", "9"]], ["Next or previous story", ["J", "K"]], ["Read the summary beside the list", ["S"]], ["Open the original", ["O"]], ["Save to or remove from reading list", ["B"]], ["Add or edit note", ["N"]], ["Mark as read or unread", ["R"]], ["Filter and sort", ["F"]], ["Older or newer edition", ["[", "]"]]] },
   ];
   return (

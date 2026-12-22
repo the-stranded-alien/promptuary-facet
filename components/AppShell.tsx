@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
-import { Archive, Bookmark, Chart, Help, Lock, Menu as MenuIcon, Moon, Newspaper, Rss, Search, Settings, Sun, Write, type Icon } from "@/icons";
+import { Archive, Bookmark, Chart, ExitFullScreen, FullScreen, Help, Lock, Menu as MenuIcon, Moon, Newspaper, Rss, Search, Settings, Sun, Write, type Icon } from "@/icons";
 import { HUB_URL } from "@/lib/taxonomy";
 import { CommandPalette } from "./CommandPalette";
 import { StartupPictures } from "./Install";
@@ -16,6 +16,7 @@ import { StoryArt } from "./StoryArt";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { Menu, isTyping } from "./ui";
 import { useFacet } from "./FacetProvider";
+import { toggleFullScreen, useFullScreen } from "./useFullScreen";
 
 export const NAV: { href: string; label: string; icon: Icon }[] = [
   { href: "/", label: "Latest", icon: Newspaper },
@@ -26,9 +27,11 @@ export const NAV: { href: string; label: string; icon: Icon }[] = [
 ];
 
 function Header() {
-  const { ui, theme, otherTheme, setPrefs } = useFacet();
+  const { ui, theme, otherTheme, setPrefs, toast } = useFacet();
   const pathname = usePathname() ?? "/";
   const router = useRouter();
+  const full = useFullScreen() === "on";
+  const fullLabel = full ? "Exit full screen" : "Full screen";
   const themeLabel = `Switch to ${otherTheme.label} theme`;
   return (
     <header className="f-header">
@@ -47,6 +50,9 @@ function Header() {
         <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Search" data-tooltip="Search" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setPalette(true)}><Search size={18} /></button>
         <button type="button" className="pr-icon-btn" aria-label={themeLabel} data-tooltip={themeLabel} data-tooltip-align="end" onClick={() => setPrefs({ theme: otherTheme.id })}>
           {theme.dark ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+        <button type="button" className="pr-icon-btn f-fullscreen" aria-label={fullLabel} data-tooltip={fullLabel} data-tooltip-align="end" onClick={async () => { if (!(await toggleFullScreen())) toast({ message: "Your browser didn't allow full screen." }); }}>
+          {full ? <ExitFullScreen size={18} /> : <FullScreen size={18} />}
         </button>
         <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Keyboard shortcuts" data-tooltip="Keyboard shortcuts" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setShortcuts(true)}><Help size={18} /></button>
         <button type="button" className="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setSettings("appearance")}><Settings size={18} /></button>
@@ -90,6 +96,7 @@ function GlobalKeys() {
       else if (e.key === ",") { e.preventDefault(); ui.setSettings("appearance"); }
       else if (e.key === "c") setHighContrast(!highContrast);
       else if (e.key === "t") setPrefs({ theme: otherTheme.id });
+      else if (e.key === "z" && !e.repeat && document.fullscreenEnabled) void toggleFullScreen();
     }
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);

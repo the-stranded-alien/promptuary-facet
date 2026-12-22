@@ -18,7 +18,7 @@
   ],
   "sources": [
     { "id": "hacker-news", "name": "Hacker News", "kind": "hackernews", "group": "hn", "minPoints": 80, "limit": 30 },
-    { "id": "lobsters", "name": "Lobsters", "kind": "feed", "group": "blogs", "url": "https://lobste.rs/rss", "limit": 25 },
+    { "id": "lobsters", "name": "Lobsters", "kind": "feed", "group": "blogs", "url": "https://lobste.rs/rss", "limit": 25, "enabled": false, "note": "Off: its robots.txt asks that its content isn't used as input for AI." },
 
     { "id": "anthropic-news", "name": "Anthropic news", "kind": "page", "group": "labs", "url": "https://www.anthropic.com/news", "links": "^/news/(?!(announcements|features|partnerships|policy|product|safeguards|security)$)[^/]+$", "limit": 25 },
     { "id": "anthropic-research", "name": "Anthropic research", "kind": "page", "group": "labs", "url": "https://www.anthropic.com/research", "links": "^/research/(?!team/)[^/]+$" },
@@ -45,10 +45,10 @@
     { "id": "github-trending", "name": "GitHub trending", "kind": "github-trending", "group": "github", "limit": 15 },
 
     { "id": "techcrunch-ai", "name": "TechCrunch, AI", "kind": "feed", "group": "news", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
-    { "id": "ars-technica", "name": "Ars Technica, AI", "kind": "feed", "group": "news", "url": "https://arstechnica.com/ai/feed/" },
-    { "id": "the-verge-ai", "name": "The Verge, AI", "kind": "feed", "group": "news", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
+    { "id": "ars-technica", "name": "Ars Technica, AI", "kind": "feed", "group": "news", "url": "https://arstechnica.com/ai/feed/", "enabled": false, "note": "Off: it refuses automated visits." },
+    { "id": "the-verge-ai", "name": "The Verge, AI", "kind": "feed", "group": "news", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", "enabled": false, "note": "Off: its robots.txt blocks Claude." },
     { "id": "mit-tech-review", "name": "MIT Technology Review", "kind": "feed", "group": "news", "url": "https://www.technologyreview.com/feed/" },
-    { "id": "the-register", "name": "The Register, AI and software", "kind": "feed", "group": "news", "url": "https://www.theregister.com/software/ai_ml/headlines.atom" },
+    { "id": "the-register", "name": "The Register, AI and software", "kind": "feed", "group": "news", "url": "https://www.theregister.com/software/ai_ml/headlines.atom", "enabled": false, "note": "Off: its robots.txt blocks unlisted bots." },
 
     { "id": "google-news", "name": "Google News", "kind": "google-news", "group": "news", "enabled": false, "url": "https://news.google.com/rss/search?q=%22artificial+intelligence%22+when:1d&hl=en-IN&gl=IN&ceid=IN:en", "limit": 25, "note": "Off: Google's feed is licensed only for personal feed readers, not for publishing." }
   ]

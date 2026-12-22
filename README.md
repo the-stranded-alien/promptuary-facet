@@ -40,7 +40,7 @@ npm run publish-edition -- --push   # the same, then commit and push
 
 The scripts refuse stories that weren't collected and read, were published before (by link, paper number or title), copy the article's sentences, or go over the limits. They never change stories that are already published.
 
-Google News is in the file but switched off: its feed is licensed for personal feed readers only, not for publishing.
+Before you add a source, check that its `robots.txt` and terms allow this use. Google News (licensed for personal feed readers only), Lobsters, The Verge, The Register and Ars Technica are in the file but switched off, each with the reason in `note`.
 
 ## Write an edition yourself
 

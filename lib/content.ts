@@ -6,6 +6,7 @@ import { FACETS, storiesIn } from "./facets";
 import { parseEditions, parseStats } from "./load";
 import { rank } from "./rank";
 import type { Edition, EditionMeta } from "./schema";
+import { toDocs, type SearchDoc } from "./search";
 
 /** The browser tests build with their own fixed content, so a new edition can't break them. */
 const content = path.join(process.cwd(), process.env.FACET_CONTENT ?? "content");
@@ -27,4 +28,10 @@ export const getMetas = (): EditionMeta[] => getEditions().map((e) => {
 export function getStats() {
   const file = path.join(content, "stats.jsonl");
   return fs.existsSync(file) ? parseStats(fs.readFileSync(file, "utf8")) : [];
+}
+let docs: { from: Edition[]; list: SearchDoc[] } | null = null;
+export function getDocs(): SearchDoc[] {
+  const from = getEditions();
+  if (docs?.from !== from) docs = { from, list: toDocs(from) };
+  return docs.list;
 }

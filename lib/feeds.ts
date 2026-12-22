@@ -1,7 +1,8 @@
 import { longDate, byline } from "./format";
 import { ALL, storiesIn, type Facet } from "./facets";
 import { rank } from "./rank";
-import type { Edition } from "./schema";
+import type { Edition, Story } from "./schema";
+import { shareImage, shareName } from "./share";
 import { SITE_NAME, SITE_URL, TAGLINE, sourceLabel, typeLabel } from "./taxonomy";
 
 export const escapeXml = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -33,6 +34,23 @@ export function rss(editions: Edition[], facet: Facet = ALL): string {
 
 export function llmsTxt(editions: Edition[]): string {
   return `# ${SITE_NAME}\n\n> ${TAGLINE}\n\nEvery edition is available as Markdown. The latest one is also at ${SITE_URL}/latest.json.\n\n## Editions\n\n${editions.map((e) => `- [${escapeMd(e.title)}](${SITE_URL}/md/${e.date}.md): ${longDate(e.date)}, ${e.stories.length} stories`).join("\n")}\n`;
+}
+
+/** JSON-LD for a story page. It says the page is about someone else's article, and which one. */
+export function storyJsonLd(e: Edition, s: Story): string {
+  const url = `${SITE_URL}/${e.date}/${s.id}/`;
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article", "@id": `${url}#article`, url, headline: s.title, description: s.gist ?? s.whyRead, datePublished: e.date, image: `${SITE_URL}${shareImage(shareName(e.date, s.id), s.title).url}`,
+        author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/about/` }, publisher: { "@type": "Organization", name: "Promptuary", url: "https://promptuary.in/" },
+        isPartOf: { "@id": `${SITE_URL}/${e.date}/#issue` },
+        isBasedOn: { "@type": "Article", url: s.url, headline: s.title, ...(s.authors.length ? { author: s.authors.map((name) => ({ "@type": "Person", name })) } : {}) },
+      },
+      { "@type": "BreadcrumbList", itemListElement: [["Facet", `${SITE_URL}/`], [e.title, `${SITE_URL}/${e.date}/`], [s.title, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
+    ],
+  }).replace(/</g, "\\u003c");
 }
 
 /** JSON-LD for an edition page. "<" is escaped so content can't close the script tag. */

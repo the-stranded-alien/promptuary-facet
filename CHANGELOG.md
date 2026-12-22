@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0 (2026-12-22)
+
+- Story pages at `/<day>/<story>/`, with the reason to read, the summary, the plain-language version when there is one, related stories, and next and previous. Archive search, ⌘K, Copy link and Share lead there. Old `/<day>/#<story>` links still work.
+- `components/StoryPanel.tsx` opens a story beside an edition or a topic page, and as a sheet on phones. The address changes to the story's own, and Back closes it.
+- `app/og/` draws a 1200 × 630 share picture at build time for every edition and for each story from the last 60 days. Older stories use their edition's picture.
+- Text size, line width and line spacing, saved with the other settings and applied before the first paint.
+- Related stories are worked out from shared rare words (`lib/related.ts`), and left out when nothing fits.
+- Story pages name the original article in their structured data, and are in the sitemap. Offline, a story page that was never opened leads to the story in its edition.
+
 ## 1.5.0 (2026-12-22)
 
 - The front page has a lead, “The day in 30 seconds” and three tiers. `lib/front.ts` divides the stories and picks one of three layouts.

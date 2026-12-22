@@ -48,7 +48,7 @@ export function ArchiveView() {
           {hits.length > 0 && (
             <ul className="f-list">
               {hits.map((d) => (
-                <li key={d.id}><div><h2><Link href={`/${d.day}/#${d.id}`}>{d.title}</Link></h2><span className="f-muted">{typeLabel(d.type)} · {shortDate(d.day)}</span><p className="why">{d.why}</p></div></li>
+                <li key={d.id}><div><h2><Link href={`/${d.day}/${d.id}/`}>{d.title}</Link></h2><span className="f-muted">{typeLabel(d.type)} · {shortDate(d.day)}</span><p className="why">{d.why}</p></div></li>
               ))}
             </ul>
           )}

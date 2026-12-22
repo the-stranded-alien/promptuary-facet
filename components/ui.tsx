@@ -17,6 +17,8 @@ interface DialogProps {
   title: string;
   /** Hide the visible header (the palette has its own input row). */
   bare?: boolean;
+  /** Buttons beside Close. */
+  actions?: ReactNode;
   className?: string;
   center?: boolean;
   /** A panel along the right edge, so the page stays in view. On a phone every dialog is a sheet at the bottom. */
@@ -27,7 +29,7 @@ interface DialogProps {
   children: ReactNode;
 }
 
-export function Dialog({ open, onClose, title, bare, className, center, side, initialFocus, role = "dialog", describedBy, children }: DialogProps) {
+export function Dialog({ open, onClose, title, bare, actions, className, center, side, initialFocus, role = "dialog", describedBy, children }: DialogProps) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const onCloseRef = useRef(onClose);
@@ -75,6 +77,7 @@ export function Dialog({ open, onClose, title, bare, className, center, side, in
         {!bare && (
           <div className="f-dialog-head">
             <h2 id={titleId}>{title}</h2>
+            {actions}
             <button type="button" className="pr-icon-btn" aria-label="Close" data-tooltip="Close" data-tooltip-align="end" onClick={onClose}>
               <X size={16} />
             </button>

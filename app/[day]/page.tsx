@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { EditionView } from "@/components/EditionView";
 import { getEdition, getEditions } from "@/lib/content";
 import { editionJsonLd } from "@/lib/feeds";
+import { shareImage } from "@/lib/share";
+import { SITE_NAME } from "@/lib/taxonomy";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getEditions().map((e) => ({ day: e.date }));
@@ -14,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: e.title, description: e.intro,
     alternates: { canonical: `/${e.date}/`, types: { "text/markdown": `/md/${e.date}.md`, "application/rss+xml": "/rss.xml" } },
-    openGraph: { title: e.title, description: e.intro, type: "article", publishedTime: `${e.date}T00:00:00Z`, url: `/${e.date}/` },
+    openGraph: { title: e.title, description: e.intro, type: "article", publishedTime: `${e.date}T00:00:00Z`, url: `/${e.date}/`, siteName: SITE_NAME, images: [shareImage(e.date, e.title)] },
   };
 }
 

@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const DAY = "2026-12-22";
 const THEMES = [["light", false], ["dark", false], ["light", true], ["dark", true]] as const;
-const PAGES = ["/", "/2026-12-21/", "/archive/", "/topic/databases/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/nope/"];
+const PAGES = ["/", "/2026-12-21/", "/archive/", "/topic/databases/", "/2026-12-22/how-sqlite-is-tested/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/nope/"];
 
 async function axe(page: Page) {
   await page.waitForTimeout(450); // let entrance animations settle
@@ -38,7 +38,13 @@ for (const [theme, hc] of THEMES) {
     await page.getByRole("button", { name: "Filter" }).click();
     expect(await axe(page), "filter").toEqual([]);
     await page.getByRole("button", { name: /^Save to reading list/ }).first().click();
-    await page.getByRole("button", { name: /^Summary of/ }).first().click();
+    await page.getByRole("link", { name: /^Summary of/ }).first().click();
+    expect(await axe(page), "story panel").toEqual([]);
+    await page.getByRole("button", { name: "Text settings" }).click();
+    expect(await axe(page), "text settings").toEqual([]);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     await more(page);
     expect(await axe(page), "menu").toEqual([]);
     await page.getByRole("menuitem", { name: "Add note" }).click();
@@ -105,18 +111,94 @@ test("the front page has a lead, the day in short and three tiers", async ({ pag
   await expect(tier("Need to know").locator(".f-story")).toHaveCount(3);
   await expect(tier("Worth your time").locator(".f-story")).toHaveCount(4);
   await page.getByRole("link", { name: /^SQLite has far more test code/ }).click();
-  await expect(page.locator("#how-sqlite-is-tested")).toBeInViewport();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "How SQLite is tested" })).toBeVisible();
 });
 
-test("a topic has its own page, with stories that open in place", async ({ page }) => {
+test("a story opens beside the list, keeps your place, and has an address of its own", async ({ page }) => {
+  await ready(page);
+  const panel = page.getByRole("dialog");
+  const link = page.getByRole("link", { name: "Summary of ripgrep is faster than grep, ag, git grep, ucg, pt and sift" });
+  await link.scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => scrollY);
+  await link.click();
+  await expect(page).toHaveURL(`/${DAY}/ripgrep-is-faster/`);
+  await expect(panel.getByRole("heading", { level: 3 })).toHaveText(/^ripgrep/);
+  const place = await panel.getByRole("heading", { level: 2 }).textContent();
+  await page.keyboard.press("j");
+  await expect(panel.getByRole("heading", { level: 2 })).not.toHaveText(place!);
+  await page.keyboard.press("k");
+  await expect(page).toHaveURL(`/${DAY}/ripgrep-is-faster/`);
+  await page.goBack();
+  await expect(panel).toHaveCount(0);
+  await expect(page).toHaveURL("/");
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+  await page.goForward();
+  await expect(panel.getByRole("heading", { level: 3 })).toHaveText(/^ripgrep/);
+  // The first and last stories keep the focus inside the panel.
+  await panel.getByRole("button", { name: "Next story" }).focus();
+  for (let i = 0; i < 9; i++) await page.keyboard.press("Enter");
+  await expect(panel.getByRole("heading", { level: 2 })).toHaveText("Story 8 of 8");
+  await expect(panel.getByRole("button", { name: "Next story" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  // From the panel to another page, and back to the list.
+  await page.locator(".f-story").first().focus();
+  await page.keyboard.press("s");
+  await panel.locator(".f-story-topic").click();
+  await expect(page).toHaveURL(/\/topic\//);
+  await page.goBack();
+  await expect(page).toHaveURL("/");
+  await expect(page.locator(".f-story")).toHaveCount(8);
+  await expect(panel).toHaveCount(0);
+});
+
+test("a story's page links to the original, its edition and the next story, and has a share picture", async ({ page }) => {
+  await page.goto(`/${DAY}/how-sqlite-is-tested/`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How SQLite is tested");
+  await expect(page.getByRole("link", { name: /^Read it on sqlite.org/ })).toHaveAttribute("href", /^https:\/\/(www\.)?sqlite\.org/);
+  const image = (await page.locator('meta[property="og:image"]').getAttribute("content"))!;
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  for (const path of [new URL(image).pathname, "/og/facet.png", `/og/${DAY}.png`]) {
+    const res = await page.request.get(path);
+    expect(res.status(), path).toBe(200);
+    const bytes = await res.body();
+    // Width and height from the PNG header. WhatsApp ignores pictures over 600 KB.
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], path).toEqual([1200, 630]);
+    expect(bytes.length, path).toBeLessThan(600_000);
+  }
+  await page.locator(".f-pager .next").click();
+  await expect(page).not.toHaveURL(/how-sqlite/);
+  await expect(page.getByRole("heading", { level: 1 })).not.toHaveText("How SQLite is tested");
+  await page.getByRole("link", { name: "See all 8 stories" }).click();
+  await expect(page).toHaveURL(`/${DAY}/`);
+});
+
+test("text size, width and spacing change every story, and stay", async ({ page }) => {
+  await page.goto(`/${DAY}/how-sqlite-is-tested/`);
+  const p = page.locator(".f-read section p").first();
+  const look = () => p.evaluate((e) => { const c = getComputedStyle(e); return { size: parseFloat(c.fontSize), line: parseFloat(c.lineHeight) / parseFloat(c.fontSize), width: parseFloat(c.maxWidth) / parseFloat(c.fontSize) }; });
+  const before = await look();
+  await page.getByRole("button", { name: "Text settings" }).click();
+  await page.getByRole("radio", { name: "Largest" }).click();
+  await page.getByRole("radio", { name: "Loose" }).click();
+  await page.getByRole("radio", { name: "Narrow" }).click();
+  const after = await look();
+  expect(after.size).toBeGreaterThan(before.size * 1.2);
+  expect(after.line).toBeGreaterThan(before.line);
+  expect(after.width).toBeLessThan(before.width);
+  await page.reload();
+  expect(await look()).toEqual(after);
+});
+
+test("a topic has its own page, with stories that open beside the list", async ({ page }) => {
   await ready(page);
   await page.getByRole("link", { name: "Databases", exact: true }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Databases");
   await expect(page.locator(".f-story")).toHaveCount(4);
-  const why = page.getByText("Read this to see what taking testing seriously looks like.");
-  await expect(why).toBeHidden();
-  await page.getByRole("button", { name: "Why read How SQLite is tested" }).click();
-  await expect(why).toBeVisible();
+  await page.getByRole("link", { name: "Summary of How SQLite is tested" }).click();
+  await expect(page.getByRole("dialog").getByText("Read this to see what taking testing seriously looks like.")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL("/topic/databases/");
   await page.getByRole("link", { name: "Tuesday, 22 December 2026" }).click();
   await expect(page).toHaveURL(`/${DAY}/`);
 });
@@ -376,8 +458,8 @@ test("archive search and links to a story", async ({ page }) => {
   await page.goto("/archive/");
   await page.getByRole("searchbox", { name: "Search stories" }).fill("sqlite tested");
   await page.getByRole("link", { name: "How SQLite is tested" }).click();
-  await expect(page).toHaveURL(`/${DAY}/#how-sqlite-is-tested`);
-  await expect(page.locator("#how-sqlite-is-tested")).toBeInViewport();
+  await expect(page).toHaveURL(`/${DAY}/how-sqlite-is-tested/`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How SQLite is tested");
 });
 
 test("works offline after the first visit", async ({ page, context }) => {
@@ -390,6 +472,9 @@ test("works offline after the first visit", async ({ page, context }) => {
   await expect(page.locator(".f-story-actions button").first()).toBeEnabled(); // scripts loaded too
   await page.getByRole("link", { name: "Archive", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Archive");
+  // A story's page that was never opened leads to the story in its edition.
+  await page.goto(`/${DAY}/how-sqlite-is-tested/`);
+  await expect(page.locator("#how-sqlite-is-tested")).toBeInViewport();
 });
 
 test("fits every width, and menus stay on screen", async ({ page }) => {

@@ -9,6 +9,7 @@ import { FONTS, type ThemeChoice } from "@/lib/prefs";
 import { APP_VERSION, RELEASES } from "@/lib/releases";
 import { HUB_URL } from "@/lib/taxonomy";
 import { Segmented, Switch } from "./controls";
+import { ReadingOptions } from "./ReadingOptions";
 import { FacetSettings } from "./FacetSettings";
 import { Dialog } from "./ui";
 import { libraryStore, useFacet, type SettingsTab } from "./FacetProvider";
@@ -61,6 +62,7 @@ function Appearance() {
           </label>
         ))}
       </fieldset>
+      <div className="f-reading"><ReadingOptions /></div>
     </>
   );
 }

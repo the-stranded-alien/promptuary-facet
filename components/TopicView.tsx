@@ -12,6 +12,7 @@ import { topicLabel, type TopicId } from "@/lib/taxonomy";
 import { useFacet } from "./FacetProvider";
 import { FacetTabs } from "./FacetTabs";
 import { StoryCard } from "./StoryCard";
+import { StoryPanel } from "./StoryPanel";
 import { TopicLinks } from "./TopicLinks";
 import { EmptyState } from "./ui";
 
@@ -28,6 +29,7 @@ export function TopicView({ topic, items, total }: { topic: TopicId; items: { da
   const recent = days.slice(0, 14).flatMap((d) => d.stories);
   const top = recent.length >= 10 ? rank(recent).slice(0, 3) : [];
   const label = topicLabel(topic);
+  const listed = [...top, ...days.flatMap((d) => d.stories).filter((s) => !top.includes(s))].map((story) => ({ day: dayOf.get(story.id)!, story }));
   const since = items.at(-1)?.day;
 
   return (
@@ -39,13 +41,13 @@ export function TopicView({ topic, items, total }: { topic: TopicId; items: { da
       </header>
       <FacetTabs counts={counts} />
       {days.length ? (
-        <div className="f-stories">
+        <StoryPanel items={listed}><div className="f-stories">
           {top.length > 0 && <section className="f-tier" aria-label="Most important lately"><h2>Most important lately</h2><div className="f-need">{top.map((s) => <StoryCard key={s.id} story={s} day={dayOf.get(s.id)!} look="need" under />)}</div></section>}
           {days.map(({ day, stories }) => {
             const rest = stories.filter((s) => !top.includes(s));
             return rest.length > 0 && <section key={day} className="f-tier" aria-label={longDate(day)}><h2><Link href={`/${day}/`}>{longDate(day)}</Link></h2><div className="f-lines">{rest.map((s) => <StoryCard key={s.id} story={s} day={day} look="line" under />)}</div></section>;
           })}
-        </div>
+        </div></StoryPanel>
       ) : (
         <EmptyState icon={Search} art="search" title={`Nothing on ${label} for ${facet.name} yet`} action={facet.id !== ALL.id && items.length > 0 ? <button type="button" className="f-btn f-btn-primary" onClick={() => setFacet(ALL.id)}>Show every story on {label}</button> : undefined}>
           It fills up as new editions come out.

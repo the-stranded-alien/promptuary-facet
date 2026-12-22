@@ -109,12 +109,13 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [x] An archive that shows covers instead of a list, and topic pages with their own history.
 - **Done when:** a new reader can say what the day's biggest story was after five seconds.
 
-### 1.6 A page for every story
+### 1.6 A page for every story (done 2026-12-22)
 
-- [ ] `/2026-12-22/story-name/` with the reason to read, key points, the summary, what it means for you, the original link up front, related stories, and next and previous.
-- [ ] Open a story in a side panel on desktop and a full sheet on phones, without losing your place.
-- [ ] A share picture for every story and edition, made at build time.
-- [ ] Reading settings: text size, width and spacing.
+- [x] `/2026-12-22/story-name/` with the original link up front, what happened in one line, the reason to read, the summary, a plain-language version when there is one, related stories, and next and previous.
+- [x] Open a story in a side panel on desktop and a full sheet on phones, without losing your place.
+- [x] A share picture for every story and edition, made at build time.
+- [x] Reading settings: text size, width and spacing.
+- [ ] Check the preview by sending yourself a link in WhatsApp, Slack, LinkedIn and X. The tests check the picture's size and tags, not the apps.
 - **Done when:** a shared link shows a proper preview in WhatsApp, Slack, LinkedIn and X.
 
 ### 1.7 Built for the phone
@@ -151,6 +152,7 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 
 - [ ] Motion with a purpose: opening a story, changing day, saving. Off when the reader prefers less motion.
 - [ ] Speed: 95 or more in Lighthouse on a mid-range phone, and an archive that stays quick after a year. Two runs a day add up to about 4,000 stories, so the search index is split by year.
+- [ ] Keep the site under GitHub Pages' 1 GB. Every page carries the list of all editions, and a story page takes about 100 KB, so at 20 stories a day it would fill up within months. Pages should carry only the newest editions and load the rest.
 - [ ] A weekly edition every Sunday: the week's ten most important stories.
 - [ ] Email layout that matches the new design, tested in Gmail, Outlook and Apple Mail.
 - [ ] A last review of every page, state and message at every size, then fix all of it.

@@ -11,7 +11,13 @@ export const FONTS = [
   { id: "atkinson", label: "Atkinson Hyperlegible", note: "Letters that are hard to mix up, for low vision." },
 ] as const;
 export type FontChoice = (typeof FONTS)[number]["id"];
-export interface Prefs {
+/** How stories read. Each choice but the middle one has a rule in app/globals.css. */
+export const SIZES = [{ id: "small", label: "Small" }, { id: "standard", label: "Standard" }, { id: "large", label: "Large" }, { id: "largest", label: "Largest" }] as const;
+export const MEASURES = [{ id: "narrow", label: "Narrow" }, { id: "standard", label: "Standard" }, { id: "wide", label: "Wide" }] as const;
+export const LEADINGS = [{ id: "tight", label: "Tight" }, { id: "standard", label: "Standard" }, { id: "loose", label: "Loose" }] as const;
+export const READING = { size: SIZES, measure: MEASURES, leading: LEADINGS } as const;
+type Reading = { [K in keyof typeof READING]: (typeof READING)[K][number]["id"] };
+export interface Prefs extends Reading {
   theme: ThemeChoice; highContrast: boolean; ai: boolean; font: FontChoice;
   /** The facet every edition opens in. */
   facet: string;
@@ -20,13 +26,14 @@ export interface Prefs {
   /** Stories with these words are hidden in every facet. */
   mute: string[];
 }
-export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", highContrast: false, ai: true, font: "newsreader", facet: ALL.id, own: [], mute: [] }) as Prefs;
+export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", highContrast: false, ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: ALL.id, own: [], mute: [] }) as Prefs;
 
 export function cleanPrefs(raw: unknown): Prefs {
   const r = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
   const own = ownFacets(r.own);
+  const reading = Object.fromEntries(Object.entries(READING).map(([k, list]) => [k, list.find((o) => o.id === r[k])?.id ?? "standard"])) as Reading;
   return {
-    theme: r.theme === "light" || r.theme === "dark" ? r.theme : "system", highContrast: r.highContrast === true, ai: r.ai !== false, font: FONTS.find((f) => f.id === r.font)?.id ?? DEFAULT_PREFS.font,
+    theme: r.theme === "light" || r.theme === "dark" ? r.theme : "system", highContrast: r.highContrast === true, ai: r.ai !== false, font: FONTS.find((f) => f.id === r.font)?.id ?? DEFAULT_PREFS.font, ...reading,
     facet: [...FACETS, ...own].find((f) => f.id === r.facet)?.id ?? ALL.id, own, mute: cleanWords(Array.isArray(r.mute) ? r.mute.filter((w) => typeof w === "string") : []),
   };
 }

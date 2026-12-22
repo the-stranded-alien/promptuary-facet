@@ -9,7 +9,7 @@ export function ShortcutsDialog() {
   const mod = useModKey();
   const groups: { title: string; rows: [string, string[]][] }[] = [
     { title: "Everywhere", rows: [["Search", [mod, "K"]], ["Search (when not typing)", ["/"]], ["Settings", [","]], ["Keyboard shortcuts", ["?"]], ["Close a dialog or menu", ["Esc"]]] },
-    { title: "In an edition", rows: [["Choose a facet", ["1", "9"]], ["Next or previous story", ["J", "K"]], ["Open the story", ["O"]], ["Save to or remove from reading list", ["B"]], ["Add or edit note", ["N"]], ["Mark as read or unread", ["R"]], ["Filter and sort", ["F"]], ["Older or newer edition", ["[", "]"]]] },
+    { title: "In an edition", rows: [["Choose a facet", ["1", "9"]], ["Next or previous story", ["J", "K"]], ["Read the summary beside the list", ["S"]], ["Open the original", ["O"]], ["Save to or remove from reading list", ["B"]], ["Add or edit note", ["N"]], ["Mark as read or unread", ["R"]], ["Filter and sort", ["F"]], ["Older or newer edition", ["[", "]"]]] },
   ];
   return (
     <Dialog open={ui.shortcuts} onClose={() => ui.setShortcuts(false)} title="Keyboard shortcuts" center>

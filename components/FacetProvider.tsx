@@ -88,7 +88,7 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
     return () => { cancelAnimationFrame(id); removeEventListener("beforeprint", before); removeEventListener("afterprint", after); };
   }, [resolvedTheme, prefs.highContrast]);
 
-  useEffect(() => { document.documentElement.dataset.font = prefs.font; }, [prefs.font]);
+  useEffect(() => { Object.assign(document.documentElement.dataset, { font: prefs.font, size: prefs.size, measure: prefs.measure, leading: prefs.leading }); }, [prefs.font, prefs.size, prefs.measure, prefs.leading]);
 
   // The page was built showing every story. The layout hides it until the reader's own facet is in place.
   useEffect(() => { if (prefs === prefsStore.get() && facet.id === viewStore.wanted()) delete document.documentElement.dataset.wait; }, [facet, prefs]);

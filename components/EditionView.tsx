@@ -14,6 +14,7 @@ import { EditionSummary } from "./EditionSummary";
 import { useFacet } from "./FacetProvider";
 import { FacetTabs } from "./FacetTabs";
 import { StoryGrid } from "./StoryGrid";
+import { StoryPanel } from "./StoryPanel";
 import { DateButton } from "./controls";
 import { Dialog, EmptyState, isTyping, PHONE, useMedia } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
@@ -121,6 +122,7 @@ export function EditionView({ edition }: { edition: Edition }) {
       <Choices label="Sort by" value={sort} onChange={(v) => setSort(v === facet.sort ? null : (v as SortKey))} options={SORTS} />
     </>
   );
+  const items = useMemo(() => stories.map((story) => ({ day: edition.date, story })), [stories, edition.date]);
   const front = !changed && stories.length > 0;
   const words = facet.id === ALL.id ? edition.intro : facet.id.startsWith("my-") ? describeFacet(facet) : facet.about;
   const head = <h1>{facet.id === ALL.id ? edition.title : facet.name}</h1>;
@@ -160,7 +162,7 @@ export function EditionView({ edition }: { edition: Edition }) {
       </header>
 
       {stories.length ? (
-        <StoryGrid stories={stories} day={edition.date} front={front} head={head} about={about} sort={chosen ?? undefined} active={active} />
+        <StoryPanel items={items}><StoryGrid stories={stories} day={edition.date} front={front} head={head} about={about} sort={chosen ?? undefined} active={active} /></StoryPanel>
       ) : all.length ? (
         <EmptyState icon={Search} art="search" title="No stories match these filters" action={<button type="button" className="f-btn f-btn-primary" onClick={clear}>Clear filters</button>}>
           {facet.id === ALL.id ? "This edition" : facet.name} has {plural(all.length, "story", "stories")} in all.

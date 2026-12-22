@@ -4,6 +4,7 @@ import { shortDate } from "@/lib/format";
 import { scoreOf, SORTS, type SortKey } from "@/lib/rank";
 import type { Story } from "@/lib/schema";
 import { StoryCard, type StoryLook } from "./StoryCard";
+import { StoryLink } from "./StoryPanel";
 
 interface Props {
   stories: Story[]; day: string; preview?: boolean; active?: string | null;
@@ -33,7 +34,7 @@ export function StoryGrid({ stories, day, front, preview, active, sort, head, ab
               {short.length > 0 && (
                 <section className="f-short" aria-label="The day in 30 seconds">
                   <p className="h">The day in 30 seconds</p>
-                  <ol>{short.map((s) => <li key={s.id}>{preview ? s.gist ?? s.title : <a href={`#${s.id}`}>{s.gist ?? s.title}</a>}</li>)}</ol>
+                  <ol>{short.map((s) => <li key={s.id}>{preview ? s.gist ?? s.title : <StoryLink day={day} id={s.id}>{s.gist ?? s.title}</StoryLink>}</li>)}</ol>
                 </section>
               )}
             </div>

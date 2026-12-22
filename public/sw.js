@@ -4,7 +4,7 @@
 //  - Hashed build files (/_next/static): cache first; they never change.
 //  - Everything else (feeds, search index, icons): network first with the kept copy as a fallback.
 // Bump VERSION to drop every old cache on the next visit.
-const VERSION = "1.5.0";
+const VERSION = "1.6.0";
 const PAGES = `facet-pages-${VERSION}`;
 const ASSETS = `facet-assets-${VERSION}`;
 const MAX = { [PAGES]: 80, [ASSETS]: 400 };
@@ -62,6 +62,9 @@ self.addEventListener("fetch", (event) => {
     } catch {
       const hit = await caches.match(url.pathname);
       if (hit) return hit;
+      // A story that was never opened is still in its edition.
+      const story = page && url.pathname.match(/^\/(\d{4}-\d\d-\d\d)\/([^/]+)\/$/);
+      if (story && (await caches.match(`/${story[1]}/`))) return Response.redirect(`/${story[1]}/#${story[2]}`);
       return (page && (await caches.match("/"))) || Response.error();
     }
   })());

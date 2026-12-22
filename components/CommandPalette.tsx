@@ -41,7 +41,7 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
     // The facet being read comes first, then everything else, so nothing is ever unfindable.
     const hits = q && Array.isArray(docs) ? searchDocs(docs, q, 200) : [];
     const [inside, outside] = facet.id === ALL.id ? [hits, []] : [hits.filter((d) => inFacet(fromDoc(d), facet)), hits.filter((d) => !inFacet(fromDoc(d), facet))];
-    const story = (group: string, before?: () => void) => (d: SearchDoc): Option => ({ id: `s:${d.id}`, group, title: d.title, detail: d.why, end: shortDate(d.day), icon: <TypeIcon type={d.type} size={16} />, run: () => { before?.(); router.push(`/${d.day}/#${d.id}`); } });
+    const story = (group: string, before?: () => void) => (d: SearchDoc): Option => ({ id: `s:${d.id}`, group, title: d.title, detail: d.why, end: shortDate(d.day), icon: <TypeIcon type={d.type} size={16} />, run: () => { before?.(); router.push(`/${d.day}/${d.id}/`); } });
     return [
       ...inside.slice(0, 20).map(story(facet.id === ALL.id ? "Stories" : `Stories in ${facet.name}`)),
       ...outside.slice(0, 20).map(story("Other stories", () => setFacet(ALL.id))),

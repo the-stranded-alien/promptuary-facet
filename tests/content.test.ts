@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import { parseEditions, parseStats } from "@/lib/load";
 import { FACETS, hasWord, inFacet, fromStory, storiesIn, type Facet } from "@/lib/facets";
 import { importanceOf, overall, rank } from "@/lib/rank";
+import { related } from "@/lib/related";
 import { searchDocs, toDocs } from "@/lib/search";
+import { shareName } from "@/lib/share";
 import { checkEdition, isDay } from "@/lib/schema";
-import { editionJsonLd, editionMarkdown, llmsTxt, rss } from "@/lib/feeds";
+import { editionJsonLd, editionMarkdown, llmsTxt, rss, storyJsonLd } from "@/lib/feeds";
 import { editionEmailHtml, editionEmailText, UNSUBSCRIBE_TAG } from "@/lib/email";
 import { addDays, addMonths, monthWeeks } from "@/lib/format";
 import { cleanPrefs } from "@/lib/prefs";
@@ -156,7 +158,7 @@ describe("feeds and email escape what they're given", () => {
 });
 
 it("cleans preferences and slugs", () => {
-  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", highContrast: false, ai: true, font: "newsreader", facet: "all", own: [], mute: [] });
+  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", highContrast: false, ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: "all", own: [], mute: [] });
   const own = [{ id: "my-a", name: "Mine", topics: ["ai", "sport"], always: [" Rust ", "Rust", ""], sort: "loudest" }, { id: "frontier", name: "Not mine" }, 3];
   expect(cleanPrefs({ facet: "my-a", own, mute: ["crypto", 4] })).toMatchObject({ facet: "my-a", own: [{ id: "my-a", topics: ["ai"], always: ["Rust"], sort: "importance" }], mute: ["crypto"] });
   expect(cleanPrefs({ facet: "my-a" }).facet).toBe("all");
@@ -182,6 +184,36 @@ describe("pictures", () => {
   it("keeps a story's picture through Compose", () => {
     const e = parseEditions(files)[0];
     expect(draftToEdition(editionToDraft(e))).toEqual({ date: e.date, title: e.title, intro: e.intro, stories: e.stories });
+  });
+});
+
+describe("story pages", () => {
+  const docs = toDocs(parseEditions(files));
+  it("relates stories about the same thing, never the story itself, and at most three", () => {
+    const titles = (id: string) => related(id, docs).map((d) => d.id);
+    expect(titles("attention-is-all-you-need")[0]).toBe("the-illustrated-transformer");
+    expect(titles("postmortem-lessons")).toContain("how-complex-systems-fail");
+    for (const d of docs) { expect(titles(d.id)).not.toContain(d.id); expect(titles(d.id).length).toBeLessThanOrEqual(3); }
+    expect(related("missing", docs)).toEqual([]);
+  });
+  it("doesn't relate stories over one everyday word, or over a long time", () => {
+    const at = (id: string, day: string, title: string, topic = "ai") => ({ id, day, title, why: "", authors: "", source: "blogs", type: "news", topic, url: "https://example.com/" });
+    const list = [at("a", "2026-06-01", "Postgres vacuum explained"), at("b", "2026-06-02", "Postgres vacuum tuning"), at("c", "2025-01-01", "Postgres vacuum history"), at("d", "2026-06-02", "How this works with your data")];
+    expect(related("a", list).map((d) => d.id)).not.toContain("c");
+    expect(related("d", list)).toEqual([]);
+  });
+  it("names the original in the page's data, and escapes it", () => {
+    const [e] = parseEditions([file("2026-01-02", [story("x", { title: "</script><b>" })])]);
+    const json = storyJsonLd(e, e.stories[0]);
+    expect(json).not.toContain("</script>");
+    expect(JSON.parse(json)["@graph"][0].isBasedOn.url).toBe("https://example.com/a");
+  });
+  it("gives old stories their edition's share picture", () => {
+    expect(shareName("2020-01-01", "x")).toBe("2020-01-01");
+    expect(shareName(new Date().toISOString().slice(0, 10), "x")).toMatch(/--x$/);
+  });
+  it("ignores reading settings it doesn't know", () => {
+    expect(cleanPrefs({ size: "huge", leading: "loose" })).toMatchObject({ size: "standard", measure: "standard", leading: "loose" });
   });
 });
 

@@ -8,6 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...["/", "/archive/", ...TOPICS.map((t) => `/topic/${t.id}/`), "/stats/"].map((p) => ({ url: SITE_URL + p, lastModified: editions[0].date })),
     ...["/about/", "/privacy/"].map((p) => ({ url: SITE_URL + p })),
-    ...editions.map((e) => ({ url: `${SITE_URL}/${e.date}/`, lastModified: e.date })),
+    ...editions.flatMap((e) => ["", ...e.stories.map((s) => `${s.id}/`)].map((p) => ({ url: `${SITE_URL}/${e.date}/${p}`, lastModified: e.date }))),
   ];
 }

@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.5.0";
+export const APP_VERSION = "1.6.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.6.0",
+    date: "2026-12-22",
+    notes: [
+      "Every story has a page of its own, with the summary, related stories and the original link up front",
+      "Press Summary or S to read a story beside the list. Your place is kept, and J and K move to the next one",
+      "Shared links now show a picture with the headline",
+      "Choose text size, line width and line spacing on any story or in Settings",
+    ],
+  },
   {
     version: "1.5.0",
     date: "2026-12-22",

@@ -23,5 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const edition = getEdition((await params).day);
   if (!edition) notFound();
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: editionJsonLd(edition) }} /><EditionView key={edition.date} edition={edition} /></>;
+  const all = getEditions(), at = all.findIndex((e) => e.date === edition.date);
+  const near = (n: number) => { const e = all[at + n]; return e && { date: e.date, title: e.title }; };
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: editionJsonLd(edition) }} /><EditionView key={edition.date} edition={edition} older={near(1)} newer={near(-1)} /></>;
 }

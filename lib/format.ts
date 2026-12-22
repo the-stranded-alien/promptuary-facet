@@ -8,6 +8,11 @@ export function shortDate(day: string): string {
 export function weekDate(day: string): string {
   return new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", timeZone: "UTC" }).replace(",", "");
 }
+/** "21 to 27 December", or "28 December to 3 January" across two months. */
+export function weekSpan(start: string, end: string): string {
+  const say = (d: string, month: boolean) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", ...(month ? { month: "long" } : {}), timeZone: "UTC" });
+  return `${say(start, start.slice(0, 7) !== end.slice(0, 7))} to ${say(end, true)}`;
+}
 export function monthName(month: string): string {
   return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 }

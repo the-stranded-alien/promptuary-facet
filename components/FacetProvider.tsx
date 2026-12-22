@@ -18,7 +18,10 @@ export interface ConfirmInput { title: string; body: string; confirmLabel: strin
 export type SettingsTab = "appearance" | "facet" | "features" | "storage" | "about" | "versions";
 
 interface FacetContextValue {
+  /** The newest editions. useEditions() has them all. */
   editions: EditionMeta[];
+  /** Years with editions, newest first. */
+  years: string[];
   library: Library;
   libraryState: LoadState;
   prefs: Prefs;
@@ -59,7 +62,7 @@ export function useFacet(): FacetContextValue {
 
 const everyMinute = (l: () => void) => { const t = setInterval(l, 60_000); return () => clearInterval(t); };
 
-export function FacetProvider({ editions, children }: { editions: EditionMeta[]; children: ReactNode }) {
+export function FacetProvider({ editions, years, children }: { editions: EditionMeta[]; years: string[]; children: ReactNode }) {
   const { state: libraryState, library } = useSyncExternalStore(libraryStore.subscribe, libraryStore.get, libraryStore.server);
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.get, prefsStore.server);
   const systemDark = useMedia("(prefers-color-scheme: dark)");
@@ -160,7 +163,7 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
   }, [toast]);
 
   const value: FacetContextValue = {
-    editions, library, libraryState, prefs, theme, otherTheme, highContrast, setPrefs: prefsStore.set,
+    editions, years, library, libraryState, prefs, theme, otherTheme, highContrast, setPrefs: prefsStore.set,
     setHighContrast: (on) => { prefsStore.set({ contrast: on ? "on" : "off" }); toast({ message: `High contrast is ${on ? "on" : "off"}.` }); }, facet, facets, setFacet: viewStore.set, ...actions,
     toast, confirm, toasts, dismissToast, pendingConfirm,
     ui: { palette, setPalette, settings, setSettings, shortcuts, setShortcuts, note, setNote },

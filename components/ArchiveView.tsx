@@ -11,13 +11,21 @@ import type { EditionMeta } from "@/lib/schema";
 import { useFacet } from "./FacetProvider";
 import { FacetTabs } from "./FacetTabs";
 import { StoryArt } from "./StoryArt";
+import { StoryLink } from "./StoryPanel";
 import { TopicLinks } from "./TopicLinks";
 import { SearchField } from "./controls";
 import { EmptyState } from "./ui";
-import { useSearchDocs } from "./useSearchDocs";
+import { useEditions, useSearchDocs } from "./useSearchDocs";
 
-export function ArchiveView() {
-  const { editions: every, facet, facets } = useFacet();
+/** Months shown before “Show older months”. */
+const MONTHS = 3;
+
+export function ArchiveView({ totals }: { totals: { editions: number; stories: number; facets: Record<string, number> } }) {
+  const { editions: newest, facet, facets } = useFacet();
+  const every = useEditions(true);
+  // The page is built with the newest editions; the rest arrive right after.
+  const partial = every === newest && totals.editions > newest.length;
+  const [months, setMonths] = useState(MONTHS);
   const [query, setQuery] = useState("");
   const [wanted, setWanted] = useState(false);
   const mine = facets.some((f) => f.id.startsWith("my-"));
@@ -31,15 +39,17 @@ export function ArchiveView() {
   const countIn = (e: EditionMeta, id: string) => (id.startsWith("my-") ? own[id]?.[e.date] ?? 0 : e.facets[id] ?? 0);
   const counting = facet.id.startsWith("my-") && !own[facet.id];
   const editions = every.filter((e) => countIn(e, facet.id)).map((e) => ({ ...e, count: countIn(e, facet.id) }));
-  const counts = Object.fromEntries(facets.map((f) => [f.id, f.id.startsWith("my-") && !own[f.id] ? undefined : every.reduce((n, e) => n + countIn(e, f.id), 0)]));
+  const counts = Object.fromEntries(facets.map((f) => [f.id, f.id.startsWith("my-") && !own[f.id] ? undefined : partial ? totals.facets[f.id] ?? 0 : every.reduce((n, e) => n + countIn(e, f.id), 0)]));
   const q = query.trim();
   const hits = q && Array.isArray(docs) ? searchDocs(docs.filter((d) => inFacet(fromDoc(d), facet)), q) : [];
-  const months = [...new Set(editions.map((e) => e.date.slice(0, 7)))];
-  const years = [...new Set(months.map((m) => m.slice(0, 4)))];
+  const allMonths = [...new Set(editions.map((e) => e.date.slice(0, 7)))];
+  const shown = allMonths.slice(0, months);
+  const years = [...new Set(shown.map((m) => m.slice(0, 4)))];
+  const whole = partial && facet.id === ALL.id;
 
   return (
     <div className="f-page">
-      <header className="f-page-head"><h1>Archive</h1><p className="f-lede">{facet.id === ALL.id ? "Every edition so far" : `Every edition with something for ${facet.name}`}: {plural(editions.length, "edition")}, {plural(editions.reduce((n, e) => n + e.count, 0), "story", "stories")}.</p><TopicLinks /></header>
+      <header className="f-page-head"><h1>Archive</h1><p className="f-lede">{facet.id === ALL.id ? "Every edition so far" : `Every edition with something for ${facet.name}`}: {plural(whole ? totals.editions : editions.length, "edition")}, {plural(whole ? totals.stories : editions.reduce((n, e) => n + e.count, 0), "story", "stories")}. <Link className="f-link" href="/week/">See this week in ten stories</Link>.</p><TopicLinks /></header>
       <FacetTabs counts={counts} />
       <SearchField label="Search stories" placeholder="Search titles, authors and topics" value={query} onFocus={() => setWanted(true)} onChange={(v) => { setWanted(true); setQuery(v); }} />
       {q ? (
@@ -48,7 +58,7 @@ export function ArchiveView() {
           {hits.length > 0 && (
             <ul className="f-list">
               {hits.map((d) => (
-                <li key={d.id}><div><h2><Link href={`/${d.day}/${d.id}/`}>{d.title}</Link></h2><span className="f-muted">{typeLabel(d.type)} · {shortDate(d.day)}</span><p className="why">{d.why}</p></div></li>
+                <li key={d.id}><div><h2><StoryLink day={d.day} id={d.id}>{d.title}</StoryLink></h2><span className="f-muted">{typeLabel(d.type)}, {shortDate(d.day)}</span><p className="why">{d.why}</p></div></li>
               ))}
             </ul>
           )}
@@ -59,9 +69,10 @@ export function ArchiveView() {
       ) : years.map((y) => (
         <section key={y} className="f-year" aria-labelledby={`y${y}`}>
           <h2 id={`y${y}`}>{y}</h2>
-          {months.filter((m) => m.startsWith(y)).map((m) => <Month key={m} month={m} editions={editions.filter((e) => e.date.startsWith(m))} />)}
+          {shown.filter((m) => m.startsWith(y)).map((m) => <Month key={m} month={m} editions={editions.filter((e) => e.date.startsWith(m))} />)}
         </section>
       ))}
+      {!q && allMonths.length > months && <button type="button" className="f-btn f-btn-secondary" onClick={() => setMonths(months + 6)}>Show older months</button>}
     </div>
   );
 }

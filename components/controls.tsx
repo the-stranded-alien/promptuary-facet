@@ -105,12 +105,12 @@ export function Calendar({ value, onPick, about, focus = true }: { value: string
 }
 
 /** A button that shows its own text and opens a calendar. */
-export function DateButton({ label, title = label ?? "", value, onPick, about, className, children }: { /** Only when the button shows an icon without words. */ label?: string; /** The calendar's own name. */ title?: string; value: string; onPick: (day: string) => void; about?: (day: string) => string | undefined; className?: string; children: ReactNode }) {
+export function DateButton({ label, title = label ?? "", value, onPick, onOpen, about, className, children }: { onOpen?: () => void; /** Only when the button shows an icon without words. */ label?: string; /** The calendar's own name. */ title?: string; value: string; onPick: (day: string) => void; about?: (day: string) => string | undefined; className?: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   return (
     <>
-      <button ref={btn} type="button" className={className} aria-haspopup="dialog" aria-expanded={open} aria-label={label} onClick={() => setOpen(!open)}>{children}</button>
+      <button ref={btn} type="button" className={className} aria-haspopup="dialog" aria-expanded={open} aria-label={label} onClick={() => { if (!open) onOpen?.(); setOpen(!open); }}>{children}</button>
       <Popover open={open} anchor={btn} onClose={() => { setOpen(false); btn.current?.focus(); }} align="start" title={title} dialog>
         <Calendar value={value} about={about} onPick={(d) => { setOpen(false); btn.current?.focus(); onPick(d); }} />
       </Popover>

@@ -152,6 +152,15 @@ describe("feeds and email escape what they're given", () => {
     expect(html).not.toContain("var(--");
     expect(editionEmailText(nasty)).toContain("a < b");
   });
+  it("email follows the front page, and leaves no story out", () => {
+    const e = parseEditions([file("2026-01-01", Array.from({ length: 14 }, (_, i) => story(`s${i}`, { importance: 9 - i / 2, gist: `Gist ${i}.` })))])[0];
+    const html = editionEmailHtml(e), text = editionEmailText(e);
+    const at = ["Title s0<", "The day in 30 seconds", "Need to know", "Title s1<", "Worth your time", "Title s4<", "In brief", "Title s13<", "Unsubscribe"].map((x) => html.indexOf(x));
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    expect(at).not.toContain(-1);
+    for (const s of e.stories) { expect(html).toContain(`>${s.title}<`); expect(text).toContain(s.title); }
+    expect(html).toContain("https://facet.promptuary.in/2026-01-01/s0/");
+  });
   it("keeps real editions under Gmail's 102 KB clip", () => {
     for (const e of parseEditions(files)) expect(editionEmailHtml(e).length).toBeLessThan(100_000);
   });

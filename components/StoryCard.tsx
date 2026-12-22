@@ -8,6 +8,7 @@ import { byline, domainOf } from "@/lib/format";
 import type { Story } from "@/lib/schema";
 import { topicFacet, topicLabel, typeLabel } from "@/lib/taxonomy";
 import { useFacet } from "./FacetProvider";
+import { stamp } from "./motion";
 import { StoryArt } from "./StoryArt";
 import { useDrag } from "./useDrag";
 import { StoryMenu } from "./StoryMenu";
@@ -53,7 +54,7 @@ export function StoryCard({ story, day, look, note, preview, active, under }: { 
       {story.also && story.also.length > 0 && <p className="f-story-also">Also covered by {story.also.map((a, i) => <Fragment key={a.url}>{i > 0 && (i === story.also!.length - 1 ? " and " : ", ")}<a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a></Fragment>)}</p>}
       {!preview && (
         <div className="f-story-actions">
-          <button type="button" className="f-act" data-on={saved || undefined} disabled={busy} onClick={() => toggleSaved(ref)}>
+          <button type="button" className="f-act" data-on={saved || undefined} disabled={busy} onClick={(e) => { if (!saved) stamp(e.currentTarget); toggleSaved(ref); }}>
             <Bookmark size={16} variant={saved ? "filled" : undefined} /> <span className="t">{saved ? "Saved" : "Save"}</span><span className="sr-only">{saved ? `. Press to remove from reading list: ${story.title}` : ` to reading list: ${story.title}`}</span>
           </button>
           <StoryLink day={day} id={story.id} className="f-act">{line ? <><span className="sr-only">{details} of {story.title}</span><ChevronRight size={16} /></> : <>{details}<span className="sr-only"> of {story.title}</span></>}</StoryLink>

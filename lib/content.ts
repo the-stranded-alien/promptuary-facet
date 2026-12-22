@@ -7,6 +7,7 @@ import { parseEditions, parseStats } from "./load";
 import { rank } from "./rank";
 import type { Edition, EditionMeta } from "./schema";
 import { toDocs, type SearchDoc } from "./search";
+import { weeksOf, type Week } from "./week";
 
 /** The browser tests build with their own fixed content, so a new edition can't break them. */
 const content = path.join(process.cwd(), process.env.FACET_CONTENT ?? "content");
@@ -28,6 +29,13 @@ export const getMetas = (): EditionMeta[] => getEditions().map((e) => {
 export function getStats() {
   const file = path.join(content, "stats.jsonl");
   return fs.existsSync(file) ? parseStats(fs.readFileSync(file, "utf8")) : [];
+}
+export const getYears = () => [...new Set(getEditions().map((e) => e.date.slice(0, 4)))];
+let weeks: { from: Edition[]; list: Week[] } | null = null;
+export function getWeeks(): Week[] {
+  const from = getEditions();
+  if (weeks?.from !== from) weeks = { from, list: weeksOf(from) };
+  return weeks.list;
 }
 let docs: { from: Edition[]; list: SearchDoc[] } | null = null;
 export function getDocs(): SearchDoc[] {

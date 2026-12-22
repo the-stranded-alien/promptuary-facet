@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.0 (2026-12-22)
+
+- `/week/` shows the ten most important stories since Monday, and every past week with more than ten keeps a page. It follows the reader's facet. `/rss/weekly.xml` has the finished weeks.
+- Pages carry the newest 14 editions and load the rest when needed. Search is split by year (`/search/<year>.json`). The archive shows three months at a time.
+- `scripts/finish.ts` runs after the build: it removes duplicate files and turns stories older than 90 days into small pages that lead to their place in the edition. A made-up year of 365 editions with 25 stories each takes about 520 MB, plus PDFs.
+- Lighthouse gives 100 for performance on every kind of page tested, with its phone profile and compressed files. The fade on opening a page is gone, because it made text count as late.
+- Movement when opening the next story, changing day and saving (`components/motion.ts`), off when the reader prefers less motion.
+- An edition ends with links to the week and to the editions around it.
+- The email follows the front page: lead, the day in 30 seconds, then three tiers. It has phone sizes and dark colours, and 60 stories take 39 KB.
+- Tablets show two covers beside the archive calendar instead of one large one. Opening pictures are only linked on iPhone and iPad.
+
 ## 1.9.0 (2026-12-22)
 
 - `/print/<day>/` shows an edition as real pages, in Magazine or Compact, on A4 or US Letter, in colour or black and white, with or without pictures and QR codes. The choices are saved with the other settings.

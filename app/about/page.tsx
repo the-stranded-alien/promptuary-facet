@@ -23,6 +23,7 @@ export default function Page() {
         <h2>Ways to read</h2>
         <ul>
           <li>On this site, which also works offline once you&apos;ve visited.</li>
+          <li>Once a week: <Link href="/week/">the week&apos;s ten most important stories</Link>, finished on Sunday. It has <a href="/rss/weekly.xml">its own feed</a>.</li>
           <li>In a feed reader, with the <a href="/rss.xml">RSS feed</a> of every story, or one facet&apos;s feed from the list above.</li>
           <li>On paper or as a PDF: use the print button on any edition. You can pick the stories and the style, or download the PDF.</li>
           <li>As data: the latest edition as <a href="/latest.json">JSON</a>, and every edition as Markdown, listed in <a href="/llms.txt">llms.txt</a>.</li>

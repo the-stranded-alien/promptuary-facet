@@ -1,7 +1,8 @@
-import { longDate, byline } from "./format";
+import { longDate, byline, weekSpan } from "./format";
 import { ALL, storiesIn, type Facet } from "./facets";
 import { rank } from "./rank";
 import type { Edition, Story } from "./schema";
+import { WEEK_TOP, type Week } from "./week";
 import { shareImage, shareName } from "./share";
 import { SITE_NAME, SITE_URL, TAGLINE, sourceLabel, typeLabel } from "./taxonomy";
 
@@ -30,6 +31,17 @@ export function rss(editions: Edition[], facet: Facet = ALL): string {
     return `<item><title>${escapeXml(all ? e.title : stories[0].title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${new Date(`${e.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escapeXml(html)}</description></item>`;
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${all ? SITE_NAME : `${SITE_NAME}: ${facet.name}`}</title><link>${SITE_URL}/${query}</link><description>${escapeXml(all ? TAGLINE : facet.about)}</description><language>en</language><atom:link href="${SITE_URL}/${all ? "rss.xml" : `rss/${facet.id}.xml`}" rel="self" type="application/rss+xml"/>${items.join("")}</channel></rss>\n`;
+}
+
+/** The week's ten, once the week is over, so an item never changes. */
+export function weeklyRss(weeks: Week[]): string {
+  const items = weeks.filter((w) => w.done).slice(0, 12).map((w) => {
+    const url = `${SITE_URL}/week/${w.start}/`;
+    const top = rank(w.items.map((i) => i.story)).slice(0, WEEK_TOP);
+    const html = "<ol>" + top.map((s) => `<li><p><a href="${escapeXml(s.url)}">${escapeXml(s.title)}</a></p><p>${escapeXml(s.whyRead)}</p></li>`).join("") + "</ol>";
+    return `<item><title>${escapeXml(`The week of ${weekSpan(w.start, w.end)}`)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${new Date(`${w.end}T18:00:00Z`).toUTCString()}</pubDate><description>${escapeXml(html)}</description></item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${SITE_NAME}: weekly</title><link>${SITE_URL}/week/</link><description>The week's ten most important stories, every Sunday.</description><language>en</language><atom:link href="${SITE_URL}/rss/weekly.xml" rel="self" type="application/rss+xml"/>${items.join("")}</channel></rss>\n`;
 }
 
 export function llmsTxt(editions: Edition[]): string {

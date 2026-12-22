@@ -148,15 +148,16 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [x] A ready-made PDF of every edition to download.
 - **Done when:** a 20-story edition prints on five pages or fewer in Magazine style.
 
-### 2.0 The finish
+### 2.0 The finish (done 2026-12-22)
 
-- [ ] Motion with a purpose: opening a story, changing day, saving. Off when the reader prefers less motion.
-- [ ] Speed: 95 or more in Lighthouse on a mid-range phone, and an archive that stays quick after a year. Two runs a day add up to about 4,000 stories, so the search index is split by year.
-- [ ] Keep the site under GitHub Pages' 1 GB. Every page carries the list of all editions, and a story page takes about 100 KB, so at 20 stories a day it would fill up within months. Pages should carry only the newest editions and load the rest.
-- [ ] A weekly edition every Sunday: the week's ten most important stories.
-- [ ] Email layout that matches the new design, tested in Gmail, Outlook and Apple Mail.
-- [ ] A last review of every page, state and message at every size, then fix all of it.
-- [ ] A `/facet/` page on the hub to launch it.
+- [x] Motion with a purpose: opening a story, changing day, saving. Off when the reader prefers less motion.
+- [x] Speed: 95 or more in Lighthouse on a mid-range phone, and an archive that stays quick after a year. Two runs a day add up to about 4,000 stories, so the search index is split by year.
+- [x] Keep the site under GitHub Pages' 1 GB. Every page carries the list of all editions, and a story page takes about 100 KB, so at 20 stories a day it would fill up within months. Pages should carry only the newest editions and load the rest.
+- [x] A weekly edition every Sunday: the week's ten most important stories.
+- [x] Email layout that matches the new design, with phone sizes and dark colours.
+- [ ] Test the email in Gmail, Outlook and Apple Mail. So far it was only looked at in Chrome.
+- [x] A last review of every page, state and message at every size, then fix all of it.
+- [ ] A `/facet/` page on the hub to launch it. It belongs to the hub's own repo.
 - **Done when:** five people who didn't build it use it on their own phones, and nothing they trip over is left.
 
 ### Decided on 2026-12-22

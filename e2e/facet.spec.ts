@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const DAY = "2026-12-22";
 const THEMES = ["light", "paper", "ink", "dark", "midnight", "dusk"].flatMap((t) => [[t, false], [t, true]] as [string, boolean][]);
-const PAGES = ["/", "/2026-12-21/", "/archive/", "/topic/databases/", "/2026-12-22/how-sqlite-is-tested/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/print/2026-12-22/", "/reading-list/print/", "/nope/"];
+const PAGES = ["/", "/2026-12-21/", "/week/", "/archive/", "/topic/databases/", "/2026-12-22/how-sqlite-is-tested/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/print/2026-12-22/", "/reading-list/print/", "/nope/"];
 
 async function axe(page: Page) {
   await page.waitForTimeout(450); // let entrance animations settle
@@ -369,6 +369,43 @@ test("every control works by keyboard, and no browser default is left", async ({
   await expect(page.getByRole("radio", { name: "Preview" })).toBeChecked();
 });
 
+test("the week's ten stories, with their days and a story beside the list", async ({ page }) => {
+  await page.goto("/2026-12-22/");
+  await page.locator(".f-week-link").click();
+  await expect(page).toHaveURL(/\/week\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The week so far");
+  const stories = page.locator(".f-stories article");
+  expect(await stories.count()).toBeLessThanOrEqual(10);
+  await expect(stories.first()).toContainText(/Monday|Tuesday/);
+  await stories.first().getByRole("link", { name: /^(Summary|Details) of/ }).click();
+  await expect(page).toHaveURL(/\/2026-12-2[12]\/[a-z0-9-]+\/$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/week\/$/);
+  expect(await (await page.request.get("/rss/weekly.xml")).text()).toContain("<channel>");
+});
+
+test("an edition ends with links to the days around it", async ({ page }) => {
+  await page.goto("/2026-12-21/");
+  const near = page.getByRole("navigation", { name: "More editions" });
+  await expect(near.getByRole("link")).toHaveCount(2);
+  await near.getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/2026-12-20\/$/);
+});
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`movement when a story is saved: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.addInitScript(() => {
+      const w = window as unknown as { moves: number }, real = Element.prototype.animate;
+      w.moves = 0;
+      Element.prototype.animate = function (...a) { w.moves++; return real.apply(this, a); };
+    });
+    await ready(page);
+    await page.getByRole("button", { name: /^Save/ }).first().click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { moves: number }).moves)).toBe(reducedMotion === "reduce" ? 0 : 1);
+  });
+}
+
 test("go to another day from the calendar", async ({ page }) => {
   await ready(page);
   await page.getByRole("button", { name: /Go to another day/ }).click();
@@ -458,10 +495,12 @@ test.describe("on a phone with a touch screen", () => {
   });
 
   test("can be installed, with its own icon and opening picture", async ({ page }) => {
+    // Only iPhones and iPads use opening pictures, so only they get the links.
+    await page.addInitScript(() => Object.defineProperty(navigator, "userAgent", { get: () => "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Version/19.0 Mobile/15E148 Safari/604.1" }));
     await page.goto("/");
     expect((await page.request.get((await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"))!)).status()).toBe(200);
     const splash = page.locator('link[rel="apple-touch-startup-image"]');
-    expect(await splash.count()).toBeGreaterThan(10);
+    await expect.poll(() => splash.count()).toBeGreaterThan(10);
     const bytes = await (await page.request.get("/splash/1170x2532.png")).body();
     expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1170, 2532]);
   });
@@ -480,7 +519,7 @@ test("back up, clear, restore", async ({ page }) => {
   await page.getByRole("button", { name: "Clear everything" }).click();
   await expect(page.getByText("0 saved stories")).toBeVisible();
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: fs.readFileSync(path) });
-  await expect(page.getByText("1 saved story ·")).toBeVisible();
+  await expect(page.getByText("1 saved story, ")).toBeVisible();
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: Buffer.from("junk") });
   await expect(page.getByText("This file isn't a Facet backup")).toBeVisible();
 });

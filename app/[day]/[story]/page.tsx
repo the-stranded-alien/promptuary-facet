@@ -5,11 +5,11 @@ import { getDocs, getEdition, getEditions } from "@/lib/content";
 import { storyJsonLd } from "@/lib/feeds";
 import { rank } from "@/lib/rank";
 import { related } from "@/lib/related";
-import { shareImage, shareName } from "@/lib/share";
+import { hasPage, shareImage, shareName } from "@/lib/share";
 import { SITE_NAME } from "@/lib/taxonomy";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => getEditions().flatMap((e) => e.stories.map((s) => ({ day: e.date, story: s.id })));
+export const generateStaticParams = () => getEditions().filter((e) => hasPage(e.date, getEditions()[0].date)).flatMap((e) => e.stories.map((s) => ({ day: e.date, story: s.id })));
 type Props = { params: Promise<{ day: string; story: string }> };
 
 async function find(params: Props["params"]) {

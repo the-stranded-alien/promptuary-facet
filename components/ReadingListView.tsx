@@ -62,7 +62,7 @@ export function ReadingListView() {
                 <li key={ref.id}>
                   <div>
                     <h2><a href={ref.url} target="_blank" rel="noopener noreferrer" onClick={() => markRead(ref.id)}>{ref.title}</a></h2>
-                    <span className="f-muted"><span className="f-mono">{domainOf(ref.url)}</span>{ref.day && <> · <Link className="f-link" href={`/${ref.day}/#${ref.id}`}>{shortDate(ref.day)}</Link></>}</span>
+                    <span className="f-muted"><span className="f-mono">{domainOf(ref.url)}</span>{ref.day && <>, <Link className="f-link" href={`/${ref.day}/#${ref.id}`}>{shortDate(ref.day)}</Link></>}</span>
                   </div>
                   <div className="actions">
                     {saved && saved.status !== "read" && <Btn label="Mark as read" title={ref.title} onClick={() => setStatus(ref.id, "read")}><CheckCircle size={16} /></Btn>}

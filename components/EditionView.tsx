@@ -16,12 +16,16 @@ import { FacetTabs } from "./FacetTabs";
 import { StoryGrid } from "./StoryGrid";
 import { StoryPanel } from "./StoryPanel";
 import { DateButton } from "./controls";
+import { arrive, takeTurn, turnPage } from "./motion";
 import { useDrag } from "./useDrag";
 import { Dialog, EmptyState, isTyping, PHONE, useMedia } from "./ui";
-import { useSearchDocs } from "./useSearchDocs";
+import { useEditions, useSearchDocs } from "./useSearchDocs";
 
-export function EditionView({ edition }: { edition: Edition }) {
-  const { editions, library, libraryState, toggleSaved, markRead, ui, prefs, facet, facets, setFacet, toast } = useFacet();
+/** An edition next to this one. */
+export interface Near { date: string; title: string }
+
+export function EditionView({ edition, older, newer }: { edition: Edition; older?: Near; newer?: Near }) {
+  const { library, libraryState, toggleSaved, markRead, ui, prefs, facet, facets, setFacet, toast } = useFacet();
   const router = useRouter();
   const [source, setSource] = useState("all");
   const [type, setType] = useState("all");
@@ -34,9 +38,11 @@ export function EditionView({ edition }: { edition: Edition }) {
   const panelId = useId();
   const phone = useMedia(PHONE);
 
-  const at = editions.findIndex((e) => e.date === edition.date);
-  const newer = editions[at - 1];
-  const older = editions[at + 1];
+  const [calendar, setCalendar] = useState(false);
+  const editions = useEditions(calendar);
+  const page = useRef<HTMLDivElement>(null);
+  useEffect(() => { const from = takeTurn(); if (from) arrive(page.current?.querySelector(".f-stories"), from); }, []);
+  const turn = (to: Near | undefined, from: 1 | -1) => { if (!to) return; turnPage(from); router.push(`/${to.date}/`); };
 
   // The facet comes first, then the reader's muted words, then the filters.
   const { all, muted, counts } = useMemo(() => {
@@ -103,8 +109,8 @@ export function EditionView({ edition }: { edition: Edition }) {
         case "j": go(i + 1); break;
         case "k": go(i < 0 ? 0 : i - 1); break;
         case "f": setFiltering((o) => !o); break;
-        case "[": if (older) router.push(`/${older.date}/`); break;
-        case "]": if (newer) router.push(`/${newer.date}/`); break;
+        case "[": turn(older, -1); break;
+        case "]": turn(newer, 1); break;
         case "o": if (current) { window.open(current.url, "_blank", "noopener,noreferrer"); if (libraryState === "ready") markRead(current.id); } break;
         case "b": if (current && libraryState === "ready") toggleSaved({ ...current, day: edition.date }); break;
         case "n": if (current && libraryState === "ready") { e.preventDefault(); ui.setNote({ ...current, day: edition.date }); } break;
@@ -125,26 +131,26 @@ export function EditionView({ edition }: { edition: Edition }) {
   );
   const bar = useRef<HTMLDivElement>(null);
   // Like turning a page: pulling to the left brings the newer day.
-  useDrag(bar, { axis: "x", can: (d) => Boolean(d < 0 ? newer : older), onDrag: (d) => router.push(`/${(d < 0 ? newer : older).date}/`) });
+  useDrag(bar, { axis: "x", can: (d) => Boolean(d < 0 ? newer : older), onDrag: (d) => (d < 0 ? turn(newer, 1) : turn(older, -1)) });
   const items = useMemo(() => stories.map((story) => ({ day: edition.date, story })), [stories, edition.date]);
   const front = !changed && stories.length > 0;
   const words = facet.id === ALL.id ? edition.intro : facet.id.startsWith("my-") ? describeFacet(facet) : facet.about;
   const head = <h1>{facet.id === ALL.id ? edition.title : facet.name}</h1>;
   const about = <>{words && <p className="f-lede">{words}</p>}<EditionSummary key={facet.id} stories={all} /></>;
   return (
-    <div className="f-page f-edition">
+    <div ref={page} className="f-page f-edition">
       <header className="f-edition-head">
         <div ref={bar} className="f-bar">
           <p className="f-bar-date">
-            <DateButton title="Go to another day" className="f-day" value={edition.date} about={(d) => editions.find((e) => e.date === d)?.title} onPick={(d) => router.push(`/${d}/`)}>
+            <DateButton title="Go to another day" className="f-day" onOpen={() => setCalendar(true)} value={edition.date} about={(d) => editions.find((e) => e.date === d)?.title} onPick={(d) => turn({ date: d, title: "" }, d > edition.date ? 1 : -1)}>
               <time dateTime={edition.date}><span className="f-hide-sm">{longDate(edition.date)}</span><span className="f-only-sm">{weekDate(edition.date)}</span></time><span className="sr-only">. Go to another day</span> <ChevronDown size={14} />
             </DateButton>
             <span>Edition {edition.number}</span>
             <span aria-live="polite">{read ? `${read} of ${all.length} read` : plural(all.length, "story", "stories")}</span>
           </p>
           <div className="f-bar-end">
-            <PagerLink to={older?.date} label="Older edition"><ChevronLeft size={18} /></PagerLink>
-            <PagerLink to={newer?.date} label="Newer edition"><ChevronRight size={18} /></PagerLink>
+            <PagerLink to={older?.date} from={-1} label="Older edition"><ChevronLeft size={18} /></PagerLink>
+            <PagerLink to={newer?.date} from={1} label="Newer edition"><ChevronRight size={18} /></PagerLink>
             <Link className="pr-icon-btn f-hide-sm" href={`/print/${edition.date}/`} aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end"><Printer size={18} /></Link>
             <button type="button" className="f-btn f-btn-ghost f-btn-sm" aria-expanded={filtering} aria-controls={phone ? undefined : panelId} aria-haspopup={phone ? "dialog" : undefined} data-on={changed || undefined} onClick={() => setFiltering(!filtering)}><Sliders size={16} /> Filter</button>
           </div>
@@ -177,10 +183,11 @@ export function EditionView({ edition }: { edition: Edition }) {
       )}
 
       <p className="f-only-sm f-print-link"><Link className="f-link" href={`/print/${edition.date}/`}>Print this edition or save it as a PDF</Link></p>
+      <Link className="f-week-link" href="/week/"><span><b>The week in ten stories</b><span>What mattered most since Monday</span></span><ChevronRight size={18} /></Link>
       {(older || newer) && (
         <nav className="f-pager" aria-label="More editions">
-          {older && <Link href={`/${older.date}/`}><span>Older edition</span><b>{older.title}</b></Link>}
-          {newer && <Link href={`/${newer.date}/`} className="next"><span>Newer edition</span><b>{newer.title}</b></Link>}
+          {older && <Link href={`/${older.date}/`} onClick={() => turnPage(-1)}><span>Older edition</span><b>{older.title}</b></Link>}
+          {newer && <Link href={`/${newer.date}/`} onClick={() => turnPage(1)} className="next"><span>Newer edition</span><b>{newer.title}</b></Link>}
         </nav>
       )}
     </div>
@@ -189,7 +196,8 @@ export function EditionView({ edition }: { edition: Edition }) {
 
 /** The facet has no stories in this edition, so offer the last one that did. */
 function NothingHere({ edition }: { edition: Edition }) {
-  const { editions, facet, setFacet } = useFacet();
+  const { facet, setFacet } = useFacet();
+  const editions = useEditions(true);
   const mine = facet.id.startsWith("my-");
   const docs = useSearchDocs(mine);
   const days = new Set(mine && Array.isArray(docs) ? docs.filter((d) => inFacet(fromDoc(d), facet)).map((d) => d.day) : []);
@@ -224,7 +232,7 @@ function Choices({ label, all, value, options, onChange }: { label: string; all?
     </div>
   );
 }
-function PagerLink({ to, label, children }: { to?: string; label: string; children: React.ReactNode }) {
+function PagerLink({ to, from, label, children }: { to?: string; from: 1 | -1; label: string; children: React.ReactNode }) {
   if (!to) return <button type="button" className="pr-icon-btn" aria-label={label} disabled>{children}</button>;
-  return <Link className="pr-icon-btn" href={`/${to}/`} aria-label={label} data-tooltip={label} data-tooltip-align="end">{children}</Link>;
+  return <Link className="pr-icon-btn" href={`/${to}/`} onClick={() => turnPage(from)} aria-label={label} data-tooltip={label} data-tooltip-align="end">{children}</Link>;
 }

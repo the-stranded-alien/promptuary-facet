@@ -11,6 +11,7 @@ import { overall, rank } from "@/lib/rank";
 import { checkEdition, describeIssue, type EditionFile } from "@/lib/schema";
 import { SITE_URL, SOURCES, TOPICS, TYPES } from "@/lib/taxonomy";
 import { libraryStore, useFacet } from "./FacetProvider";
+import { useEditions } from "./useSearchDocs";
 import { DateField, Segmented, Select } from "./controls";
 import { StoryGrid } from "./StoryGrid";
 import { EmptyState } from "./ui";
@@ -52,7 +53,7 @@ export function ComposeView() {
         <ul className="f-list">
           {drafts.map((d) => (
             <li key={d.id}>
-              <div><h2>{d.title || "Untitled edition"}</h2><span className="f-muted">{d.date ? shortDate(d.date) : "No date"} · {plural(d.stories.length, "story", "stories")} · edited {new Date(d.updatedAt).toLocaleString()}</span></div>
+              <div><h2>{d.title || "Untitled edition"}</h2><span className="f-muted">{d.date ? shortDate(d.date) : "No date"}, {plural(d.stories.length, "story", "stories")}, edited {new Date(d.updatedAt).toLocaleString()}</span></div>
               <div className="f-row">
                 <button type="button" className="f-btn f-btn-secondary f-btn-sm" onClick={() => setOpenId(d.id)}>Continue<span className="sr-only"> with {d.title || "untitled edition"}</span></button>
                 <button type="button" className="pr-icon-btn" data-danger aria-label={`Delete draft: ${d.title || "untitled edition"}`} data-tooltip="Delete draft" data-tooltip-align="end" onClick={() => remove(d)}><Trash size={16} /></button>
@@ -66,7 +67,8 @@ export function ComposeView() {
 }
 
 function Editor({ initial, onClose, onDelete }: { initial: Draft; onClose: () => void; onDelete: (d: Draft) => void }) {
-  const { editions, toast, prefs, highContrast } = useFacet();
+  const { toast, prefs, highContrast } = useFacet();
+  const editions = useEditions(true);
   const [draft, setDraft] = useState(initial);
   const [view, setView] = useState<"edit" | "preview" | "email">("edit");
   const [saved, setSaved] = useState<"saved" | "saving" | "failed">("saved");

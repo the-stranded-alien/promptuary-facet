@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Archive, Bookmark, Chart, Help, Lock, Menu as MenuIcon, Moon, Newspaper, Rss, Search, Settings, Sun, Write, type Icon } from "@/icons";
 import { HUB_URL } from "@/lib/taxonomy";
 import { CommandPalette } from "./CommandPalette";
+import { StartupPictures } from "./Install";
 import { NoteDialog } from "./NoteDialog";
 import { Overlays } from "./Overlays";
 import { PhoneBar } from "./PhoneBar";
@@ -61,6 +62,7 @@ function Footer() {
     <footer className="f-footer">
       <p><Lock size={14} /> <span>Your reading list and notes stay on your device.</span></p>
       <nav aria-label="Footer">
+        <Link href="/week/">This week</Link>
         <Link href="/about/">About</Link>
         <Link href="/privacy/">Privacy</Link>
         <a href="/rss.xml"><Rss size={14} /> RSS</a>
@@ -106,6 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <ShortcutsDialog />
       <NoteDialog />
       <Overlays />
+      <StartupPictures />
     </>
   );
 }

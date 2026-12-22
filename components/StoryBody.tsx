@@ -7,7 +7,9 @@ import { byline, domainOf, shortDate } from "@/lib/format";
 import type { Story } from "@/lib/schema";
 import type { SearchDoc } from "@/lib/search";
 import { topicFacet, topicLabel, typeLabel } from "@/lib/taxonomy";
+import { storyPath } from "@/lib/share";
 import { useFacet } from "./FacetProvider";
+import { stamp } from "./motion";
 import { ReadingButton } from "./ReadingOptions";
 import { StoryMenu } from "./StoryMenu";
 import { isTyping } from "./ui";
@@ -23,7 +25,7 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
   onPrevious?: () => void;
   onNext?: () => void;
 }) {
-  const { library, libraryState, toggleSaved, markRead, ui } = useFacet();
+  const { editions, library, libraryState, toggleSaved, markRead, ui } = useFacet();
   const Title = panel ? "h3" : "h1";
   const Sub = panel ? "h4" : "h2";
   const ref = { id: story.id, day, title: story.title, url: story.url };
@@ -84,7 +86,7 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
       {related.length > 0 && (
         <section className="f-related">
           <Sub>Related stories</Sub>
-          <ul>{related.map((r) => <li key={r.id}><Link {...go(`/${r.day}/${r.id}/`)}>{r.title}</Link><span>{topicLabel(r.topic)}, {shortDate(r.day)}</span></li>)}</ul>
+          <ul>{related.map((r) => <li key={r.id}><Link {...go(storyPath(r.day, r.id, editions[0]?.date))}>{r.title}</Link><span>{topicLabel(r.topic)}, {shortDate(r.day)}</span></li>)}</ul>
         </section>
       )}
     </div>
@@ -100,5 +102,5 @@ export function ReadButton({ story }: { story: Story }) {
 export function SaveButton({ story, day }: { story: Story; day: string }) {
   const { library, libraryState, toggleSaved } = useFacet();
   const saved = Boolean(library.saved[story.id]);
-  return <button type="button" className="f-btn f-btn-secondary" disabled={libraryState !== "ready"} aria-pressed={saved} onClick={() => toggleSaved({ id: story.id, day, title: story.title, url: story.url })}><Bookmark size={16} variant={saved ? "filled" : undefined} /> <span className="t">{saved ? "Saved" : "Save"}</span></button>;
+  return <button type="button" className="f-btn f-btn-secondary" disabled={libraryState !== "ready"} aria-pressed={saved} onClick={(e) => { if (!saved) stamp(e.currentTarget); toggleSaved({ id: story.id, day, title: story.title, url: story.url }); }}><Bookmark size={16} variant={saved ? "filled" : undefined} /> <span className="t">{saved ? "Saved" : "Save"}</span></button>;
 }

@@ -7,6 +7,8 @@ import { ChevronLeft, ChevronRight } from "@/icons";
 import { artFor } from "@/lib/art";
 import { related } from "@/lib/related";
 import type { Story } from "@/lib/schema";
+import { storyPath } from "@/lib/share";
+import { arrive } from "./motion";
 import { useFacet } from "./FacetProvider";
 import { StoryArt } from "./StoryArt";
 import { ReadButton, SaveButton, StoryBody } from "./StoryBody";
@@ -21,7 +23,8 @@ const plainClick = (e: MouseEvent) => e.button === 0 && !e.metaKey && !e.ctrlKey
 /** A link to a story's page. Inside a list it opens the story beside the list instead. */
 export function StoryLink({ day, id, className, children }: { day: string; id: string; className?: string; children: ReactNode }) {
   const show = useContext(Ctx);
-  return <Link href={pathOf(day, id)} prefetch={false} className={className} onClick={show ? (e) => { if (plainClick(e)) { e.preventDefault(); show(id); } } : undefined}>{children}</Link>;
+  const { editions } = useFacet();
+  return <Link href={storyPath(day, id, editions[0]?.date)} prefetch={false} className={className} onClick={show ? (e) => { if (plainClick(e)) { e.preventDefault(); show(id); } } : undefined}>{children}</Link>;
 }
 
 /**
@@ -50,6 +53,7 @@ export function StoryPanel({ items, children }: { items: PanelItem[]; children: 
     if (!to) return;
     history.replaceState(null, "", pathOf(to.day, to.story.id));
     setOpen(to.story.id);
+    requestAnimationFrame(() => arrive(document.querySelector(".f-story-panel .f-read"), n > 0 ? 1 : -1));
   };
 
   useEffect(() => {

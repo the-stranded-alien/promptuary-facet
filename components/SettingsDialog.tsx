@@ -131,7 +131,7 @@ function Storage() {
       {libraryState === "failed" && <p className="f-warn" role="alert">Your browser is blocking storage, so Facet can&apos;t save here. Private windows often do this. Try a normal window.</p>}
       <div className="f-setting"><div>
         <div className="t">Your data</div>
-        <div className="d">{plural(n.saved, "saved story", "saved stories")} · {plural(n.notes, "note")} · {n.read} read · {plural(n.drafts, "draft")}</div>
+        <div className="d">{plural(n.saved, "saved story", "saved stories")}, {plural(n.notes, "note")}, {n.read} read and {plural(n.drafts, "draft")}</div>
       </div></div>
       <div className="f-setting">
         <div><div className="t">Back up</div><div className="d">Download a .zip with your data and the facets you made, to restore here or in another browser.</div></div>

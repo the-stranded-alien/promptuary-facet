@@ -7,12 +7,14 @@ import path from "node:path";
 import { chromium } from "@playwright/test";
 
 const PORT = 4340, AT_ONCE = 4;
+/** Older editions still have their print page. */
+const KEEP = 365;
 const cache = ".pdf-cache", dest = path.join("out", "pdf"), from = path.join("content", "editions");
 const design = ["components/PrintView.tsx", "components/StoryArt.tsx", "app/print.css", "app/fonts.ts", "lib/print.ts", "lib/art.ts", "lib/front.ts", "lib/rank.ts", "lib/themes.ts", "lib/taxonomy.ts"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
 const days = fs.readdirSync(from).filter((f) => f.endsWith(".json")).sort().map((f, n) => {
   const hash = createHash("sha256").update(design).update(String(n)).update(fs.readFileSync(path.join(from, f))).digest("hex").slice(0, 16);
   return { day: f.slice(0, -5), kept: `${f.slice(0, -5)}-${hash}.pdf` };
-});
+}).slice(-KEEP);
 fs.mkdirSync(cache, { recursive: true });
 fs.rmSync(dest, { recursive: true, force: true });
 fs.mkdirSync(dest, { recursive: true });
@@ -39,6 +41,10 @@ if (todo.length) {
 }
 for (const d of days) fs.copyFileSync(path.join(cache, d.kept), path.join(dest, `${d.day}.pdf`));
 console.log(`${days.length} PDFs in ${dest}, ${todo.length} of them new.`);
+
+const size = fs.readdirSync("out", { recursive: true, withFileTypes: true }).reduce((n, f) => n + (f.isFile() ? fs.statSync(path.join(f.parentPath, f.name)).size : 0), 0) / 1e6;
+console.log(`The site is ${size.toFixed(0)} MB. GitHub Pages holds 1,000.`);
+if (size > 800) console.log("::warning::The site is close to GitHub Pages' limit. Lower STORY_DAYS in lib/share.ts or KEEP in scripts/pdfs.mjs.");
 
 async function make(browser, { day, kept }) {
   // A fresh visitor outside the US: every story, Magazine, A4, in colour.

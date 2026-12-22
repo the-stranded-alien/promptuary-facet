@@ -2,6 +2,7 @@
 
 import { useId, useSyncExternalStore } from "react";
 import { Download } from "@/icons";
+import { startupImages } from "@/lib/splash";
 import { useFacet } from "./FacetProvider";
 
 /** The browser's own install question, kept by the script in app/layout.tsx until someone asks for it. */
@@ -14,6 +15,12 @@ function look(): State {
   if (matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone) return "installed";
   if (window.facetInstall) return "ready";
   return /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" : "none";
+}
+
+/** iOS shows a picture while the app opens, if the page names one for its screen when it's added. Only iPhones and iPads need these. */
+export function StartupPictures() {
+  const state = useSyncExternalStore(subscribe, look, () => "none" as State);
+  return state === "ios" ? startupImages.map((s) => <link key={s.url} rel="apple-touch-startup-image" href={s.url} media={s.media} />) : null;
 }
 
 export function Install() {

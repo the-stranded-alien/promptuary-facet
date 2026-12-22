@@ -119,9 +119,12 @@ function Studio({ title, back, running, foot, style, items, titleBlock, cover, c
   const ruler = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<Plan | null>(null);
   const covered = Boolean(cover);
+  // Only a browser can measure, so the built page leaves the stories out.
+  const browser = useSyncExternalStore(never, () => true, () => false);
 
   // Measures every story at each size, then lays the pages out.
   useLayoutEffect(() => {
+    if (!browser) return;
     let live = true;
     const el = ruler.current!;
     void el.offsetHeight; // starts loading the fonts it needs
@@ -158,7 +161,7 @@ function Studio({ title, back, running, foot, style, items, titleBlock, cover, c
       setPlan({ pages: fit.pages.map((p) => p.map((c) => c.map((i) => items[i].key))), scale: fit.scale, full: fit.full, short, style, paper });
     });
     return () => { live = false; };
-  }, [items, style, paper, covered, look, prefs.font, highContrast]);
+  }, [browser, items, style, paper, covered, look, prefs.font, highContrast]);
 
   // The preview shrinks to the space there is.
   const table = useRef<HTMLDivElement>(null);
@@ -201,7 +204,7 @@ function Studio({ title, back, running, foot, style, items, titleBlock, cover, c
         </div>
       </div>
       <div ref={table} className="f-sheets" data-style={style} data-bw={bw || undefined} data-short={plan?.short || undefined} data-print-ready={ready || undefined} style={vars}>
-        <div ref={ruler} className="f-ruler" aria-hidden="true" inert style={{ width: `${columnWidth(paper, cols)}mm` }}>{items.map((i) => <Piece key={i.key} item={i} look={look} />)}<h2 className="part">{PARTS[0]}</h2></div>
+        <div ref={ruler} className="f-ruler" aria-hidden="true" inert style={{ width: `${columnWidth(paper, cols)}mm` }}>{browser && items.map((i) => <Piece key={i.key} item={i} look={look} />)}<h2 className="part">{PARTS[0]}</h2></div>
         {!some ? empty : !ready ? <Loading>Laying out the pages…</Loading> : (
           <>
             {cover && <section className="f-sheet f-cover-sheet" aria-label={`Page 1 of ${total}`}>{cover(pageOf, look)}<Foot left={foot} n={1} total={total} /></section>}

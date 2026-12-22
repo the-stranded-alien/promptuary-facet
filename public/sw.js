@@ -4,7 +4,7 @@
 //  - Hashed build files (/_next/static): cache first; they never change.
 //  - Everything else (feeds, search index, icons): network first with the kept copy as a fallback.
 // Bump VERSION to drop every old cache on the next visit.
-const VERSION = "1.9.0";
+const VERSION = "2.0.0";
 const PAGES = `facet-pages-${VERSION}`;
 const ASSETS = `facet-assets-${VERSION}`;
 const MAX = { [PAGES]: 80, [ASSETS]: 400 };
@@ -13,8 +13,8 @@ async function precache() {
   const pages = await caches.open(PAGES);
   const assets = await caches.open(ASSETS);
   const list = await (await fetch("/offline.json", { cache: "no-cache" })).json();
-  const files = new Set(["/search-index.json", "/promptuary-mark.svg", "/icon-192.png"]);
-  await Promise.all(list.map(async (path) => {
+  const files = new Set(list.files);
+  await Promise.all(list.pages.map(async (path) => {
     const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error(path);
     await pages.put(path, res.clone());

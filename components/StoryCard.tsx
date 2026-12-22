@@ -15,7 +15,7 @@ import { useDrag } from "./useDrag";
 import { StoryMenu } from "./StoryMenu";
 import { StoryLink } from "./StoryPanel";
 
-/** lead: the top story, a whole face of colour. need: a smaller face. brief: text beside a small face. line: one line. */
+/** lead: a big picture beside the text. need: a picture above it. brief: a small picture. line: one line. The picture is a face in the topic's colour. */
 export type StoryLook = "lead" | "need" | "brief" | "line";
 
 export function StoryCard({ story, day, look, note, preview, active, under, shade = "solid" }: { /** The shade of the topic's colour. */ shade?: Shade;  /** Sits below a heading of its own, such as “Need to know”. */ under?: boolean;  story: Story; day: string; look: StoryLook; /** Extra detail, such as the score a list is sorted by. */ note?: string; preview?: boolean; active?: boolean }) {
@@ -28,8 +28,6 @@ export function StoryCard({ story, day, look, note, preview, active, under, shad
   const busy = libraryState !== "ready";
 
   const line = look === "line";
-  // The two biggest looks are a face themselves; the others have a small one.
-  const plane = look === "lead" || look === "need";
   const face = { "data-facet": topicFacet(story.topic), "data-shade": shade };
   const details = story.summary ? "Summary" : "Details";
   const Title = under ? "h3" : "h2";
@@ -41,9 +39,9 @@ export function StoryCard({ story, day, look, note, preview, active, under, shad
 
   // The summary stays in the page when it is closed, because print shows it.
   return (
-    <article ref={card} id={preview ? undefined : story.id} className={plane ? "f-story f-face" : "f-story"} {...(plane ? face : {})} data-look={look} data-read={(read && !preview) || undefined} data-active={active || undefined} data-story={preview ? undefined : story.id} tabIndex={preview ? undefined : -1}>
+    <article ref={card} id={preview ? undefined : story.id} className="f-story" data-look={look} data-read={(read && !preview) || undefined} data-active={active || undefined} data-story={preview ? undefined : story.id} tabIndex={preview ? undefined : -1}>
       {!preview && <span className="f-swipe" aria-hidden="true"><Bookmark size={20} variant={saved ? undefined : "filled"} />{saved ? "Remove" : "Save"}</span>}
-      {line ? <span className="f-story-mark f-face" {...face} aria-hidden="true"><TypeIcon type={story.type} size={18} /></span> : <div className={plane ? "f-story-art" : "f-story-art f-face"} {...(plane ? {} : face)}><StoryArt art={artFor(story)} /></div>}
+      {line ? <span className="f-story-mark f-face" {...face} aria-hidden="true"><TypeIcon type={story.type} size={18} /></span> : <div className="f-story-art f-face" {...face}><StoryArt art={artFor(story)} /></div>}
       <div className="f-story-body">
       <div className="f-story-meta">
         {preview ? <span className="f-story-topic">{topic}</span> : <Link className="f-story-topic" href={`/topic/${story.topic}/`}>{topic}</Link>}

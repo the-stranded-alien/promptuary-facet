@@ -1,0 +1,189 @@
+{
+  "date": "2026-11-02",
+  "title": "Fixes that never reach you",
+  "intro": "Security repairs that stop short of the software people run, freezers that were switched to 50 degrees, and what happened when an AI edited another AI by hand.",
+  "stories": [
+    {
+      "id": "attackers-turn-up-supermarket-freezers-in-seven-countries",
+      "title": "Attackers turn up supermarket freezers in seven countries",
+      "url": "https://www.theguardian.com/world/2026/nov/02/supermarket-freezers-across-europe-hit-by-second-suspected-cyber-attack",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you run anything that can be controlled over a network. The equipment was ordinary, exposed, and spread over hundreds of shops.",
+      "summary": "Shops in Belgium, Estonia, Ireland, Finland, Luxembourg, the Netherlands and Sweden reported failing refrigeration on Monday, and several companies confirmed they had been hacked. A similar attack in France in October hit as many as 700 supermarkets and caused fires and losses in the tens of millions of euros.\n\nThe head of Sweden's cybersecurity centre said the country has many exposed devices that need patches. A SentinelOne researcher noted that nobody asked for money, which points to sabotage.",
+      "gist": "Fridges and freezers in shops in at least seven European countries were set as high as 50C in a suspected cyber-attack.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50335615",
+      "importance": 7.4,
+      "published": "2026-11-02T16:39:20.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Hackers are switching off supermarket freezers",
+        "whyRead": "Read this to understand why shelves were empty in parts of Europe, and how a fridge can be attacked from far away.",
+        "summary": "Many shop freezers can be checked and controlled over the internet. On Monday, someone used that to heat up fridges and freezers in at least seven European countries, some to 50C. Food had to be thrown away.\n\nThe same thing happened in France a month earlier. Nobody asked for a ransom, so one expert thinks the aim is simply to cause damage."
+      }
+    },
+    {
+      "id": "can-a-language-model-read-and-edit-another-models-weights",
+      "title": "Can a language model read and edit another model's weights?",
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "authors": [
+        "Rikiya Takehi",
+        "Jayden Teoh",
+        "Alex Zhang",
+        "Omar Khattab"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this for a new idea with real experiments behind it, then read the reply published the next day, which argues that the headline result mixes two different skills.",
+      "summary": "The authors call it weight-space programming: a language model reads a network's weights as if they were code, then changes them. Given 17,253 raw weights and no tools, GPT-6 Astra said which game a network plays. It also wrote small game-playing networks from scratch.\n\nIn the best-known experiment it changed 0.016% of the weights in Qwen3.5-0.8B, and the score on MATH-500 went from 7.9% to 48.1%. For that one it worked in Python. The authors describe the results as very early.",
+      "gist": "GPT-6 Astra named the game a small network was trained on from its weights alone, and repaired a looping fault in a small Qwen.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 10,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50341174",
+      "importance": 9,
+      "published": "2026-11-02T08:00:00.000Z"
+    },
+    {
+      "id": "clearing-the-backlog-of-missing-linux-security-fixes",
+      "title": "Clearing the backlog of missing Linux security fixes",
+      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+      "authors": [
+        "Trail of Bits"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you run a long-term release and assume it has every known fix. It explains why it often doesn't, and what a careful agent workflow can do about it.",
+      "summary": "Security fixes land in the newest version of a project first, and many never reach the older releases that most people run. About 95% of Ubuntu installations are long-term ones.\n\nTrail of Bits has agents find missing fixes, adapt the patches, run tests and prepare the paperwork. Engineers review and submit them. A simple fix takes around 30 minutes of a person's attention, a harder one about three hours. That leaves out the project-specific setup, further regression testing and the maintainers' own review.",
+      "gist": "Trail of Bits used Codex to help bring fixes for 149 known holes to stable Linux kernels, with engineers reviewing each one.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.9,
+      "published": "2026-11-02T12:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "do-agents-test-better-when-you-tell-them-how",
+      "title": "Do agents test better when you tell them how?",
+      "url": "https://danluu.com/astra-testing/",
+      "authors": [
+        "Dan Luu"
+      ],
+      "source": "blogs",
+      "type": "research",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this before you add “use TDD” or “write property tests” to an agent's instructions. It measures what those words do, over many runs, and is careful about what the numbers can't show.",
+      "summary": "In August, Dan Luu found that asking agents for a particular testing method mostly made them worse. He ran it again with GPT-6 Astra. The original task, writing Zstd from its specification, is now too easy: over 99% of runs are fully correct at about $1 each.\n\nOn harder tasks, some methods gave better results at a higher cost, and giving no instructions still did well. On the largest task no method got everything right. That part cost about $90k, and he warns against reading too much into it.",
+      "gist": "With GPT-6 Astra, asking for a testing method helps a little more than before, but giving no instructions still does well.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.6,
+      "published": "2026-11-02T00:00:00.000Z"
+    },
+    {
+      "id": "how-openai-rebuilt-git-hosting-for-its-monorepo",
+      "title": "How OpenAI rebuilt Git hosting for its monorepo",
+      "url": "https://openai.com/index/scaling-git-at-openai",
+      "authors": [],
+      "source": "labs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "tree",
+      "whyRead": "Read this for a clear explanation of how Git stores and sends history, and what has to change when agents push all day.",
+      "summary": "More parallel work from coding agents pushed OpenAI's repository to the point where reliability sometimes fell below 90%. The team kept Git and replaced the server behind it.\n\nPando coordinates each branch on its own, so unrelated pushes don't wait for each other. It also sends the same packfiles to many clients, instead of building one for each. The price is that a client may download objects it already has, and may see different branches at different moments. OpenAI says it now serves nearly a petabyte of Git data a day.",
+      "gist": "OpenAI's Pando keeps the Git protocol but updates each branch separately, and cut the median push time by nearly 5x.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50345924",
+      "importance": 7.8,
+      "published": "2026-11-02T15:30:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "how-discord-replaced-two-video-players-without-anyone-notici",
+      "title": "How Discord replaced two video players without anyone noticing",
+      "url": "https://discord.com/blog/modernizing-the-video-playback-experience-at-discord",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "smaller",
+      "whyRead": "Read this before you merge two versions of the same thing. The order they worked in, tests first and one piece at a time, is easy to copy.",
+      "summary": "Discord's two main video players shared no code and had no tests, so every feature was built twice. The team started with the smaller audience, wrote 60 unit tests and 7 browser tests for the existing player, and then pulled out one part at a time until both the old and the new player could use it.\n\nThey never rewrote the whole player at once. The code each product has to maintain fell by up to 94%, and a second team building on it early kept the shared parts honest.",
+      "gist": "Discord found four separate video players, wrote the missing tests, then moved two onto shared code piece by piece.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 5.9,
+      "published": "2026-11-02T00:00:00.000Z"
+    },
+    {
+      "id": "nist-writes-a-security-guide-for-one-person-businesses",
+      "title": "NIST writes a security guide for one-person businesses",
+      "url": "https://www.nist.gov/news-events/news/2026/11/self-employed-solopreneur-nist-has-cybersecurity-guide-just-you",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "shelf",
+      "whyRead": "Read this if you work for yourself, or send it to someone who does. It starts from zero and gives a first step for every piece of advice.",
+      "summary": "NIST has rewritten its small business security guide for people with no employees, a group of more than 28 million businesses in the US. It assumes no knowledge of security.\n\nEach step says why it matters, how to start, and what to add as the business grows. Worksheets and three made-up examples, a lawyer, an artisan and a consultant, show how to use it. NIST says it isn't comprehensive.",
+      "gist": "A new NIST guide gives people who work alone a list of security steps, each with a reason and a way to start.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50340619",
+      "importance": 7.5,
+      "published": "2026-11-02T12:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A free safety checklist for people who work for themselves",
+        "whyRead": "Read this if you run a business on your own and have no idea where to start with keeping it safe online.",
+        "summary": "The US standards agency NIST has published a guide for people who work alone. It explains the basics without jargon: keep copies of your files, install updates, and change the passwords that devices come with.\n\nIt also has worksheets, so you can list what you own and tick off what you've done."
+      }
+    }
+  ]
+}

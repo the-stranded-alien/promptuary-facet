@@ -5,7 +5,7 @@ import { sourceReport, type RunLog } from "./core";
 import { loadConfig, run, RUNS } from "./files";
 
 run(() => {
-  const files = fs.existsSync(RUNS) ? fs.readdirSync(RUNS).filter((f) => f.endsWith(".json")) : [];
+  const files = fs.existsSync(RUNS) ? fs.readdirSync(RUNS).filter((f) => f.endsWith(".json") && !f.startsWith("backfill-")) : [];
   if (!files.length) return console.log("No runs logged yet. Every published run adds one.");
   const logs = files.map((f) => JSON.parse(fs.readFileSync(path.join(RUNS, f), "utf8")) as RunLog);
   const { rows, found, leads } = sourceReport(logs, loadConfig().sources.filter((s) => s.enabled));

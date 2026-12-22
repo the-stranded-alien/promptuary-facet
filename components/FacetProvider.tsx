@@ -95,7 +95,7 @@ export function FacetProvider({ editions, years, children }: { editions: Edition
       root.classList.toggle("dark", t.dark);
       root.classList.toggle("high-contrast", highContrast);
       root.style.colorScheme = t.dark ? "dark" : "light";
-      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", (highContrast ? t.high : t.normal).page));
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--f-ink").trim() || "#13111f"));
     };
     paint(false);
     const id = requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-transitions")));

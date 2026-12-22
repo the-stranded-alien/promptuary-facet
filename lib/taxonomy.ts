@@ -33,7 +33,7 @@ export const TOPICS = [
   { id: "tools", label: "Dev tools", facet: "teal" },
 ] as const;
 
-/** What a story means for people who run software. The On Call facet uses these. */
+/** What a story means for people who run software. The “Security and outages” facet uses these. */
 export const TAGS = [
   { id: "security", label: "Security" },
   { id: "reliability", label: "Reliability" },

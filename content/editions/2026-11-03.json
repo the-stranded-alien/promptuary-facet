@@ -1,0 +1,153 @@
+{
+  "date": "2026-11-03",
+  "title": "Look at how it was done",
+  "intro": "A second look at yesterday's most shared AI result, and three teams that explain a design choice in enough detail to copy it.",
+  "stories": [
+    {
+      "id": "the-model-that-edits-weights-had-more-help-than-it-seems",
+      "title": "The model that edits weights had more help than it seems",
+      "url": "https://honnibal.dev/blog/astra-read-write-misleading",
+      "authors": [
+        "Matthew Honnibal"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this next to the paper it answers. It's a good example of checking which setup produced which result before repeating a headline.",
+      "summary": "Matthew Honnibal went through the weight-editing experiments one at a time. Only three of them used raw weights with no tools, all on networks of 17K to 172K weights. Every experiment with a real language model used Python.\n\nFor the best-known result, the model could also run Qwen on up to 50 batches of practice problems. He says that shows a model doing what a human engineer could do, which is still something, but it isn't one technique that explains all the results.",
+      "gist": "The Qwen improvement came from writing Python and running the model, not from looking at raw weights, Matthew Honnibal shows.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50351111",
+      "importance": 8.4,
+      "published": "2026-11-03T12:21:17.000Z"
+    },
+    {
+      "id": "a-17-gb-model-on-a-laptop-can-read-weights-too",
+      "title": "A 17 GB model on a laptop can read weights too",
+      "url": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
+      "authors": [
+        "Simon Willison"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this to repeat the no-tools experiment yourself. It gives the commands, the prompts and how long each run took.",
+      "summary": "Simon Willison tested the part of the weight-reading paper that uses no tools: give a model a list of numbers and ask which game the network was trained to play. The prompts are public, so he ran them against other models.\n\nQwen 3.8 27B, a 17 GB model on his laptop, recognised Pac-Man after 46 minutes and 43,506 reasoning tokens. Kimi K3.1 Pro got Breakout right in under ten minutes.",
+      "gist": "Simon Willison repeated the experiment at home: Qwen 3.8 27B worked out which game a network plays, after 46 minutes.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50355251",
+      "importance": 7.9,
+      "published": "2026-11-03T17:40:00.000Z"
+    },
+    {
+      "id": "why-your-database-may-be-waiting-on-the-network-for-its-own",
+      "title": "Why your database may be waiting on the network for its own disk",
+      "url": "https://planetscale.com/blog/the-hidden-latency-inside-your-database",
+      "authors": [
+        "Simeon Griggs"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "barriers",
+      "whyRead": "Read this to understand what sits between a cloud database and its data. It explains why disks moved onto the network, and why fast SSDs changed the sum.",
+      "summary": "Putting storage on separate machines made sense when a random read from a spinning disk took 10 to 20 milliseconds and the network added one or less. When AWS moved to SSDs in 2012, the network became the slow part.\n\nThe article walks through that history and argues for disks attached to the same machine as the processor. PlanetScale sells databases that work this way, so read it as a well-explained case for one side. It does say that network storage is flexible, durable and right for many uses.",
+      "gist": "Most cloud databases reach their disk over a network, which was a good trade for slow disks and a poor one for SSDs.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-11-03T00:00:00.000Z"
+    },
+    {
+      "id": "meta-lets-each-of-20-000-features-ship-on-its-own",
+      "title": "Meta lets each of 20,000 features ship on its own",
+      "url": "https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production/",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if one broken change can block everyone else's release. It shows how to split the release without giving up shared work at run time.",
+      "summary": "Meta's ads models can need more than 20,000 features for one request. Its older system merged them into one graph, so shared steps ran once. But the graph was also the release, and one bad definition held up everything else.\n\nF3 Lightning compiles, checks and rolls back each feature separately. The hard part was keeping the savings, since early versions used more processor time. Stable identifiers for each computation, one shared execution plan and one memory buffer brought the cost back to where it was.",
+      "gist": "Meta split one huge release into separate ones, and features now reach production about 3.6x faster at the same compute cost.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-11-03T17:00:35.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "safari-27-3-can-turn-light-websites-dark",
+      "title": "Safari 27.3 can turn light websites dark",
+      "url": "https://webkit.org/blog/18541/introducing-adaptive-dark-mode/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you build websites: Safari may now recolour yours. It explains what decides that, and the one line that tells it to leave a page alone.",
+      "summary": "Almost 40% of page loads come from people in dark mode, WebKit says, but only 10% of page loads support it. With Adaptive Dark Mode switched on, Safari checks whether a page is mostly light, then inverts brightness and keeps the hues, aiming for readable contrast. It leaves photos as they are and adapts simple logos.\n\nPages that declare support with color-scheme aren't touched. The post lists small fixes that help: SVG icons, plain CSS colours, and images with transparent backgrounds.",
+      "gist": "Safari 27.3 can recolour light pages for people who use dark mode, and leaves sites that already support it alone.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50358562",
+      "importance": 8,
+      "published": "2026-11-03T18:00:35.000Z",
+      "plain": {
+        "title": "Safari can now make any website dark",
+        "whyRead": "Read this if bright websites hurt your eyes at night. It says how to switch the new setting on.",
+        "summary": "Many people use dark mode, but most websites only come in white. Safari 27.3 can now change the colours itself.\n\nSet your device to dark, open a bright website, and Safari offers a preview. Photos stay as they are, and websites that already have a dark version don't change."
+      }
+    },
+    {
+      "id": "a-harder-public-test-for-ai-that-fixes-security-holes",
+      "title": "A harder public test for AI that fixes security holes",
+      "url": "https://huggingface.co/blog/cwe-bench",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this if you're choosing a model for security work. The tasks are open and it reports the cost of each run as well as the score.",
+      "summary": "CWE-bench v2 gives an agent a real open source project and asks it to find and fix a weakness without breaking anything. The 100 tasks cover 91 kinds of weakness, and are scored by programs.\n\nOf the 11 models tested, Gemini 4 Argon solved 67.8% on the first try and Claude Opus 5.5 67.3%. DeepSeek V4.1 Flash reached 57.0% at $0.04 a run, against $3.92 for the leader. The test was made by Collinear AI, which also keeps a private set.",
+      "gist": "On 100 public tasks, the best model still failed 19% of them on every attempt, and a far cheaper one came within reach.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 5.9,
+      "published": "2026-11-03T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    }
+  ]
+}

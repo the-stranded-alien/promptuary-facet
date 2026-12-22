@@ -13,6 +13,7 @@ import { SOURCES, TOPICS, TYPES, topicFacet } from "@/lib/taxonomy";
 import { EditionSummary } from "./EditionSummary";
 import { useFacet } from "./FacetProvider";
 import { FacetTabs } from "./FacetTabs";
+import { Stage } from "./Stage";
 import { StoryGrid } from "./StoryGrid";
 import { StoryPanel } from "./StoryPanel";
 import { DateButton } from "./controls";
@@ -134,50 +135,52 @@ export function EditionView({ edition, older, newer }: { edition: Edition; older
   useDrag(bar, { axis: "x", can: (d) => Boolean(d < 0 ? newer : older), onDrag: (d) => (d < 0 ? turn(newer, 1) : turn(older, -1)) });
   const items = useMemo(() => stories.map((story) => ({ day: edition.date, story })), [stories, edition.date]);
   const front = !changed && stories.length > 0;
-  const words = facet.id === ALL.id ? edition.intro : facet.id.startsWith("my-") ? describeFacet(facet) : facet.about;
-  const head = <h1>{facet.id === ALL.id ? edition.title : facet.name}</h1>;
-  const about = <>{words && <p className="f-lede">{words}</p>}<EditionSummary key={facet.id} stories={all} /></>;
+  const words = facet.id.startsWith("my-") ? describeFacet(facet) : facet.about;
+  const about = <>{edition.intro && <p className="f-lede">{edition.intro}</p>}<EditionSummary key={facet.id} stories={all} /></>;
+  const date = (
+    <div ref={bar} className="f-bar">
+      <p className="f-bar-date">
+        <DateButton title="Go to another day" className="f-day" onOpen={() => setCalendar(true)} value={edition.date} about={(d) => editions.find((e) => e.date === d)?.title} onPick={(d) => turn({ date: d, title: "" }, d > edition.date ? 1 : -1)}>
+          <time dateTime={edition.date}><span className="f-hide-sm">{longDate(edition.date)}</span><span className="f-only-sm">{weekDate(edition.date)}</span></time><span className="sr-only">. Go to another day</span> <ChevronDown size={14} />
+        </DateButton>
+        <span>Edition {edition.number}</span>
+      </p>
+      <div className="f-bar-end">
+        <PagerLink to={older?.date} from={-1} label="Older edition"><ChevronLeft size={18} /></PagerLink>
+        <PagerLink to={newer?.date} from={1} label="Newer edition"><ChevronRight size={18} /></PagerLink>
+        <Link className="pr-icon-btn f-hide-sm" href={`/print/${edition.date}/`} aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end"><Printer size={18} /></Link>
+      </div>
+    </div>
+  );
   return (
     <div ref={page} className="f-page f-edition">
-      <header className="f-edition-head">
-        <div ref={bar} className="f-bar">
-          <p className="f-bar-date">
-            <DateButton title="Go to another day" className="f-day" onOpen={() => setCalendar(true)} value={edition.date} about={(d) => editions.find((e) => e.date === d)?.title} onPick={(d) => turn({ date: d, title: "" }, d > edition.date ? 1 : -1)}>
-              <time dateTime={edition.date}><span className="f-hide-sm">{longDate(edition.date)}</span><span className="f-only-sm">{weekDate(edition.date)}</span></time><span className="sr-only">. Go to another day</span> <ChevronDown size={14} />
-            </DateButton>
-            <span>Edition {edition.number}</span>
-            <span aria-live="polite">{read ? `${read} of ${all.length} read` : plural(all.length, "story", "stories")}</span>
-          </p>
-          <div className="f-bar-end">
-            <PagerLink to={older?.date} from={-1} label="Older edition"><ChevronLeft size={18} /></PagerLink>
-            <PagerLink to={newer?.date} from={1} label="Newer edition"><ChevronRight size={18} /></PagerLink>
-            <Link className="pr-icon-btn f-hide-sm" href={`/print/${edition.date}/`} aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end"><Printer size={18} /></Link>
-            <button type="button" className="f-btn f-btn-ghost f-btn-sm" aria-expanded={filtering} aria-controls={phone ? undefined : panelId} aria-haspopup={phone ? "dialog" : undefined} data-on={changed || undefined} onClick={() => setFiltering(!filtering)}><Sliders size={16} /> Filter</button>
-          </div>
-        </div>
+      <StoryPanel items={items}>
+      <Stage bar={date} title={edition.title} about={about} stories={edition.stories} inFacet={stories} short={stories.length > 4 ? stories.slice(0, 3) : []} shortTitle="The day in 30 seconds" day={() => edition.date} />
+
+      <div className="f-readbar">
         <FacetTabs counts={counts} />
-        {phone ? (
-          <Dialog open={filtering} onClose={() => setFiltering(false)} title="Filter and sort">
-            <div className="f-dialog-body f-filters">{choices}</div>
-            <div className="f-dialog-foot"><button type="button" className="f-btn f-btn-primary f-btn-lg" onClick={() => setFiltering(false)}>{stories.length ? `Show ${plural(stories.length, "story", "stories")}` : "No stories match"}</button></div>
-          </Dialog>
-        ) : <section id={panelId} className="f-filters" aria-label="Filter and sort" hidden={!filtering}>{choices}</section>}
-        {changed && (
-          <p className="f-showing" role="status">
-            <span>{filtered ? `Showing ${stories.length} of ${plural(all.length, "story", "stories")}` : `Sorted by ${SORTS.find((s) => s.id === sort)!.label.toLowerCase()}`}</span>
-            {stories.length > 0 && <button type="button" className="f-link f-linkbtn" onClick={clear}>Clear</button>}
-          </p>
-        )}
-        {!front && head}
-      </header>
+        <button type="button" className="f-btn f-btn-ghost f-btn-sm" aria-expanded={filtering} aria-controls={phone ? undefined : panelId} aria-haspopup={phone ? "dialog" : undefined} data-on={changed || undefined} onClick={() => setFiltering(!filtering)}><Sliders size={16} /> <span className="t">Filter</span></button>
+      </div>
+      {phone ? (
+        <Dialog open={filtering} onClose={() => setFiltering(false)} title="Filter and sort">
+          <div className="f-dialog-body f-filters">{choices}</div>
+          <div className="f-dialog-foot"><button type="button" className="f-btn f-btn-primary f-btn-lg" onClick={() => setFiltering(false)}>{stories.length ? `Show ${plural(stories.length, "story", "stories")}` : "No stories match"}</button></div>
+        </Dialog>
+      ) : <section id={panelId} className="f-filters" aria-label="Filter and sort" hidden={!filtering}>{choices}</section>}
+      <div className="f-read-head">
+        <h2>{facet.name}</h2>
+        {words && <p>{words}</p>}
+        <p className="n" aria-live="polite">{filtered ? `Showing ${stories.length} of ${plural(all.length, "story", "stories")}` : changed ? `Sorted by ${SORTS.find((s) => s.id === sort)!.label.toLowerCase()}` : read ? `${read} of ${all.length} read` : plural(all.length, "story", "stories")}{changed && stories.length > 0 && <> <button type="button" className="f-link f-linkbtn" onClick={clear}>Clear</button></>}</p>
+      </div>
 
       {stories.length ? (
-        <StoryPanel items={items}><StoryGrid stories={stories} day={edition.date} front={front} head={head} about={about} sort={chosen ?? undefined} active={active} /></StoryPanel>
+        <StoryGrid stories={stories} day={edition.date} front={front} sort={chosen ?? undefined} active={active} />
       ) : all.length ? (
         <EmptyState icon={Search} art="search" title="No stories match these filters" action={<button type="button" className="f-btn f-btn-primary" onClick={clear}>Clear filters</button>}>
           {facet.id === ALL.id ? "This edition" : facet.name} has {plural(all.length, "story", "stories")} in all.
         </EmptyState>
       ) : <NothingHere edition={edition} />}
+      </StoryPanel>
       {muted > 0 && (
         <p className="f-muted-note">{showMuted ? "Showing stories with words you muted." : `${plural(muted, "story", "stories")} hidden by your muted words.`} <button type="button" className="f-link f-linkbtn" onClick={() => setShowMuted(!showMuted)}>{showMuted ? "Hide them" : "Show"}</button></p>
       )}

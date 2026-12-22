@@ -1,0 +1,91 @@
+{
+  "day": "2026-11-03",
+  "at": "2026-11-03T18:30:00.000Z",
+  "offered": {
+    "openai": 4,
+    "deepmind": 1,
+    "microsoft-research": 1,
+    "hugging-face": 3,
+    "meta-engineering": 1,
+    "nvidia-developer": 2,
+    "discord": 1,
+    "planetscale": 1,
+    "clickhouse": 1,
+    "webkit": 1,
+    "trail-of-bits": 1,
+    "mit-news": 1,
+    "hf-papers": 7,
+    "hacker-news": 33
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "the-model-that-edits-weights-had-more-help-than-it-seems",
+      "source": "hacker-news",
+      "url": "https://honnibal.dev/blog/astra-read-write-misleading",
+      "because": "Checks a widely shared claim experiment by experiment and shows which setup produced which result.",
+      "impact": 6,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "a-17-gb-model-on-a-laptop-can-read-weights-too",
+      "source": "hacker-news",
+      "url": "https://simonwillison.net/2026/Nov/3/qwen-can-interpret-model-weights/",
+      "because": "Repeats a published experiment on a laptop with the exact commands, so readers can try it.",
+      "impact": 5,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "why-your-database-may-be-waiting-on-the-network-for-its-own",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/the-hidden-latency-inside-your-database",
+      "because": "Explains a delay most cloud databases have, with the history that led to it.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "meta-lets-each-of-20-000-features-ship-on-its-own",
+      "source": "meta-engineering",
+      "url": "https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production/",
+      "because": "Shows how to split a shared release into independent ones without losing the savings of sharing work.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "safari-27-3-can-turn-light-websites-dark",
+      "source": "webkit",
+      "url": "https://webkit.org/blog/18541/introducing-adaptive-dark-mode/",
+      "because": "Changes how sites look for Safari readers, with clear steps for developers who want control.",
+      "impact": 6,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "a-harder-public-test-for-ai-that-fixes-security-holes",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/cwe-bench",
+      "because": "An open benchmark with results and costs that anyone can run again.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Postman silently auto-installs AI plugins and attempts to share all API data",
+      "url": "https://github.com/postmanlabs/postman-app-support/issues/14370",
+      "reason": "The report was deleted, so there's nothing left to check the claim against."
+    },
+    {
+      "source": "hugging-face",
+      "title": "Palette: teaching a small model to build decks in your design language",
+      "url": "https://huggingface.co/blog/ibm-research/palette-deck-building",
+      "reason": "A model for slide decks, with a narrower audience than the other stories on the page."
+    }
+  ]
+}

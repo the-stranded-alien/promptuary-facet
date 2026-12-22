@@ -113,6 +113,30 @@ export async function listLeads(r: ReferenceConfig): Promise<{ title: string; ur
   return items.slice(0, 1).flatMap((i) => topStories(i.title).map((title) => ({ title, url: i.url }))).slice(0, r.limit);
 }
 
+function hnItems(json: string, minPoints: number): Item[] {
+  const { hits } = JSON.parse(json) as { hits: { title: string; url?: string; points: number; objectID: string; created_at: string }[] };
+  return hits.filter((h) => h.url && h.points >= minPoints).sort((a, b) => b.points - a.points)
+    .map((h) => ({ title: h.title, url: h.url!, published: day(h.created_at), excerpt: "", authors: [], points: h.points, discussionUrl: `https://news.ycombinator.com/item?id=${h.objectID}` }));
+}
+function paperItems(json: string, minPoints: number): Item[] {
+  const rows = JSON.parse(json) as { publishedAt: string; paper: { id: string; title: string; summary: string; upvotes: number; authors: { name: string }[]; submittedOnDailyAt?: string } }[];
+  return rows.filter((r) => r.paper.upvotes >= minPoints).sort((a, b) => b.paper.upvotes - a.paper.upvotes)
+    .map(({ publishedAt, paper: p }) => ({ title: clean(p.title), url: `https://arxiv.org/abs/${p.id}`, published: day(p.submittedOnDailyAt ?? publishedAt), excerpt: clean(p.summary).slice(0, 700), authors: p.authors.map((a) => a.name), points: p.upvotes }));
+}
+/** What Hacker News discussed most on a past day (UTC). */
+export async function storiesOn(date: string, minPoints: number): Promise<Item[]> {
+  const from = Date.parse(date) / 1000;
+  const url = `https://hn.algolia.com/api/v1/search?tags=story&numericFilters=${encodeURIComponent(`created_at_i>=${from},created_at_i<${from + 86_400},points>=${minPoints}`)}&hitsPerPage=60`;
+  await checkRobots(url);
+  return hnItems((await get(url)).text, minPoints);
+}
+/** The Hugging Face papers list of a past day. */
+export async function papersOn(date: string, minPoints: number): Promise<Item[]> {
+  const url = `https://huggingface.co/api/daily_papers?date=${date}&limit=60`;
+  await checkRobots(url);
+  return paperItems((await get(url)).text, minPoints);
+}
+
 /** Everything a source lists now, before any filtering by age or history. */
 export async function listItems(s: SourceConfig): Promise<Item[]> {
   switch (s.kind) {
@@ -122,16 +146,8 @@ export async function listItems(s: SourceConfig): Promise<Item[]> {
       const hosts = [...xml.matchAll(/<source url="([^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^(www|m)\./, ""));
       return parseFeed(xml, s.url).map((i, n) => ({ ...i, title: i.title.replace(/ - [^-]+$/, ""), excerpt: "", publisher: hosts[n] }));
     }
-    case "hackernews": {
-      const { hits } = JSON.parse((await get(HN)).text) as { hits: { title: string; url?: string; points: number; objectID: string; created_at: string }[] };
-      return hits.filter((h) => h.url && h.points >= s.minPoints).sort((a, b) => b.points - a.points)
-        .map((h) => ({ title: h.title, url: h.url!, published: day(h.created_at), excerpt: "", authors: [], points: h.points, discussionUrl: `https://news.ycombinator.com/item?id=${h.objectID}` }));
-    }
-    case "hf-papers": {
-      const rows = JSON.parse((await get(HF_PAPERS)).text) as { publishedAt: string; paper: { id: string; title: string; summary: string; upvotes: number; authors: { name: string }[]; submittedOnDailyAt?: string } }[];
-      return rows.filter((r) => r.paper.upvotes >= s.minPoints).sort((a, b) => b.paper.upvotes - a.paper.upvotes)
-        .map(({ publishedAt, paper: p }) => ({ title: clean(p.title), url: `https://arxiv.org/abs/${p.id}`, published: day(p.submittedOnDailyAt ?? publishedAt), excerpt: clean(p.summary).slice(0, 700), authors: p.authors.map((a) => a.name), points: p.upvotes }));
-    }
+    case "hackernews": return hnItems((await get(HN)).text, s.minPoints);
+    case "hf-papers": return paperItems((await get(HF_PAPERS)).text, s.minPoints);
     case "github-trending": {
       const { document } = parseHTML((await get(TRENDING)).text);
       return [...document.querySelectorAll("article")].flatMap((a): Item[] => {

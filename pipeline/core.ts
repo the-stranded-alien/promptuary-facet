@@ -21,8 +21,9 @@ export interface Lead { key: string; title: string; url: string }
  * Which day's page a run writes to. A run just before midnight writes tomorrow's page, and a late start
  * after midnight must land on the same page, so the answer is the local date six hours from now.
  */
-export function targetDay(now: Date, timeZone: string): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(now.getTime() + 6 * 3_600_000));
+export const targetDay = (now: Date, timeZone: string) => localDay(new Date(now.getTime() + 6 * 3_600_000), timeZone);
+export function localDay(at: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
 }
 
 const TRACKING = /^(utm_|mc_|fbclid$|gclid$|ref$|ref_src$|source$|cmpid$|campaign$)/i;

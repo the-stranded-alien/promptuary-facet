@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "test:browser": "FACET_CONTENT=e2e/content npm run build && playwright test",
     "collect": "tsx pipeline/collect.ts",
+    "backfill": "tsx pipeline/backfill.ts",
     "add": "tsx pipeline/add.ts",
     "read": "tsx pipeline/read.ts",
     "sources": "tsx pipeline/sources.ts",

@@ -21,14 +21,15 @@ export interface Facet {
   sort: SortKey;
 }
 
-export const ALL: Facet = { id: "all", name: "All", about: "Every story, with the most important first.", sort: "importance" };
+export const ALL: Facet = { id: "all", name: "All stories", about: "Every story, with the most important first.", sort: "importance" };
+/** The names can change. The ids can't: they're in links, feeds and what readers chose. */
 export const FACETS: readonly Facet[] = [
   ALL,
-  { id: "frontier", name: "Frontier", about: "Only AI: new models, research, agents and the tools around them.", topics: ["ai"], sort: "importance" },
+  { id: "frontier", name: "AI", about: "Only AI: new models, research, agents and the tools around them.", topics: ["ai"], sort: "importance" },
   { id: "plain-english", name: "Plain English", about: "AI and tech news for people who don't write code, in everyday words.", plain: true, sort: "importance" },
-  { id: "toolbox", name: "Toolbox", about: "Releases, tools and guides you can use this week.", kinds: ["release", "tool", "tutorial"], sort: "importance" },
-  { id: "deep-end", name: "Deep End", about: "Papers, deep dives and case studies, with the deepest first.", kinds: ["deep_dive", "research", "case_study"], sort: "depth" },
-  { id: "on-call", name: "On Call", about: "Security, outages, postmortems and breaking changes.", kinds: ["incident", "security", "reliability", "breaking"], sort: "importance" },
+  { id: "toolbox", name: "New tools", about: "Releases, tools and guides you can use this week.", kinds: ["release", "tool", "tutorial"], sort: "importance" },
+  { id: "deep-end", name: "Long reads", about: "Papers, deep dives and case studies, with the deepest first.", kinds: ["deep_dive", "research", "case_study"], sort: "depth" },
+  { id: "on-call", name: "Security and outages", about: "Security, outages, postmortems and breaking changes.", kinds: ["incident", "security", "reliability", "breaking"], sort: "importance" },
 ];
 export const KINDS = [...TYPES, ...TAGS] as const;
 export const MAX_OWN = 8;

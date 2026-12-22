@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-01",
+  "title": "What to keep thinking about yourself",
+  "intro": "Two essays about working next to capable machines, one from mathematics and one from programming, and a diff tool that understands what it compares.",
+  "stories": [
+    {
+      "id": "a-mathematician-on-what-to-do-now-that-ai-proves-theorems",
+      "title": "A mathematician on what to do now that AI proves theorems",
+      "url": "https://terrytao.wordpress.com/2026/11/01/mathematics-has-changed-lets-act-like-it/",
+      "authors": [
+        "Frank Calegari"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this to see how one field is dealing with AI that does its core work, and where a specialist thinks people should put their effort instead.",
+      "summary": "In a guest post on a colleague's blog, Frank Calegari calls OpenAI's October release of over 700 research papers a watershed. AI can now make groundbreaking contributions in many areas, he writes, even though the papers are badly written, ignore the field's customs about credit, and are wrong in places.\n\nHis answer is that solving the famous problems doesn't finish a subject. He points to the classification of finite simple groups, which cooled interest in the area although rich questions remained, and asks for people who tidy up and reopen fields to be rewarded with jobs.",
+      "gist": "After OpenAI released over 700 papers, Frank Calegari argues that mathematics should change how it hires, publishes and trains.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50328251",
+      "importance": 8.3,
+      "published": "2026-11-01T18:28:00.000Z",
+      "plain": {
+        "title": "AI can now prove new maths. What is left for mathematicians?",
+        "whyRead": "Read this to see how experts react when a machine gets good at the thing they love, and why one of them isn't sad about it.",
+        "summary": "In October, OpenAI published over 700 maths papers. Some mathematicians feel their subject is being hollowed out.\n\nFrank Calegari disagrees. Solving a famous problem, he says, is where the interesting questions start. He wants universities to change how they hire and teach, instead of trying to change what AI companies do."
+      }
+    },
+    {
+      "id": "staying-in-charge-of-your-code-when-agents-write-it",
+      "title": "Staying in charge of your code when agents write it",
+      "url": "https://knlb.dev/essays/surrender",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "loop",
+      "whyRead": "Read this if you've started accepting what agents write without really looking. It's honest about why that's tempting, and about what it costs later.",
+      "summary": "The author calls it cognitive surrender: taking whatever an agent produces without thinking it through. It's fast, colleagues do it, and models sound sure of themselves.\n\nIn their experience, using agents as much as possible leads to code that mostly works, with surprising bugs and growing complexity. The bigger loss is personal: the less they build by hand, the less they can diagnose. Their rule is to accept extra complexity only in a proof of concept, and to steer hard towards simple, modular designs in anything that has to keep running.",
+      "gist": "Accepting agent output unread is fast, but one engineer finds it erodes the knowledge needed to fix things later.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50323123",
+      "importance": 7.5,
+      "published": "2026-11-01T06:13:30.000Z"
+    },
+    {
+      "id": "omnidiff-compares-code-images-fonts-and-pdfs-by-content",
+      "title": "OmniDiff compares code, images, fonts and PDFs by content",
+      "url": "https://github.com/ivankovic/omnidiff",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this if line-by-line diffs hide what really changed. It plugs into git, jj and lazygit, and falls back to plain text for formats it doesn't know.",
+      "summary": "OmniDiff compares files by what they contain and not only line by line. It has an interactive viewer, a plain text mode for scripts, and JSON output for editors, and it can be set up as git's diff tool. The project says most comparisons take under 100 milliseconds on a 2023 laptop.\n\nIt publishes comparisons with git diff, difftastic, GumTree and others. The author says much of it is written with Claude Code, and isn't accepting contributions for now.",
+      "gist": "OmniDiff is an open source diff tool in Rust that understands 26 languages, plus images, fonts, PDFs and archives.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50325253",
+      "importance": 7.5,
+      "published": "2026-11-01T13:02:30.000Z"
+    }
+  ]
+}

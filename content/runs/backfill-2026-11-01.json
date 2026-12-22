@@ -1,0 +1,38 @@
+{
+  "day": "2026-11-01",
+  "at": "2026-11-01T18:30:00.000Z",
+  "offered": {
+    "hacker-news": 15
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "a-mathematician-on-what-to-do-now-that-ai-proves-theorems",
+      "source": "hacker-news",
+      "url": "https://terrytao.wordpress.com/2026/11/01/mathematics-has-changed-lets-act-like-it/",
+      "because": "A working mathematician sets out how hiring, publishing and training should change after AI results at scale.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "staying-in-charge-of-your-code-when-agents-write-it",
+      "source": "hacker-news",
+      "url": "https://knlb.dev/essays/surrender",
+      "because": "First-hand account of what is lost when agent output is accepted unread, with a rule for when to stay involved.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "omnidiff-compares-code-images-fonts-and-pdfs-by-content",
+      "source": "hacker-news",
+      "url": "https://github.com/ivankovic/omnidiff",
+      "because": "An open tool that works with git today, with published measurements against other diff tools.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    }
+  ],
+  "passed": []
+}

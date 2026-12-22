@@ -1,0 +1,84 @@
+{
+  "day": "2026-11-02",
+  "at": "2026-11-02T18:30:00.000Z",
+  "offered": {
+    "openai": 7,
+    "nvidia-developer": 3,
+    "discord": 1,
+    "neon": 1,
+    "clickhouse": 1,
+    "danluu": 1,
+    "import-ai": 1,
+    "trail-of-bits": 1,
+    "mit-news": 1,
+    "hf-papers": 3,
+    "hacker-news": 43
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "attackers-turn-up-supermarket-freezers-in-seven-countries",
+      "source": "hacker-news",
+      "url": "https://www.theguardian.com/world/2026/nov/02/supermarket-freezers-across-europe-hit-by-second-suspected-cyber-attack",
+      "because": "A large attack on exposed control systems, which shows what happens when remotely managed devices aren't patched.",
+      "impact": 8,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "can-a-language-model-read-and-edit-another-models-weights",
+      "source": "hacker-news",
+      "url": "https://rikiyat.github.io/blog/weight-space-programming/",
+      "because": "Eight experiments with numbers on a new idea, treating weights as a program that a model reads and edits.",
+      "impact": 7,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "clearing-the-backlog-of-missing-linux-security-fixes",
+      "source": "trail-of-bits",
+      "url": "https://blog.trailofbits.com/2026/11/02/backporting-security-fixes-at-scale-with-codex/",
+      "because": "A workflow with measured effort per fix that has already put fixes into stable kernels.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "do-agents-test-better-when-you-tell-them-how",
+      "source": "danluu",
+      "url": "https://danluu.com/astra-testing/",
+      "because": "Compares testing instructions over many repeated runs, with costs, and says what the data can't show.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "how-openai-rebuilt-git-hosting-for-its-monorepo",
+      "source": "openai",
+      "url": "https://openai.com/index/scaling-git-at-openai",
+      "because": "Explains a storage design with its trade-offs and measured results from production.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "how-discord-replaced-two-video-players-without-anyone-notici",
+      "source": "discord",
+      "url": "https://discord.com/blog/modernizing-the-video-playback-experience-at-discord",
+      "because": "A step-by-step account of a risky refactor, with the tests and rollout that made it safe.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "nist-writes-a-security-guide-for-one-person-businesses",
+      "source": "hacker-news",
+      "url": "https://www.nist.gov/news-events/news/2026/11/self-employed-solopreneur-nist-has-cybersecurity-guide-just-you",
+      "because": "A free guide with concrete first steps for people who have nobody else to handle security.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    }
+  ],
+  "passed": []
+}

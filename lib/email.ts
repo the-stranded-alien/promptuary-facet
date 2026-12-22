@@ -11,6 +11,8 @@ import { HUB_URL, SITE_URL, typeLabel } from "./taxonomy";
 
 /** Swap this for your sending service's own unsubscribe tag before sending. */
 export const UNSUBSCRIBE_TAG = "{{unsubscribe_url}}";
+/** The reading font where it is installed, or the closest one every device has. */
+const SERIF = "Newsreader,Georgia,'Times New Roman',serif";
 const FONT = "Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 export interface EmailOptions { number?: number; preheader?: string }
@@ -23,7 +25,7 @@ export function editionEmailHtml(e: EditionFile, { number, preheader }: EmailOpt
   const stories = rank(e.stories).map((s) => `
 <tr><td style="padding:24px 32px 0 32px;border-top:1px solid #E3E1F0;">
 <p style="margin:0 0 6px 0;font-size:13px;line-height:1.4;color:#57537A;"><strong style="color:#8A5300;">${esc(typeLabel(s.type))}</strong> · ${esc([domainOf(s.url), byline(s.authors)].filter(Boolean).join(" · "))}</p>
-<h2 style="margin:0 0 8px 0;font-size:20px;line-height:1.3;font-weight:700;"><a href="${esc(s.url)}" style="color:#13111F;text-decoration:none;">${esc(s.title)}</a></h2>
+<h2 style="margin:0 0 8px 0;font-family:${SERIF};font-size:20px;line-height:1.3;font-weight:700;"><a href="${esc(s.url)}" style="color:#13111F;text-decoration:none;">${esc(s.title)}</a></h2>
 ${paragraphs(s.whyRead, "margin:0 0 12px 0;font-size:16px;line-height:1.6;color:#35315A;")}
 <p style="margin:0 0 24px 0;font-size:15px;line-height:1.6;"><a href="${esc(s.url)}" style="color:#581CF9;font-weight:600;">Read it</a>${s.discussionUrl ? ` &nbsp; <a href="${esc(s.discussionUrl)}" style="color:#581CF9;">Discussion</a>` : ""}</p>
 </td></tr>`).join("");
@@ -41,7 +43,7 @@ ${paragraphs(s.whyRead, "margin:0 0 12px 0;font-size:16px;line-height:1.6;color:
 <td align="right" style="font-size:13px;color:#57537A;">${esc(meta)}</td></tr></table>
 </td></tr>
 <tr><td style="padding:0 32px 24px 32px;">
-<h1 style="margin:0 0 12px 0;font-size:28px;line-height:1.2;font-weight:800;">${esc(e.title)}</h1>
+<h1 style="margin:0 0 12px 0;font-family:${SERIF};font-size:28px;line-height:1.2;font-weight:800;">${esc(e.title)}</h1>
 ${e.intro ? paragraphs(e.intro, "margin:0 0 16px 0;font-size:16px;line-height:1.6;color:#35315A;") : ""}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#FEAA02" style="border-radius:8px;"><a href="${web}" style="display:inline-block;padding:12px 20px;font-size:15px;font-weight:700;color:#13111F;text-decoration:none;">Read on the web</a></td></tr></table>
 </td></tr>${stories}
@@ -52,6 +54,9 @@ More from Promptuary: <a href="${HUB_URL}" style="color:#581CF9;">promptuary.in<
 </table></td></tr></table></body></html>
 `;
 }
+
+/** The preview for someone who reads in high contrast. What's sent doesn't change: readers' own settings apply to it. */
+export const strongerPreview = (html: string) => html.replaceAll("#57537A", "#2A2650").replaceAll("#35315A", "#1A1733").replaceAll("#8A5300", "#5F3900").replaceAll("color:#581CF9", "color:#3A0FB0").replaceAll("solid #E3E1F0", "solid #625D88");
 
 export function editionEmailText(e: EditionFile, { number }: EmailOptions = {}): string {
   const stories = rank(e.stories).map((s, i) => `${i + 1}. ${s.title}\n${[typeLabel(s.type), byline(s.authors)].filter(Boolean).join(" · ")}\n\n${s.whyRead}\n\n${s.url}${s.discussionUrl ? `\nDiscussion: ${s.discussionUrl}` : ""}`);

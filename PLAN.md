@@ -127,17 +127,17 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [ ] Test on a real iPhone and a real Android phone. So far it was tested in Chrome with real touch input at phone sizes, not on a phone.
 - **Done when:** everything can be done with one hand, and a 20-story page can be skimmed in ten screens or fewer.
 
-### 1.8 Themes and type
+### 1.8 Themes and type (done 2026-12-22)
 
-- [ ] **Paper** (warm), **Midnight** (true black for OLED), **Ink** (black and white only) and **Dusk** (soft, low contrast glare), next to today's light, dark and high contrast.
-- [ ] **High contrast for every theme**, like in Promptuary Markdown (requested 2026-12-22). It stays its own switch, next to the theme and not one of the themes: `html.high-contrast` plus an override for each theme.
+- [x] **Paper** (warm), **Midnight** (true black for OLED), **Ink** (black and white only) and **Dusk** (soft, low contrast glare), next to today's light, dark and high contrast.
+- [x] **High contrast for every theme**, like in Promptuary Markdown (requested 2026-12-22). It stays its own switch, next to the theme and not one of the themes: `html.high-contrast` plus an override for each theme.
   - Text one step stronger, solid strong borders, heavier icon lines, no gradients, tints, blur or text shadow. Links in text are always underlined, and what's chosen shows by shape as well as colour.
   - Turning it on keeps the theme you picked, so Paper still looks like Paper. It follows the device's own contrast setting until you choose.
   - Reachable in Settings, in search (⌘K) and with a key, and it works in print, charts, pictures and the email preview.
   - The browser tests check every theme with and without it. Reading text reaches 7:1 (WCAG AAA) with it on, and every control's edge 3:1.
-- [ ] A theme picker with live previews, and automatic switching by time of day.
-- [ ] Finish the font choices from 1.1 across print, share images and email.
-- [ ] Charts, pictures, share images and the email follow the theme's rules.
+- [x] A theme picker with live previews, and automatic switching by time of day.
+- [x] Finish the font choices from 1.1 across print, share images and email.
+- [x] Charts, pictures, share images and the email follow the theme's rules.
 - **Done when:** every theme passes contrast checks on every page, with high contrast on and off.
 
 ### 1.9 Print and PDF

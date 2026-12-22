@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, ChevronLeft, ChevronUp, Copy, Download, Lock, Mail, Plus, Sparkles, Trash, Upload, Write } from "@/icons";
+import { ChevronDown, ChevronLeft, ChevronUp, Copy, Download, Lock, Mail, Plus, Sparkles, Trash, FolderOpen, Write } from "@/icons";
 import { blankDraft, blankStory, draftToEdition, editionToDraft, guessFromUrl, stamp } from "@/lib/draft";
-import { editionEmailHtml, editionEmailText, UNSUBSCRIBE_TAG } from "@/lib/email";
+import { editionEmailHtml, editionEmailText, strongerPreview, UNSUBSCRIBE_TAG } from "@/lib/email";
 import { download, plural, shortDate, slugify, today } from "@/lib/format";
 import type { Draft, DraftStory } from "@/lib/library";
 import { ARTS } from "@/lib/art";
@@ -45,7 +45,7 @@ export function ComposeView() {
       {libraryState === "failed" && <p className="f-warn" role="alert">Your browser is blocking storage, so drafts can&apos;t be saved here. Try a normal window.</p>}
       <div className="f-row" style={{ marginBottom: 24 }}>
         <button type="button" className="f-btn f-btn-primary" disabled={!ready} onClick={() => open(blankDraft(today()))}><Plus size={16} /> New edition</button>
-        <button type="button" className="f-btn f-btn-secondary" disabled={!ready} onClick={() => file.current?.click()}><Upload size={16} /> Open edition file…</button>
+        <button type="button" className="f-btn f-btn-secondary" disabled={!ready} onClick={() => file.current?.click()}><FolderOpen size={16} /> Open edition file…</button>
         <input ref={file} type="file" accept=".json,application/json" hidden aria-label="Edition file" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void openFile(f); }} />
       </div>
       {drafts.length ? (
@@ -66,7 +66,7 @@ export function ComposeView() {
 }
 
 function Editor({ initial, onClose, onDelete }: { initial: Draft; onClose: () => void; onDelete: (d: Draft) => void }) {
-  const { editions, toast, prefs } = useFacet();
+  const { editions, toast, prefs, highContrast } = useFacet();
   const [draft, setDraft] = useState(initial);
   const [view, setView] = useState<"edit" | "preview" | "email">("edit");
   const [saved, setSaved] = useState<"saved" | "saving" | "failed">("saved");
@@ -153,7 +153,7 @@ function Editor({ initial, onClose, onDelete }: { initial: Draft; onClose: () =>
           )}
           {view === "preview" && (edition ? <>{edition.intro && <p className="f-lede" style={{ margin: 0 }}>{edition.intro}</p>}<StoryGrid stories={rank(edition.stories)} day={edition.date} front preview /></> : <NotYet />)}
           {/* The email is shown in a sandbox: no scripts, and links open in a new tab. */}
-          {view === "email" && (edition ? <iframe className="f-frame" title="Email preview" sandbox="allow-popups allow-popups-to-escape-sandbox" srcDoc={editionEmailHtml(edition, { number }).replace(`${SITE_URL}/email-logo.png`, "/email-logo.png").replace("<head>", '<head><base target="_blank">')} /> : <NotYet />)}
+          {view === "email" && (edition ? <iframe className="f-frame" title="Email preview" sandbox="allow-popups allow-popups-to-escape-sandbox" srcDoc={(highContrast ? strongerPreview : String)(editionEmailHtml(edition, { number })).replace(`${SITE_URL}/email-logo.png`, "/email-logo.png").replace("<head>", '<head><base target="_blank">')} /> : <NotYet />)}
         </div>
         <aside className="f-compose-side" aria-label="Export">
           <section className="f-panel f-stack">

@@ -1,6 +1,7 @@
 @import "../styles/promptuary.css";
 @import "tailwindcss";
 @import "../styles/tailwind-theme.css";
+@import "./themes.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Facet uses the amber facet (Knowledge). Every colour below is a token
@@ -18,6 +19,8 @@
   --page: var(--surface);
   --tile: var(--surface-3);
   --page-w: 1160px;
+  --key: var(--pr-amber);
+  --key-line: var(--pr-amber-ink);
   /* Settings → Appearance and the text button on a story change these three. */
   --read-scale: 1;
   --read-leading: 1;
@@ -30,7 +33,6 @@ html[data-leading="tight"] { --read-leading: .92; }
 html[data-leading="loose"] { --read-leading: 1.16; }
 html[data-measure="narrow"] { --read-measure: 50ch; }
 html[data-measure="wide"] { --read-measure: 76ch; }
-.dark { --page: var(--bg-app); --tile: var(--surface); }
 [data-font="source-serif"] { --font-read: var(--font-source-serif), Georgia, serif; }
 [data-font="literata"] { --font-read: var(--font-literata), Georgia, serif; --title-tracking: -.025em; }
 [data-font="inter"] { --font-read: var(--font-sans); --title-weight: 650; --title-tracking: -.03em; }
@@ -179,6 +181,26 @@ a.f-tag:hover { background: var(--accent-soft); color: var(--accent-ink); }
   .f-settings-nav button { flex: none; }
   .f-settings-pane { padding: var(--space-4); }
 }
+.f-setting-top { flex-direction: column; align-items: stretch; border-bottom: 0; padding-bottom: var(--space-2); }
+.f-setting-top .f-segmented button { flex: 1; justify-content: center; padding: 0 8px; white-space: nowrap; }
+@media (max-width: 480px) { .f-setting-top .f-segmented .ip { display: none; } }
+.f-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); margin: 0; padding: var(--space-2) 0 var(--space-4); border: 0; }
+.f-themes:has(+ .f-themes) { padding-bottom: var(--space-2); }
+.f-themes legend { padding: var(--space-2) 0; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.f-themes label { position: relative; cursor: pointer; }
+.f-themes input { position: absolute; inset: 0 0 auto; width: 100%; height: 92px; margin: 0; opacity: 0; cursor: pointer; }
+.f-themes .look { position: relative; display: block; height: 92px; overflow: hidden; border-radius: var(--radius-sm); background: var(--page); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.f-themes .aa { position: absolute; left: 12px; top: 8px; font: var(--title-weight) 27px/1 var(--font-read); font-size-adjust: .47; letter-spacing: var(--title-tracking); color: var(--text-1); }
+.f-themes .f-art { position: absolute; right: 6px; top: 8px; width: 48%; height: 62px; }
+.f-themes :is(.look i, .look b) { position: absolute; left: 12px; bottom: 26px; width: 34%; height: 4px; border-radius: 2px; background: var(--text-3); }
+.f-themes .look i + i { bottom: 17px; width: 26%; }
+.f-themes .look b { bottom: 40px; width: 14%; height: 3px; background: var(--accent); }
+.f-themes input:checked + .look { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.f-themes input:focus-visible + .look { outline: 3px solid var(--text-1); outline-offset: 3px; }
+.f-themes .name { display: block; margin-top: var(--space-2); font-size: 14px; font-weight: 600; }
+.f-themes input:checked ~ .name { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.f-themes .d { display: block; font-size: 12px; line-height: 1.35; color: var(--text-3); }
+@media (max-width: 420px) { .f-themes .d { display: none; } }
 .f-fonts { margin: 0; padding: var(--space-4) 0 0; border: 0; }
 .f-fonts legend { padding: 0; font-weight: 600; font-size: 14px; }
 .f-fonts label { display: grid; grid-template-columns: auto 44px minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: 10px 0; cursor: pointer; }
@@ -335,10 +357,10 @@ main:focus { outline: none; }
 .f-art .h { fill: none; stroke: var(--line); stroke-width: .75; opacity: .55; }
 .f-art .ground { fill: none; stroke: var(--text-4); stroke-width: 1.8; opacity: .75; }
 .f-art [data-tone="c"] { --line: color-mix(in srgb, var(--text-3) 62%, var(--paper)); }
-.f-art [data-tone="b"] { --line: color-mix(in srgb, var(--pr-amber) 55%, black); }
-.f-art [data-tone="b"] .t { fill: color-mix(in srgb, var(--pr-amber) 86%, white); }
-.f-art [data-tone="b"] .l { fill: var(--pr-amber); }
-.f-art [data-tone="b"] .r { fill: color-mix(in srgb, var(--pr-amber) 80%, black); }
+.f-art [data-tone="b"] { --line: var(--key-line); }
+.f-art [data-tone="b"] .t { fill: color-mix(in srgb, var(--key) 86%, white); }
+.f-art [data-tone="b"] .l { fill: var(--key); }
+.f-art [data-tone="b"] .r { fill: color-mix(in srgb, var(--key) 80%, black); }
 .f-art [data-tone="b"] { transition: transform var(--dur-slow) var(--ease-out); }
 @media (hover: hover) { .f-story:hover .f-art [data-tone="b"], .f-cover:hover .f-art [data-tone="b"] { transform: translateY(-7px); } }
 /* One entrance: the lead picture builds itself, back to front. */
@@ -648,7 +670,7 @@ details[open] > summary::after { rotate: 225deg; margin-top: 3px; }
 .f-cover { display: block; border-radius: var(--radius-md); }
 /* A magazine cover: name and number, title, picture, top story. */
 .f-cover-page { --paper-c: color-mix(in srgb, var(--accent) 9%, var(--page)); display: flex; flex-direction: column; aspect-ratio: 4 / 5; overflow: hidden; padding: var(--space-4); border-radius: var(--radius-sm); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); background: var(--paper-c); transition: box-shadow var(--dur-base) var(--ease-out), translate var(--dur-base) var(--ease-out); }
-.dark .f-cover-page { --paper-c: color-mix(in srgb, var(--accent) 15%, var(--page)); }
+.dark:not(.high-contrast) .f-cover-page { --paper-c: color-mix(in srgb, var(--accent) 15%, var(--page)); }
 .f-cover:hover .f-cover-page { box-shadow: var(--shadow-lg); translate: 0 -3px; }
 .f-cover-page .f-art { --paper: var(--paper-c); }
 .f-cover-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-2); }
@@ -737,6 +759,28 @@ details[open] > summary::after { rotate: 225deg; margin-top: 3px; }
 }
 .f-linkbtn { padding: 0; border: 0; background: none; font: inherit; }
 .f-ai-draft > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-ink); }
+
+/* ── Ink: no colour at all, except the logo ────────────────────────── */
+html.theme-ink { --pr-prism: var(--text-1); }
+html.theme-ink [data-facet] { --accent: var(--text-1); --accent-ink: var(--text-1); --on-accent: var(--page); }
+
+/* ── High contrast, on top of any theme (its colours are in themes.css) ─ */
+.high-contrast:root { --accent-soft: var(--surface-3); --accent-border: var(--border-strong); --shadow-sm: none; --shadow-md: none; --shadow-lg: none; --shadow-xl: none; --icon-hover-bg: var(--surface-3); --bg-overlay: color-mix(in srgb, black 72%, transparent); --focus-ring: 0 0 0 3px var(--text-1); }
+.high-contrast .ip svg [stroke-width] { stroke-width: 4.4; }
+/* What's chosen has a thick outline, not only a tint. */
+.high-contrast :is(.f-chip[aria-pressed="true"], .f-chip[aria-current="page"], .f-btn[aria-pressed="true"], .f-segmented button[aria-checked="true"], .f-settings-nav button[aria-selected="true"], .f-opt[aria-selected="true"], .f-options li[data-active], .f-menu [role="menuitem"]:is(:hover, :focus), .f-cal [aria-selected="true"] button) { box-shadow: inset 0 0 0 2px var(--text-1); }
+.high-contrast :is(.f-btn-primary, .f-btn-danger-solid, .f-switch, .f-phonebar .n) { border: 1.5px solid var(--text-1); }
+.high-contrast .f-switch::after { border-color: var(--text-1); }
+.high-contrast .f-facets .row button[aria-pressed="true"] { border-bottom-width: 4px; }
+.high-contrast .f-facets .row { mask-image: none; }
+.high-contrast .f-dot { width: 10px; height: 10px; border: 1.5px solid var(--text-1); }
+.high-contrast .f-art { --line: var(--text-1); }
+.high-contrast .f-art [data-tone="c"] { --line: var(--text-3); }
+.high-contrast .f-art .h { opacity: .8; }
+.high-contrast :is(main p, main li, .f-dialog p, .f-related, .f-footer, .f-topics) a:not(.f-btn, .f-cover, .f-story-topic) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.high-contrast .f-cover-page { --paper-c: var(--page); }
+.high-contrast .f-story[data-read] .f-story-meta::after { content: "Read"; font-weight: 600; color: var(--text-1); }
+.high-contrast :is(.f-empty, .f-filters, .f-read .plain, .f-warn, .f-ai p) { border: 1px solid var(--border); }
 
 /* ── Phones and other touch screens ────────────────────────────────── */
 .f-phonebar, .f-swipe { display: none; }

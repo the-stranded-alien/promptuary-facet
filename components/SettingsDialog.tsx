@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Contrast, Cube, Download, ExternalLink, History, Info, Lock, Monitor, Moon, Sparkles, Sun, Trash, Upload, type Icon } from "@/icons";
+import { Contrast, Cube, Download, ExternalLink, History, Info, Lock, Sparkles, Trash, FolderOpen, type Icon } from "@/icons";
 import { download, plural, today } from "@/lib/format";
 import { cleanWords, MAX_OWN } from "@/lib/facets";
 import { emptyLibrary, mergeLibrary } from "@/lib/library";
-import { FONTS, type ThemeChoice } from "@/lib/prefs";
+import { FONTS } from "@/lib/prefs";
 import { APP_VERSION, RELEASES } from "@/lib/releases";
 import { HUB_URL } from "@/lib/taxonomy";
-import { Segmented, Switch } from "./controls";
+import { Switch } from "./controls";
 import { Install } from "./Install";
 import { ReadingOptions } from "./ReadingOptions";
+import { ThemePicker } from "./ThemePicker";
 import { FacetSettings } from "./FacetSettings";
 import { Dialog } from "./ui";
 import { libraryStore, useFacet, type SettingsTab } from "./FacetProvider";
@@ -25,33 +26,21 @@ const TABS: { id: SettingsTab; label: string; icon: Icon }[] = [
 ];
 
 function Appearance() {
-  const { prefs, setPrefs } = useFacet();
+  const { prefs, setPrefs, highContrast } = useFacet();
   const hcId = useId();
   const hcDesc = useId();
-  const themeId = useId();
   const fontId = useId();
-  const choices: { id: ThemeChoice; label: string; icon: Icon }[] = [
-    { id: "light", label: "Light", icon: Sun },
-    { id: "dark", label: "Dark", icon: Moon },
-    { id: "system", label: "System", icon: Monitor },
-  ];
   return (
     <>
       <h3>Appearance</h3>
       <p className="hint">Saved in this browser.</p>
-      <div className="f-setting">
-        <div>
-          <div className="t" id={themeId}>Theme</div>
-          <div className="d">System follows your device setting.</div>
-        </div>
-        <Segmented labelledBy={themeId} value={prefs.theme} options={choices} onChange={(theme) => setPrefs({ theme: theme as ThemeChoice })} />
-      </div>
+      <ThemePicker />
       <div className="f-setting">
         <div>
           <div className="t" id={hcId}>High contrast</div>
-          <div className="d" id={hcDesc}>Stronger text and borders. Works with light and dark.</div>
+          <div className="d" id={hcDesc}>Stronger text, lines and icons, in every theme. {prefs.contrast === "device" ? "Follows your device until you change it." : <button type="button" className="f-link f-linkbtn" onClick={() => setPrefs({ contrast: "device" })}>Follow my device instead</button>}</div>
         </div>
-        <Switch checked={prefs.highContrast} onChange={(v) => setPrefs({ highContrast: v })} labelledBy={hcId} describedBy={hcDesc} />
+        <Switch checked={highContrast} onChange={(on) => setPrefs({ contrast: on ? "on" : "off" })} labelledBy={hcId} describedBy={hcDesc} />
       </div>
       <fieldset className="f-fonts" aria-labelledby={fontId}>
         <legend className="t" id={fontId}>Reading font</legend>
@@ -150,7 +139,7 @@ function Storage() {
       </div>
       <div className="f-setting">
         <div><div className="t">Restore</div><div className="d">Adds to what&apos;s here. If a note differs, the newer one is kept and the older one goes into its history.</div></div>
-        <button type="button" className="f-btn f-btn-secondary f-btn-sm" onClick={() => file.current?.click()} disabled={!ready}><Upload size={14} /> Restore…</button>
+        <button type="button" className="f-btn f-btn-secondary f-btn-sm" onClick={() => file.current?.click()} disabled={!ready}><FolderOpen size={14} /> Restore…</button>
         <input ref={file} type="file" accept=".zip,application/zip" hidden aria-label="Backup file" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void restore(f); }} />
       </div>
       {persisted !== null && (

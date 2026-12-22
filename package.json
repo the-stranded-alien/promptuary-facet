@@ -1,6 +1,6 @@
 {
   "name": "promptuary-facet",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -15,6 +15,7 @@
     "add": "tsx pipeline/add.ts",
     "read": "tsx pipeline/read.ts",
     "sources": "tsx pipeline/sources.ts",
+    "themes": "tsx scripts/themes.ts",
     "judge": "tsx pipeline/judge.ts",
     "publish-edition": "tsx pipeline/publish.ts",
     "check": "npm run lint && next typegen && tsc --noEmit && npm test"

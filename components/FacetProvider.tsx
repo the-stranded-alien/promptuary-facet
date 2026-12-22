@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 import { IconStyleContext } from "@/icons";
 import { createLibrary, type Library, type LoadState, type SavedStatus, type StoryRef } from "@/lib/library";
 import { ALL, FACETS, type Facet } from "@/lib/facets";
-import { prefsStore, viewStore, type Prefs } from "@/lib/prefs";
+import { isNight, pickTheme, prefsStore, viewStore, type Prefs } from "@/lib/prefs";
+import { themeOf, type Theme } from "@/lib/themes";
 import type { EditionMeta } from "@/lib/schema";
 import { PHONE, useMedia } from "./ui";
 
@@ -21,7 +22,12 @@ interface FacetContextValue {
   library: Library;
   libraryState: LoadState;
   prefs: Prefs;
-  resolvedTheme: "light" | "dark";
+  /** The theme showing now, and whether high contrast is on. */
+  theme: Theme;
+  highContrast: boolean;
+  /** The one the sun and moon button switches to. */
+  otherTheme: Theme;
+  setHighContrast: (on: boolean) => void;
   setPrefs: (patch: Partial<Prefs>) => void;
   /** The facet being read now, the ones to choose from, and how to change it for this tab. */
   facet: Facet;
@@ -51,11 +57,17 @@ export function useFacet(): FacetContextValue {
   return ctx;
 }
 
+const everyMinute = (l: () => void) => { const t = setInterval(l, 60_000); return () => clearInterval(t); };
+
 export function FacetProvider({ editions, children }: { editions: EditionMeta[]; children: ReactNode }) {
   const { state: libraryState, library } = useSyncExternalStore(libraryStore.subscribe, libraryStore.get, libraryStore.server);
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.get, prefsStore.server);
   const systemDark = useMedia("(prefers-color-scheme: dark)");
-  const resolvedTheme = prefs.theme === "system" ? (systemDark ? "dark" : "light") : prefs.theme;
+  const night = useSyncExternalStore(everyMinute, () => isNight(new Date().getHours()), () => false);
+  const theme = pickTheme(prefs, systemDark, night);
+  const otherTheme = themeOf(theme.dark ? prefs.day : prefs.night);
+  const deviceContrast = useMedia("(prefers-contrast: more)");
+  const highContrast = prefs.contrast === "device" ? deviceContrast : prefs.contrast === "on";
 
   const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, viewStore.server);
   const facets = useMemo(() => [...FACETS, ...prefs.own], [prefs.own]);
@@ -74,9 +86,13 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
     const root = document.documentElement;
     const paint = (printing: boolean) => {
       root.classList.add("no-transitions");
-      root.classList.toggle("dark", !printing && resolvedTheme === "dark");
-      root.classList.toggle("high-contrast", !printing && prefs.highContrast);
-      root.style.colorScheme = printing ? "light" : resolvedTheme;
+      const t = printing ? themeOf("light") : theme;
+      root.classList.remove(...[...root.classList].filter((c) => c.startsWith("theme-")));
+      root.classList.add(`theme-${t.id}`);
+      root.classList.toggle("dark", t.dark);
+      root.classList.toggle("high-contrast", highContrast);
+      root.style.colorScheme = t.dark ? "dark" : "light";
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", (highContrast ? t.high : t.normal).page));
     };
     paint(false);
     const id = requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-transitions")));
@@ -86,7 +102,7 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
     addEventListener("beforeprint", before);
     addEventListener("afterprint", after);
     return () => { cancelAnimationFrame(id); removeEventListener("beforeprint", before); removeEventListener("afterprint", after); };
-  }, [resolvedTheme, prefs.highContrast]);
+  }, [theme, highContrast]);
 
   useEffect(() => { Object.assign(document.documentElement.dataset, { font: prefs.font, size: prefs.size, measure: prefs.measure, leading: prefs.leading }); }, [prefs.font, prefs.size, prefs.measure, prefs.leading]);
 
@@ -144,7 +160,8 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
   }, [toast]);
 
   const value: FacetContextValue = {
-    editions, library, libraryState, prefs, resolvedTheme, setPrefs: prefsStore.set, facet, facets, setFacet: viewStore.set, ...actions,
+    editions, library, libraryState, prefs, theme, otherTheme, highContrast, setPrefs: prefsStore.set,
+    setHighContrast: (on) => { prefsStore.set({ contrast: on ? "on" : "off" }); toast({ message: `High contrast is ${on ? "on" : "off"}.` }); }, facet, facets, setFacet: viewStore.set, ...actions,
     toast, confirm, toasts, dismissToast, pendingConfirm,
     ui: { palette, setPalette, settings, setSettings, shortcuts, setShortcuts, note, setNote },
   };

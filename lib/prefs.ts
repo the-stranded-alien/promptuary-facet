@@ -1,7 +1,15 @@
 import { ALL, cleanWords, FACETS, ownFacets, type Facet } from "./facets";
+import { THEMES, themeOf, type Theme, type ThemeId } from "./themes";
 
 export const PREFS_KEY = "facet-prefs";
-export type ThemeChoice = "system" | "light" | "dark";
+/** One theme, or the day and night ones by the device's setting or by the clock. */
+export type ThemeChoice = "system" | "time" | ThemeId;
+/** Hours, on the reader's own clock. */
+export const DAY_STARTS = 7;
+export const DAY_ENDS = 19;
+export const isNight = (hour: number) => hour < DAY_STARTS || hour >= DAY_ENDS;
+export const pickTheme = (p: Pick<Prefs, "theme" | "day" | "night">, deviceDark: boolean, night: boolean): Theme =>
+  themeOf(p.theme === "system" ? (deviceDark ? p.night : p.day) : p.theme === "time" ? (night ? p.night : p.day) : p.theme);
 /** The font stories are set in. The first is the default. Each has a rule in app/globals.css and a file in app/fonts.ts. */
 export const FONTS = [
   { id: "newsreader", label: "Newsreader", note: "The default. A serif drawn for reading news on screens." },
@@ -18,7 +26,10 @@ export const LEADINGS = [{ id: "tight", label: "Tight" }, { id: "standard", labe
 export const READING = { size: SIZES, measure: MEASURES, leading: LEADINGS } as const;
 type Reading = { [K in keyof typeof READING]: (typeof READING)[K][number]["id"] };
 export interface Prefs extends Reading {
-  theme: ThemeChoice; highContrast: boolean; ai: boolean; font: FontChoice;
+  theme: ThemeChoice; day: ThemeId; night: ThemeId; ai: boolean;
+  /** Follows the device until the reader chooses. */
+  contrast: "device" | "on" | "off";
+  font: FontChoice;
   /** The facet every edition opens in. */
   facet: string;
   /** Facets the reader made. */
@@ -26,14 +37,17 @@ export interface Prefs extends Reading {
   /** Stories with these words are hidden in every facet. */
   mute: string[];
 }
-export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", highContrast: false, ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: ALL.id, own: [], mute: [] }) as Prefs;
+export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", day: "light", night: "dark", contrast: "device", ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: ALL.id, own: [], mute: [] }) as Prefs;
 
 export function cleanPrefs(raw: unknown): Prefs {
   const r = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
   const own = ownFacets(r.own);
   const reading = Object.fromEntries(Object.entries(READING).map(([k, list]) => [k, list.find((o) => o.id === r[k])?.id ?? "standard"])) as Reading;
   return {
-    theme: r.theme === "light" || r.theme === "dark" ? r.theme : "system", highContrast: r.highContrast === true, ai: r.ai !== false, font: FONTS.find((f) => f.id === r.font)?.id ?? DEFAULT_PREFS.font, ...reading,
+    theme: r.theme === "time" ? "time" : THEMES.find((t) => t.id === r.theme)?.id ?? "system",
+    day: THEMES.find((t) => !t.dark && t.id === r.day)?.id ?? "light", night: THEMES.find((t) => t.dark && t.id === r.night)?.id ?? "dark",
+    // Up to 1.7 this was highContrast, and false also meant "never chosen".
+    contrast: r.contrast === "on" || r.contrast === "off" ? r.contrast : r.highContrast === true ? "on" : "device", ai: r.ai !== false, font: FONTS.find((f) => f.id === r.font)?.id ?? DEFAULT_PREFS.font, ...reading,
     facet: [...FACETS, ...own].find((f) => f.id === r.facet)?.id ?? ALL.id, own, mute: cleanWords(Array.isArray(r.mute) ? r.mute.filter((w) => typeof w === "string") : []),
   };
 }

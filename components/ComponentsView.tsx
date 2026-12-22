@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Bookmark, CheckCircle, Copy, Mail, More, Notes, Plus, Sliders, Trash } from "@/icons";
 import { TYPES } from "@/lib/taxonomy";
 import { DateField, Loading, SearchField, Segmented, Select, Switch } from "./controls";
+import { ThemePicker } from "./ThemePicker";
 import { useFacet } from "./FacetProvider";
 import { Dialog, EmptyState, Kbd, Menu } from "./ui";
 
@@ -39,6 +40,7 @@ export function ComponentsView() {
           <button type="button" className="f-act" disabled>Not ready</button>
         </div>
       </Block>
+      <Block title="Themes"><ThemePicker /></Block>
       <Block title="Choices">
         <Segmented label="View" value={view} onChange={setView} options={[{ id: "edit", label: "Edit" }, { id: "preview", label: "Preview" }, { id: "email", label: "Email" }]} />
         <div className="f-chips" role="group" aria-label="Topic">

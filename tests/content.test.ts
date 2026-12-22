@@ -158,7 +158,10 @@ describe("feeds and email escape what they're given", () => {
 });
 
 it("cleans preferences and slugs", () => {
-  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", highContrast: false, ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: "all", own: [], mute: [] });
+  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", day: "light", night: "dark", contrast: "device", ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: "all", own: [], mute: [] });
+  expect(cleanPrefs({ highContrast: true }).contrast).toBe("on");
+  expect(cleanPrefs({ highContrast: false }).contrast).toBe("device");
+  expect(cleanPrefs({ theme: "time", day: "dark", night: "midnight" })).toMatchObject({ theme: "time", day: "light", night: "midnight" });
   const own = [{ id: "my-a", name: "Mine", topics: ["ai", "sport"], always: [" Rust ", "Rust", ""], sort: "loudest" }, { id: "frontier", name: "Not mine" }, 3];
   expect(cleanPrefs({ facet: "my-a", own, mute: ["crypto", 4] })).toMatchObject({ facet: "my-a", own: [{ id: "my-a", topics: ["ai"], always: ["Rust"], sort: "importance" }], mute: ["crypto"] });
   expect(cleanPrefs({ facet: "my-a" }).facet).toBe("all");

@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.7.0";
+export const APP_VERSION = "1.8.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.8.0",
+    date: "2026-12-22",
+    notes: [
+      "Six themes: Light, Paper, Ink, Dark, Midnight and Dusk. See each one before you pick it in Settings, Appearance.",
+      "High contrast works in every theme, on screen and in print. Press C, or let it follow your device.",
+      "Pick one theme for the day and one for the night, and switch by the clock or with your device. Press T to swap them.",
+      "Charts and pictures follow the theme, and email headlines use a reading typeface.",
+    ],
+  },
   {
     version: "1.7.0",
     date: "2026-12-22",

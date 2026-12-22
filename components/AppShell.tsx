@@ -24,11 +24,10 @@ export const NAV: { href: string; label: string; icon: Icon }[] = [
 ];
 
 function Header() {
-  const { ui, resolvedTheme, setPrefs } = useFacet();
+  const { ui, theme, otherTheme, setPrefs } = useFacet();
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const next = resolvedTheme === "dark" ? "light" : "dark";
-  const themeLabel = `Switch to ${next} theme`;
+  const themeLabel = `Switch to ${otherTheme.label} theme`;
   return (
     <header className="f-header">
       <Link href="/" className="f-lockup" aria-label="Promptuary Facet, latest edition">
@@ -44,8 +43,8 @@ function Header() {
       </nav>
       <div className="f-header-end">
         <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Search" data-tooltip="Search" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setPalette(true)}><Search size={18} /></button>
-        <button type="button" className="pr-icon-btn" aria-label={themeLabel} data-tooltip={themeLabel} data-tooltip-align="end" onClick={() => setPrefs({ theme: next })}>
-          {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        <button type="button" className="pr-icon-btn" aria-label={themeLabel} data-tooltip={themeLabel} data-tooltip-align="end" onClick={() => setPrefs({ theme: otherTheme.id })}>
+          {theme.dark ? <Sun size={18} /> : <Moon size={18} />}
         </button>
         <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Keyboard shortcuts" data-tooltip="Keyboard shortcuts" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setShortcuts(true)}><Help size={18} /></button>
         <button type="button" className="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setSettings("appearance")}><Settings size={18} /></button>
@@ -72,7 +71,7 @@ function Footer() {
 }
 
 function GlobalKeys() {
-  const { ui } = useFacet();
+  const { ui, highContrast, setHighContrast, otherTheme, setPrefs } = useFacet();
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k") {
@@ -84,10 +83,12 @@ function GlobalKeys() {
       if (e.key === "/") { e.preventDefault(); ui.setPalette(true); }
       else if (e.key === "?") { e.preventDefault(); ui.setShortcuts(true); }
       else if (e.key === ",") { e.preventDefault(); ui.setSettings("appearance"); }
+      else if (e.key === "c") setHighContrast(!highContrast);
+      else if (e.key === "t") setPrefs({ theme: otherTheme.id });
     }
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [ui]);
+  }, [ui, highContrast, setHighContrast, otherTheme, setPrefs]);
   return null;
 }
 

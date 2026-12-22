@@ -64,7 +64,7 @@ function Kpi({ label, value }: { label: string; value: number }) {
 }
 
 function Bars({ title, unit, rows, vertical, byTopic }: { title: string; unit: string; rows: [string, number][]; vertical?: boolean; byTopic?: boolean }) {
-  const { resolvedTheme } = useFacet();
+  const { theme, highContrast } = useFacet();
   const el = useRef<HTMLDivElement>(null);
   const option = useMemo(() => {
     const ordered = vertical ? rows : [...rows].reverse();
@@ -83,19 +83,28 @@ function Bars({ title, unit, rows, vertical, byTopic }: { title: string; unit: s
     let end = () => {};
     void import("@/lib/charts").then(({ echarts, baseOption }) => {
       if (!live || !el.current) return;
-      const chart = echarts.init(el.current, resolvedTheme === "dark" ? "promptuary-dark" : "promptuary", { renderer: "svg" });
+      const chart = echarts.init(el.current, theme.dark ? "promptuary-dark" : "promptuary", { renderer: "svg" });
       // One series uses the app's facet colour. Topics use their own, the same as everywhere else.
+      const p = highContrast ? theme.high : theme.normal;
       const css = getComputedStyle(document.documentElement);
-      const facet = (f: string) => css.getPropertyValue(`--pr-${f}`).trim();
-      const item = option.series[0].itemStyle;
-      const color = (p: { name: string }) => facet(TOPICS.find((t) => t.label === p.name)?.facet ?? "amber");
-      chart.setOption({ ...baseOption(), color: [facet("amber")], ...option, ...(byTopic ? { series: [{ ...option.series[0], itemStyle: { ...item, color } }] } : {}) });
+      const facet = (f: string) => (theme.id === "ink" ? p.accent : f === "amber" ? p.accent : css.getPropertyValue(`--pr-${f}`).trim());
+      // High contrast outlines every bar and writes its number on it, so nothing depends on the colour.
+      const item = { ...option.series[0].itemStyle, ...(highContrast ? { borderColor: p.text1, borderWidth: 1.5 } : {}) };
+      const label = { show: highContrast, position: vertical ? "top" : "right", color: p.text1, fontWeight: 600 };
+      const color = (bar: { name: string }) => facet(TOPICS.find((t) => t.label === bar.name)?.facet ?? "amber");
+      const lines = { axisLabel: { color: p.text3 }, splitLine: { lineStyle: { color: p.border } }, axisLine: { lineStyle: { color: p.borderStrong } } };
+      const axis = (a: object & { type: string }) => ({ ...a, ...lines, splitLine: { ...lines.splitLine, show: a.type === "value" } });
+      chart.setOption({
+        ...baseOption(), color: [facet("amber")], ...option, xAxis: axis(option.xAxis), yAxis: axis(option.yAxis),
+        tooltip: { ...option.tooltip, backgroundColor: p.surface, borderColor: p.border, textStyle: { color: p.text1 } },
+        series: [{ ...option.series[0], label, itemStyle: byTopic ? { ...item, color } : item }],
+      });
       const ro = new ResizeObserver(() => chart.resize());
       ro.observe(el.current);
       end = () => { ro.disconnect(); chart.dispose(); };
     });
     return () => { live = false; end(); };
-  }, [option, resolvedTheme, byTopic]);
+  }, [option, theme, highContrast, byTopic, vertical]);
 
   return (
     <section className="f-panel">

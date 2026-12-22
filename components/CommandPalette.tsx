@@ -7,6 +7,7 @@ import { shortDate } from "@/lib/format";
 import { ALL, fromDoc, inFacet } from "@/lib/facets";
 import { searchDocs, type SearchDoc } from "@/lib/search";
 import { TOPICS } from "@/lib/taxonomy";
+import { THEMES } from "@/lib/themes";
 import { NAV } from "./AppShell";
 import { useFacet } from "./FacetProvider";
 import { Dialog, Kbd } from "./ui";
@@ -25,7 +26,7 @@ export function CommandPalette() {
 }
 
 function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> }) {
-  const { ui, editions, resolvedTheme, prefs, setPrefs, facet, facets, setFacet } = useFacet();
+  const { ui, editions, theme, prefs, highContrast, setHighContrast, setPrefs, facet, facets, setFacet } = useFacet();
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -37,7 +38,6 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
     const q = query.trim().toLowerCase();
     const has = (s: string) => !q || s.toLowerCase().includes(q);
     const go = (href: string) => () => router.push(href);
-    const next = resolvedTheme === "dark" ? "light" : "dark";
     // The facet being read comes first, then everything else, so nothing is ever unfindable.
     const hits = q && Array.isArray(docs) ? searchDocs(docs, q, 200) : [];
     const [inside, outside] = facet.id === ALL.id ? [hits, []] : [hits.filter((d) => inFacet(fromDoc(d), facet)), hits.filter((d) => !inFacet(fromDoc(d), facet))];
@@ -50,13 +50,14 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
       ...TOPICS.filter((t) => has(`${t.label} topic`)).map((t) => ({ id: `t:${t.id}`, group: "Topics", title: t.label, icon: <i className="f-dot" data-facet={t.facet} />, run: go(`/topic/${t.id}/`) })),
       ...facets.filter((f) => f.id !== facet.id && has(`Read ${f.name} facet`)).map((f) => ({ id: `f:${f.id}`, group: "Facets", title: `Read ${f.name}`, detail: f.about, end: String(facets.indexOf(f) + 1), icon: <Cube size={16} />, run: () => { setFacet(f.id); if (!document.querySelector(".f-facets")) router.push("/"); } })),
       ...[
-        { id: "theme", title: `Switch to ${next} theme`, icon: next === "light" ? <Sun size={16} /> : <Moon size={16} />, run: () => setPrefs({ theme: next }) },
-        { id: "hc", title: prefs.highContrast ? "Turn off high contrast" : "Turn on high contrast", icon: <Contrast size={16} />, run: () => setPrefs({ highContrast: !prefs.highContrast }) },
+        // Every theme, once someone looks for one.
+        ...THEMES.filter((t) => t.id !== theme.id && (q || t.id === (theme.dark ? prefs.day : prefs.night))).map((t) => ({ id: `theme-${t.id}`, title: `Switch to ${t.label} theme`, end: t.id === (theme.dark ? prefs.day : prefs.night) ? "t" : undefined, icon: t.dark ? <Moon size={16} /> : <Sun size={16} />, run: () => setPrefs({ theme: t.id, [t.dark ? "night" : "day"]: t.id }) })),
+        { id: "hc", title: highContrast ? "Turn off high contrast" : "Turn on high contrast", end: "c", icon: <Contrast size={16} />, run: () => setHighContrast(!highContrast) },
         { id: "settings", title: "Open settings", end: ",", icon: <Settings size={16} />, run: () => ui.setSettings("appearance") },
         { id: "keys", title: "Keyboard shortcuts", end: "?", icon: <Help size={16} />, run: () => ui.setShortcuts(true) },
       ].filter((a) => has(a.title)).map((a) => ({ ...a, group: "Actions" })),
     ];
-  }, [query, docs, editions, resolvedTheme, prefs.highContrast, setPrefs, ui, router, facet, facets, setFacet]);
+  }, [query, docs, editions, theme, prefs.day, prefs.night, highContrast, setHighContrast, setPrefs, ui, router, facet, facets, setFacet]);
 
   const current = Math.min(active, Math.max(0, options.length - 1));
   useEffect(() => { list.current?.querySelector(`[data-index="${current}"]`)?.scrollIntoView({ block: "nearest" }); }, [current]);

@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const DAY = "2026-12-22";
-const THEMES = [["light", false], ["dark", false], ["light", true], ["dark", true]] as const;
+const THEMES = ["light", "paper", "ink", "dark", "midnight", "dusk"].flatMap((t) => [[t, false], [t, true]] as [string, boolean][]);
 const PAGES = ["/", "/2026-12-21/", "/archive/", "/topic/databases/", "/2026-12-22/how-sqlite-is-tested/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/nope/"];
 
 async function axe(page: Page) {
@@ -16,7 +16,7 @@ const ready = async (page: Page, path = "/") => {
   await expect(page.locator(".f-story-actions button").first()).toBeEnabled();
 };
 const more = (page: Page, n = 0) => page.getByRole("button", { name: /^More for/ }).nth(n).click();
-const prefs = (page: Page, theme: string, highContrast: boolean) => page.addInitScript((p) => localStorage.setItem("facet-prefs", JSON.stringify(p)), { theme, highContrast });
+const prefs = (page: Page, theme: string, highContrast: boolean) => page.addInitScript((p) => localStorage.setItem("facet-prefs", JSON.stringify(p)), { theme, contrast: highContrast ? "on" : "off" });
 
 for (const [theme, hc] of THEMES) {
   test(`${theme}${hc ? " high contrast" : ""}: no axe violations, console errors or unmapped icon colours`, async ({ page }) => {
@@ -33,6 +33,7 @@ for (const [theme, hc] of THEMES) {
       const unmapped = await page.evaluate(() => [...document.querySelectorAll(".ip *")].some((el) => /rgb\(10, 11, [1-4]\)/.test(getComputedStyle(el).fill + getComputedStyle(el).stroke)));
       expect(unmapped, path).toBe(false);
     }
+    if (theme !== "light" && theme !== "dark" && !(theme === "ink" && hc)) return expect(errors).toEqual([]);
     // Views with content and open dialogs.
     await ready(page);
     await page.getByRole("button", { name: "Filter" }).click();
@@ -596,4 +597,42 @@ test("prints summaries in light colours", async ({ page }) => {
   await expect(page.locator(".f-summary").first()).toBeVisible();
   await expect(page.locator(".f-header")).toBeHidden();
   await expect(page.locator("html")).not.toHaveClass(/dark/);
+});
+
+test("themes: by the clock, by the device, and one you pick", async ({ page }) => {
+  const root = page.locator("html");
+  await page.clock.install({ time: new Date("2026-12-22T18:58:00") });
+  await page.addInitScript(() => { if (!localStorage.getItem("facet-prefs")) localStorage.setItem("facet-prefs", JSON.stringify({ theme: "time", day: "paper", night: "dusk" })); });
+  await page.goto("/");
+  await expect(root).toHaveClass(/theme-paper/);
+  await page.clock.runFor(3 * 60_000);
+  await expect(root).toHaveClass(/theme-dusk dark|dark.*theme-dusk|theme-dusk.*dark/);
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await expect(page.getByRole("radio", { name: /^Dusk/ })).toBeChecked();
+  await page.getByRole("radio", { name: "One theme" }).click();
+  await page.getByRole("radio", { name: /^Ink/ }).check({ force: true });
+  await expect(root).toHaveClass(/theme-ink/);
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("t");
+  await expect(root).toHaveClass(/theme-dusk/);
+  await page.keyboard.press("t");
+  await expect(root).toHaveClass(/theme-ink/);
+  await page.reload();
+  await expect(root).toHaveClass(/theme-ink/);
+});
+
+test("high contrast follows the device until you choose, and works in every theme", async ({ page }) => {
+  const root = page.locator("html");
+  await page.emulateMedia({ contrast: "more" });
+  await ready(page);
+  await expect(root).toHaveClass(/high-contrast/);
+  await page.keyboard.press("c");
+  await expect(root).not.toHaveClass(/high-contrast/);
+  await page.reload();
+  await expect(root).not.toHaveClass(/high-contrast/);
+  await expect(page.locator(".f-story-actions button").first()).toBeEnabled();
+  await page.keyboard.press("c");
+  await expect(root).toHaveClass(/high-contrast/);
+  await page.emulateMedia({ media: "print", contrast: "more" });
+  await expect(root).toHaveClass(/high-contrast/);
 });

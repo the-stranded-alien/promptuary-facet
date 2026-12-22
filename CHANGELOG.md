@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.0 (2026-12-22)
+
+- Themes are palettes in `lib/themes.ts`, and `npm run themes` writes `app/themes.css`. Tests check that Light and Dark match the brand tokens, and that text reaches 4.5:1 in every theme and 7:1 in high contrast.
+- High contrast is a separate switch with a version of every theme: stronger text and lines, heavier icons, underlined links, a thick outline on what's chosen, and no tints or shadows. It follows the device's contrast setting until the reader chooses. An earlier choice to turn it on is kept.
+- Theme picker with live previews (`components/ThemePicker.tsx`): one theme, match the device, or by time of day (7 am to 7 pm). Every theme is also in ⌘K. New keys: T and C.
+- Charts take their text, lines and surfaces from the theme, and show their numbers in high contrast. The email preview has a high contrast version; the email that's sent is the same for everyone.
+- Email headlines use the reading typeface, or Georgia where it isn't installed.
+- Fixed: Compose didn't quite match its built page, because one icon had a random id.
+
 ## 1.7.0 (2026-12-22)
 
 - Bottom bar on phones (`components/PhoneBar.tsx`) with a count of saved stories still to read. The header scrolls away with the page.

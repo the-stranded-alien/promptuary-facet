@@ -76,10 +76,11 @@ import {
   Terminal as ParkTerminal,
   Toolkit as ParkToolkit,
   Undo as ParkUndo,
-  Upload as ParkUpload,
+  FolderOpen as ParkFolderOpen,
   Write as ParkWrite,
   SettingConfig as ParkSettingConfig,
   FontSize as ParkFontSize,
+  Platte as ParkPlatte,
 } from "@icon-park/react";
 
 const SLOTS = ["#0a0b01", "#0a0b02", "#0a0b03", "#0a0b04"];
@@ -174,11 +175,12 @@ export const Tag = make(p(ParkTag), "Tag");
 export const Terminal = make(p(ParkTerminal), "Terminal");
 export const Toolkit = make(p(ParkToolkit), "Toolkit");
 export const Undo = make(p(ParkUndo), "Undo");
-export const Upload = make(p(ParkUpload), "Upload");
+export const FolderOpen = make(p(ParkFolderOpen), "FolderOpen");
 export const Write = make(p(ParkWrite), "Write");
 export const Sliders = make(p(ParkSettingConfig), "Sliders");
 
 export const TextSize = make(p(ParkFontSize), "TextSize");
+export const Palette = make(p(ParkPlatte), "Palette");
 export const Bookmark = make(p(ParkBookmark), "Bookmark");
 export const Calendar = make(p(ParkCalendar), "Calendar");
 export const Chart = make(p(ParkChart), "Chart");

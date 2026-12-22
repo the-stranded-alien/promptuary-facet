@@ -2,10 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/AppShell";
 import { FacetProvider } from "@/components/FacetProvider";
 import { getMetas } from "@/lib/content";
-import { FONTS, PREFS_KEY, READING, VIEW_KEY } from "@/lib/prefs";
+import { DAY_ENDS, DAY_STARTS, FONTS, PREFS_KEY, READING, VIEW_KEY } from "@/lib/prefs";
 import { shareImage } from "@/lib/share";
 import { startupImages } from "@/lib/splash";
 import { SITE_NAME, SITE_URL, TAGLINE } from "@/lib/taxonomy";
+import { THEMES } from "@/lib/themes";
 import { fontClasses } from "./fonts";
 import "./globals.css";
 
@@ -27,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 /** Sets the theme, font and text settings before first paint, so none of them flash. `wait` hides the stories until the reader's own facet is in place. */
-const BOOT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),t=p.theme==="light"||p.theme==="dark"?p.theme:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),r=document.documentElement;if(t==="dark")r.classList.add("dark");if(p.highContrast===true)r.classList.add("high-contrast");if(${JSON.stringify(FONTS.map((f) => f.id))}.includes(p.font))r.dataset.font=p.font;var o=${JSON.stringify(Object.fromEntries(Object.entries(READING).map(([k, list]) => [k, list.map((x) => x.id)])))};for(var k in o)if(o[k].includes(p[k]))r.dataset[k]=p[k];r.style.colorScheme=t;var v=new URLSearchParams(location.search).get("facet")||sessionStorage.getItem(${JSON.stringify(VIEW_KEY)})||p.facet||"all";if(v!=="all"||(p.mute||[]).length)r.dataset.wait=""}catch(e){}
+const BOOT = `try{var p=JSON.parse(localStorage.getItem(${JSON.stringify(PREFS_KEY)})||"{}"),T=${JSON.stringify(Object.fromEntries(THEMES.map((t) => [t.id, t.dark])))},h=new Date().getHours(),n=p.theme==="time"?h<${DAY_STARTS}||h>=${DAY_ENDS}:matchMedia("(prefers-color-scheme: dark)").matches,i=p.theme in T?p.theme:n?(T[p.night]===true?p.night:"dark"):(T[p.day]===false?p.day:"light"),t=T[i]?"dark":"light",r=document.documentElement;r.classList.add("theme-"+i);if(T[i])r.classList.add("dark");if(p.contrast==="on"||p.contrast!=="off"&&(p.highContrast===true||matchMedia("(prefers-contrast: more)").matches))r.classList.add("high-contrast");if(${JSON.stringify(FONTS.map((f) => f.id))}.includes(p.font))r.dataset.font=p.font;var o=${JSON.stringify(Object.fromEntries(Object.entries(READING).map(([k, list]) => [k, list.map((x) => x.id)])))};for(var k in o)if(o[k].includes(p[k]))r.dataset[k]=p[k];r.style.colorScheme=t;var v=new URLSearchParams(location.search).get("facet")||sessionStorage.getItem(${JSON.stringify(VIEW_KEY)})||p.facet||"all";if(v!=="all"||(p.mute||[]).length)r.dataset.wait=""}catch(e){}
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.facetInstall=e});
 if("serviceWorker"in navigator&&location.hostname!=="localhost")addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})`;
 

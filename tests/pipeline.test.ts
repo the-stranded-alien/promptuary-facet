@@ -64,7 +64,7 @@ describe("what is worth considering", () => {
 
 describe("reading feeds and pages", () => {
   it("reads RSS, with escaped markup and submitters left out", () => {
-    const [i] = parseFeed(`<rss><channel><item><title><![CDATA[Q&amp;A]]></title><link>/a?x=1&amp;y=2</link><author>site.com via someone</author><dc:creator>Ann, Bob</dc:creator><pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate><description>&lt;p&gt;Longer than twenty letters&lt;/p&gt;</description></item></channel></rss>`, "https://example.com/feed");
+    const [i] = parseFeed(`<rss><channel><item><title><![CDATA[Q&amp;A]]></title><link>/a?x=1&amp;y=2</link><author>site.com via someone</author><author>site.com by someone</author><dc:creator>Ann, Bob</dc:creator><pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate><description>&lt;p&gt;Longer than twenty letters&lt;/p&gt;</description></item></channel></rss>`, "https://example.com/feed");
     expect(i).toEqual({ title: "Q&A", url: "https://example.com/a?x=1&y=2", published: "2026-12-21T10:00:00.000Z", excerpt: "Longer than twenty letters", authors: ["Ann", "Bob"] });
   });
   it("reads Atom, and skips links that aren't links", () => {

@@ -44,7 +44,7 @@ export function parseFeed(xml: string, base: string): Item[] {
     const href = plain(String(alt?.["@href"] ?? textOf(links[0]) ?? ""));
     const title = plain(textOf(n.title));
     if (!title || !URL.canParse(href, base)) return [];
-    const authors = [...list(n["dc:creator"]).map(textOf), ...list(n.author).map((a) => (a && typeof a === "object" ? textOf((a as Node).name) : String(a)))].flatMap((a) => plain(a).split(/,\s*/)).filter((a) => a && !/@| via /.test(a));
+    const authors = [...list(n["dc:creator"]).map(textOf), ...list(n.author).map((a) => (a && typeof a === "object" ? textOf((a as Node).name) : String(a)))].flatMap((a) => plain(a).split(/,\s*/)).filter((a) => a && !/@|\S\.\S+ (via|by) /.test(a));
     // The first pass turns escaped markup into markup, the second takes the markup away.
     const body = plain(plain(textOf(n.description) || textOf(n.summary) || textOf(n["content:encoded"]) || textOf(n.content)));
     return [{ title: plain(title), url: new URL(href, base).href, published: day(n.pubDate ?? n.published ?? n["dc:date"] ?? n.updated), excerpt: body.length < 20 ? "" : body.slice(0, 700), authors: [...new Set(authors)] }];

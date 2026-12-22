@@ -1,0 +1,168 @@
+{
+  "day": "2026-12-18",
+  "at": "2026-12-18T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "openai": 7,
+    "google-research": 1,
+    "hugging-face": 2,
+    "cloudflare": 1,
+    "github-engineering": 2,
+    "aws-architecture": 1,
+    "nvidia-developer": 1,
+    "stripe": 1,
+    "vercel": 9,
+    "planetscale": 1,
+    "clickhouse": 2,
+    "rust": 1,
+    "webkit": 1,
+    "simon-willison": 7,
+    "latent-space": 3,
+    "project-zero": 1,
+    "techcrunch-ai": 8,
+    "mit-tech-review": 4,
+    "404-media": 2,
+    "mit-news": 2,
+    "eff": 2,
+    "google-blog-ai": 1,
+    "hf-papers": 10,
+    "hacker-news": 38
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "the-uk-tax-agency-chose-not-to-fix-a-flaw-and-lost-8-5-milli",
+      "source": "hacker-news",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "because": "Shows, from the regulator's own findings, how one accepted risk became a very large breach.",
+      "impact": 9,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "claudes-next-opus-model-will-refuse-to-help-build-language-m",
+      "source": "anthropic-news",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "because": "A leading lab limits what customers can do with its product, for reasons that affect the whole field.",
+      "impact": 9,
+      "importance": 9.1,
+      "also": []
+    },
+    {
+      "id": "rattle-a-language-like-rust-that-proves-programs-down-to-the",
+      "source": "hacker-news",
+      "url": "https://github.com/anthropics/rattle",
+      "because": "Joins two things usually kept apart: fast low-level code and a proof that covers the finished program.",
+      "impact": 8,
+      "importance": 8.9,
+      "also": []
+    },
+    {
+      "id": "chatgpts-voice-mode-can-now-see-while-it-talks",
+      "source": "openai",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "because": "Live video in both directions changes what a voice assistant can help with, above all for blind people.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "magnolia-will-give-out-free-certificates-that-survive-quantu",
+      "source": "hacker-news",
+      "url": "https://blog.magnolia-ca.eu/hello/",
+      "because": "The web needs new certificate authorities for the next kind of certificate, and this is an early one, run from Europe.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "a-certificate-published-15-minutes-early-switched-off-route",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/",
+      "because": "A very small timing mistake at the root of internet routing, followed through real traffic data.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "crates-io-will-stop-sending-every-version-by-default",
+      "source": "rust",
+      "url": "https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/",
+      "because": "A dated change that can make other people's scripts lose data without any error.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "another-way-to-reach-the-linux-tcp-race-using-split-packets",
+      "source": "project-zero",
+      "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html",
+      "because": "Shows that switching off one feature doesn't close a serious kernel flaw.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "what-code-looks-like-to-a-programmer-who-has-never-seen-it",
+      "source": "hacker-news",
+      "url": "https://quin.fyi/posts/what-code-looks-like.html",
+      "because": "A first-hand account of a way of working that most developers never get to hear about.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "gitlab-com-accepts-ssh-keys-built-to-resist-quantum-computer",
+      "source": "hacker-news",
+      "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
+      "because": "A change developers can make today in a few minutes, with the version trap spelled out.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "nomodem-turns-a-5-chip-into-a-4g-phone-in-software",
+      "source": "hacker-news",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "because": "Does in software, on a tiny computer, what normally takes a dedicated chip.",
+      "impact": 6,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "lars-trains-models-on-small-devices-with-about-half-the-memo",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/2026/to-adapt-ai-model-to-small-device-keep-training-notes-concise-1217",
+      "because": "Points at the real cause of memory trouble when adapting a model, which common methods leave alone.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "a-contabo-customer-learned-of-the-break-in-after-a-month",
+      "source": "hacker-news",
+      "url": "https://chalmovsky.com/posts/contabo",
+      "because": "The customer's side of a breach, with dates, which company notices leave out.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "family-sues-spacexai-over-groks-part-in-a-users-death",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
+      "because": "Another court case about what a chatbot says to someone in danger, with details about where its limits failed.",
+      "impact": 6,
+      "importance": 5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "IP address retention by ISPs approved in Germany",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+      "reason": "The page is a parliamentary record in German only, and we couldn't check the details well enough."
+    }
+  ]
+}

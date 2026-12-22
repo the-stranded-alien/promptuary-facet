@@ -1,7 +1,7 @@
 {
   "date": "2026-12-22",
-  "title": "Tools worth understanding",
-  "intro": "The tools you use every day reward a closer look. This edition is about the thinking behind a few of them, and about picking tools and types that prevent problems instead of handling them later.",
+  "title": "The skill that stole passwords",
+  "intro": "Fake add-ons for AI agents reached the top of a directory and took passwords from Windows computers. Also today: how Cloudflare counts requests around the world, a move away from Terraform in the middle of an outage, and two new Claude models.",
   "stories": [
     {
       "id": "fake-agent-skills-topped-a-directory-and-installed-a-passwor",

@@ -1,0 +1,83 @@
+{
+  "day": "2026-12-20",
+  "at": "2026-12-20T18:30:00.000Z",
+  "offered": {
+    "simon-willison": 2,
+    "techcrunch-ai": 4,
+    "hacker-news": 25
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "typescript-7-1-can-check-sql-vue-and-toml-files-you-import",
+      "source": "hacker-news",
+      "url": "https://colinhacks.com/essays/typescript-content-mappers",
+      "because": "Explains a quiet feature that replaces ten years of workarounds.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "few-defend-anthropics-research-limits-in-the-first-count-of",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "because": "Shows how wide the criticism is and quotes it, next to the company's own answer.",
+      "impact": 6,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "deepseek-shows-the-storage-system-that-remembers-your-conver",
+      "source": "hacker-news",
+      "url": "https://github.com/deepseek-ai/3fs",
+      "because": "Real figures from production for a part of serving AI that most companies keep to themselves.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "japan-opened-up-its-phones-fees-fell-and-few-people-switched",
+      "source": "hacker-news",
+      "url": "https://tokyobrief.com/articles/japan-smartphone-act-one-year-app-fees-choice-screens",
+      "because": "One of the first measured results of a law that other countries are also trying.",
+      "impact": 6,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "air-traffic-controller-warns-congress-about-a-rushed-ai-tool",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "because": "A concrete complaint from someone who works with AI advice where mistakes are dangerous.",
+      "impact": 7,
+      "importance": 5.3,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Anthropic's Endgame: AI Guardrails Enforced by Law, Verified by Cryptography",
+      "url": "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+      "reason": "Joins public announcements into a plan that the author mostly guesses at. The announcements are covered on their own."
+    },
+    {
+      "source": "hacker-news",
+      "title": "It's already too late",
+      "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+      "reason": "A rant with little to check or use."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Block Anthropic traffic from your websites",
+      "url": "https://github.com/LEXUGE/robotic",
+      "reason": "The repository was empty when we read it."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+      "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
+      "reason": "The site doesn't allow automated reading."
+    }
+  ]
+}

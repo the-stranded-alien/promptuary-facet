@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-21",
+  "title": "Harder to say what's hard",
+  "intro": "Computer scientists explain what it means that one of their firmest beliefs was wrong. OpenAI shows a new model to a few partners, a tool finds over a thousand bugs with proof for each, and Meta wants to learn from your chats.",
+  "stories": [
+    {
+      "id": "a-belief-that-held-up-much-of-computer-science-turned-out-fa",
+      "title": "A belief that held up much of computer science turned out false",
+      "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+      "authors": [
+        "Erica Klarreich"
+      ],
+      "source": "news",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you know the words P and NP and would like to know why experts are unsettled. It's written with care.",
+      "summary": "3SAT asks whether a set of simple rules can all be satisfied at once. The exponential time hypothesis said that nothing is much faster than trying every combination, and hundreds of results were built on it. In October both labs' AI found algorithms that are, and those can even count the solutions. One expert says that the way the ingredients were combined feels inhuman.\n\nIt doesn't show that P equals NP, and nothing in daily use is broken. But faster methods for problems behind encryption have already appeared. Ryan Williams, who first got the news, thinks it will take at least a year or two to know which assumptions are safe.",
+      "gist": "OpenAI and Anthropic each found a faster way to solve 3SAT, a problem that stands for thousands of others.",
+      "scores": {
+        "interest": 10,
+        "depth": 9,
+        "novelty": 10,
+        "utility": 6
+      },
+      "importance": 6.4,
+      "published": "2026-12-21T16:25:56.000Z",
+      "plain": {
+        "title": "A rule about what computers can't do has been broken",
+        "whyRead": "Read this if you like stories about experts finding out they were wrong. You don't need any maths.",
+        "summary": "Some puzzles seem to need a computer to try nearly every possible answer. For about a quarter of a century, most experts believed there was no real shortcut for the most important of them. In October, AI from two companies found one.\n\nNothing you use stops working today. But some ways of keeping secrets online depend on puzzles being hard, so researchers now have to check which ones still are. One of them says the news brought on a real panic. Many are now busy finding out what else has changed."
+      }
+    },
+    {
+      "id": "openai-shows-gpt-ada-a-model-for-a-small-circle-of-partners",
+      "title": "OpenAI shows GPT-Ada, a model for a small circle of partners",
+      "url": "https://openai.com/index/voyager",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you design chips, robots or physical products. For everyone else it's a look at what's coming.",
+      "summary": "Asked for a processor core from a written specification, GPT-Ada produced designs that passed every check 90% of the time at its highest effort. A team of its agents raised the output of its Codex service by more than 30%. It also controlled robots, built a playable game and did much of the work on a JavaScript engine built in two days.\n\nAccess goes to selected companies through a program called Voyager, case by case. OpenAI rates the model Critical for cybersecurity in its own risk framework, and says chip and software gains could speed up AI itself. Most figures are its own, and the chip results are estimates from simulation, not from finished chips.",
+      "gist": "In simulation, its processor designs ran an estimated 5.0 times as fast as the reference core.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50990681",
+      "importance": 8.8,
+      "published": "2026-12-21T14:00:00.000Z",
+      "tags": [
+        "breaking"
+      ],
+      "plain": {
+        "title": "OpenAI has a new AI that designs chips, but you can't use it yet",
+        "whyRead": "Read this if you want to know what AI companies can do behind closed doors.",
+        "summary": "OpenAI has shown an AI called GPT-Ada. It can design computer chips, help control robots and build games. For now only a small group of chosen companies can work with it.\n\nThe company says this kind of ability needs extra care. The results are its own, and the chip designs were tested in a computer, not built. Some of these abilities are meant to reach ordinary users later."
+      }
+    },
+    {
+      "id": "specular-finds-1-350-bugs-in-open-source-systems-and-proves",
+      "title": "Specular finds 1,350 bugs in open-source systems and proves each one",
+      "url": "https://muratbuffalo.blogspot.com/2026/12/specular-push-button-model-checking-of.html",
+      "authors": [],
+      "source": "blogs",
+      "type": "research",
+      "topic": "engineering",
+      "art": "loop",
+      "whyRead": "Read this if you work on software where timing matters. You could run it on your own code this week.",
+      "summary": "Model checking tries every order in which things can happen, and it used to take experts months. An agent alone does it badly: it may loosen the rules until nothing fails. In a study of six projects, a plain coding agent was wrong about 29% of the bugs it reported.\n\nSpecular makes the parts check each other. The model must accept what the real code does, the rules must hold in the model, and each bug must replay on the original code. The authors report no false alarms. On those six projects a bug cost $11.86 on average. This post is by one of the paper's authors, and the tool is open source.",
+      "gist": "89 projects, nine languages, and a test for every bug that shows it on the real code.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 9
+      },
+      "importance": 7.2,
+      "published": "2026-12-21T15:50:17.370Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "metas-muse-can-turn-your-chats-into-ad-interests",
+      "title": "Meta's Muse can turn your chats into ad interests",
+      "url": "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html",
+      "authors": [
+        "Bruce Schneier"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if you use Muse, above all if you joined recently. Checking the setting takes a minute.",
+      "summary": "Interests makes a summary of your tastes from your conversations and shares it with Instagram and Facebook, for ads and shopping suggestions. Meta says it leaves out very personal things, such as religious beliefs and sexual orientation, and that you can see and change the summary.\n\nSchneier expects the controls to be hard to find and the defaults to change. That's an opinion, but the default for new users is already on. To check, open Muse's settings and look for the Interests connector.",
+      "gist": "The Interests connector is off for existing users and on for new ones. You can edit or remove what it shares.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50989599",
+      "importance": 8.7,
+      "published": "2026-12-21T12:02:10.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Check this setting if you chat with Meta's Muse",
+        "whyRead": "Read this if you use Muse. Your chats can help choose the ads you see on Instagram and Facebook.",
+        "summary": "Meta's AI, Muse, can make a list of your interests from what you talk about. It shares the list with Instagram and Facebook, which use it to pick ads. If you're a new user, this is already on.\n\nTo look, open the settings in Muse and find Interests. You can see the list there and take things off it. Meta says that very personal topics aren't included."
+      }
+    },
+    {
+      "id": "neel-nanda-leaves-google-deepmind-to-help-slow-ai-down",
+      "title": "Neel Nanda leaves Google DeepMind to help slow AI down",
+      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "authors": [],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you follow AI safety. The reasons are more useful than the resignation.",
+      "summary": "Nanda led the team that tries to explain why models do what they do. Two things worry the researcher most. Models are starting to think in ways that don't show up in their written reasoning, which is the best check there is now. And looking directly inside them probably won't be good enough soon.\n\nThe next stop is METR, which places evaluators inside AI labs. Nanda wants governments to set the pace, because the labs don't trust each other enough to slow down alone. The time estimates are personal guesses. Google hadn't commented when the article came out.",
+      "gist": "Nanda guesses that reading a model's reasoning will keep us safe for only 6 to 12 more months.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 5.6,
+      "published": "2026-12-21T18:13:37.000Z"
+    },
+    {
+      "id": "anthropic-rewrites-the-document-that-describes-claudes-chara",
+      "title": "Anthropic rewrites the document that describes Claude's character",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if you write rules for agents. The text is free to reuse for any purpose.",
+      "summary": "The new section asks Claude to work with other agents, copies of itself included, like a good colleague. It should refuse to join in wrongdoing and tell a person about it. There's also guidance on when to ask for approval during long jobs.\n\nThe four ranked values of the first version have made way for two themes, Claude's role and its character, with safety still first. That priority no longer rests on Claude doubting its own judgment, since the doubt could fade as models improve. Anthropic says daily behavior shouldn't change much, and that training doesn't always produce what the document describes.",
+      "gist": "Shorter than January's version, with a new part on how to behave among other AI agents.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.3,
+      "published": "2026-12-21T00:00:00.000Z"
+    },
+    {
+      "id": "physicists-use-gpt-ada-on-two-problems-that-are-decades-old",
+      "title": "Physicists use GPT-Ada on two problems that are decades old",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you want examples of AI in science that go beyond a headline. Some physics helps.",
+      "summary": "In the first, three physicists worked with the model to combine ideas from several groups into the simplest account so far of speeding expansion in M-theory. In the second, Nathaniel Craig used it to find a way to simulate the Standard Model over time without unwanted extra particles spoiling the result.\n\nBoth are preprints, so other physicists haven't formally reviewed them. The second shows that something is possible in principle. Neither describes our own universe yet, and the post comes from the company that makes the model.",
+      "gist": "One paper simplifies a model of the growing universe. The other is about simulating particles over time.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50990663",
+      "importance": 7.9,
+      "published": "2026-12-21T06:00:00.000Z"
+    },
+    {
+      "id": "proton-translate-promises-not-to-keep-what-you-translate",
+      "title": "Proton Translate promises not to keep what you translate",
+      "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+      "authors": [],
+      "source": "news",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you translate contracts, medical letters or anything else you'd rather keep private.",
+      "summary": "It handles text, images and documents such as PDFs and Word files, with a quick mode and a slower, more careful one. Your browser encrypts the text before it leaves, and Proton says it keeps no logs and doesn't train AI on it.\n\nThe server still has to unlock the text to translate it, so you're trusting Proton's promise, not mathematics. A free account raises the limit to 5,000 characters and a paid plan to 10,000. It works on the web only for now, and developers can use it through an API.",
+      "gist": "It covers 75 languages. Short texts of up to 2,000 characters are free, and you don't have to sign up.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 5.3,
+      "published": "2026-12-21T17:42:29.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A translator that says it won't keep your text",
+        "whyRead": "Read this if you need to translate a private letter and don't want it stored somewhere.",
+        "summary": "Proton, a Swiss company known for private online services, has released a free translator for 75 languages. It works in your browser with no sign-up, as long as each text stays under 2,000 characters. It also takes documents and pictures.\n\nThe company says it doesn't store your text or use it to teach AI. Its computers do have to read the text for a moment to translate it."
+      }
+    },
+    {
+      "id": "darktable-5-8-imitates-film-and-lines-up-handheld-hdr-shots",
+      "title": "darktable 5.8 imitates film and lines up handheld HDR shots",
+      "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+      "authors": [
+        "Pascal Obry"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you edit raw photos. Make a backup first, because you can't go back to the old version.",
+      "summary": "The film module follows what happens to real film, from exposure to the print, including grain and the way colours shift in bright areas. Merging several exposures now corrects for small movements of the camera. With Wayland, screens with wide colour and HDR are supported in the darkroom.\n\nA new program lets an AI agent develop photos. It works on a copy, so the original isn't touched. Your edits survive the update, but the new library can't be opened by older versions. The manual isn't finished yet.",
+      "gist": "A new film simulation, automatic HDR alignment, and printing on Windows at last.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50991037",
+      "importance": 7.3,
+      "published": "2026-12-21T00:01:00.000Z"
+    },
+    {
+      "id": "how-to-move-postgres-off-heroku-now-that-the-easy-way-is-gon",
+      "title": "How to move Postgres off Heroku now that the easy way is gone",
+      "url": "https://clickhouse.com/blog/chmig-migrating-the-unmigrateable",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "pipeline",
+      "whyRead": "Read this if your data is in Heroku Postgres and you want the option to leave.",
+      "summary": "Most migration tools depend on logical replication, which Heroku doesn't offer. Support used to give access to the database's log files on request; customers say that has stopped. chmig adds triggers that record each write, copies the data, then replays the changes until the new database has caught up.\n\nCheck for damaged primary keys before you start, and don't change tables while it runs. Be extra careful with more than 500 tables or row-level security. ClickHouse sells a Postgres service and uses it in the example, but the tool is open source and works with other destinations.",
+      "gist": "chmig uses triggers to follow changes, because Heroku doesn't allow the usual kind of replication.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.5,
+      "published": "2026-12-21T16:10:56.000Z"
+    },
+    {
+      "id": "one-browser-followed-the-rules-so-the-rules-were-changed",
+      "title": "One browser followed the rules, so the rules were changed",
+      "url": "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "loop",
+      "whyRead": "Read this if you call focus() in your own code, or like seeing how browsers really agree on things.",
+      "summary": "A benchmark calls focus() 300 times per round on a field that's already active. Servo laid out the page and scrolled each time, as the HTML standard told it to. Every other engine the team tested quietly did nothing.\n\nSo they changed both. The standard now says to skip the scrolling when focus hasn't moved, and new shared tests check it. Popular libraries make the same needless call, so the fix helps more than the benchmark.",
+      "gist": "Servo did extra work each time a page focused a field that already had focus. Other browsers skipped it.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50988234",
+      "importance": 7.4,
+      "published": "2026-12-21T00:00:00.000Z"
+    }
+  ]
+}

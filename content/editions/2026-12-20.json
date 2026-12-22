@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-20",
+  "title": "A quiet Sunday, with long reads",
+  "intro": "TypeScript learns to read files it never could, DeepSeek shows the storage behind its models, and Japan counts what changed a year after opening up its phones.",
+  "stories": [
+    {
+      "id": "typescript-7-1-can-check-sql-vue-and-toml-files-you-import",
+      "title": "TypeScript 7.1 can check SQL, Vue and TOML files you import",
+      "url": "https://colinhacks.com/essays/typescript-content-mappers",
+      "authors": [
+        "Colin McDonnell"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this if your build runs a watcher that generates type files. You may be able to delete it.",
+      "summary": "The compiler used to understand only its own formats and JSON. Everything else needed generated files or a wrapper around the compiler, and the wrappers broke when TypeScript 7 moved to Go. Now you list a package in tsconfig.json, and the compiler asks it what a .sql or .vue file contains. A misspelled column shows up as a normal error at the right line.\n\nIt only covers type checking, so you still need a bundler plugin to run the code. Mappers are outside programs, so the command line needs a flag to allow them. The author makes one of them, Reylo, and says so.",
+      "gist": "A content mapper turns any file into a virtual TypeScript module, in the compiler and in the editor.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50974454",
+      "importance": 8.4,
+      "published": "2026-12-20T07:48:49.000Z"
+    },
+    {
+      "id": "few-defend-anthropics-research-limits-in-the-first-count-of",
+      "title": "Few defend Anthropic's research limits in the first count of replies",
+      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "authors": [],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you want both sides in five minutes. Loud replies aren't a poll.",
+      "summary": "Tim Sweeney, who runs Epic Games, says it isn't about safety. David Sacks, a Trump administration official and an old critic of the company, says calling competition a danger turns every move against rivals into a safety measure. The biologist Carl T. Bergstrom calls it anti-competitive.\n\nSam McCandlish of Anthropic had expected the approach to be unpopular. The company's answer is that it can guard what its own models find, and can't do that once a released model has helped someone else. It would prefer a law that applies to every lab, itself included.",
+      "gist": "One engineer counted 374 responses online: 291 against the decision and eight for it.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 5
+      },
+      "importance": 5,
+      "published": "2026-12-19T20:05:57.000Z"
+    },
+    {
+      "id": "deepseek-shows-the-storage-system-that-remembers-your-conver",
+      "title": "DeepSeek shows the storage system that remembers your conversation",
+      "url": "https://github.com/deepseek-ai/3fs",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "shelf",
+      "whyRead": "Read this if you serve large models, or want to know why a long chat can answer quickly.",
+      "summary": "A model that has read your conversation once can save its working state and skip the work next time. That needs a lot of room, so 3FS puts it on fast disks across hundreds of machines instead of in memory. A dedicated client now reads and writes that data directly, without going through files.\n\nThe saved state is found about 95% of the time or more, and kept for at least 2.7 days for the API and 7.7 days for the chatbot. Another cluster of 240 machines, used for training, peaks at 4.67 TiB/s when reading. The code is open. The figures come from the project's own page.",
+      "gist": "300 machines hold about 100 PiB of saved model state, and a read takes 14.7 ms in the middle case.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50979897",
+      "importance": 8.1,
+      "published": "2026-12-20T18:22:56.000Z"
+    },
+    {
+      "id": "japan-opened-up-its-phones-fees-fell-and-few-people-switched",
+      "title": "Japan opened up its phones. Fees fell, and few people switched",
+      "url": "https://tokyobrief.com/articles/japan-smartphone-act-one-year-app-fees-choice-screens",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you sell apps or follow app store rules. It has the fee table for Japan.",
+      "summary": "Japan's competition agency reported a year after the law took full effect. Fees are lower, and several other app stores now run on iPhones. Links from an app to a web shop still cost 15% with Apple and 20% with Google. Developers say some of the rules are unclear.\n\nThe screens that ask people to choose a browser changed little: 81.7% of iPhone users in the survey kept what they had. Between 6% and 18% couldn't remember what they chose, a share the agency left out of its table. Developers may ask to use other browser engines, but nobody has released one yet.",
+      "gist": "Apple now takes 26% and Google 25%. About 4% of people changed their browser or search engine when asked.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50983461",
+      "importance": 6.6,
+      "published": "2026-12-20T17:20:08.570Z",
+      "plain": {
+        "title": "Japan made phones more open. Most people changed nothing",
+        "whyRead": "Read this if you've had a screen ask which browser you want. This is what happened in one country.",
+        "summary": "A law in Japan told Apple and Google to let other app stores and browsers compete. A year later, the cut they take from app sales has gone down, and there are new app stores.\n\nPhones also asked people to pick a browser or search engine. Only about 4 in 100 changed. Some couldn't remember what they had picked."
+      }
+    },
+    {
+      "id": "air-traffic-controller-warns-congress-about-a-rushed-ai-tool",
+      "title": "Air traffic controller warns Congress about a rushed AI tool",
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "authors": [],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you're bringing AI advice into work that people's safety depends on.",
+      "summary": "Michael Rejent, a controller with the Federal Aviation Administration, describes several incidents this fall in which the system's advice went against that of local experts. The complaint isn't about the tool as such, which may be useful. It's about how fast it was brought in, which is said to raise the risk for passengers.\n\nThe report is short, and it gives no answer from the agency to these claims. The head of the FAA has pushed for AI to take over some control duties, including aircraft at high altitudes. After last month's nationwide ground stop, the agency said nothing pointed to AI.",
+      "gist": "The FAA's SMART system is said to contradict local experts and add work for controllers.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 5.3,
+      "published": "2026-12-19T20:43:28.000Z",
+      "tags": [
+        "reliability"
+      ],
+      "plain": {
+        "title": "A warning about AI advice in air traffic control",
+        "whyRead": "Read this if you fly, or if your own work is getting an AI adviser.",
+        "summary": "A US air traffic controller has told Congress that an AI tool was brought in too quickly. Sometimes it said the opposite of what experienced local staff advised, and that left people confused.\n\nThe controller says the tool could be helpful if it's introduced with more care. These are one person's claims, and the report doesn't include a reply from the agency."
+      }
+    }
+  ]
+}

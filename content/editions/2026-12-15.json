@@ -291,6 +291,27 @@
         "whyRead": "Read this if someone near you wears an Apple Watch. A feature that writes down conversations is on hold.",
         "summary": "Apple built a feature that uses the watch to write down and sum up what people around you say. The idea was controversial. Apple has now left it out of the latest update and wants to improve it first.\n\nThe update itself is out. Siri can now sort your photos or move emails if you ask, and it understands more languages, Turkish and Vietnamese among them."
       }
+    },
+    {
+      "id": "anthropic-asks-for-a-law-that-puts-outside-inspectors-inside",
+      "title": "Anthropic asks for a law that puts outside inspectors inside AI labs",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "authors": [],
+      "source": "labs",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you follow how AI could be regulated. It's a company's proposal, so read it as one.",
+      "summary": "Anthropic already has a team from the evaluator METR working inside the company, and wants the same to be required across the industry. The inspectors would look at a short list of catastrophic risks, during training and internal use as well as after release. Governments would get the power to step in when the evidence is strong.\n\nThe rules would apply to developers above a set level of AI revenue or spending. Anthropic says this kind of inspection is still experimental, that its own arrangement doesn't match every recommendation, and that its views may change.",
+      "gist": "Seven principles for a 2027 law that would give independent evaluators a permanent place inside AI companies.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.3,
+      "published": "2026-12-15T00:00:00.000Z"
     }
   ]
 }

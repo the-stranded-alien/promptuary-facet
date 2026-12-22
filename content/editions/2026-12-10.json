@@ -424,6 +424,30 @@
         "whyRead": "Read this if you'd like some good news about AI. It has a mountain spirit and a husky in it.",
         "summary": "A person in a small Polish town had never made a game. In three weeks, mostly by speaking to an old Echo speaker, they built the whole area as a 3D world you can walk, cycle and fly through.\n\nIt cost just under $100. About 1,000 people played in the first week. Children drove to school in it, and adults went looking for their own houses."
       }
+    },
+    {
+      "id": "signs-that-your-formal-proof-doesnt-prove-much",
+      "title": "Signs that your formal proof doesn't prove much",
+      "url": "https://buttondown.com/hillelwayne/archive/formal-methods-theater/",
+      "authors": [
+        "Hillel Wayne"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if an agent has just told you that your code is proven correct. It gives you the questions to ask back.",
+      "summary": "AI agents can now do the tedious part of formal verification, so many more people say they use it. Wayne sees a lot of it as theater: a real proof of something that doesn't matter. One example is rewriting a function in Lean and proving that it gives a wrong answer, which is a unit test in disguise.\n\nOther signs are choosing TLA+ or Lean without looking at other tools, a specification nobody can read, and no answer to what happens when the model and the code differ. You don't need to remove every assumption, but you should be able to name the ones you've made.",
+      "gist": "A proof only shows that code matches its specification. If you can't read that, you don't know what was proved.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50952351",
+      "importance": 7.9,
+      "published": "2026-12-10T15:37:33.217Z"
     }
   ]
 }

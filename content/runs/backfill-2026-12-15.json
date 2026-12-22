@@ -129,6 +129,15 @@
       "impact": 5,
       "importance": 4.6,
       "also": []
+    },
+    {
+      "id": "anthropic-asks-for-a-law-that-puts-outside-inspectors-inside",
+      "source": "anthropic-news",
+      "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators",
+      "because": "A lab proposing the terms of its own inspection, in enough detail to argue with.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
     }
   ],
   "passed": [

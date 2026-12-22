@@ -1,0 +1,127 @@
+{
+  "day": "2026-12-21",
+  "at": "2026-12-21T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "openai": 4,
+    "hugging-face": 1,
+    "github-engineering": 1,
+    "vercel": 10,
+    "neon": 2,
+    "clickhouse": 1,
+    "simon-willison": 1,
+    "latent-space": 1,
+    "murat": 1,
+    "techcrunch-ai": 10,
+    "mit-tech-review": 2,
+    "404-media": 1,
+    "ieee-spectrum": 1,
+    "quanta": 1,
+    "google-blog-ai": 1,
+    "hf-papers": 3,
+    "hacker-news": 25
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "a-belief-that-held-up-much-of-computer-science-turned-out-fa",
+      "source": "quanta",
+      "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+      "because": "Explains one of the year's biggest results through the people whose work it overturned.",
+      "impact": 9,
+      "importance": 6.4,
+      "also": []
+    },
+    {
+      "id": "openai-shows-gpt-ada-a-model-for-a-small-circle-of-partners",
+      "source": "openai",
+      "url": "https://openai.com/index/voyager",
+      "because": "Shows what the newest models can do in engineering, and that most people won't get to use them.",
+      "impact": 8,
+      "importance": 8.8,
+      "also": []
+    },
+    {
+      "id": "specular-finds-1-350-bugs-in-open-source-systems-and-proves",
+      "source": "murat",
+      "url": "https://muratbuffalo.blogspot.com/2026/12/specular-push-button-model-checking-of.html",
+      "because": "Makes a strong but difficult checking method usable by pointing an agent at a repository.",
+      "impact": 8,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "metas-muse-can-turn-your-chats-into-ad-interests",
+      "source": "hacker-news",
+      "url": "https://www.schneier.com/blog/archives/2026/12/meta-spies-on-muse-conversations.html",
+      "because": "A setting that affects many people and is on for new users, with where to change it.",
+      "impact": 8,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "neel-nanda-leaves-google-deepmind-to-help-slow-ai-down",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "because": "A leading researcher in reading the inside of models says that work won't be ready in time.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "anthropic-rewrites-the-document-that-describes-claudes-chara",
+      "source": "anthropic-news",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "because": "Shows how a lab's idea of good behavior is changing as agents work together.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "physicists-use-gpt-ada-on-two-problems-that-are-decades-old",
+      "source": "openai",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "because": "Named physicists explain what the model did and what they did, in two papers you can read.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "proton-translate-promises-not-to-keep-what-you-translate",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+      "because": "A practical choice for text you wouldn't paste into other translators, with its limit explained.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "darktable-5-8-imitates-film-and-lines-up-handheld-hdr-shots",
+      "source": "hacker-news",
+      "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+      "because": "A large update to a free photo editor, with changes photographers will notice.",
+      "impact": 5,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "how-to-move-postgres-off-heroku-now-that-the-easy-way-is-gon",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/chmig-migrating-the-unmigrateable",
+      "because": "Gives people who are stuck a tool and the list of steps it replaces.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "one-browser-followed-the-rules-so-the-rules-were-changed",
+      "source": "hacker-news",
+      "url": "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/",
+      "because": "A small, complete story of how a web standard gets corrected.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    }
+  ],
+  "passed": []
+}

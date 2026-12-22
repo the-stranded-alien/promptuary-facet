@@ -336,6 +336,53 @@
       },
       "importance": 6.2,
       "published": "2026-12-17T10:40:34.000Z"
+    },
+    {
+      "id": "dont-choose-an-ai-model-by-its-benchmark-score",
+      "title": "Don't choose an AI model by its benchmark score",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "authors": [
+        "Hamel Husain",
+        "Antaripa Saha"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this before a leaderboard decides which model your team pays for.",
+      "summary": "The authors went through public benchmarks and found the same problems again and again: tasks that can't be solved, graders that reject right answers and requirements nobody mentioned. Running one benchmark 23 times with the same agent gave scores from 58% to 77%. In another, which is meant to test vision, removing the images barely changed the result.\n\nTheir advice is to read a handful of the recorded runs, starting with failures and with tasks where scores vary. Use public scores to make a shortlist, then test on your own work. They also link to their own tools for this.",
+      "gist": "One benchmark moved a model from 63% to 89% once the tasks stated what they really required.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50948647",
+      "importance": 8.2,
+      "published": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "id": "immich-4-0-adds-passkeys-and-an-off-site-backup-service",
+      "title": "Immich 4.0 adds passkeys and an off-site backup service",
+      "url": "https://immich.app/blog/v4.0.0-release",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you run Immich at home. Read the migration guide before you update.",
+      "summary": "You can now sign in to the self-hosted photo library with a passkey, and get notifications through services such as Signal, Discord and Telegram. Every system setting can be set through an environment variable, which helps with passwords. There are breaking changes, and the team encourages people to move to a newer Postgres.\n\nFUTO Backups is in public beta inside the app and is free for now. In the second half of January it becomes a paid service, with 500GB included in the minimum price. For now it only backs up to FUTO's own servers; other storage providers are promised before payment starts.",
+      "gist": "Passkeys, alerts through more than 200 services, and a backup service that will cost at least $3 a month.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50957839",
+      "importance": 7.7,
+      "published": "2026-12-17T00:00:00.000Z"
     }
   ]
 }

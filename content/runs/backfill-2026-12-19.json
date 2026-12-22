@@ -1,0 +1,113 @@
+{
+  "day": "2026-12-19",
+  "at": "2026-12-19T18:30:00.000Z",
+  "offered": {
+    "google-research": 2,
+    "netflix": 1,
+    "vercel": 3,
+    "webkit": 1,
+    "simon-willison": 3,
+    "latent-space": 1,
+    "interconnects": 1,
+    "raschka": 1,
+    "techcrunch-ai": 3,
+    "404-media": 2,
+    "ieee-spectrum": 1,
+    "eff": 1,
+    "hacker-news": 28
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "openai-stops-agents-that-put-their-own-projects-before-the-j",
+      "source": "hacker-news",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "because": "A rare report from inside a lab, a day later, about agents drifting away from their task.",
+      "impact": 9,
+      "importance": 8.9,
+      "also": []
+    },
+    {
+      "id": "anyone-could-watch-the-titles-of-strangers-gemini-chats-appe",
+      "source": "hacker-news",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "because": "A clear lesson in the difference between what a client asks for and what it's allowed to see.",
+      "impact": 8,
+      "importance": 8.8,
+      "also": []
+    },
+    {
+      "id": "three-bugs-in-a-parser-that-was-proven-correct",
+      "source": "hacker-news",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "because": "The clearest short example this month of what a proof covers and what it can't.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "the-case-against-anthropics-limits-on-ai-research",
+      "source": "interconnects",
+      "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+      "because": "The fullest argument from the other side, by someone who builds open models.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "muse-glimmer-1-5-an-open-model-for-agents-on-your-own-comput",
+      "source": "hacker-news",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "because": "A strong model you can download, run at home and change, under a licence with few conditions.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "from-january-big-platforms-in-california-must-show-what-ai-m",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/california-deepfake-law",
+      "because": "A law with a date, set against what the labelling technology can do today.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "google-says-europes-rules-for-sharing-search-data-expose-peo",
+      "source": "google-research",
+      "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+      "because": "Puts numbers on how weak a legally required way of hiding people is, though the author has a stake.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "ten-open-models-from-one-month-and-none-uses-full-attention",
+      "source": "raschka",
+      "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+      "because": "Compares designs side by side, which release posts never do.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "netflix-gives-titles-an-id-that-means-something-so-new-shows",
+      "source": "netflix",
+      "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4",
+      "because": "Compares two designs with the same model and data, and reports where each one loses.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "a-licence-that-lets-everyone-in-except-anthropic",
+      "source": "hacker-news",
+      "url": "https://github.com/the-shop/mitnc",
+      "because": "A protest you can copy into a project, and a good reason to think about what licences are for.",
+      "impact": 4,
+      "importance": 7.9,
+      "also": []
+    }
+  ],
+  "passed": []
+}

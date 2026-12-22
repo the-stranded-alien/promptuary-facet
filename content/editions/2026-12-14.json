@@ -261,6 +261,32 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50903585",
       "importance": 7.6,
       "published": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "googles-new-gemini-agent-can-phone-a-shop-for-you",
+      "title": "Google's new Gemini agent can phone a shop for you",
+      "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+      "authors": [],
+      "source": "news",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you use Gmail and Calendar and wonder which of Google's many agents is meant for you.",
+      "summary": "Gemini agent gets its own tab and a single thread that remembers what you said before. It can go through email, watch products, place an order and call a business to ask about prices or make an appointment. It carries on when your phone is locked.\n\nIt's rolling out in the U.S., Canada, Australia and South Korea on phones, computers and the web. The reporter points out that Google now has several agents whose features overlap, and that it's hard to tell them apart.",
+      "gist": "It keeps one long conversation, works across Google's apps, and can ring businesses to check stock or book.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 5.3,
+      "published": "2026-12-14T17:00:00.000Z",
+      "plain": {
+        "title": "Google's assistant can now make phone calls for you",
+        "whyRead": "Read this if you use Google's mail or calendar and would like some errands done for you.",
+        "summary": "Google has a new helper called Gemini agent. You talk to it in one long chat, and it can look through your email, find products and order things. It can also call a shop to ask whether something is in stock, or to book a time.\n\nIt's coming first to the U.S., Canada, Australia and South Korea. Other countries are planned for next year."
+      }
     }
   ]
 }

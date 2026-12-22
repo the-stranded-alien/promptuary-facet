@@ -116,6 +116,15 @@
       "impact": 5,
       "importance": 7.6,
       "also": []
+    },
+    {
+      "id": "googles-new-gemini-agent-can-phone-a-shop-for-you",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+      "because": "Puts an assistant that acts across mail, calendar and shopping in front of ordinary users in four countries.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
     }
   ],
   "passed": [

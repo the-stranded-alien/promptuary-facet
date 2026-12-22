@@ -24,7 +24,7 @@
     "mit-news": 3,
     "google-blog-ai": 5,
     "hf-papers": 6,
-    "hacker-news": 34
+    "hacker-news": 35
   },
   "failed": [],
   "picked": [
@@ -170,6 +170,15 @@
       "because": "A happy example of what one person can now make, with the costs and the hard parts included.",
       "impact": 5,
       "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "signs-that-your-formal-proof-doesnt-prove-much",
+      "source": "hacker-news",
+      "url": "https://buttondown.com/hillelwayne/archive/formal-methods-theater/",
+      "because": "A timely check on a fashion, from someone who has worked with these tools for a long time.",
+      "impact": 6,
+      "importance": 7.9,
       "also": []
     }
   ],

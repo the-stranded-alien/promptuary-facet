@@ -1,7 +1,9 @@
 /** Sources, story types and topics. Each topic has its own brand facet, matching the pillars in brand/BRAND.md (violet is always AI, teal is dev tools). Add one here and it works everywhere: filters, Compose, feeds and email. */
-export const SITE_URL = "https://facet.promptuary.in";
+export const SITE_URL = "https://news.promptuary.in";
 export const HUB_URL = "https://promptuary.in/";
-export const SITE_NAME = "Promptuary Facet";
+export const SITE_NAME = "Promptuary Newsletter";
+/** Where the full name doesn't fit: phones, covers, printed pages. */
+export const SHORT_NAME = "Newsletter";
 export const TAGLINE = "Engineering and AI reading worth your time, with the reason to read each piece.";
 
 export const SOURCES = [

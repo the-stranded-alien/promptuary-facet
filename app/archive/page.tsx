@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArchiveView } from "@/components/ArchiveView";
 import { getMetas } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Archive", description: "Every edition of Facet, by month, with search.", alternates: { canonical: "/archive/" } };
+export const metadata: Metadata = { title: "Archive", description: "Every edition of the newsletter, by month, with search.", alternates: { canonical: "/archive/" } };
 export default function Page() {
   const metas = getMetas();
   const facets: Record<string, number> = {};

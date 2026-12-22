@@ -28,7 +28,7 @@ export function WeekView({ week, others }: { week: Week; others: { start: string
         <Masthead counts={counts} when={<h1 className="f-day">{week.done ? weekSpan(week.start, week.end) : "This week"}</h1>}
           title={<p>{top.length ? `The ${what}, out of ${week.total} in ${plural(week.days, "edition")}.` : `${week.total} stories in ${plural(week.days, "edition")}.`}</p>} />
         {top.length ? <StoryGrid stories={top} day={(s) => day(s.id)} front week />
-          : <EmptyState icon={Search} art="search" title={`Nothing for ${facet.name} this week`} action={<button type="button" className="f-btn f-btn-primary" onClick={() => setFacet(ALL.id)}>Show the top ten</button>}>Other facets have stories this week.</EmptyState>}
+          : <EmptyState icon={Search} art="search" title={`Nothing for ${facet.name} this week`} action={<button type="button" className="f-btn f-btn-primary" onClick={() => setFacet(ALL.id)}>Show the top ten</button>}>Other views have stories this week.</EmptyState>}
       </StoryPanel>
       {others.length > 0 && <nav className="f-weeks" aria-label="Other weeks"><h2>Other weeks</h2><ul>{others.map((w) => <li key={w.start}><Link href={`/week/${w.start}/`}>{weekSpan(w.start, w.end)}</Link></li>)}</ul></nav>}
     </div>

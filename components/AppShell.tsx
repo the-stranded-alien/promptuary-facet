@@ -5,14 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { Archive, Bookmark, Chart, ExitFullScreen, FullScreen, Help, Lock, Menu as MenuIcon, Moon, Newspaper, Rss, Search, Settings, Sun, Write, type Icon } from "@/icons";
-import { HUB_URL } from "@/lib/taxonomy";
+import { HUB_URL, SITE_NAME } from "@/lib/taxonomy";
 import { CommandPalette } from "./CommandPalette";
 import { StartupPictures } from "./Install";
 import { NoteDialog } from "./NoteDialog";
 import { Overlays } from "./Overlays";
 import { PhoneBar } from "./PhoneBar";
 import { SettingsDialog } from "./SettingsDialog";
-import { StoryArt } from "./StoryArt";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { Menu, isTyping } from "./ui";
 import { useFacet } from "./FacetProvider";
@@ -35,11 +34,11 @@ function Header() {
   const themeLabel = `Switch to ${otherTheme.label} theme`;
   return (
     <header className="f-header">
-      <Link href="/" className="f-lockup" aria-label="Promptuary Facet, latest edition">
+      <Link href="/" className="f-lockup" aria-label="Promptuary Newsletter, latest edition">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimiser */}
         <img src="/promptuary-mark.svg" alt="" width={26} height={26} />
         <span className="f-lockup-brand">Promptuary</span>{" "}
-        <span className="f-lockup-product">Facet</span>
+        <span className="f-lockup-product">Newsletter</span>
       </Link>
       <nav className="f-nav" aria-label="Main">
         {NAV.map((n) => (
@@ -67,8 +66,7 @@ function Header() {
 function Footer() {
   return (
     <footer className="f-footer f-face" data-facet="ink"><div className="in">
-      <p className="f-wordmark" aria-hidden="true">Facet</p>
-      <div className="f-foot-art"><StoryArt art="layers" /></div>
+      <p className="f-wordmark">{SITE_NAME}</p>
       <p><Lock size={14} /> <span>Your reading list and notes stay on your device.</span></p>
       <nav aria-label="Footer">
         <Link href="/week/">This week</Link>

@@ -56,7 +56,7 @@ for (const [theme, hc] of THEMES) {
     await expect(page.locator(".f-list li")).toHaveCount(1);
     expect(await axe(page), "list").toEqual([]);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    for (const tab of ["Appearance", "Your facet", "Features", "Storage", "About", "Versions"]) {
+    for (const tab of ["Appearance", "Your view", "Features", "Storage", "About", "Versions"]) {
       await page.getByRole("tab", { name: tab }).click();
       expect(await axe(page), tab).toEqual([]);
     }
@@ -247,7 +247,7 @@ test("the default facet opens every time without showing the others first", asyn
 test("make a facet, mute a word, and get both back from a backup", async ({ page }) => {
   await ready(page);
   await page.keyboard.press(",");
-  await page.getByRole("tab", { name: "Your facet" }).click();
+  await page.getByRole("tab", { name: "Your view" }).click();
   await page.getByRole("button", { name: "Make your own" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Name").fill("Data");
@@ -257,7 +257,7 @@ test("make a facet, mute a word, and get both back from a backup", async ({ page
   await page.keyboard.press("Enter");
   await expect(dialog.getByText("Matches 2 of 8 stories in the latest edition")).toBeVisible();
   expect(await axe(page)).toEqual([]);
-  await dialog.getByRole("button", { name: "Add facet" }).click();
+  await dialog.getByRole("button", { name: "Add view" }).click();
   await dialog.getByRole("radio", { name: /^Data/ }).check();
   await dialog.getByLabel("Muted words").fill("sqlite,");
   await page.getByRole("tab", { name: "Storage" }).click();
@@ -276,7 +276,7 @@ test("make a facet, mute a word, and get both back from a backup", async ({ page
   await page.keyboard.press(",");
   await page.getByRole("tab", { name: "Storage" }).click();
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: fs.readFileSync(path) });
-  await expect(page.getByText("and 1 facet you made")).toBeVisible();
+  await expect(page.getByText("and 1 view you made")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: /^Data/ })).toBeVisible();
 });
@@ -491,7 +491,7 @@ test.describe("on a phone with a touch screen", () => {
     await ready(page);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.waitForTimeout(400);
-    for (const tab of ["Appearance", "Your facet", "Features", "Storage"]) { await page.getByRole("tab", { name: tab }).click(); expect(await small(), tab).toEqual([]); }
+    for (const tab of ["Appearance", "Your view", "Features", "Storage"]) { await page.getByRole("tab", { name: tab }).click(); expect(await small(), tab).toEqual([]); }
   });
 
   test("can be installed, with its own icon and opening picture", async ({ page }) => {
@@ -521,7 +521,7 @@ test("back up, clear, restore", async ({ page }) => {
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: fs.readFileSync(path) });
   await expect(page.getByText("1 saved story, ")).toBeVisible();
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: Buffer.from("junk") });
-  await expect(page.getByText("This file isn't a Facet backup")).toBeVisible();
+  await expect(page.getByText("This file isn't a newsletter backup")).toBeVisible();
 });
 
 test("compose an edition, keep the draft, export JSON and email", async ({ page }) => {

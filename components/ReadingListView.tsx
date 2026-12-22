@@ -45,7 +45,7 @@ export function ReadingListView() {
     <div className="f-page">
       <header className="f-page-head"><h1>Reading list</h1><p className="f-lede">Stories you saved and notes you wrote. They stay on this device; back them up from <button type="button" className="f-link f-linkbtn" onClick={() => ui.setSettings("storage")}>Settings → Storage</button>.</p></header>
       {libraryState === "failed" ? (
-        <p className="f-warn" role="alert">Your browser is blocking storage, so Facet can&apos;t save here. Private windows often do this. Try a normal window.</p>
+        <p className="f-warn" role="alert">Your browser is blocking storage, so nothing can be saved here. Private windows often do this. Try a normal window.</p>
       ) : (
         <>
           <div className="f-toolbar">

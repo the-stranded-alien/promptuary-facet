@@ -1,6 +1,6 @@
 ---
 name: publish-edition
-description: Collect new articles from config/sources.json, choose the relevant ones, write them up and publish them into the right day's Facet edition. Use for the twice-daily scheduled run, or when asked to publish, update or fill an edition.
+description: Collect new articles from config/sources.json, choose the relevant ones, write them up and publish them into the right day's edition of Promptuary Newsletter (this repo). Use for the twice-daily scheduled run, or when asked to publish, update or fill an edition.
 ---
 
 # Publish an edition
@@ -57,9 +57,9 @@ You give `impact` and `original`. The script adds how much it's being discussed,
 
 `original` is true when the people who did the work wrote it: the lab, the researchers, the company that had the outage. News reports and comments on someone else's work are false.
 
-## Facets
+## Views
 
-Readers can choose a facet and see only those stories, so `type`, `topic` and `tags` decide who finds a story. Choose them with care.
+Readers can choose a view and see only those stories, so `type`, `topic` and `tags` decide who finds a story. Choose them with care.
 
 - `tags`, only when they fit: `security` (a hole, an attack, or protecting against one), `reliability` (outages, postmortems, keeping systems up), `breaking` (people have to change something or it stops working; it never means “breaking news”). Stories with a tag show up in Security and outages.
 - `plain`: the same story for a curious person who doesn't write code. Add it when the story touches something they use, or their money, privacy, safety, work or health, or when it's news about AI that people will be talking about. Leave it out for everything else: a new database index doesn't need one. Aim to find at least a few in every run, by searching for them too, but don't force it.

@@ -42,7 +42,7 @@ describe("the weekly edition", () => {
   it("puts finished weeks in the feed, and escapes them", () => {
     const xml = weeklyRss(weeksOf(parseEditions([edition("2026-12-28", 12), edition("2026-12-27", 12)])));
     expect(xml.match(/<item>/g)).toHaveLength(1);
-    expect(xml).toContain("https://facet.promptuary.in/week/2026-12-21/");
+    expect(xml).toContain("https://news.promptuary.in/week/2026-12-21/");
     expect(xml).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#)/);
   });
 });

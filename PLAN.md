@@ -1,4 +1,6 @@
-# Promptuary Facet: plan
+# Promptuary Newsletter: plan
+
+Called Facet until 2.0 (renamed on 2026-12-22, because the word was hard to understand). A “facet” in this plan is a “view” on the site.
 
 Facet is the Promptuary newsletter: engineering and AI reading, chosen and summarised by Claude from a list of sources, with a reason to read each piece. The site is client side only. The name comes from the logo's cube: each edition shows one more side of the field.
 
@@ -18,7 +20,7 @@ The feature list was inspired by The Daily Diff (tdd.cat). No code, text, artwor
 
 - [x] Repo, GitHub Pages, DNS record, and the scheduled task at 11:59 and 23:59 India time.
 - [x] The 21 starter stories are gone. Every day from 1 November 2026 has real stories, put together afterwards with `npm run backfill`.
-- [ ] On the hub, move Facet out of "Planned" and add a `/facet/` page.
+- [ ] On the hub, move Facet out of "Planned" and add a `/newsletter/` page.
 
 ## The road to 2.0
 
@@ -156,11 +158,12 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [x] A weekly edition every Sunday: the week's ten most important stories.
 - [x] A bolder look (requested 2026-12-22): a band in the facet's colour with a pattern of cubes, facets as coloured tabs, pictures on solid topic colours and a headline typeface with character. No sections above the stories.
 - [x] Simpler facet names. The ids and links stay the same.
+- [x] A new name and address: Promptuary Newsletter, news.promptuary.in.
 - [x] Full screen, beside the theme button, with the Z key.
 - [x] Email layout that matches the new design, with phone sizes and dark colours.
 - [ ] Test the email in Gmail, Outlook and Apple Mail. So far it was only looked at in Chrome.
 - [x] A last review of every page, state and message at every size, then fix all of it.
-- [ ] A `/facet/` page on the hub to launch it. It belongs to the hub's own repo.
+- [ ] A `/newsletter/` page on the hub to launch it. It belongs to the hub's own repo.
 - **Done when:** five people who didn't build it use it on their own phones, and nothing they trip over is left.
 
 ### Decided on 2026-12-22

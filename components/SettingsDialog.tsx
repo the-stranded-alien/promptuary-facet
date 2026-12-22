@@ -18,7 +18,7 @@ import { libraryStore, useFacet, type SettingsTab } from "./FacetProvider";
 
 const TABS: { id: SettingsTab; label: string; icon: Icon }[] = [
   { id: "appearance", label: "Appearance", icon: Contrast },
-  { id: "facet", label: "Your facet", icon: Cube },
+  { id: "facet", label: "Your view", icon: Cube },
   { id: "features", label: "Features", icon: Sparkles },
   { id: "storage", label: "Storage", icon: Lock },
   { id: "about", label: "About", icon: Info },
@@ -111,7 +111,7 @@ function Storage() {
       const was = { own: prefs.own, mute: prefs.mute };
       setPrefs({ own: [...was.own, ...own.filter((f) => !was.own.some((x) => x.id === f.id))].slice(0, MAX_OWN), mute: cleanWords([...was.mute, ...mute]) });
       toast({
-        message: `Restored ${plural(Object.keys(incoming.saved).length, "saved story", "saved stories")} and ${plural(Object.keys(incoming.notes).length, "note")}${own.length ? `, and ${plural(own.length, "facet")} you made` : ""}.`,
+        message: `Restored ${plural(Object.keys(incoming.saved).length, "saved story", "saved stories")} and ${plural(Object.keys(incoming.notes).length, "note")}${own.length ? `, and ${plural(own.length, "view")} you made` : ""}.`,
         action: { label: "Undo", run: () => { setPrefs(was); void libraryStore.replace(before); } },
       });
     } catch (e) {
@@ -128,13 +128,13 @@ function Storage() {
     <>
       <h3>Storage</h3>
       <p className="hint">Everything you save stays in this browser. Nothing is uploaded. {usage}</p>
-      {libraryState === "failed" && <p className="f-warn" role="alert">Your browser is blocking storage, so Facet can&apos;t save here. Private windows often do this. Try a normal window.</p>}
+      {libraryState === "failed" && <p className="f-warn" role="alert">Your browser is blocking storage, so nothing can be saved here. Private windows often do this. Try a normal window.</p>}
       <div className="f-setting"><div>
         <div className="t">Your data</div>
         <div className="d">{plural(n.saved, "saved story", "saved stories")}, {plural(n.notes, "note")}, {n.read} read and {plural(n.drafts, "draft")}</div>
       </div></div>
       <div className="f-setting">
-        <div><div className="t">Back up</div><div className="d">Download a .zip with your data and the facets you made, to restore here or in another browser.</div></div>
+        <div><div className="t">Back up</div><div className="d">Download a .zip with your data and the views you made, to restore here or in another browser.</div></div>
         <button type="button" className="f-btn f-btn-secondary f-btn-sm" onClick={exportBackup} disabled={!any && !mine}><Download size={14} /> Export</button>
       </div>
       <div className="f-setting">
@@ -152,7 +152,7 @@ function Storage() {
             if (!v) { toast({ message: "Only your browser can turn this off. Clear this site's data in its settings instead." }); return; }
             const ok = await navigator.storage.persist().catch(() => false);
             setPersisted(ok);
-            toast({ message: ok ? "Your browser will keep Facet's data." : "Your browser declined. Export a backup now and then to be safe." });
+            toast({ message: ok ? "Your browser will keep your data." : "Your browser declined. Export a backup now and then to be safe." });
           }} />
         </div>
       )}
@@ -168,8 +168,8 @@ function About() {
   return (
     <>
       <h3>About</h3>
-      <p className="hint">Promptuary Facet {APP_VERSION}</p>
-      <p>Facet is Promptuary&apos;s newsletter: engineering and AI reading worth your time, with the reason to read each piece. Stories are chosen and summarised by AI from sources we picked.</p>
+      <p className="hint">Promptuary Newsletter {APP_VERSION}</p>
+      <p>Engineering and AI reading worth your time, with the reason to read each piece. Stories are chosen and summarised by AI from sources we picked.</p>
       <p>The name comes from the Promptuary logo, a cube with coloured faces. Each edition shows one more side of the field.</p>
       <p className="f-private"><Lock size={14} /> <span>No accounts and no tracking. Your reading list, notes and drafts stay in this browser.</span></p>
       <p><a className="f-btn f-btn-secondary f-btn-sm" href={HUB_URL} target="_blank" rel="noopener noreferrer">promptuary.in <ExternalLink size={12} /></a></p>

@@ -45,7 +45,7 @@ export function PrintEdition({ edition }: { edition: Edition }) {
     const item = (part: number) => (s: Story): Item => ({ ...s, key: s.id, day: edition.date, by: byline(s.authors), why: s.whyRead, art: part === 0 ? artFor(s) : undefined, part });
     return { lead: f.lead, items: style === "compact" ? stories.map(item(0)) : [...f.need.map(item(0)), ...f.worth.map(item(1)), ...f.brief.map(item(2))] };
   }, [stories, edition.date, style]);
-  const titleBlock = <><b>{from.id === ALL.id ? "Facet" : from.name}</b><p><span>{longDate(edition.date)}</span><span>Edition {edition.number}, {plural(stories.length, "story", "stories")}</span></p></>;
+  const titleBlock = <><b>{from.id === ALL.id ? "Newsletter" : from.name}</b><p><span>{longDate(edition.date)}</span><span>Edition {edition.number}, {plural(stories.length, "story", "stories")}</span></p></>;
 
   return (
     <Studio
@@ -210,7 +210,7 @@ function Studio({ title, back, running, foot, style, items, titleBlock, cover, c
             {cover && <section className="f-sheet f-cover-sheet" aria-label={`Page 1 of ${total}`}>{cover(pageOf, look)}<Foot left={foot} n={1} total={total} /></section>}
             {plan.pages.map((page, n) => (
               <section key={n} className="f-sheet" aria-label={`Page ${n + 1 + first} of ${total}`}>
-                {n === 0 && !covered ? <header className="title">{titleBlock}</header> : <header className="head"><b>Facet</b><span>{running}</span></header>}
+                {n === 0 && !covered ? <header className="title">{titleBlock}</header> : <header className="head"><b>Newsletter</b><span>{running}</span></header>}
                 <div className="cols" data-last={n === plan.pages.length - 1 || undefined}>{page.map((c, i) => <div key={i}>{c.map((k) => { const x = byKey.get(k); return x && <Piece key={k} {...x} look={look} />; })}</div>)}</div>
                 <Foot left={foot} n={n + 1 + first} total={total} />
               </section>

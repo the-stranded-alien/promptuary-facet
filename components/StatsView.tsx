@@ -20,7 +20,7 @@ export function StatsView({ data }: { data: StatsData }) {
   const usd = (n: number) => `$${n.toFixed(2)}`;
   return (
     <div className="f-page">
-      <header className="f-page-head"><h1>Stats</h1><p className="f-lede">What Facet has covered so far, counted from the published editions. There are no visitor numbers, because this site doesn&apos;t track anyone.</p></header>
+      <header className="f-page-head"><h1>Stats</h1><p className="f-lede">What the newsletter has covered so far, counted from the published editions. There are no visitor numbers, because this site doesn&apos;t track anyone.</p></header>
       <dl className="f-kpis">
         <Kpi facet="violet" label="Editions" value={data.editions.length} />
         <Kpi facet="amber" label="Stories" value={total} />

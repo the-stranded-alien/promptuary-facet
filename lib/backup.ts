@@ -19,7 +19,7 @@ export function listMarkdown(library: Library, saved: Saved[] = Object.values(li
     const meta = [ref.day && longDate(ref.day), status && status[0].toUpperCase() + status.slice(1)].filter(Boolean).join(" · ");
     return `## [${esc(ref.title)}](${url(ref.url)})\n\n${meta}${note ? `\n\n${note.trim()}` : ""}`;
   });
-  return `# My Facet reading list\n\n${body.join("\n\n")}\n`;
+  return `# My reading list\n\n${body.join("\n\n")}\n`;
 }
 
 /** Facets the reader made, and muted words. Backups from before 1.3 don't have them. */
@@ -37,7 +37,7 @@ export function makeBackup(library: Library, mine: Mine = { own: [], mute: [] },
 
 /** Reads a backup. Throws an Error with a message for the reader when it can't be used. */
 export function readBackup(bytes: Uint8Array): { library: Library } & Mine {
-  const notOurs = "This file isn't a Facet backup. Choose a .zip exported from Settings → Storage.";
+  const notOurs = "This file isn't a newsletter backup. Choose a .zip exported from Settings → Storage.";
   let files: Record<string, Uint8Array>;
   try {
     files = unzipSync(bytes, {
@@ -53,7 +53,7 @@ export function readBackup(bytes: Uint8Array): { library: Library } & Mine {
   const parse = (name: string): unknown => { try { return JSON.parse(strFromU8(files[name])); } catch { return null; } };
   const manifest = manifestSchema.safeParse(parse("manifest.json"));
   if (!manifest.success) throw new Error(notOurs);
-  if (manifest.data.version > BACKUP_VERSION) throw new Error("This backup comes from a newer Facet. Reload the page to update, then try again.");
+  if (manifest.data.version > BACKUP_VERSION) throw new Error("This backup comes from a newer version. Reload the page to update, then try again.");
   const data = librarySchema.safeParse(parse("library.json"));
   if (!data.success) throw new Error("This backup is damaged, so nothing was imported. Try an earlier one.");
   const out = emptyLibrary();

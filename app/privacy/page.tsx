@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Privacy", description: "Facet has no accounts and no tracking. What you save stays on your device.", alternates: { canonical: "/privacy/" } };
+export const metadata: Metadata = { title: "Privacy", description: "Promptuary Newsletter has no accounts and no tracking. What you save stays on your device.", alternates: { canonical: "/privacy/" } };
 export default function Page() {
   return (
     <div className="f-page">
-      <header className="f-page-head"><h1>Privacy</h1><p className="f-lede">Facet has no accounts, no analytics and no cookies. What you save stays on your device.</p></header>
+      <header className="f-page-head"><h1>Privacy</h1><p className="f-lede">The newsletter has no accounts, no analytics and no cookies. What you save stays on your device.</p></header>
       <div className="f-prose">
         <h2>What&apos;s stored in your browser</h2>
         <ul>

@@ -60,7 +60,7 @@ export function storyJsonLd(e: Edition, s: Story): string {
         isPartOf: { "@id": `${SITE_URL}/${e.date}/#issue` },
         isBasedOn: { "@type": "Article", url: s.url, headline: s.title, ...(s.authors.length ? { author: s.authors.map((name) => ({ "@type": "Person", name })) } : {}) },
       },
-      { "@type": "BreadcrumbList", itemListElement: [["Facet", `${SITE_URL}/`], [e.title, `${SITE_URL}/${e.date}/`], [s.title, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
+      { "@type": "BreadcrumbList", itemListElement: [[SITE_NAME, `${SITE_URL}/`], [e.title, `${SITE_URL}/${e.date}/`], [s.title, url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
     ],
   }).replace(/</g, "\\u003c");
 }
@@ -78,7 +78,7 @@ export function editionJsonLd(e: Edition): string {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Facet", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Archive", item: `${SITE_URL}/archive/` },
           { "@type": "ListItem", position: 3, name: e.title, item: url },
         ],

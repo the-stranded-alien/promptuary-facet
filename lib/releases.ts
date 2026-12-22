@@ -6,7 +6,7 @@ export const RELEASES: Release[] = [
     version: "2.0.0",
     date: "2026-12-22",
     notes: [
-      "A new look: a colour for every facet, pictures in full colour and bolder headlines. The facets have simpler names too.",
+      "A new look: colour throughout, pictures in full colour and bolder headlines. Facet is now called Promptuary Newsletter, at news.promptuary.in.",
       "Editions for every day since 1 November, put together afterwards from what came out on each day. The first sample stories are gone.",
       "The week in ten stories, finished every Sunday, with its own feed. Pages open faster and the email matches the site.",
       "Full screen: use the button beside the theme, or press Z.",
@@ -39,7 +39,7 @@ export const RELEASES: Release[] = [
       "On phones, a bar at the bottom holds Today, Archive, Saved and Search",
       "Swipe a story left to save it, swipe an open story to move to the next one, and swipe the date to change day",
       "Sheets follow your finger and close when you pull them down. Every control is big enough for a thumb",
-      "Add Facet to your home screen, with its own icon and opening screen",
+      "Add the newsletter to your home screen, with its own icon and opening screen",
     ],
   },
   {
@@ -75,10 +75,10 @@ export const RELEASES: Release[] = [
     version: "1.3.0",
     date: "2026-12-22",
     notes: [
-      "Facets: read only what you care about. Switch between All, Frontier, Plain English, Toolbox, Deep End and On Call at the top of any edition",
-      "Settings, Your facet sets the one Facet opens in, lets you make your own, and hides stories with words you mute",
+      "Views: read only what you care about. Switch between All, Frontier, Plain English, Toolbox, Deep End and On Call at the top of any edition",
+      "Settings, Your view sets the one you start in, lets you make your own, and hides stories with words you mute",
       "The most important story now leads. Several articles about one event become one story",
-      "Every facet has its own link and RSS feed",
+      "Every view has its own link and RSS feed",
     ],
   },
   {

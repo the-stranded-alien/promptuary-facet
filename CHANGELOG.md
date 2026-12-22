@@ -2,8 +2,9 @@
 
 ## 2.0.0 (2026-12-22)
 
+- Facet is now called Promptuary Newsletter, and its address is news.promptuary.in. A facet is called a view on the site. The code, the `?facet=` links and what readers saved keep the old word.
 - New look. The top of an edition is one slim band in the facet's colour (`components/Masthead.tsx`, `components/FacetPattern.tsx`) with the facets as tabs under it. Pictures are solid blocks on the topic's colour, and headlines are in Bricolage Grotesque. Nothing sits above the lead story.
-- Simpler facet names: AI, Plain English, New tools, Long reads, Security and outages. Their ids, links and feeds are the same.
+- Simpler names for the views: AI, Plain English, New tools, Long reads, Security and outages. Their ids, links and feeds are the same.
 - Editions for every day from 1 November to 21 December 2026, put together afterwards with `npm run backfill`. Each story is on the day its article came out and passed the same checks. The 21 sample stories are removed, so links and saved items for them no longer lead anywhere.
 - Full screen: a button beside the theme, the Z key and ⌘K. It's hidden where the browser can't do it.
 - `/week/` shows the ten most important stories since Monday, and every past week with more than ten keeps a page. It follows the reader's facet. `/rss/weekly.xml` has the finished weeks.

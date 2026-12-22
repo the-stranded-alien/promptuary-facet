@@ -21,7 +21,7 @@ export function ComponentsView() {
   const [dialog, setDialog] = useState<"" | "dialog" | "side">("");
   return (
     <div className="f-page f-stack">
-      <header className="f-page-head"><h1>Components</h1><p className="f-lede">Every control Facet uses, in every state.</p></header>
+      <header className="f-page-head"><h1>Components</h1><p className="f-lede">Every control the newsletter uses, in every state.</p></header>
       <Block title="Buttons">
         {[false, true].map((disabled) => (
           <div className="f-row" key={String(disabled)}>

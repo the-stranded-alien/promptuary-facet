@@ -35,7 +35,7 @@ export function ComposeView() {
     try { raw = JSON.parse(await f.text()); } catch { toast({ tone: "error", message: "This file isn't valid JSON. Choose an edition file, such as 2026-12-22.json." }); return; }
     const { edition, issues } = checkEdition(raw);
     if (edition) open(editionToDraft(edition));
-    else toast({ tone: "error", message: `This isn't a Facet edition. ${describeIssue(issues[0])}` });
+    else toast({ tone: "error", message: `This isn't an edition of the newsletter. ${describeIssue(issues[0])}` });
   }
 
   if (draft) return <Editor key={draft.id} initial={draft} onClose={() => setOpenId(null)} onDelete={remove} />;

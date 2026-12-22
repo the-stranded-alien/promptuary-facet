@@ -58,7 +58,7 @@ export function editionEmailHtml(e: EditionFile, { number, preheader }: EmailOpt
 <tr><td height="4" bgcolor="${LINK}" style="height:4px;font-size:0;line-height:0;background-color:${LINK};background-image:linear-gradient(90deg,#581CF9,#EB2C87,#F75153,#FEAA02);">&nbsp;</td></tr>
 ${row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td width="36"><a href="${web}"><img src="${SITE_URL}/email-logo.png" width="26" height="26" alt="Promptuary" style="display:block;border:0;"></a></td>
-<td class="t" style="font-family:${HEAD};font-size:22px;line-height:1.2;font-weight:700;color:${TEXT};">Facet</td>
+<td class="t" style="font-family:${HEAD};font-size:22px;line-height:1.2;font-weight:700;color:${TEXT};">Newsletter</td>
 <td class="m" align="right" style="font-size:13px;line-height:1.4;color:${META};">${esc(longDate(e.date))}${number ? `<br>Edition ${number}` : ""}</td></tr></table>`, "20px 40px")}
 ${row(`<h1 class="t l" style="margin:0 0 6px 0;padding:20px 0 0 0;border-top:1px solid ${LINE};font-size:17px;line-height:1.4;font-weight:700;color:${TEXT};">${esc(e.title)}</h1>${e.intro ? paragraphs(e.intro, 16, 0) : ""}`, "0 40px 28px 40px")}
 ${row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${face.bg}" style="padding:28px 28px 30px 28px;border-radius:22px;background-color:${face.bg};color:${face.on};">
@@ -72,7 +72,7 @@ ${need.length ? tier("Need to know") + need.map(full).join("") : ""}
 ${worth.length ? tier(layout === "quiet" ? "Also today" : "Worth your time") + worth.map(layout === "quiet" ? full : shorter).join("") : ""}
 ${brief.length ? tier("In brief") + brief.map(line).join("") : ""}
 ${row(`<div class="l" style="border-top:1px solid ${LINE};padding-top:20px;"><p class="m" style="margin:0 0 10px 0;font-size:13px;line-height:1.6;color:${META};">${link(web, "Read this edition on the web")}. AI chooses and summarises the stories, and nobody checks them first, so read the original before you rely on one.</p>
-<p class="m" style="margin:0 0 10px 0;font-size:13px;line-height:1.6;color:${META};">You're getting this because you subscribed at ${link(`${SITE_URL}/`, "facet.promptuary.in")}. <a class="a" href="${UNSUBSCRIBE_TAG}" style="color:${LINK};">Unsubscribe</a></p>
+<p class="m" style="margin:0 0 10px 0;font-size:13px;line-height:1.6;color:${META};">You're getting this because you subscribed at ${link(`${SITE_URL}/`, "news.promptuary.in")}. <a class="a" href="${UNSUBSCRIBE_TAG}" style="color:${LINK};">Unsubscribe</a></p>
 <p class="m" style="margin:0;font-size:13px;line-height:1.6;color:${META};">More from Promptuary: ${link(HUB_URL, "promptuary.in")}, ${link("https://markdown.promptuary.in/", "Markdown")} and ${link("https://draw.promptuary.in/", "Draw")}</p></div>`, "28px 40px 32px 40px")}
 </table></td></tr></table></body></html>
 `;
@@ -94,6 +94,6 @@ export function editionEmailText(e: EditionFile, { number }: EmailOptions = {}):
     ...part("In brief", brief.map((s) => `${s.title}\n${s.url}`)),
     `Read on the web: ${SITE_URL}/${e.date}/`,
     "AI chooses and summarises the stories, and nobody checks them first, so read the original before you rely on one.",
-    `You're getting this because you subscribed at facet.promptuary.in.\nUnsubscribe: ${UNSUBSCRIBE_TAG}`,
+    `You're getting this because you subscribed at news.promptuary.in.\nUnsubscribe: ${UNSUBSCRIBE_TAG}`,
   ].filter(Boolean).join("\n\n") + "\n";
 }

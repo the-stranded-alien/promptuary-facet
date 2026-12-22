@@ -36,10 +36,10 @@ export function FacetSettings() {
   }
   return (
     <>
-      <h3>Your facet</h3>
-      <p className="hint">Facets are ways to read the same newsletter. Choose the one Facet opens in on this device. You can switch at the top of any edition.</p>
+      <h3>Your view</h3>
+      <p className="hint">A view shows you only the stories you care about. Choose the one to start in on this device. You can switch at the top of any edition.</p>
       <fieldset className="f-fonts f-facet-list" aria-labelledby={listId}>
-        <legend className="sr-only" id={listId}>Open Facet in</legend>
+        <legend className="sr-only" id={listId}>Start in</legend>
         {facets.map((f) => (
           <div key={f.id}>
             <label>
@@ -59,7 +59,7 @@ export function FacetSettings() {
         <button type="button" className="f-btn f-btn-secondary" disabled={prefs.own.length >= MAX_OWN} onClick={() => setEditing({ id: "", name: "", about: "", sort: "importance" })}><Plus size={16} /> Make your own</button>
         {prefs.own.length >= MAX_OWN && <span className="f-muted"> You can have {MAX_OWN}. Delete one to make another.</span>}
       </p>
-      <Words label="Muted words" help="Stories with these words are hidden in every facet. An edition tells you how many it hid." value={prefs.mute} onChange={(mute) => setPrefs({ mute })} />
+      <Words label="Muted words" help="Stories with these words are hidden in every view. An edition tells you how many it hid." value={prefs.mute} onChange={(mute) => setPrefs({ mute })} />
     </>
   );
 }
@@ -83,12 +83,12 @@ function Editor({ facet, onSave, onCancel }: { facet: Facet; onSave: (f: Facet) 
       id = base;
       for (let n = 2; facets.some((x) => x.id === id); n++) id = `${base}-${n}`;
     }
-    onSave({ ...f, id, name, about: "A facet you made." });
+    onSave({ ...f, id, name, about: "A view you made." });
   }
   return (
     <form className="f-stack" onSubmit={(e) => { e.preventDefault(); if (name && !taken) save(); }}>
       <div>
-        <h3>{facet.id ? `Edit ${facet.name}` : "Make your own facet"}</h3>
+        <h3>{facet.id ? `Edit ${facet.name}` : "Make your own view"}</h3>
         <p className="hint" style={{ margin: 0 }}>Within a group, any one match is enough. Every group you use has to match.</p>
       </div>
       {!facet.id && (
@@ -100,7 +100,7 @@ function Editor({ facet, onSave, onCancel }: { facet: Facet; onSave: (f: Facet) 
       <div className="f-field">
         <label htmlFor={nameId}>Name</label>
         <input id={nameId} className="f-input" value={f.name} maxLength={30} placeholder="Databases at work" autoComplete="off" aria-invalid={taken || undefined} aria-describedby={taken ? `${nameId}-h` : undefined} onChange={(e) => set({ name: e.target.value })} />
-        {taken && <span className="help" id={`${nameId}-h`}>You already have a facet with this name.</span>}
+        {taken && <span className="help" id={`${nameId}-h`}>You already have a view with this name.</span>}
       </div>
       <Many label="Topics" options={TOPICS} value={f.topics} onChange={(topics) => set({ topics })} />
       <Many label="Kinds of story" options={KINDS} value={f.kinds} onChange={(kinds) => set({ kinds })} />
@@ -115,7 +115,7 @@ function Editor({ facet, onSave, onCancel }: { facet: Facet; onSave: (f: Facet) 
       <div className="f-facet-foot">
         <p role="status">{docs === null ? "Counting…" : docs === "failed" ? "Matches can't be counted while you're offline." : `Matches ${tally(hits, 1)} of ${plural(tally(docs, 1), "story", "stories")} in the latest edition, and ${tally(hits, 7)} of ${tally(docs, 7)} in the last ${plural(Math.min(7, editions.length), "edition")}.`}</p>
         <button type="button" className="f-btn f-btn-ghost" onClick={onCancel}>Cancel</button>
-        <button type="submit" className="f-btn f-btn-primary" disabled={!name || taken}>{facet.id ? "Save facet" : "Add facet"}</button>
+        <button type="submit" className="f-btn f-btn-primary" disabled={!name || taken}>{facet.id ? "Save view" : "Add view"}</button>
       </div>
     </form>
   );

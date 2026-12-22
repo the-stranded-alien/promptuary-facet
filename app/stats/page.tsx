@@ -3,7 +3,7 @@ import { StatsView } from "@/components/StatsView";
 import { getEditions, getStats } from "@/lib/content";
 import { sourceLabel, topicLabel, typeLabel } from "@/lib/taxonomy";
 
-export const metadata: Metadata = { title: "Stats", description: "What Facet has covered so far.", alternates: { canonical: "/stats/" } };
+export const metadata: Metadata = { title: "Stats", description: "What the newsletter has covered so far.", alternates: { canonical: "/stats/" } };
 
 export default function Page() {
   const editions = getEditions();

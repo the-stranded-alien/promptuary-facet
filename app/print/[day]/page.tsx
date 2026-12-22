@@ -11,7 +11,7 @@ type Props = { params: Promise<{ day: string }> };
 /** The title is also the name of the file when it's saved as a PDF. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { day } = await params;
-  return { title: { absolute: `Facet ${day}` }, description: "Choose a style and the stories, then print this edition or save it as a PDF.", alternates: { canonical: `/${day}/` }, robots: { index: false } };
+  return { title: { absolute: `Promptuary Newsletter ${day}` }, description: "Choose a style and the stories, then print this edition or save it as a PDF.", alternates: { canonical: `/${day}/` }, robots: { index: false } };
 }
 
 export default async function Page({ params }: Props) {

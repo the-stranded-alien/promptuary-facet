@@ -117,7 +117,7 @@ describe("facets", () => {
   it("have their own feeds, with only their stories and links back to the facet", () => {
     const x = rss([e], FACETS[2]);
     expect(x).toContain("Update your browser");
-    expect(x).toContain("https://facet.promptuary.in/2026-01-01/?facet=plain-english");
+    expect(x).toContain("https://news.promptuary.in/2026-01-01/?facet=plain-english");
     expect(x).not.toContain("Acme");
     expect(rss([e], { ...FACETS[1], topics: ["engineering"] })).not.toContain("<item>");
   });
@@ -137,7 +137,7 @@ describe("feeds and email escape what they're given", () => {
   it("rss", () => {
     const x = rss([nasty]);
     expect(x).not.toContain("<b>");
-    expect(x).toContain("https://facet.promptuary.in/2026-01-01/");
+    expect(x).toContain("https://news.promptuary.in/2026-01-01/");
   });
   it("json-ld", () => expect(editionJsonLd({ ...nasty, title: "</script>" })).not.toContain("</script>"));
   it("markdown", () => {
@@ -159,7 +159,7 @@ describe("feeds and email escape what they're given", () => {
     expect(at).toEqual([...at].sort((a, b) => a - b));
     expect(at).not.toContain(-1);
     for (const s of e.stories) { expect(html).toContain(`>${s.title}<`); expect(text).toContain(s.title); }
-    expect(html).toContain("https://facet.promptuary.in/2026-01-01/s0/");
+    expect(html).toContain("https://news.promptuary.in/2026-01-01/s0/");
   });
   it("keeps real editions under Gmail's 102 KB clip", () => {
     for (const e of parseEditions(files)) expect(editionEmailHtml(e).length).toBeLessThan(100_000);

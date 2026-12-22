@@ -34,12 +34,12 @@ export function Install() {
     // The browser allows each question to be asked once.
     delete window.facetInstall;
     dispatchEvent(new Event("appinstalled"));
-    if (outcome === "accepted") toast({ message: "Facet is on your home screen or in your apps." });
+    if (outcome === "accepted") toast({ message: "The newsletter is on your home screen or in your apps." });
   }
   return (
     <div className="f-setting">
       <div>
-        <div className="t" id={id}>Keep Facet as an app</div>
+        <div className="t" id={id}>Keep the newsletter as an app</div>
         <div className="d">{{
           installed: "You're using it as an app now.",
           ready: "Opens in its own window, and the newest editions work offline.",

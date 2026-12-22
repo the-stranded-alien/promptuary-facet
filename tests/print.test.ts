@@ -57,7 +57,7 @@ describe("QR codes", () => {
   it("lead to the story on Facet when the link is too long to scan small", () => {
     const c = qr(`https://example.com/${"long/".repeat(60)}`, story);
     expect(c.size).toBeLessThanOrEqual(45);
-    expect(scan(c)).toBe("https://facet.promptuary.in/2026-12-22/a-story/");
+    expect(scan(c)).toBe("https://news.promptuary.in/2026-12-22/a-story/");
   });
 });
 

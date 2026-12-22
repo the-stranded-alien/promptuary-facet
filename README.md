@@ -1,4 +1,4 @@
-# Promptuary Facet
+# Promptuary Newsletter
 
 The Promptuary newsletter: engineering and AI reading worth your time, with the reason to read each piece.
 Stories are chosen and summarised by Claude, twice a day, from the sources in `config/sources.json`.
@@ -9,7 +9,7 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
 ## What it does
 
 - **Editions** laid out like a front page: a lead story, then “Need to know”, “Worth your time” and “In brief”. Filter by topic, source and type, or sort by depth, usefulness or novelty.
-- **Facets** show only what a reader cares about, such as AI, tools or plain-English news. Readers can make their own.
+- **Views** show only what a reader cares about, such as AI, tools or plain-English news. Readers can make their own.
 - **A page for every story**, and **the week in ten stories** at `/week/`, finished every Sunday.
 - **Original pictures** that show each story's idea, built from solid blocks like the Promptuary cube, in the topic's colours. No image files.
 - **Archive** with a calendar and full search.

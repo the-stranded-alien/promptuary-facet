@@ -13,7 +13,7 @@ type Props = { params: Promise<{ topic: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { topic } = await params;
   const label = topicLabel(topic);
-  return { title: label, description: `Every ${label} story in Facet, newest first.`, alternates: { canonical: `/topic/${topic}/` } };
+  return { title: label, description: `Every ${label} story in the newsletter, newest first.`, alternates: { canonical: `/topic/${topic}/` } };
 }
 
 export default async function Page({ params }: Props) {

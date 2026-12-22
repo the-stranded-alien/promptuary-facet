@@ -25,8 +25,8 @@ export function FacetTabs({ counts }: { counts: Record<string, number | undefine
   }
   const items: MenuEntry[] = [
     prefs.facet === facet.id
-      ? { label: `Facet opens in ${facet.name}`, icon: CheckCircle, disabled: true, onSelect: () => undefined }
-      : { label: `Always open in ${facet.name}`, icon: CheckCircle, onSelect: () => { const was = prefs.facet; setPrefs({ facet: facet.id }); toast({ message: `Facet now opens in ${facet.name} on this device.`, action: { label: "Undo", run: () => setPrefs({ facet: was }) } }); } },
+      ? { label: `Opens in ${facet.name}`, icon: CheckCircle, disabled: true, onSelect: () => undefined }
+      : { label: `Always open in ${facet.name}`, icon: CheckCircle, onSelect: () => { const was = prefs.facet; setPrefs({ facet: facet.id }); toast({ message: `The newsletter now opens in ${facet.name} on this device.`, action: { label: "Undo", run: () => setPrefs({ facet: was }) } }); } },
     { label: "Edit or make your own", icon: Settings, onSelect: () => ui.setSettings("facet") },
     { divider: true },
     // One the reader made exists only on this device, so nobody else could open its link or feed.
@@ -37,14 +37,14 @@ export function FacetTabs({ counts }: { counts: Record<string, number | undefine
   ];
   return (
     <div className="f-facets">
-      <div ref={row} className="row" role="group" aria-label="Facets">
+      <div ref={row} className="row" role="group" aria-label="Views">
         {facets.map((f) => (
           <button key={f.id} type="button" className={f.id === facet.id ? "f-face" : undefined} data-facet={hueOf(f.id)} aria-pressed={f.id === facet.id} data-empty={counts[f.id] === 0 || undefined} onClick={() => setFacet(f.id)}>
             <FacetMark hue={hueOf(f.id)} every={f.id === ALL.id} />{f.name}{counts[f.id] !== undefined && <> <span className="n">{counts[f.id]}</span></>}
           </button>
         ))}
       </div>
-      <Menu label={`Options for ${facet.name}`} title="Facet options" items={mine ? items.filter((i) => !("divider" in i)) : items}><More size={18} /></Menu>
+      <Menu label={`Options for ${facet.name}`} title="View options" items={mine ? items.filter((i) => !("divider" in i)) : items}><More size={18} /></Menu>
     </div>
   );
 }

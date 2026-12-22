@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_GB", images: [shareImage("facet", TAGLINE)] },
   twitter: { card: "summary_large_image" },
-  appleWebApp: { capable: true, title: "Facet", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Newsletter", statusBarStyle: "default" },
   // Safari would turn long numbers in stories into phone links.
   formatDetection: { telephone: false },
   alternates: { types: { "application/rss+xml": [{ url: "/rss.xml", title: SITE_NAME }] } },

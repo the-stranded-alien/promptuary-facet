@@ -56,7 +56,7 @@ export const ownFacets = (raw: unknown): Facet[] => {
     const r = ownSchema.safeParse(x);
     if (!r.success || seen.has(r.data.id)) return [];
     seen.add(r.data.id);
-    return [{ ...r.data, about: "A facet you made." }];
+    return [{ ...r.data, about: "A view you made." }];
   }).slice(0, MAX_OWN);
 };
 

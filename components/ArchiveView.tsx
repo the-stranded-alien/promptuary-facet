@@ -66,7 +66,7 @@ export function ArchiveView({ totals }: { totals: { editions: number; stories: n
           {Array.isArray(docs) && !hits.length && <EmptyState icon={Search} title={`Nothing matches “${q}”`}>{facet.id === ALL.id ? "Try fewer words, or part of a title." : `This searched ${facet.name} only. Choose All above to search everything.`}</EmptyState>}
         </section>
       ) : !editions.length ? (
-        <EmptyState icon={Search} title={counting ? (docs === "failed" ? "This facet can't be counted offline" : "Counting stories…") : `No edition has a story for ${facet.name} yet`}>{counting ? "Facets you made are matched on your device." : "It fills up as new editions come out."}</EmptyState>
+        <EmptyState icon={Search} title={counting ? (docs === "failed" ? "This view can't be counted offline" : "Counting stories…") : `No edition has a story for ${facet.name} yet`}>{counting ? "Views you made are matched on your device." : "It fills up as new editions come out."}</EmptyState>
       ) : years.map((y) => (
         <section key={y} className="f-year" aria-labelledby={`y${y}`}>
           <h2 id={`y${y}`}>{y}</h2>
@@ -104,7 +104,7 @@ function Month({ month, editions, list }: { /** The newest edition's number, so 
           <li key={e.date}>
             <Link href={`/${e.date}/`} className="f-cover">
               <span className="f-cover-page f-face" data-facet={mainTopic(e.topics)} data-shade={SHADES[(list - e.number) % SHADES.length]}>
-                <span className="f-cover-head"><span>Facet</span><span>No. {e.number}</span></span>
+                <span className="f-cover-head"><span>Newsletter</span><span>No. {e.number}</span></span>
                 <b>{e.title}</b>
                 <span className="f-cover-art"><StoryArt art={e.art} /></span>
                 <span className="f-cover-lead">{e.lead}</span>

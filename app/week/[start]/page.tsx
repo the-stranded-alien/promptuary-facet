@@ -11,7 +11,7 @@ const find = async (params: Props["params"]) => { const { start } = await params
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const w = await find(params);
-  return w ? { title: `The week of ${weekSpan(w.start, w.end)}`, description: "The week's ten most important stories in Facet.", alternates: { canonical: `/week/${w.start}/` } } : {};
+  return w ? { title: `The week of ${weekSpan(w.start, w.end)}`, description: "The week's ten most important stories.", alternates: { canonical: `/week/${w.start}/` } } : {};
 }
 
 export default async function Page({ params }: Props) {

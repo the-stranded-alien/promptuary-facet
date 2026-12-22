@@ -21,7 +21,7 @@ export function CommandPalette() {
   const { ui } = useFacet();
   const input = useRef<HTMLInputElement>(null);
   return (
-    <Dialog open={ui.palette} onClose={() => ui.setPalette(false)} title="Search Facet" bare className="f-palette" initialFocus={input}>
+    <Dialog open={ui.palette} onClose={() => ui.setPalette(false)} title="Search the newsletter" bare className="f-palette" initialFocus={input}>
       <Palette input={input} />
     </Dialog>
   );
@@ -52,7 +52,7 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
       ...editions.filter((e) => has(`${e.title} edition ${e.number} ${e.date} ${shortDate(e.date)}`)).slice(0, 5).map((e) => ({ id: `e:${e.date}`, group: "Editions", title: e.title, end: shortDate(e.date), icon: <Newspaper size={16} />, run: go(`/${e.date}/`) })),
       ...[...NAV, { href: "/week/", label: "This week", icon: Newspaper }].filter((n) => has(n.label)).map((n) => ({ id: n.href, group: "Pages", title: n.label, icon: <n.icon size={16} />, run: go(n.href) })),
       ...TOPICS.filter((t) => has(`${t.label} topic`)).map((t) => ({ id: `t:${t.id}`, group: "Topics", title: t.label, icon: <i className="f-dot" data-facet={t.facet} />, run: go(`/topic/${t.id}/`) })),
-      ...facets.filter((f) => f.id !== facet.id && has(`Read ${f.name} facet`)).map((f) => ({ id: `f:${f.id}`, group: "Facets", title: `Read ${f.name}`, detail: f.about, end: String(facets.indexOf(f) + 1), icon: <Cube size={16} />, run: () => { setFacet(f.id); if (!document.querySelector(".f-facets")) router.push("/"); } })),
+      ...facets.filter((f) => f.id !== facet.id && has(`Read ${f.name} view`)).map((f) => ({ id: `f:${f.id}`, group: "Views", title: `Read ${f.name}`, detail: f.about, end: String(facets.indexOf(f) + 1), icon: <Cube size={16} />, run: () => { setFacet(f.id); if (!document.querySelector(".f-facets")) router.push("/"); } })),
       ...[
         // Every theme, once someone looks for one.
         ...THEMES.filter((t) => t.id !== theme.id && (q || t.id === (theme.dark ? prefs.day : prefs.night))).map((t) => ({ id: `theme-${t.id}`, title: `Switch to ${t.label} theme`, end: t.id === (theme.dark ? prefs.day : prefs.night) ? "t" : undefined, icon: t.dark ? <Moon size={16} /> : <Sun size={16} />, run: () => setPrefs({ theme: t.id, [t.dark ? "night" : "day"]: t.id }) })),
@@ -72,7 +72,7 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
     <>
       <div className="f-palette-input">
         <Search size={18} />
-        <input ref={input} value={query} role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-label="Search Facet"
+        <input ref={input} value={query} role="combobox" aria-expanded="true" aria-controls={listId} aria-autocomplete="list" aria-label="Search the newsletter"
           aria-activedescendant={options[current] ? `${listId}-${current}` : undefined} placeholder="Search stories, editions and pages…" autoComplete="off" spellCheck={false}
           onChange={(e) => { setQuery(e.target.value); setActive(0); }}
           onKeyDown={(e) => {

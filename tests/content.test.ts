@@ -158,7 +158,7 @@ describe("feeds and email escape what they're given", () => {
 });
 
 it("cleans preferences and slugs", () => {
-  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", day: "light", night: "dark", contrast: "device", ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: "all", own: [], mute: [] });
+  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", day: "light", night: "dark", contrast: "device", ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: "all", own: [], mute: [], print: {} });
   expect(cleanPrefs({ highContrast: true }).contrast).toBe("on");
   expect(cleanPrefs({ highContrast: false }).contrast).toBe("device");
   expect(cleanPrefs({ theme: "time", day: "dark", night: "midnight" })).toMatchObject({ theme: "time", day: "light", night: "midnight" });

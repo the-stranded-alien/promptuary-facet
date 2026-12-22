@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const DAY = "2026-12-22";
 const THEMES = ["light", "paper", "ink", "dark", "midnight", "dusk"].flatMap((t) => [[t, false], [t, true]] as [string, boolean][]);
-const PAGES = ["/", "/2026-12-21/", "/archive/", "/topic/databases/", "/2026-12-22/how-sqlite-is-tested/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/nope/"];
+const PAGES = ["/", "/2026-12-21/", "/archive/", "/topic/databases/", "/2026-12-22/how-sqlite-is-tested/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/print/2026-12-22/", "/reading-list/print/", "/nope/"];
 
 async function axe(page: Page) {
   await page.waitForTimeout(450); // let entrance animations settle
@@ -448,7 +448,7 @@ test.describe("on a phone with a touch screen", () => {
 
   test("every control is at least 44 pixels high and wide", async ({ page }) => {
     const small = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>("button, .f-btn, .f-act, .f-chip, input, [role=tab], [role=combobox], .f-phonebar a, .f-topics a")]
-      .filter((e) => e.offsetParent && !e.matches(".f-linkbtn, [role=switch], input[type=radio]")).map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ r }) => r.width > 0 && (r.height < 43.5 || r.width < 43.5))
+      .filter((e) => e.offsetParent && !e.matches(".f-linkbtn, [role=switch], input[type=radio]")).map((e) => ({ e, r: (e.closest("label") ?? e).getBoundingClientRect() })).filter(({ r }) => r.width > 0 && (r.height < 43.5 || r.width < 43.5))
       .map(({ e, r }) => `${e.className || e.tagName} ${e.textContent?.slice(0, 20)} ${Math.round(r.width)}x${Math.round(r.height)}`));
     for (const path of PAGES) { await page.goto(path); await page.waitForTimeout(100); expect(await small(), path).toEqual([]); }
     await ready(page);
@@ -635,4 +635,60 @@ test("high contrast follows the device until you choose, and works in every them
   await expect(root).toHaveClass(/high-contrast/);
   await page.emulateMedia({ media: "print", contrast: "more" });
   await expect(root).toHaveClass(/high-contrast/);
+});
+
+for (const paper of ["a4", "letter"]) for (const style of ["magazine", "compact"]) {
+  test(`print, ${style} on ${paper}: whole stories, full pages, no page too many`, async ({ page }) => {
+    await page.addInitScript((p) => localStorage.setItem("facet-prefs", JSON.stringify(p)), { theme: "dark", print: { paper, style } });
+    await page.goto(`/print/${DAY}/`);
+    const sheets = page.locator("[data-print-ready] .f-sheet");
+    await expect(sheets.first()).toBeVisible();
+    const n = await sheets.count();
+    expect(n).toBeLessThanOrEqual(3);
+    // Every story once, and nothing sticks out of its column or runs into the foot.
+    await expect(sheets.locator(".piece, .lead")).toHaveCount(8);
+    const cut = await page.evaluate(() => [...document.querySelectorAll(".f-sheet")].flatMap((s) => {
+      const foot = s.querySelector(".foot")!.getBoundingClientRect().top + 1, right = s.getBoundingClientRect().right;
+      return [...s.querySelectorAll(".piece, .lead, .inside")].filter((e) => { const r = e.getBoundingClientRect(); return r.bottom > foot + 8 || r.right > right || e.scrollWidth > e.clientWidth + 1; }).map((e) => e.textContent!.slice(0, 60));
+    }));
+    expect(cut).toEqual([]);
+    await page.emulateMedia({ media: "print" });
+    const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString("latin1");
+    expect(pdf.match(/\/Type\s*\/Page\b(?!s)/g)).toHaveLength(n);
+    expect(pdf).toMatch(paper === "a4" ? /MediaBox \[0 0 59[45][.\d]* 84[12]/ : /MediaBox \[0 0 612 792/);
+  });
+}
+
+test("choose what to print", async ({ page }) => {
+  await ready(page);
+  await page.getByRole("link", { name: "Print or save as PDF" }).click();
+  await expect(page).toHaveURL(`/print/${DAY}/`);
+  const stories = page.locator(".f-sheet").locator(".piece, .lead");
+  await expect(stories).toHaveCount(8);
+  await page.getByRole("checkbox", { name: "How SQLite is tested" }).uncheck();
+  await expect(stories).toHaveCount(7);
+  await page.getByRole("button", { name: "Clear all" }).click();
+  await expect(page.getByRole("heading", { name: "No stories to print" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Print or save as PDF" })).toBeDisabled();
+  await page.getByRole("button", { name: "Choose all" }).click();
+  await expect(stories).toHaveCount(8);
+  await page.getByRole("radio", { name: "Compact" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "page" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("radio", { name: "Compact" })).toBeChecked();
+});
+
+test("the reading list prints with its notes", async ({ page }) => {
+  await ready(page);
+  await page.getByRole("button", { name: /^Save to reading list|to reading list:/ }).first().click();
+  await more(page, 1);
+  await page.getByRole("menuitem", { name: "Add note" }).click();
+  await page.getByRole("textbox").fill("Try this on Monday");
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.goto("/reading-list/");
+  await page.getByRole("link", { name: "Print" }).click();
+  await expect(page.locator(".f-sheet .piece")).toHaveCount(1);
+  await page.getByRole("radio", { name: "All" }).click();
+  await expect(page.locator(".f-sheet .piece")).toHaveCount(2);
+  await expect(page.locator(".f-sheet .note").filter({ hasText: "Try this on Monday" })).toBeVisible();
 });

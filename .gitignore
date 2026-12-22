@@ -47,3 +47,6 @@ next-env.d.ts
 
 # the newsroom run (npm run collect)
 /.facet/
+
+# ready-made PDFs (npm run pdf)
+/.pdf-cache/

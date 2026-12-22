@@ -140,12 +140,12 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [x] Charts, pictures, share images and the email follow the theme's rules.
 - **Done when:** every theme passes contrast checks on every page, with high contrast on and off.
 
-### 1.9 Print and PDF
+### 1.9 Print and PDF (done 2026-12-22)
 
-- [ ] Three print styles: **Magazine** (columns, cover, page numbers), **Compact** (the whole edition on one sheet, both sides) and **Reading list** (your saved stories with your notes).
-- [ ] A preview that lets you pick the stories and style first.
-- [ ] Small QR codes instead of long links. No split stories, no half-empty pages, A4 and US Letter.
-- [ ] A ready-made PDF of every edition to download.
+- [x] Three print styles: **Magazine** (columns, cover, page numbers), **Compact** (the whole edition on one sheet, both sides) and **Reading list** (your saved stories with your notes).
+- [x] A preview that lets you pick the stories and style first.
+- [x] Small QR codes instead of long links. No split stories, no half-empty pages, A4 and US Letter.
+- [x] A ready-made PDF of every edition to download.
 - **Done when:** a 20-story edition prints on five pages or fewer in Magazine style.
 
 ### 2.0 The finish

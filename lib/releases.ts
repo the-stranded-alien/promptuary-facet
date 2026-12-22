@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.8.0";
+export const APP_VERSION = "1.9.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.9.0",
+    date: "2026-12-22",
+    notes: [
+      "A print preview for every edition: pick the stories and a style, and see each page before you print it.",
+      "Magazine has a cover and columns. Compact puts the whole edition on one sheet, both sides.",
+      "Print your reading list with your notes, boxes to tick and lines to write on.",
+      "A ready PDF of every edition, and small QR codes that open the articles from paper.",
+    ],
+  },
   {
     version: "1.8.0",
     date: "2026-12-22",

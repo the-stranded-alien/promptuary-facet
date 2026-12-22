@@ -1,6 +1,6 @@
 {
   "name": "promptuary-facet",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -15,6 +15,7 @@
     "add": "tsx pipeline/add.ts",
     "read": "tsx pipeline/read.ts",
     "sources": "tsx pipeline/sources.ts",
+    "pdf": "node scripts/pdfs.mjs",
     "themes": "tsx scripts/themes.ts",
     "judge": "tsx pipeline/judge.ts",
     "publish-edition": "tsx pipeline/publish.ts",
@@ -30,6 +31,7 @@
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "server-only": "^0.0.1",
+    "uqr": "^0.1.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -46,6 +48,7 @@
     "eslint-config-next": "^16.1.6",
     "fake-indexeddb": "^6.2.9",
     "fast-xml-parser": "^5.12.1",
+    "jsqr": "^1.4.0",
     "linkedom": "^0.18.15",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",

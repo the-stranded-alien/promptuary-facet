@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Archive, Bookmark, CheckCircle, Download, Notes, Trash, Undo } from "@/icons";
+import { Archive, Bookmark, CheckCircle, Download, Notes, Printer, Trash, Undo } from "@/icons";
 import { domainOf, download, shortDate, today } from "@/lib/format";
 import type { Note, Saved, StoryRef } from "@/lib/library";
 import { useFacet } from "./FacetProvider";
@@ -52,6 +52,7 @@ export function ReadingListView() {
             <div className="f-chips" role="group" aria-label="Show">
               {TABS.map(([t, label]) => <button key={t} type="button" className="f-chip" aria-pressed={tab === t} onClick={() => setTab(t)}>{label} <span className="n">{rows.filter((r) => inTab(r, t)).length}</span></button>)}
             </div>
+            {rows.length > 0 && <Link className="f-btn f-btn-secondary f-btn-sm" href="/reading-list/print/"><Printer size={14} /> Print</Link>}
             <button type="button" className="f-btn f-btn-secondary f-btn-sm" disabled={!shown.length} onClick={exportMd}><Download size={14} /> Export as Markdown</button>
           </div>
           {rows.length > 0 && <SearchField label="Search your list" value={query} onChange={setQuery} />}

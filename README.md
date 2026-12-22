@@ -14,7 +14,7 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
 - **Reading list and private notes** with version history, Markdown export, and backup and restore.
 - **Compose** builds an edition in a form, then exports JSON for the site and HTML or plain text for email.
 - **On-device AI** (optional, in browsers that have it) summarises an edition and drafts text in Compose.
-- RSS, Markdown and JSON versions of every edition, print and PDF, offline reading, six themes, and high contrast in each.
+- RSS, Markdown and JSON versions of every edition, a print preview with three styles, a ready PDF of every edition, offline reading, six themes, and high contrast in each.
 
 ## Sources and the twice-daily run
 

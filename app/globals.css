@@ -804,7 +804,7 @@ html.theme-ink [data-facet] { --accent: var(--text-1); --accent-ink: var(--text-
   .pr-icon-btn { width: 44px; height: 44px; }
   .f-btn, .f-btn-sm, .f-chip, .f-act, .f-settings-nav button { min-height: 44px; }
   .f-btn-sm { padding: 0 14px; font-size: 14px; }
-  .f-segmented button { min-height: 44px; }
+  .f-segmented button { min-height: 44px; min-width: 44px; }
   .f-act, .f-story[data-look="line"] .f-act { min-width: 44px; justify-content: center; }
   .f-day { min-height: 44px; margin-block: -10px; }
   .f-input { height: 44px; font-size: 16px; }

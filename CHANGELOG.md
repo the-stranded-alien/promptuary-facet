@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.0 (2026-12-22)
+
+- `/print/<day>/` shows an edition as real pages, in Magazine or Compact, on A4 or US Letter, in colour or black and white, with or without pictures and QR codes. The choices are saved with the other settings.
+- `lib/print.ts` lays the pages out. Stories are never split, the last page is levelled, and spare room goes to longer summaries and bigger type. The first real 29-story edition takes four pages.
+- `/reading-list/print/` prints saved stories with the reader's notes, or lines to write on.
+- QR codes replace printed links. Their dots are always the same size on paper, and a very long link leads to the story on Facet instead.
+- `npm run pdf` makes a PDF of every edition after the build, and the deploy publishes them at `/pdf/<day>.pdf`. Finished ones are reused until the edition or the design changes.
+- Checkboxes and short buttons are 44 pixels on touch screens.
+
 ## 1.8.0 (2026-12-22)
 
 - Themes are palettes in `lib/themes.ts`, and `npm run themes` writes `app/themes.css`. Tests check that Light and Dark match the brand tokens, and that text reaches 4.5:1 in every theme and 7:1 in high contrast.

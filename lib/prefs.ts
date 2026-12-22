@@ -1,4 +1,5 @@
 import { ALL, cleanWords, FACETS, ownFacets, type Facet } from "./facets";
+import type { PaperId } from "./print";
 import { THEMES, themeOf, type Theme, type ThemeId } from "./themes";
 
 export const PREFS_KEY = "facet-prefs";
@@ -25,7 +26,10 @@ export const MEASURES = [{ id: "narrow", label: "Narrow" }, { id: "standard", la
 export const LEADINGS = [{ id: "tight", label: "Tight" }, { id: "standard", label: "Standard" }, { id: "loose", label: "Loose" }] as const;
 export const READING = { size: SIZES, measure: MEASURES, leading: LEADINGS } as const;
 type Reading = { [K in keyof typeof READING]: (typeof READING)[K][number]["id"] };
+/** How the reader prints. What is missing follows the country, the theme or the default. */
+export interface PrintPrefs { style?: "magazine" | "compact"; paper?: PaperId; bw?: boolean; pictures?: boolean; codes?: boolean }
 export interface Prefs extends Reading {
+  print: PrintPrefs;
   theme: ThemeChoice; day: ThemeId; night: ThemeId; ai: boolean;
   /** Follows the device until the reader chooses. */
   contrast: "device" | "on" | "off";
@@ -37,7 +41,7 @@ export interface Prefs extends Reading {
   /** Stories with these words are hidden in every facet. */
   mute: string[];
 }
-export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", day: "light", night: "dark", contrast: "device", ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: ALL.id, own: [], mute: [] }) as Prefs;
+export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", day: "light", night: "dark", contrast: "device", ai: true, font: "newsreader", size: "standard", measure: "standard", leading: "standard", facet: ALL.id, own: [], mute: [], print: {} }) as Prefs;
 
 export function cleanPrefs(raw: unknown): Prefs {
   const r = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
@@ -48,8 +52,13 @@ export function cleanPrefs(raw: unknown): Prefs {
     day: THEMES.find((t) => !t.dark && t.id === r.day)?.id ?? "light", night: THEMES.find((t) => t.dark && t.id === r.night)?.id ?? "dark",
     // Up to 1.7 this was highContrast, and false also meant "never chosen".
     contrast: r.contrast === "on" || r.contrast === "off" ? r.contrast : r.highContrast === true ? "on" : "device", ai: r.ai !== false, font: FONTS.find((f) => f.id === r.font)?.id ?? DEFAULT_PREFS.font, ...reading,
-    facet: [...FACETS, ...own].find((f) => f.id === r.facet)?.id ?? ALL.id, own, mute: cleanWords(Array.isArray(r.mute) ? r.mute.filter((w) => typeof w === "string") : []),
+    facet: [...FACETS, ...own].find((f) => f.id === r.facet)?.id ?? ALL.id, own, mute: cleanWords(Array.isArray(r.mute) ? r.mute.filter((w) => typeof w === "string") : []), print: cleanPrint(r.print),
   };
+}
+function cleanPrint(raw: unknown): PrintPrefs {
+  const r = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
+  const yes = Object.fromEntries((["bw", "pictures", "codes"] as const).flatMap((k) => (typeof r[k] === "boolean" ? [[k, r[k]]] : [])));
+  return { ...yes, ...(r.style === "magazine" || r.style === "compact" ? { style: r.style } : {}), ...(r.paper === "a4" || r.paper === "letter" ? { paper: r.paper } : {}) };
 }
 
 const listeners = new Set<() => void>();

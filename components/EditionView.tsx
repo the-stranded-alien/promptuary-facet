@@ -145,7 +145,7 @@ export function EditionView({ edition }: { edition: Edition }) {
           <div className="f-bar-end">
             <PagerLink to={older?.date} label="Older edition"><ChevronLeft size={18} /></PagerLink>
             <PagerLink to={newer?.date} label="Newer edition"><ChevronRight size={18} /></PagerLink>
-            <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end" onClick={() => window.print()}><Printer size={18} /></button>
+            <Link className="pr-icon-btn f-hide-sm" href={`/print/${edition.date}/`} aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end"><Printer size={18} /></Link>
             <button type="button" className="f-btn f-btn-ghost f-btn-sm" aria-expanded={filtering} aria-controls={phone ? undefined : panelId} aria-haspopup={phone ? "dialog" : undefined} data-on={changed || undefined} onClick={() => setFiltering(!filtering)}><Sliders size={16} /> Filter</button>
           </div>
         </div>
@@ -176,6 +176,7 @@ export function EditionView({ edition }: { edition: Edition }) {
         <p className="f-muted-note">{showMuted ? "Showing stories with words you muted." : `${plural(muted, "story", "stories")} hidden by your muted words.`} <button type="button" className="f-link f-linkbtn" onClick={() => setShowMuted(!showMuted)}>{showMuted ? "Hide them" : "Show"}</button></p>
       )}
 
+      <p className="f-only-sm f-print-link"><Link className="f-link" href={`/print/${edition.date}/`}>Print this edition or save it as a PDF</Link></p>
       {(older || newer) && (
         <nav className="f-pager" aria-label="More editions">
           {older && <Link href={`/${older.date}/`}><span>Older edition</span><b>{older.title}</b></Link>}

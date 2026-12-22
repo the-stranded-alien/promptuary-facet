@@ -7,6 +7,7 @@ import { emptyLibrary, mergeLibrary } from "@/lib/library";
 import { FONTS, type ThemeChoice } from "@/lib/prefs";
 import { APP_VERSION, RELEASES } from "@/lib/releases";
 import { HUB_URL } from "@/lib/taxonomy";
+import { Segmented, Switch } from "./controls";
 import { Dialog } from "./ui";
 import { libraryStore, useFacet, type SettingsTab } from "./FacetProvider";
 
@@ -17,10 +18,6 @@ const TABS: { id: SettingsTab; label: string; icon: Icon }[] = [
   { id: "about", label: "About", icon: Info },
   { id: "versions", label: "Versions", icon: History },
 ];
-
-function Switch({ checked, onChange, labelledBy, describedBy }: { checked: boolean; onChange: (v: boolean) => void; labelledBy: string; describedBy?: string }) {
-  return <button type="button" role="switch" aria-checked={checked} aria-labelledby={labelledBy} aria-describedby={describedBy} className="f-switch" onClick={() => onChange(!checked)} />;
-}
 
 function Appearance() {
   const { prefs, setPrefs } = useFacet();
@@ -42,22 +39,7 @@ function Appearance() {
           <div className="t" id={themeId}>Theme</div>
           <div className="d">System follows your device setting.</div>
         </div>
-        <div className="f-segmented" role="radiogroup" aria-labelledby={themeId}
-          onKeyDown={(e) => {
-            if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
-            e.preventDefault();
-            const i = choices.findIndex((c) => c.id === prefs.theme);
-            const step = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
-            const next = choices[(i + step + choices.length) % choices.length];
-            setPrefs({ theme: next.id });
-            (e.currentTarget.querySelector(`[data-id="${next.id}"]`) as HTMLElement | null)?.focus();
-          }}>
-          {choices.map((c) => (
-            <button key={c.id} data-id={c.id} type="button" role="radio" aria-checked={prefs.theme === c.id} tabIndex={prefs.theme === c.id ? 0 : -1} onClick={() => setPrefs({ theme: c.id })}>
-              <c.icon size={14} /> {c.label}
-            </button>
-          ))}
-        </div>
+        <Segmented labelledBy={themeId} value={prefs.theme} options={choices} onChange={(theme) => setPrefs({ theme: theme as ThemeChoice })} />
       </div>
       <div className="f-setting">
         <div>

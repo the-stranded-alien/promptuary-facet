@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const DAY = "2026-12-22";
 const THEMES = [["light", false], ["dark", false], ["light", true], ["dark", true]] as const;
-const PAGES = ["/", "/2026-12-21/", "/archive/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/nope/"];
+const PAGES = ["/", "/2026-12-21/", "/archive/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/nope/"];
 
 async function axe(page: Page) {
   await page.waitForTimeout(450); // let entrance animations settle
@@ -15,6 +15,7 @@ const ready = async (page: Page, path = "/") => {
   await page.goto(path);
   await expect(page.locator(".f-story-actions button").first()).toBeEnabled();
 };
+const more = (page: Page, n = 0) => page.getByRole("button", { name: /^More for/ }).nth(n).click();
 const prefs = (page: Page, theme: string, highContrast: boolean) => page.addInitScript((p) => localStorage.setItem("facet-prefs", JSON.stringify(p)), { theme, highContrast });
 
 for (const [theme, hc] of THEMES) {
@@ -37,8 +38,10 @@ for (const [theme, hc] of THEMES) {
     await page.getByRole("button", { name: "Filter" }).click();
     expect(await axe(page), "filter").toEqual([]);
     await page.getByRole("button", { name: /^Save to reading list/ }).first().click();
-    await page.getByRole("button", { name: "Show summary" }).first().click();
-    await page.getByRole("button", { name: /^Add note/ }).first().click();
+    await page.getByRole("button", { name: /^Summary of/ }).first().click();
+    await more(page);
+    expect(await axe(page), "menu").toEqual([]);
+    await page.getByRole("menuitem", { name: "Add note" }).click();
     await page.getByRole("textbox").fill("A note");
     expect(await axe(page), "note").toEqual([]);
     await page.getByRole("button", { name: "Done" }).click();
@@ -59,6 +62,11 @@ for (const [theme, hc] of THEMES) {
     await page.goto("/compose/");
     await page.getByRole("button", { name: "New edition" }).click();
     expect(await axe(page), "compose").toEqual([]);
+    await page.getByRole("combobox", { name: /^Type/ }).click();
+    expect(await axe(page), "select").toEqual([]);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Choose date" }).click();
+    expect(await axe(page), "calendar").toEqual([]);
     expect(errors).toEqual([]);
   });
 }
@@ -116,12 +124,13 @@ test("save, note, read and keep it after a reload, with undo and history", async
   await page.keyboard.press("j");
   await expect(page.locator(".f-story").first()).toBeFocused();
   await page.keyboard.press("b");
-  await expect(page.getByRole("button", { name: /^Remove from reading list/ })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Saved/ })).toHaveCount(1);
   await page.keyboard.press("n");
   const box = page.getByRole("dialog").getByRole("textbox");
   await box.fill("First");
   await page.getByRole("button", { name: "Done" }).click();
-  await page.getByRole("button", { name: /^Edit note/ }).click();
+  await more(page);
+  await page.getByRole("menuitem", { name: "Edit note" }).click();
   await box.fill("Second");
   await page.getByText("Earlier versions (1)").click();
   await page.getByRole("button", { name: "Restore" }).click();
@@ -140,6 +149,65 @@ test("save, note, read and keep it after a reload, with undo and history", async
   await page.getByRole("button", { name: /^Remove from reading list/ }).click();
   await page.getByRole("button", { name: "Undo" }).click();
   await expect(page.locator(".f-list li")).toHaveCount(1);
+});
+
+test("every control works by keyboard, and no browser default is left", async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+    expect(await page.locator("select, input[type=date]").count(), path).toBe(0);
+  }
+  await page.goto("/components/");
+  const select = page.getByRole("combobox", { name: /^Story type/ });
+  await select.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Home");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(select).toHaveText("Research");
+  await expect(select).toBeFocused();
+  await page.keyboard.type("gu");
+  await page.keyboard.press("Enter");
+  await expect(select).toHaveText("Guide");
+  // The calendar: a week back, a month forward, then choose.
+  await page.getByRole("button", { name: "Choose edition date" }).click();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("PageDown");
+  await page.keyboard.press("Enter");
+  await expect(page.getByLabel("Edition date", { exact: true })).toHaveValue("2027-01-15");
+  const menu = page.getByRole("button", { name: "More actions" });
+  await menu.focus();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("End");
+  await expect(page.getByRole("menuitem", { name: "Mark as read" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await page.getByRole("radio", { name: "Edit" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "Preview" })).toBeChecked();
+});
+
+test("go to another day from the calendar", async ({ page }) => {
+  await ready(page);
+  await page.getByRole("button", { name: /Go to another day/ }).click();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/2026-12-20/");
+});
+
+test("on a phone, menus and dialogs are sheets at the bottom", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ready(page);
+  const atBottom = async (sel: string) => { await page.waitForTimeout(400); const b = (await page.locator(sel).boundingBox())!; expect([Math.round(b.x), Math.round(b.width), Math.round(b.y + b.height)], sel).toEqual([0, 390, 844]); };
+  await more(page);
+  await atBottom(".f-popover");
+  await page.locator(".f-scrim").click({ position: { x: 200, y: 60 } });
+  await expect(page.locator(".f-popover")).toHaveCount(0);
+  await page.getByRole("button", { name: "Filter" }).click();
+  await atBottom(".f-dialog");
+  await page.getByRole("button", { name: /^GitHub/ }).click();
+  await page.getByRole("button", { name: "Show 2 stories" }).click();
+  await expect(page.locator(".f-story")).toHaveCount(2);
 });
 
 test("back up, clear, restore", async ({ page }) => {
@@ -164,9 +232,9 @@ test("compose an edition, keep the draft, export JSON and email", async ({ page 
   await page.goto("/compose/");
   await page.getByRole("button", { name: "New edition" }).click();
   await page.getByLabel("Title", { exact: true }).first().fill("My edition");
-  await page.getByLabel("Date").fill("2026-12-25");
+  await page.getByLabel("Date", { exact: true }).fill("2026-12-25");
   await page.getByLabel("Link", { exact: true }).fill("https://github.com/duckdb/duckdb");
-  await expect(page.getByLabel("Source")).toHaveValue("github");
+  await expect(page.getByRole("combobox", { name: /^Source/ })).toHaveText("GitHub");
   await expect(page.getByLabel("Title", { exact: true }).nth(1)).toHaveValue("duckdb");
   await expect(page.getByRole("button", { name: /Export JSON/ })).toBeDisabled();
   await page.getByLabel("Why read this").fill("Because it's fast.");
@@ -179,9 +247,9 @@ test("compose an edition, keep the draft, export JSON and email", async ({ page 
   const file = await dl;
   expect(file.suggestedFilename()).toBe("2026-12-25.json");
   expect(JSON.parse(fs.readFileSync(await file.path(), "utf8"))).toMatchObject({ title: "My edition", stories: [{ id: "duckdb", source: "github" }] });
-  await page.getByRole("button", { name: "Preview" }).click();
+  await page.getByRole("radio", { name: "Preview" }).click();
   await expect(page.getByText("Because it's fast.")).toBeVisible();
-  await page.getByRole("button", { name: "Email", exact: true }).click();
+  await page.getByRole("radio", { name: "Email" }).click();
   await expect(page.frameLocator("iframe").getByRole("heading", { name: "My edition" })).toBeVisible();
   await expect(page.frameLocator("iframe").getByText("Edition 4")).toBeVisible();
   await page.getByRole("button", { name: "Delete draft" }).click();
@@ -206,7 +274,7 @@ test("on-device AI: hidden without it, works with it, and switches off", async (
 
 test("archive search and links to a story", async ({ page }) => {
   await page.goto("/archive/");
-  await page.getByLabel("Search stories").fill("sqlite tested");
+  await page.getByRole("searchbox", { name: "Search stories" }).fill("sqlite tested");
   await page.getByRole("link", { name: "How SQLite is tested" }).click();
   await expect(page).toHaveURL(`/${DAY}/#how-sqlite-is-tested`);
   await expect(page.locator("#how-sqlite-is-tested")).toBeInViewport();
@@ -250,7 +318,7 @@ test("fits every width, and menus stay on screen", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Pages" })).toBeFocused();
   await page.goto("/compose/");
   await page.getByRole("button", { name: "New edition" }).click();
-  await expect(page.getByLabel("Date")).toBeVisible();
+  await expect(page.getByLabel("Date", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 

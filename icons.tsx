@@ -68,6 +68,7 @@ import {
   SettingTwo as ParkSettingTwo,
   Shield as ParkShield,
   SourceCode as ParkSourceCode,
+  ShareTwo as ParkShare,
   Star as ParkStar,
   Sun as ParkSun,
   Tag as ParkTag,
@@ -163,6 +164,7 @@ export const Search = make(p(ParkSearch), "Search");
 export const Settings = make(p(ParkSettingTwo), "Settings");
 export const Shield = make(p(ParkShield), "Shield");
 export const SourceCode = make(p(ParkSourceCode), "SourceCode");
+export const Share = make(p(ParkShare), "Share");
 export const Star = make(p(ParkStar), "Star");
 export const Sun = make(p(ParkSun), "Sun");
 export const Tag = make(p(ParkTag), "Tag");

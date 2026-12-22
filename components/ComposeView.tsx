@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, ChevronUp, Copy, Download, Lock, Mail, Plus, Sparkles, Trash, Upload, Write } from "@/icons";
+import { ChevronDown, ChevronLeft, ChevronUp, Copy, Download, Lock, Mail, Plus, Sparkles, Trash, Upload, Write } from "@/icons";
 import { blankDraft, blankStory, draftToEdition, editionToDraft, guessFromUrl, stamp } from "@/lib/draft";
 import { editionEmailHtml, editionEmailText, UNSUBSCRIBE_TAG } from "@/lib/email";
 import { download, plural, shortDate, slugify, today } from "@/lib/format";
@@ -11,6 +11,7 @@ import { overall, rank } from "@/lib/rank";
 import { checkEdition, describeIssue, type EditionFile } from "@/lib/schema";
 import { SITE_URL, SOURCES, TOPICS, TYPES } from "@/lib/taxonomy";
 import { libraryStore, useFacet } from "./FacetProvider";
+import { DateField, Segmented, Select } from "./controls";
 import { StoryGrid } from "./StoryGrid";
 import { EmptyState } from "./ui";
 import { useAi } from "./useAi";
@@ -125,10 +126,8 @@ function Editor({ initial, onClose, onDelete }: { initial: Draft; onClose: () =>
     <div className="f-page">
       <header className="f-page-head">
         <div className="f-toolbar">
-          <button type="button" className="f-btn f-btn-ghost" onClick={() => { flush.current(); onClose(); }}>‹ All drafts</button>
-          <div className="f-chips" role="group" aria-label="View">
-            {([["edit", "Edit"], ["preview", "Preview"], ["email", "Email"]] as const).map(([v, l]) => <button key={v} type="button" className="f-chip" aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>)}
-          </div>
+          <button type="button" className="f-btn f-btn-ghost" onClick={() => { flush.current(); onClose(); }}><ChevronLeft size={16} /> All drafts</button>
+          <Segmented label="View" value={view} onChange={(v) => setView(v as typeof view)} options={[{ id: "edit", label: "Edit" }, { id: "preview", label: "Preview" }, { id: "email", label: "Email" }]} />
         </div>
         <h1>{draft.title || "Untitled edition"}</h1>
       </header>
@@ -139,7 +138,7 @@ function Editor({ initial, onClose, onDelete }: { initial: Draft; onClose: () =>
               <section className="f-panel f-stack" aria-label="Edition">
                 <div className="f-grid-2">
                   <Text label="Title" value={draft.title} onChange={(title) => edit((d) => ({ ...d, title }))} />
-                  <Text label="Date" type="date" value={draft.date} onChange={(date) => edit((d) => ({ ...d, date }))} help={published ? "An edition is already published on this date. Exporting replaces it." : undefined} />
+                  <DateField label="Date" value={draft.date} onChange={(date) => edit((d) => ({ ...d, date }))} help={published ? "An edition is already published on this date. Exporting replaces it." : undefined} />
                 </div>
                 <Text label="Opening note (optional)" area value={draft.intro} onChange={(intro) => edit((d) => ({ ...d, intro }))} />
               </section>
@@ -197,11 +196,11 @@ function StoryFields({ story: s, index, last, onChange, onMove, onRemove }: { st
         <Text label="Title" value={s.title} onChange={(title) => onChange({ title })} />
         <Text label="Authors, separated by commas" value={s.authors} onChange={(authors) => onChange({ authors })} />
         <div className="f-grid-3">
-          <Pick label="Source" value={s.source} list={SOURCES} onChange={(source) => onChange({ source })} />
-          <Pick label="Type" value={s.type} list={TYPES} onChange={(type) => onChange({ type })} />
-          <Pick label="Topic" value={s.topic} list={TOPICS} onChange={(topic) => onChange({ topic })} />
+          <Select label="Source" value={s.source} options={SOURCES} onChange={(source) => onChange({ source })} />
+          <Select label="Type" value={s.type} options={TYPES} onChange={(type) => onChange({ type })} />
+          <Select label="Topic" value={s.topic} options={TOPICS} onChange={(topic) => onChange({ topic })} />
         </div>
-        <Pick label="Picture" value={s.art ?? ""} list={[{ id: "", label: "Automatic, from the type" }, ...ARTS]} onChange={(art) => onChange({ art })} />
+        <Select label="Picture" value={s.art ?? ""} options={[{ id: "", label: "Automatic, from the type" }, ...ARTS]} onChange={(art) => onChange({ art })} />
         <Text label="Why read this" area value={s.whyRead} onChange={(whyRead) => onChange({ whyRead })} />
         <Text label="Summary (optional)" area value={s.summary} onChange={(summary) => onChange({ summary })} />
         <AiDraft onDraft={onChange} current={s} />
@@ -256,12 +255,8 @@ function Text({ label, value, onChange, type = "text", area, help, placeholder }
     <div className="f-field">
       <label htmlFor={id}>{label}</label>
       {area ? <textarea {...shared} className="f-textarea" rows={3} onChange={(e) => onChange(e.target.value)} />
-        : <input {...shared} className="f-input" type={type} {...(type === "number" ? { min: 1, max: 10, step: 0.5 } : {})} onChange={(e) => onChange(e.target.value)} />}
+        : <input {...shared} className="f-input" type={type} {...(type === "number" ? { min: 1, max: 10, step: 0.5, inputMode: "decimal" as const } : {})} onChange={(e) => onChange(e.target.value)} />}
       {help && <span className="help" id={`${id}-h`}>{help}</span>}
     </div>
   );
-}
-function Pick({ label, value, list, onChange }: { label: string; value: string; list: readonly { id: string; label: string }[]; onChange: (v: string) => void }) {
-  const id = useId();
-  return <div className="f-field"><label htmlFor={id}>{label}</label><select id={id} className="f-select" value={value} onChange={(e) => onChange(e.target.value)}>{list.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}</select></div>;
 }

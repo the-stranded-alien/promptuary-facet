@@ -53,11 +53,11 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [x] Fix the topic strip on phones and make the header solid.
 - **Done when:** the lead headline and its reason to read fit on the first screen at 390 × 844 and 1440 × 900.
 
-### 1.2 Better components
+### 1.2 Better components (done 2026-12-22)
 
-- [ ] Our own select, menu, date picker with a calendar, segmented control, side panel, bottom sheet, tooltip, tabs, loading and empty states. Built from the brand tokens, adapted from Kokonut UI or Watermelon UI where they fit.
-- [ ] One **Save** button per story. Note, mark as read, copy link and share move into a menu.
-- [ ] A hidden page showing every component in every state, which the browser tests check.
+- [x] Our own select, menu, date picker with a calendar, segmented control, side panel, bottom sheet, tooltip, tabs, loading and empty states. Built from the brand tokens, adapted from Kokonut UI or Watermelon UI where they fit.
+- [x] One **Save** button per story. Note, mark as read, copy link and share move into a menu.
+- [x] A hidden page showing every component in every state, which the browser tests check.
 - **Done when:** no browser-default control is left, and every control works by keyboard, touch and screen reader.
 
 ### 1.3 Only relevant stories, in order of importance
@@ -69,6 +69,25 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [x] **No limit on the number of stories** (done in 1.0.1). Relevance alone decides, so a big news day can have 20 or more and a quiet one 3. The front page has to stay readable at any length: importance decides how much room a story gets.
 - [ ] A test set of 100 past articles marked relevant or not, to measure each change to the rules.
 - **Done when:** the rules agree with the test set at least 90% of the time, and the top three feel right for seven days in a row.
+
+#### Facets: read only what you care about (requested 2026-12-22, part of 1.3)
+
+One newsletter, several ways to look at it. A facet changes which stories you see, which one leads, and their order.
+
+| Facet | For | What's in it |
+|---|---|---|
+| **All** (default) | Everyone | Every story, by importance |
+| **Frontier** | People who follow AI | Models, research, agents and AI tools only |
+| **Plain English** | People who don't write code | AI and tech news that affects everyone, with its own title, reason and summary in everyday words |
+| **Toolbox** | Builders | Releases, tools and guides to use this week |
+| **Deep End** | Engineers with an hour | Papers, deep dives and case studies, by depth |
+| **On Call** | People who keep things running | Security, outages, postmortems and breaking changes |
+
+- [ ] A switcher at the top of every edition, a key for it, and a link for each facet, so it can be bookmarked and shared.
+- [ ] Settings → Your facet sets the default for this device, and lets you make your own from topics, types, sources and words to always show or always hide.
+- [ ] The lead, order, story count, archive, search, print and RSS follow the facet. Each has its own feed.
+- [ ] The scheduled run writes the plain-language version for stories that matter to everyone, and looks for news non-technical readers care about (1.4 adds sources for it).
+- [ ] An edition with nothing for a facet says so, and offers the last one that had something.
 
 ### 1.4 More sources, and a sense of the day
 
@@ -110,10 +129,15 @@ Measured on the live site on 2026-12-22, with 16 stories.
 ### 1.8 Themes and type
 
 - [ ] **Paper** (warm), **Midnight** (true black for OLED), **Ink** (black and white only) and **Dusk** (soft, low contrast glare), next to today's light, dark and high contrast.
+- [ ] **High contrast for every theme**, like in Promptuary Markdown (requested 2026-12-22). It stays its own switch, next to the theme and not one of the themes: `html.high-contrast` plus an override for each theme.
+  - Text one step stronger, solid strong borders, heavier icon lines, no gradients, tints, blur or text shadow. Links in text are always underlined, and what's chosen shows by shape as well as colour.
+  - Turning it on keeps the theme you picked, so Paper still looks like Paper. It follows the device's own contrast setting until you choose.
+  - Reachable in Settings, in search (⌘K) and with a key, and it works in print, charts, pictures and the email preview.
+  - The browser tests check every theme with and without it. Reading text reaches 7:1 (WCAG AAA) with it on, and every control's edge 3:1.
 - [ ] A theme picker with live previews, and automatic switching by time of day.
 - [ ] Finish the font choices from 1.1 across print, share images and email.
 - [ ] Charts, pictures, share images and the email follow the theme's rules.
-- **Done when:** every theme passes contrast checks on every page.
+- **Done when:** every theme passes contrast checks on every page, with high contrast on and off.
 
 ### 1.9 Print and PDF
 

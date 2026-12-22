@@ -10,6 +10,7 @@ Promptuary root rules apply (`../CLAUDE.md`, `../brand/BRAND.md`, `../docs/ENGIN
 - **Layout:** `components/StoryGrid.tsx` decides lead, wire, feature and brief. It uses container queries, so it also fits the Compose preview.
 - **Reader data** (saved, notes, read marks, drafts) is in IndexedDB via `lib/library.ts`; prefs in localStorage (`facet-prefs`). Change a shape only with a version bump and a tested migration. New fields must be optional so old backups still open.
 - **Styles:** tokens only, in `app/globals.css` (`f-*` classes). `styles/*.css` are copies of `../brand/tokens/`. Hex is allowed only in `lib/email.ts` and theme-colour metadata.
+- **Components:** use `components/controls.tsx` and `components/ui.tsx`, never a browser `<select>` or date input. `Popover` and `Dialog` become bottom sheets on phones by themselves. Show anything new on `/components/`.
 - **Icons:** import from `@/icons` only. **No native dialogs:** use `toast()` (with Undo) and `confirm()` from `useFacet()`.
 - **Design:** follow `docs/design-notes.md`. The lead story's headline and picture carry the personality; everything else is quiet. One accent, topic dots, outline icons, neutral pictures with one amber block, one entrance animation (the lead picture).
 - **Fonts:** stories use `--font-read` (Newsreader by default), controls use Inter. This is Facet's exception to the brand's font rule. Choices are in `lib/prefs.ts` (`FONTS`), `app/fonts.ts` and `app/globals.css`.

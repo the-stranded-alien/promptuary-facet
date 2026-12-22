@@ -11,6 +11,21 @@ export function weekDate(day: string): string {
 export function monthName(month: string): string {
   return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
 }
+export const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+export const addDays = (day: string, n: number): string => iso(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000);
+/** The same day in another month, or that month's last day when it's shorter. */
+export function addMonths(day: string, n: number): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return iso(Date.UTC(y, m - 1 + n, Math.min(d, new Date(Date.UTC(y, m + n, 0)).getUTCDate())));
+}
+/** A month as weeks that start on Monday, with null outside it. */
+export function monthWeeks(month: string): (string | null)[][] {
+  const [y, m] = month.split("-").map(Number);
+  const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return Array.from({ length: Math.ceil((lead + days) / 7) }, (_, w) => Array.from({ length: 7 }, (_, i) => { const d = w * 7 + i - lead + 1; return d >= 1 && d <= days ? `${month}-${String(d).padStart(2, "0")}` : null; }));
+}
 export function domainOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");

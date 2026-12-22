@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 (2026-12-22)
+
+- Own components for select, calendar, date field, segmented control, switch, search field, menu, side panel, bottom sheet, loading and empty states. No browser-default control is left.
+- One Save button per story, with the rest under **More**: note, mark as read, copy link, share (where the browser has it) and discussion.
+- The date in an edition opens a calendar of every edition.
+- Menus and dialogs are bottom sheets on phones. Notes open in a side panel on larger screens.
+- `/components/` shows every control in every state. It isn't linked, and the browser tests check it.
+- Browser tests run in parallel.
+
 ## 1.1.0 (2026-12-22)
 
 - The first screen belongs to the lead story. The large wordmark, topic strip and two dropdowns are gone; the date, edition number and story count share one line.

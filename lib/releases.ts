@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.1.0";
+export const APP_VERSION = "1.2.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.2.0",
+    date: "2026-12-22",
+    notes: [
+      "Press the date to jump to any day from a calendar.",
+      "Each story has one Save button. Notes, mark as read, copy link and share are under More.",
+      "On a phone, menus, filters, notes and settings open as sheets at the bottom of the screen.",
+      "New menus, date picker, search fields and loading states, all usable by keyboard and screen reader.",
+    ],
+  },
   {
     version: "1.1.0",
     date: "2026-12-22",

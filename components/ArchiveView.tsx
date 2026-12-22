@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Search } from "@/icons";
-import { longDate, monthName, plural, shortDate } from "@/lib/format";
+import { longDate, monthName, monthWeeks, plural, shortDate, WEEKDAYS } from "@/lib/format";
 import { searchDocs } from "@/lib/search";
 import { typeLabel } from "@/lib/taxonomy";
 import type { EditionMeta } from "@/lib/schema";
 import { useFacet } from "./FacetProvider";
 import { StoryArt } from "./StoryArt";
 import { TopicBar } from "./TopicBar";
+import { SearchField } from "./controls";
 import { EmptyState } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
 
@@ -18,7 +19,6 @@ export function ArchiveView() {
   const [query, setQuery] = useState("");
   const [wanted, setWanted] = useState(false);
   const docs = useSearchDocs(wanted);
-  const id = useId();
   const q = query.trim();
   const hits = q && Array.isArray(docs) ? searchDocs(docs, q) : [];
   const months = [...new Set(editions.map((e) => e.date.slice(0, 7)))];
@@ -27,10 +27,7 @@ export function ArchiveView() {
   return (
     <div className="f-page">
       <header className="f-page-head"><h1>Archive</h1><p className="f-lede">Every edition so far: {plural(editions.length, "edition")}, {plural(editions.reduce((n, e) => n + e.count, 0), "story", "stories")}.</p></header>
-      <div className="f-field f-search" style={{ marginBottom: 32 }}>
-        <label htmlFor={id}>Search stories</label>
-        <input id={id} type="search" className="f-input" value={query} placeholder="A title, author or topic" onFocus={() => setWanted(true)} onChange={(e) => { setWanted(true); setQuery(e.target.value); }} />
-      </div>
+      <SearchField label="Search stories" placeholder="Search titles, authors and topics" value={query} onFocus={() => setWanted(true)} onChange={(v) => { setWanted(true); setQuery(v); }} />
       {q ? (
         <section aria-label="Search results">
           <p className="f-muted" role="status">{docs === null ? "Loading…" : docs === "failed" ? "Search couldn't load. Check your connection and reload the page." : plural(hits.length, "story", "stories")}</p>
@@ -53,25 +50,19 @@ export function ArchiveView() {
   );
 }
 
-const DAYS = [["M", "Monday"], ["T", "Tuesday"], ["W", "Wednesday"], ["T", "Thursday"], ["F", "Friday"], ["S", "Saturday"], ["S", "Sunday"]];
-
 function Month({ month, editions }: { month: string; editions: EditionMeta[] }) {
-  const [y, m] = month.split("-").map(Number);
-  const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
-  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-  const cells = Array.from({ length: Math.ceil((lead + days) / 7) * 7 }, (_, i) => (i >= lead && i < lead + days ? i - lead + 1 : null));
-  const byDay = new Map(editions.map((e) => [Number(e.date.slice(8)), e]));
+  const byDay = new Map(editions.map((e) => [e.date, e]));
   return (
     <div className="f-month">
       <div>
         <h3 id={`m${month}`}>{monthName(month)}</h3>
         <table className="f-cal" aria-labelledby={`m${month}`}>
-          <thead><tr>{DAYS.map(([s, l]) => <th key={l} scope="col"><abbr aria-label={l} style={{ textDecoration: "none" }}>{s}</abbr></th>)}</tr></thead>
+          <thead><tr>{WEEKDAYS.map((d) => <th key={d} scope="col"><abbr aria-label={d}>{d[0]}</abbr></th>)}</tr></thead>
           <tbody>
-            {Array.from({ length: cells.length / 7 }, (_, w) => (
-              <tr key={w}>{cells.slice(w * 7, w * 7 + 7).map((d, i) => {
+            {monthWeeks(month).map((week, w) => (
+              <tr key={w}>{week.map((d, i) => {
                 const e = d ? byDay.get(d) : undefined;
-                return <td key={i}>{e ? <Link href={`/${e.date}/`} aria-label={`${longDate(e.date)}: ${e.title}`}>{d}</Link> : d}</td>;
+                return <td key={i}>{e ? <Link href={`/${e.date}/`} aria-label={`${longDate(e.date)}: ${e.title}`}>{Number(e.date.slice(8))}</Link> : d && Number(d.slice(8))}</td>;
               })}</tr>
             ))}
           </tbody>

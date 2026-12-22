@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Archive, Bookmark, CheckCircle, Download, Notes, Trash, Undo } from "@/icons";
 import { domainOf, download, shortDate, today } from "@/lib/format";
 import type { Note, Saved, StoryRef } from "@/lib/library";
 import { useFacet } from "./FacetProvider";
+import { Loading, SearchField } from "./controls";
 import { EmptyState } from "./ui";
 
 const TABS = [["unread", "Unread"], ["read", "Read"], ["archived", "Archived"], ["notes", "Notes"], ["all", "All"]] as const;
@@ -24,7 +25,6 @@ export function ReadingListView() {
   const { library, libraryState, setStatus, toggleSaved, removeNote, markRead, ui, toast } = useFacet();
   const [tab, setTab] = useState<Tab>("unread");
   const [query, setQuery] = useState("");
-  const id = useId();
 
   const rows: Row[] = [...new Set([...Object.keys(library.saved), ...Object.keys(library.notes)])].map((k) => {
     const saved = library.saved[k];
@@ -54,8 +54,8 @@ export function ReadingListView() {
             </div>
             <button type="button" className="f-btn f-btn-secondary f-btn-sm" disabled={!shown.length} onClick={exportMd}><Download size={14} /> Export as Markdown</button>
           </div>
-          {rows.length > 0 && <div className="f-field f-search" style={{ marginBottom: 20 }}><label htmlFor={id}>Search your list</label><input id={id} type="search" className="f-input" value={query} onChange={(e) => setQuery(e.target.value)} /></div>}
-          {libraryState === "loading" ? <p className="f-muted" role="status">Opening your reading list…</p> : shown.length ? (
+          {rows.length > 0 && <SearchField label="Search your list" value={query} onChange={setQuery} />}
+          {libraryState === "loading" ? <Loading>Opening your reading list…</Loading> : shown.length ? (
             <ul className="f-list">
               {shown.map(({ ref, saved, note }) => (
                 <li key={ref.id}>

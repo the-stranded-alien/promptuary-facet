@@ -6,6 +6,7 @@ import { searchDocs, toDocs } from "@/lib/search";
 import { checkEdition, isDay } from "@/lib/schema";
 import { editionJsonLd, editionMarkdown, llmsTxt, rss } from "@/lib/feeds";
 import { editionEmailHtml, editionEmailText, UNSUBSCRIBE_TAG } from "@/lib/email";
+import { addDays, addMonths, monthWeeks } from "@/lib/format";
 import { cleanPrefs } from "@/lib/prefs";
 import { slugify } from "@/lib/format";
 import { ARTS, artFor, draw, paintOrder, type Box } from "@/lib/art";
@@ -114,5 +115,19 @@ describe("pictures", () => {
   it("keeps a story's picture through Compose", () => {
     const e = parseEditions(files)[0];
     expect(draftToEdition(editionToDraft(e))).toEqual({ date: e.date, title: e.title, intro: e.intro, stories: e.stories });
+  });
+});
+
+describe("dates", () => {
+  it("moves by days and months, stopping at a short month's end", () => {
+    expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
+    expect(addMonths("2027-01-31", 1)).toBe("2027-02-28");
+    expect(addMonths("2026-12-15", 1)).toBe("2027-01-15");
+    expect(addMonths("2026-01-15", -1)).toBe("2025-12-15");
+  });
+  it("lays a month out in weeks from Monday", () => {
+    const weeks = monthWeeks("2026-12");
+    expect(weeks[0]).toEqual([null, "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"]);
+    expect(weeks.flat().filter(Boolean)).toHaveLength(31);
   });
 });

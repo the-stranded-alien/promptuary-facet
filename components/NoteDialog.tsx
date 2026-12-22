@@ -10,7 +10,7 @@ export function NoteDialog() {
   const { ui } = useFacet();
   const area = useRef<HTMLTextAreaElement>(null);
   return (
-    <Dialog open={ui.note !== null} onClose={() => ui.setNote(null)} title="Your note" className="f-note-dialog" initialFocus={area}>
+    <Dialog open={ui.note !== null} onClose={() => ui.setNote(null)} title="Your note" side initialFocus={area}>
       {ui.note && <NoteEditor key={ui.note.id} story={ui.note} area={area} />}
     </Dialog>
   );

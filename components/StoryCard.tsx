@@ -1,13 +1,14 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Bookmark, Check, CheckCircle, ChevronDown, ChevronUp, ExternalLink, Link as LinkIcon, Notes } from "@/icons";
+import { Bookmark, CheckCircle, ChevronDown, Link as LinkIcon, Message, More, Notes, Share } from "@/icons";
 import { artFor } from "@/lib/art";
 import { byline, domainOf } from "@/lib/format";
 import type { Story } from "@/lib/schema";
 import { SITE_URL, topicFacet, topicLabel, typeLabel } from "@/lib/taxonomy";
 import { useFacet } from "./FacetProvider";
 import { StoryArt } from "./StoryArt";
+import { Menu } from "./ui";
 
 /** lead: the top story, big. wire: text beside it. feature: picture above. brief: text only. */
 export type StoryLook = "lead" | "wire" | "feature" | "brief";
@@ -20,16 +21,23 @@ export function StoryCard({ story, day, look, note, preview, active }: { story: 
   const saved = Boolean(library.saved[story.id]);
   const read = Boolean(library.read[story.id]);
   const noted = Boolean(library.notes[story.id]?.body.trim());
+  const link = `${SITE_URL}/${day}/#${story.id}`;
   const busy = libraryState !== "ready";
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(`${SITE_URL}/${day}/#${story.id}`);
+      await navigator.clipboard.writeText(link);
       toast({ message: "Link copied." });
     } catch {
       toast({ tone: "error", message: "Your browser blocked copying. Open the story and copy its address instead." });
     }
   }
+  const share = () => void navigator.share({ title: story.title, text: story.whyRead, url: link }).catch(() => undefined);
+  const summaryButton = story.summary && (
+    <button type="button" className="f-act" aria-expanded={open} aria-controls={summaryId} onClick={() => setOpen(!open)}>
+      Summary<span className="sr-only"> of {story.title}</span> <ChevronDown size={14} />
+    </button>
+  );
   const opened = () => { if (!preview && !busy) markRead(story.id); };
 
   return (
@@ -46,31 +54,25 @@ export function StoryCard({ story, day, look, note, preview, active }: { story: 
       </h2>
       <p className="f-story-by"><span className="f-mono">{domainOf(story.url)}</span>{story.authors.length > 0 && <span>{byline(story.authors)}</span>}</p>
       <p className="f-story-why">{story.whyRead}</p>
-      {story.summary && (
-        <>
-          <button type="button" className="f-more" aria-expanded={open} aria-controls={summaryId} onClick={() => setOpen(!open)}>
-            {open ? "Hide summary" : "Show summary"}<span className="sr-only"> of {story.title}</span> {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-          </button>
-          <div id={summaryId} className="f-summary" data-closed={!open || undefined}>{story.summary.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}</div>
-        </>
-      )}
       {!preview && (
         <div className="f-story-actions">
-          <Action label={saved ? "Remove from reading list" : "Save to reading list"} title={story.title} pressed={saved} disabled={busy} onClick={() => toggleSaved(ref)}><Bookmark size={16} /></Action>
-          <Action label={noted ? "Edit note" : "Add note"} title={story.title} pressed={noted} disabled={busy} onClick={() => ui.setNote(ref)}><Notes size={16} /></Action>
-          <Action label={read ? "Mark as unread" : "Mark as read"} title={story.title} pressed={read} disabled={busy} onClick={() => markRead(story.id, !read)}>{read ? <CheckCircle size={16} /> : <Check size={16} />}</Action>
-          <Action label="Copy link" title={story.title} onClick={copyLink}><LinkIcon size={16} /></Action>
-          {story.discussionUrl && <a className="f-more end" href={story.discussionUrl} target="_blank" rel="noopener noreferrer">Discussion <ExternalLink size={12} /></a>}
+          <button type="button" className="f-act" data-on={saved || undefined} disabled={busy} onClick={() => toggleSaved(ref)}>
+            <Bookmark size={16} variant={saved ? "filled" : undefined} /> {saved ? "Saved" : "Save"}<span className="sr-only">{saved ? `. Press to remove from reading list: ${story.title}` : ` to reading list: ${story.title}`}</span>
+          </button>
+          {summaryButton}
+          <Menu label={`More for ${story.title}`} title="More" items={[
+            { label: noted ? "Edit note" : "Add note", icon: Notes, disabled: busy, onSelect: () => ui.setNote(ref) },
+            { label: read ? "Mark as unread" : "Mark as read", icon: CheckCircle, disabled: busy, onSelect: () => markRead(story.id, !read) },
+            { divider: true },
+            { label: "Copy link", icon: LinkIcon, onSelect: copyLink },
+            ...(typeof navigator !== "undefined" && "share" in navigator ? [{ label: "Share…", icon: Share, onSelect: share }] : []),
+            ...(story.discussionUrl ? [{ label: "Open the discussion", icon: Message, onSelect: () => window.open(story.discussionUrl, "_blank", "noopener,noreferrer") }] : []),
+          ]}><More size={18} /></Menu>
         </div>
       )}
+      {preview && summaryButton}
+      {story.summary && <div id={summaryId} className="f-summary" data-closed={!open || undefined}>{story.summary.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}</div>}
       </div>
     </article>
-  );
-}
-
-/** The label changes with the state, so screen readers get the words and the colour shows it to everyone else. */
-function Action({ label, title, pressed, disabled, onClick, children }: { label: string; title: string; pressed?: boolean; disabled?: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button type="button" className="pr-icon-btn" data-on={pressed || undefined} aria-label={`${label}: ${title}`} data-tooltip={label} data-tooltip-side="top" data-tooltip-align="start" disabled={disabled} onClick={onClick}>{children}</button>
   );
 }

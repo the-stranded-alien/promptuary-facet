@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Printer, Search, Sliders } from "@/icons";
+import { ChevronDown, ChevronLeft, ChevronRight, Printer, Search, Sliders } from "@/icons";
 import { longDate, plural, weekDate } from "@/lib/format";
 import { rank, SORTS, type SortKey } from "@/lib/rank";
 import type { Edition } from "@/lib/schema";
@@ -11,7 +11,8 @@ import { SOURCES, TOPICS, TYPES, topicFacet } from "@/lib/taxonomy";
 import { EditionSummary } from "./EditionSummary";
 import { useFacet } from "./FacetProvider";
 import { StoryGrid } from "./StoryGrid";
-import { EmptyState, isTyping } from "./ui";
+import { DateButton } from "./controls";
+import { Dialog, EmptyState, isTyping, PHONE, useMedia } from "./ui";
 
 export function EditionView({ edition }: { edition: Edition }) {
   const { editions, library, libraryState, toggleSaved, markRead, ui } = useFacet();
@@ -23,6 +24,7 @@ export function EditionView({ edition }: { edition: Edition }) {
   const [active, setActive] = useState<string | null>(null);
   const [filtering, setFiltering] = useState(false);
   const panelId = useId();
+  const phone = useMedia(PHONE);
 
   const at = editions.findIndex((e) => e.date === edition.date);
   const newer = editions[at - 1];
@@ -69,12 +71,22 @@ export function EditionView({ edition }: { edition: Edition }) {
     return () => removeEventListener("keydown", onKey);
   }, [active, stories, older, newer, router, libraryState, library.read, markRead, toggleSaved, ui, edition.date]);
 
+  const choices = (
+    <>
+      <Choices label="Topic" all="All topics" value={topic} onChange={setTopic} options={topics.map((t) => ({ ...t, n: count("topic", t.id), dot: true }))} />
+      <Choices label="Source" all="All sources" value={source} onChange={setSource} options={sources.map((s) => ({ ...s, n: count("source", s.id) }))} />
+      <Choices label="Type" all="All types" value={type} onChange={setType} options={types.map((t) => ({ ...t, n: count("type", t.id) }))} />
+      <Choices label="Sort by" value={sort} onChange={(v) => setSort(v as SortKey)} options={SORTS} />
+    </>
+  );
   return (
     <div className="f-page f-edition">
       <header className="f-edition-head">
         <div className="f-bar">
           <p className="f-bar-date">
-            <time dateTime={edition.date}><span className="f-hide-sm">{longDate(edition.date)}</span><span className="f-only-sm" aria-hidden="true">{weekDate(edition.date)}</span></time>
+            <DateButton title="Go to another day" className="f-day" value={edition.date} about={(d) => editions.find((e) => e.date === d)?.title} onPick={(d) => router.push(`/${d}/`)}>
+              <time dateTime={edition.date}><span className="f-hide-sm">{longDate(edition.date)}</span><span className="f-only-sm">{weekDate(edition.date)}</span></time><span className="sr-only">. Go to another day</span> <ChevronDown size={14} />
+            </DateButton>
             <span>Edition {edition.number}</span>
             <span aria-live="polite">{read ? `${read} of ${edition.stories.length} read` : plural(edition.stories.length, "story", "stories")}</span>
           </p>
@@ -82,15 +94,15 @@ export function EditionView({ edition }: { edition: Edition }) {
             <PagerLink to={older?.date} label="Older edition"><ChevronLeft size={18} /></PagerLink>
             <PagerLink to={newer?.date} label="Newer edition"><ChevronRight size={18} /></PagerLink>
             <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end" onClick={() => window.print()}><Printer size={18} /></button>
-            <button type="button" className="f-btn f-btn-ghost f-btn-sm" aria-expanded={filtering} aria-controls={panelId} data-on={changed || undefined} onClick={() => setFiltering(!filtering)}><Sliders size={16} /> Filter</button>
+            <button type="button" className="f-btn f-btn-ghost f-btn-sm" aria-expanded={filtering} aria-controls={phone ? undefined : panelId} aria-haspopup={phone ? "dialog" : undefined} data-on={changed || undefined} onClick={() => setFiltering(!filtering)}><Sliders size={16} /> Filter</button>
           </div>
         </div>
-        <section id={panelId} className="f-filters" aria-label="Filter and sort" hidden={!filtering}>
-          <Choices label="Topic" all="All topics" value={topic} onChange={setTopic} options={topics.map((t) => ({ ...t, n: count("topic", t.id), dot: true }))} />
-          <Choices label="Source" all="All sources" value={source} onChange={setSource} options={sources.map((s) => ({ ...s, n: count("source", s.id) }))} />
-          <Choices label="Type" all="All types" value={type} onChange={setType} options={types.map((t) => ({ ...t, n: count("type", t.id) }))} />
-          <Choices label="Sort by" value={sort} onChange={(v) => setSort(v as SortKey)} options={SORTS} />
-        </section>
+        {phone ? (
+          <Dialog open={filtering} onClose={() => setFiltering(false)} title="Filter and sort">
+            <div className="f-dialog-body f-filters">{choices}</div>
+            <div className="f-dialog-foot"><button type="button" className="f-btn f-btn-primary f-btn-lg" onClick={() => setFiltering(false)}>{stories.length ? `Show ${plural(stories.length, "story", "stories")}` : "No stories match"}</button></div>
+          </Dialog>
+        ) : <section id={panelId} className="f-filters" aria-label="Filter and sort" hidden={!filtering}>{choices}</section>}
         {changed && (
           <p className="f-showing" role="status">
             <span>{filtered ? `Showing ${stories.length} of ${plural(edition.stories.length, "story", "stories")}` : `Sorted by ${SORTS.find((s) => s.id === sort)!.label.toLowerCase()}`}</span>

@@ -6,6 +6,7 @@ import { IconStyleContext } from "@/icons";
 import { createLibrary, type Library, type LoadState, type SavedStatus, type StoryRef } from "@/lib/library";
 import { prefsStore, type Prefs } from "@/lib/prefs";
 import type { EditionMeta } from "@/lib/schema";
+import { useMedia } from "./ui";
 
 export const libraryStore = createLibrary();
 
@@ -45,19 +46,10 @@ export function useFacet(): FacetContextValue {
   return ctx;
 }
 
-const DARK = "(prefers-color-scheme: dark)";
-function useSystemDark(): boolean {
-  return useSyncExternalStore(
-    (cb) => { const mq = matchMedia(DARK); mq.addEventListener("change", cb); return () => mq.removeEventListener("change", cb); },
-    () => matchMedia(DARK).matches,
-    () => false,
-  );
-}
-
 export function FacetProvider({ editions, children }: { editions: EditionMeta[]; children: ReactNode }) {
   const { state: libraryState, library } = useSyncExternalStore(libraryStore.subscribe, libraryStore.get, libraryStore.server);
   const prefs = useSyncExternalStore(prefsStore.subscribe, prefsStore.get, prefsStore.server);
-  const systemDark = useSystemDark();
+  const systemDark = useMedia("(prefers-color-scheme: dark)");
   const resolvedTheme = prefs.theme === "system" ? (systemDark ? "dark" : "light") : prefs.theme;
 
   const [palette, setPalette] = useState(false);

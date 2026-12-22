@@ -1,0 +1,67 @@
+{
+  "day": "2026-11-21",
+  "at": "2026-11-21T18:30:00.000Z",
+  "offered": {
+    "google-research": 1,
+    "aws-architecture": 1,
+    "krebs": 1,
+    "techcrunch-ai": 4,
+    "mit-news": 2,
+    "eff": 1,
+    "hacker-news": 33
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "leans-own-experts-confirm-the-proof-of-the-riemann-hypothesi",
+      "source": "hacker-news",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "because": "The people best placed to check a historic claim explain exactly what they checked.",
+      "impact": 10,
+      "importance": 10,
+      "also": [
+        {
+          "source": "techcrunch-ai",
+          "url": "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/"
+        }
+      ]
+    },
+    {
+      "id": "update-gnupgs-library-a-crafted-key-can-leak-data",
+      "source": "hacker-news",
+      "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+      "because": "A critical fix for a library inside many mail and signing programs, with clear advice.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "how-googles-ai-learned-to-phone-a-restaurant-for-you",
+      "source": "google-research",
+      "url": "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/",
+      "because": "Ten years of lessons on the hard parts of speaking with people in real time.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "what-to-think-about-before-you-write-another-rust-gui",
+      "source": "hacker-news",
+      "url": "https://linebender.org/blog/next-100-guis/",
+      "because": "Advice from someone with many years in the field, on a subject that AI has suddenly made busy.",
+      "impact": 4,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "ai-forecasts-that-cant-leave-the-bounds-of-physics",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/new-approach-enables-physically-consistent-ai-models-chaotic-systems-1120",
+      "because": "A useful idea for making AI models of weather and flows trustworthy, with the code made available.",
+      "impact": 5,
+      "importance": 4.6,
+      "also": []
+    }
+  ],
+  "passed": []
+}

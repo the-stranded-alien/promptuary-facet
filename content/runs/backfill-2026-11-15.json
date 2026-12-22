@@ -3,7 +3,7 @@
   "at": "2026-11-15T18:30:00.000Z",
   "offered": {
     "raschka": 1,
-    "hacker-news": 18
+    "hacker-news": 23
   },
   "failed": [],
   "picked": [
@@ -23,6 +23,51 @@
       "because": "A short, clearly argued position on a question most teams that use AI haven't settled.",
       "impact": 4,
       "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "old-bitly-links-in-famous-posts-now-lead-somewhere-else",
+      "source": "hacker-news",
+      "url": "https://ransomnews.com/burger-king-tweet-bitly-link-hijack-2026/",
+      "because": "First-hand checks of a hijack that touches years of old posts, confirmed by the company.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "jiff-1-0-dates-and-times-in-rust-that-are-hard-to-get-wrong",
+      "source": "hacker-news",
+      "url": "https://burntsushi.net/jiff/",
+      "because": "A stable release of a library many Rust tools already rely on, with a good tour of the subject.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "hosting-your-own-map-of-the-world-is-now-cheap",
+      "source": "hacker-news",
+      "url": "https://bruceroettgers.eu/blog/protomaps/",
+      "because": "Short practical guide with prices for something many small projects need.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "the-monitor-that-cut-a-fast-connection-by-75",
+      "source": "hacker-news",
+      "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+      "because": "A satisfying hunt for a strange fault, with a cause that others with the same desk set-up may share.",
+      "impact": 3,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "why-does-so-much-software-break-at-once",
+      "source": "hacker-news",
+      "url": "https://www.breck-mckye.com/blog/2026/11/software-is-breaking-down-at-a-systemic-level/",
+      "because": "Looks past the easy answer to a question that a bad week raised for everybody.",
+      "impact": 5,
+      "importance": 7.6,
       "also": []
     }
   ],

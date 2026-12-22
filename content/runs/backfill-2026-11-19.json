@@ -1,0 +1,148 @@
+{
+  "day": "2026-11-19",
+  "at": "2026-11-19T18:30:00.000Z",
+  "offered": {
+    "openai": 5,
+    "deepmind": 2,
+    "hugging-face": 2,
+    "aws-architecture": 3,
+    "nvidia-developer": 2,
+    "discord": 1,
+    "spotify": 1,
+    "planetscale": 1,
+    "neon": 3,
+    "clickhouse": 3,
+    "webkit": 1,
+    "techcrunch-ai": 18,
+    "ieee-spectrum": 2,
+    "mit-news": 2,
+    "eff": 1,
+    "hf-papers": 3,
+    "hacker-news": 35
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "the-letter-lets-attackers-into-rails-servers",
+      "source": "hacker-news",
+      "url": "https://verialabs.com/ruby2shell/",
+      "because": "A critical hole in Ruby itself that works against Rails as it comes, with versions and fixes listed.",
+      "impact": 10,
+      "importance": 9.3,
+      "also": []
+    },
+    {
+      "id": "postgresql-19-can-tidy-a-table-while-you-use-it",
+      "source": "hacker-news",
+      "url": "https://www.postgresql.org/docs/release/19.0/",
+      "because": "The yearly release of a database that a large part of the industry runs on.",
+      "impact": 9,
+      "importance": 8.8,
+      "also": []
+    },
+    {
+      "id": "the-uk-must-admit-its-secret-order-to-apple",
+      "source": "hacker-news",
+      "url": "https://macanorak.com/uk-government-forced-to-admit-it-issued-apple-a-secret-encryption-order/",
+      "because": "A court decision about encryption that affects Apple's users far beyond the UK.",
+      "impact": 7,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "php-8-6-lets-you-fill-in-some-of-a-function-now-the-rest-lat",
+      "source": "hacker-news",
+      "url": "https://www.php.net/releases/8.6/en.php",
+      "because": "A yearly release of a language that runs much of the web, with features people will use.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "a-trading-platform-stores-its-users-settings-in-sqlite",
+      "source": "hacker-news",
+      "url": "https://zerodha.tech/blog/high-performance-distributed-blob-storage/",
+      "because": "Explains a simple storage system that replaced two others, by the team that runs it.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "out-of-memory-on-linux-compress-it-first",
+      "source": "hacker-news",
+      "url": "https://curiousbits.nl/blog/do-not-buy-ram-compress/",
+      "because": "A cheap, tested fix for a common problem, now that memory costs so much.",
+      "impact": 5,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "openais-agents-look-for-whatever-made-chatgpt-slower",
+      "source": "openai",
+      "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+      "because": "A detailed look at agents doing a real maintenance job, with counts instead of promises.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "can-you-skip-the-a-b-test-if-your-ai-passes-its-evals",
+      "source": "spotify",
+      "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/",
+      "because": "A careful answer to a question every team with AI features has, with the statistics explained.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "a-small-model-predicts-how-long-training-really-takes",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
+      "because": "Uses real production data to replace a rule of thumb that turns out to be badly wrong.",
+      "impact": 4,
+      "importance": 5.4,
+      "also": []
+    },
+    {
+      "id": "shepherd-lets-one-agent-supervise-the-others-with-an-undo-bu",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/ai-agent-manager",
+      "because": "Explains a research idea for controlling long-running agents in terms developers already know.",
+      "impact": 5,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "metas-assistant-reportedly-showed-testers-strangers-bank-bal",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/",
+      "because": "A warning about assistants with access to private data, based on what employees reported.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "when-one-company-fails-everyone-is-offline",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/11/outage-chaos-when-tech-too-big-fail",
+      "because": "Argues that recent outages are a question of law and competition, not only of engineering.",
+      "impact": 5,
+      "importance": 5.8,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "How the European Commission rolled out Matrix to more than 40k staff",
+      "url": "https://element.io/blog/how-the-european-commission-rolled-out-matrix-to-more-than-40-000-staff/",
+      "reason": "The page is mostly a list of conference videos."
+    },
+    {
+      "source": "techcrunch-ai",
+      "title": "At Nasdaq opening bell, Anthropic CEO recommits to pacing AI development",
+      "url": "https://techcrunch.com/2026/11/19/at-nasdaq-opening-bell-anthropic-ceo-recommits-to-pacing-ai-development/",
+      "reason": "A speech at a stock market opening, without anything new for readers."
+    }
+  ]
+}

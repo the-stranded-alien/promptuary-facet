@@ -281,6 +281,28 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50452655",
       "importance": 7.2,
       "published": "2026-11-09T00:00:00.000Z"
+    },
+    {
+      "id": "an-ai-answer-on-google-costs-websites-40-of-their-clicks",
+      "title": "An AI answer on Google costs websites 40% of their clicks",
+      "url": "https://revscope.co/blog/search-seo-geo-2026/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if anyone finds your work through search. It has numbers from a real experiment, and little patience for the tricks being sold as a cure.",
+      "summary": "Two years ago, 5.93% of the results in a panel of 20 million keywords had an AI Overview. This August it was 61.43%. So far, nobody has shown a way to win those visits back. In March, AI assistants sent websites 0.3% of their traffic.\n\nA new trade promises to get your pages into AI answers. The article finds that it's mostly ordinary search work plus two things: being mentioned on the sites those answers draw from, and writing pages that are easy to quote. It found little evidence for anything else.",
+      "gist": "Researchers hid AI Overviews from some people and compared. The Overviews cut clicks to other sites by about 40%.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50540178",
+      "importance": 8,
+      "published": "2026-11-09T00:00:00.000Z"
     }
   ]
 }

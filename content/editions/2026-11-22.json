@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-22",
+  "title": "The same day, two proofs claimed",
+  "intro": "A second attempt at the Riemann hypothesis, written by a human, and a check on whether AI providers keep their word about your data.",
+  "stories": [
+    {
+      "id": "researchers-catch-ai-providers-that-didnt-keep-their-data-pr",
+      "title": "Researchers catch AI providers that didn't keep their data promises",
+      "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "authors": [
+        "OpenRouter"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you picked a provider because it says it stores nothing. Someone tested that claim, and it didn't always hold.",
+      "summary": "OpenRouter sends your requests on to many companies that run models. Security researchers found that data at some of them had been compromised, or that their promises about data weren't kept. OpenRouter says its own systems weren't breached.\n\nSome of the 125 were removed as a precaution. Customers who may be affected have been told. The company now wants to run such tests all the time, and to find out where requests are quietly passed on to others. A list of statements from providers is on the page.",
+      "gist": "OpenRouter dropped three providers and took the “Zero Data Retention” label off 125 endpoints.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50595554",
+      "importance": 8.3,
+      "published": "2026-11-22T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "the-other-attempt-at-the-riemann-hypothesis-written-by-a-hum",
+      "title": "The other attempt at the Riemann hypothesis, written by a human",
+      "url": "https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you know some complex analysis and want to see a real attempt at close range, doubts included.",
+      "summary": "One proof is 17 million lines that a computer has checked and nobody has read. The other is a book by one person that people can read and no computer has checked. Both appeared on the same day.\n\nThe post sketches Masullo's strategy in a very simplified way and lists problems that others have pointed out. The author isn't an expert in number theory, says so, and asks readers to correct mistakes. It also links to guides for the AI proof.",
+      "gist": "On November 20, 2026, the day of the AI proof, Alessandro Masullo's 940-page manuscript appeared.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50598441",
+      "importance": 8,
+      "published": "2026-11-22T00:47:50.000Z"
+    },
+    {
+      "id": "ai-beats-googles-engineers-at-writing-the-shortest-code",
+      "title": "AI beats Google's engineers at writing the shortest code",
+      "url": "https://bjin.github.io/go-codegolf-benchmark/#leaderboard",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you enjoy code golf, or if you're tired of the usual benchmarks. The people to beat were very good at this.",
+      "summary": "Back then there was one problem a week on an internal site, and people competed to solve it in as few bytes as possible. The author brought back 32 of the problems.\n\nEvery model gets 30 minutes per problem in each of eight languages. The score is the length of the code, not only whether it works. It's a nice test because a good answer needs odd tricks in each language, and there's always a shorter one to look for.",
+      "gist": "GPT-6.2 Astra is the first model to beat the records from an internal contest at Google in 2015.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50601280",
+      "importance": 7.3,
+      "published": "2026-11-22T16:44:48.000Z"
+    }
+  ]
+}

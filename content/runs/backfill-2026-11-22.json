@@ -1,0 +1,40 @@
+{
+  "day": "2026-11-22",
+  "at": "2026-11-22T18:30:00.000Z",
+  "offered": {
+    "openai": 1,
+    "techcrunch-ai": 3,
+    "hacker-news": 24
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "researchers-catch-ai-providers-that-didnt-keep-their-data-pr",
+      "source": "hacker-news",
+      "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "because": "Shows that a privacy label on an AI service may not hold, and what one middleman does about it.",
+      "impact": 8,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "the-other-attempt-at-the-riemann-hypothesis-written-by-a-hum",
+      "source": "hacker-news",
+      "url": "https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/",
+      "because": "Tries to explain a 940-page paper in simple terms, and is open about its own uncertainty.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "ai-beats-googles-engineers-at-writing-the-shortest-code",
+      "source": "hacker-news",
+      "url": "https://bjin.github.io/go-codegolf-benchmark/#leaderboard",
+      "because": "An original, playful test with a strong human record to beat.",
+      "impact": 4,
+      "importance": 7.3,
+      "also": []
+    }
+  ],
+  "passed": []
+}

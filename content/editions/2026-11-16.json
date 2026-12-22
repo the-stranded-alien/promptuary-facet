@@ -1,0 +1,242 @@
+{
+  "date": "2026-11-16",
+  "title": "Thirty days instead of ninety",
+  "intro": "Anthropic gives vendors less time to fix holes, an ad blocker is turned against its users, and an outage at Microsoft reaches a hotel pool.",
+  "stories": [
+    {
+      "id": "anthropic-cuts-the-time-to-fix-a-bug-from-90-days-to-30",
+      "title": "Anthropic cuts the time to fix a bug from 90 days to 30",
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "labs",
+      "type": "news",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you maintain software. From January 1, 2027 you may have a month, not three, before a serious bug in it becomes public.",
+      "summary": "AI has become much better at finding holes, and Anthropic says that has changed how it thinks about deadlines. Reports that are already under way keep their old dates.\n\nFull technical details will follow 30 days after a patch instead of 45. Some serious bugs were reported more than 90 days ago and still haven't been published. Their maintainers get another 30 days, and then those go public too. The post doesn't make the work of fixing any smaller.",
+      "gist": "Serious bugs get 30 days and all others 45. If you don't answer, a coordinator is called in after 15.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.6,
+      "published": "2026-11-16T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-website-could-use-ublock-origin-against-you",
+      "title": "A website could use uBlock Origin against you",
+      "url": "https://iter.ca/post/ubo-uxss/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this if you write browser extensions, or just use one. A tool that may change every page is worth attacking.",
+      "summary": "uBlock Origin lets you pick an element on a page and block it. That picker is itself a small page that websites can load. An attacker could load it invisibly and steer it into adding a filter, and trusted filters may run code on other sites.\n\nThe worst version affected Firefox, with a milder one in uBO Lite. The author had a hunch and asked GPT-5.6 Sol to look, and it found the hole. They checked it, wrote the text themselves, and had Claude write most of the demonstration.",
+      "gist": "One click on a hostile page could add a hidden filter that runs code on any other site. It's fixed now.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50513160",
+      "importance": 8.1,
+      "published": "2026-11-15T18:30:35.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "windows-11-notes-which-coding-agents-you-use",
+      "title": "Windows 11 notes which coding agents you use",
+      "url": "https://xusheng.dev/posts/windows-coding-agent-telemetry/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if you develop on Windows. There's a setting to change, and the investigation itself is a pleasure to follow.",
+      "summary": "The author asked AI to go through new Windows files for undocumented features. One contained a list of coding agents and developer tools. Following it led to a part of Windows that records which of them have been used, saves that on the computer, and passes it to Windows Diagnostics.\n\nIt goes to Microsoft unless you've switched off “optional” diagnostic data, which is on by default. What's reported is that a tool was used, according to the post.",
+      "gist": "A system file looks for programs such as claude.exe, codex.exe and python.exe, and reports what it saw.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50524736",
+      "importance": 8.5,
+      "published": "2026-11-16T05:00:00.000Z",
+      "plain": {
+        "title": "Windows keeps a note of the AI tools you use",
+        "whyRead": "Read this if you use Windows 11 and prefer to share less. One switch in the privacy settings makes a difference.",
+        "summary": "Someone looked closely at Windows 11 and found that it checks whether certain programs are used, among them AI helpers for programmers. It writes that down and can send it to Microsoft.\n\nThis happens when “optional diagnostic data” is on, and it is on unless you've changed it. You can turn it off in the Windows settings."
+      }
+    },
+    {
+      "id": "a-missed-email-about-chlorine-hurt-15-hotel-guests",
+      "title": "A missed email about chlorine hurt 15 hotel guests",
+      "url": "https://www1.wdr.de/nrw/rheinland/rhein-erft-kreis/technischer-defekt-chlor-phantasialand-100.html",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if any alarm in your system arrives by email and nowhere else. The original isn't in English, but it's short and your browser can translate it.",
+      "summary": "At a hotel of the Phantasialand theme park in Brühl, the machine that adds chlorine to the pool went wrong. The monitoring system sent its alarm by email, on the very Friday that Microsoft's mail was down, so nobody saw it.\n\nGuests complained of irritated airways, and 15 people were affected. Four went to hospital, and one had to stay. The fault itself was noticed. The warning was what got lost, because it had only one way out.",
+      "gist": "A pool pumped in too much chlorine. The safety system noticed, but its warning went through Outlook during the outage.",
+      "scores": {
+        "interest": 8,
+        "depth": 3,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50509411",
+      "importance": 6.9,
+      "published": "2026-11-16T14:15:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "solid-2-0-teaches-signals-to-wait",
+      "title": "Solid 2.0 teaches signals to wait",
+      "url": "https://www.solidjs.com/blog/solid-2-0-the-long-hold/",
+      "authors": [
+        "Ryan Carniato"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "tree",
+      "whyRead": "Read this if you build for the web with any framework. What Solid tried five years ago is in most of them today.",
+      "summary": "When Solid 1.0 bet on signals, that was unusual. Now Angular, Svelte and Vue use them, and there's a proposal to build them into the language of the web itself.\n\nThe new version, now stable, brings asynchronous data into the same system. A value can arrive later, and the parts of the page that need it know what to do, without extra code around it. The aim is an application that keeps knowing its own shape, even when it's spread over a server and a browser.",
+      "gist": "In Solid 2.0 a computed value can be a promise, and everything that depends on it understands that.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50536387",
+      "importance": 7.4,
+      "published": "2026-11-16T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "coding-agents-get-cheaper-when-they-remember-last-time",
+      "title": "Coding agents get cheaper when they remember last time",
+      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "authors": [
+        "Aaron J. Li",
+        "Weijia Xu",
+        "Chandan Singh",
+        "Jeevana Priya Inala",
+        "Bin Yu",
+        "Ion Stoica"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if your agent works in the same code every day and starts by asking how to run the tests.",
+      "summary": "Agents often begin from nothing. They look up familiar facts again, load tools they never use, and repeat what failed yesterday. All of that costs tokens.\n\nThe plugin studies past sessions in a repository and passes on what's worth knowing. It doesn't change the agent or its model. Costs fell in every repository the researchers tried, while the share of solved tasks stayed roughly the same. So expect a smaller bill, not better answers.",
+      "gist": "TokenEconomizer learns from earlier sessions and cut costs by 18.4–30.9% on 277 real bug fixes.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.2,
+      "published": "2026-11-16T17:01:35.000Z"
+    },
+    {
+      "id": "a-language-model-improves-itself-by-editing-its-own-weights",
+      "title": "A language model improves itself by editing its own weights",
+      "url": "https://arxiv.org/abs/2611.21885",
+      "authors": [
+        "Jiajun Fan",
+        "Neil He",
+        "Changyi Yang",
+        "Andy Mao",
+        "Xi Zhu",
+        "Chaoran Cheng"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if the idea of AI improving itself sounds vague. Here it's an experiment, with a score before and after.",
+      "summary": "A model normally changes through training. In this paper it gets its own weights, its graded answers and a way to run itself. It works out what goes wrong and rewrites the weights behind it, with no training at all.\n\nIt tries each edit on practice problems and keeps what works. Over eight sessions in a row, accuracy only went up. It could even repair a damaged copy of itself to more than 80% of the original accuracy. Smaller models in one family made no edit or broke themselves.",
+      "gist": "An open 27B model diagnosed its own mistakes, changed its weights, and became 6.6 points more accurate.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 10,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50577265",
+      "importance": 8,
+      "published": "2026-11-15T18:30:00.000Z"
+    },
+    {
+      "id": "let-an-agent-check-its-work-before-you-do",
+      "title": "Let an agent check its work before you do",
+      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+      "authors": [
+        "Addy Osmani"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you spend your day checking what an agent wrote. The advice is about Claude Code, but it fits any of them.",
+      "summary": "If you have to check everything yourself, you can only keep one or two agents busy. If they can run tests, benchmarks or the real application and show the result, you can let many work side by side.\n\nIn the company's own tests, a separate grader with a list of criteria raised success by up to 10 points. The post also suggests turning a mistake that keeps coming back into a fixed rule or a check. It's written by the maker of the tool, so weigh the numbers accordingly.",
+      "gist": "The team says about 90% of its code is written and reviewed by Claude, so proof matters more than trust.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 4,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50529612",
+      "importance": 7.2,
+      "published": "2026-11-16T00:00:00.000Z"
+    },
+    {
+      "id": "a-flying-camera-for-your-living-room-and-what-the-eff-says",
+      "title": "A flying camera for your living room, and what the EFF says",
+      "url": "https://www.eff.org/deeplinks/2026/11/amazon-rings-new-indoor-surveillance-drone-not-compatible-privacy",
+      "authors": [
+        "Matthew Guariglia",
+        "Bill Budington"
+      ],
+      "source": "news",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this before you buy a camera that moves around your home by itself. Whoever has your account can see inside.",
+      "summary": "The small drone flies set routes and takes off when a sensor goes off. To do that, it builds a model of your home, and that knowledge may stay with Ring even after you delete the videos.\n\nThe EFF's first worry is simple: anyone who gets into the account gets a view of the house, and that has happened with Ring before. It also points to the company's renewed partnership with the police. It's an opinion, and a clear one.",
+      "gist": "Amazon Ring's indoor drone maps your rooms, films them, and sends the video to the company.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 6
+      },
+      "importance": 5.8,
+      "published": "2026-11-16T17:58:26.000Z"
+    }
+  ]
+}

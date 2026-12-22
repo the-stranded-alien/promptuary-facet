@@ -50,6 +50,129 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50507303",
       "importance": 7.8,
       "published": "2026-11-15T14:46:58.000Z"
+    },
+    {
+      "id": "old-bitly-links-in-famous-posts-now-lead-somewhere-else",
+      "title": "Old Bitly links in famous posts now lead somewhere else",
+      "url": "https://ransomnews.com/burger-king-tweet-bitly-link-hijack-2026/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you ever used a link shortener in something that's still online. The link can outlive the account that made it.",
+      "summary": "Links in old posts from Burger King and McDonald's sent people to unrelated pages. CNN found the same in posts from Bill Gates, Justin Trudeau, the FBI and others. Bitly has suspended the accounts involved and is switching the links off.\n\nThe site that investigated also found 49 links that had been created again years after the original posts and still look harmless. For your own pages, the lesson is simple: link to the real address.",
+      "gist": "Bitly confirmed that attackers took over “certain old, inactive links” and pointed them at other sites.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50511395",
+      "importance": 8.3,
+      "published": "2026-11-15T14:31:55.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Why an old link can suddenly send you to the wrong place",
+        "whyRead": "Read this to learn why short links deserve a second look, even in a post from someone you trust.",
+        "summary": "Bitly makes long web addresses short. Many companies and politicians used it in their posts years ago. Some of those short links had stopped working, and attackers found a way to claim them.\n\nClick one in an old post and you could land on a completely different page. Bitly says it has found the problem and is switching off the links concerned."
+      }
+    },
+    {
+      "id": "jiff-1-0-dates-and-times-in-rust-that-are-hard-to-get-wrong",
+      "title": "Jiff 1.0: dates and times in Rust that are hard to get wrong",
+      "url": "https://burntsushi.net/jiff/",
+      "authors": [
+        "Andrew Gallant"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you write Rust and have ever added 24 hours to get to tomorrow. It's also a fine introduction to why time is hard.",
+      "summary": "Most mistakes with dates come from forgetting the time zone. Jiff makes it part of the normal way of working, so the easy path is the right one.\n\nThe author plans to stay on version 1.0 indefinitely unless a serious flaw turns up. That matters for a library that others build into their own public interfaces. The announcement doubles as a tour: time zones, durations, rounding, formatting, and which type to use when.",
+      "gist": "The library puts time zones first, so changes to summer time stop causing bugs. Cargo and uv already use it.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50519744",
+      "importance": 7.4,
+      "published": "2026-11-15T00:00:00.000Z"
+    },
+    {
+      "id": "hosting-your-own-map-of-the-world-is-now-cheap",
+      "title": "Hosting your own map of the world is now cheap",
+      "url": "https://bruceroettgers.eu/blog/protomaps/",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if you want a map on your site without a bill that explodes on a good day. The whole world fits in one file.",
+      "summary": "Commercial map services get expensive when a project becomes popular. Mapbox charges $5 per 1,000 loads after the free part. With PMTiles you download one file, put it on storage, and the browser asks for just the piece it needs.\n\nThe post shows how to cut out only the area you need and how to publish it on Bunny.net, at about $0.01 per GB for Europe and North America. The link to that host is an affiliate link, and other hosts work too.",
+      "gist": "Protomaps puts all map tiles into a single file that a normal file host can serve in small parts.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50509837",
+      "importance": 7.1,
+      "published": "2026-11-15T00:00:00.000Z"
+    },
+    {
+      "id": "the-monitor-that-cut-a-fast-connection-by-75",
+      "title": "The monitor that cut a fast connection by 75%",
+      "url": "https://blog.tymscar.com/posts/studiodisplayethernet/",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "search",
+      "whyRead": "Read this if everything on your desk is plugged into your screen. A quick speed test may surprise you.",
+      "summary": "The author has a 2.5 gigabit line and wanted to show it off. Downloads were four times too slow, which is odd, since slow uploads are the usual complaint. The provider checked, and a second laptop had the same trouble.\n\nWhat they had in common was the one-cable set-up: everything goes through an Apple Studio Display XDR, including the network adapter. The post tells how the author narrowed it down, one part at a time.",
+      "gist": "Upload was fine at 2.4 Gbps, but download stopped at 600 Mbps. The provider wasn't the problem.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50587875",
+      "importance": 7.1,
+      "published": "2026-11-15T12:00:00.000Z"
+    },
+    {
+      "id": "why-does-so-much-software-break-at-once",
+      "title": "Why does so much software break at once?",
+      "url": "https://www.breck-mckye.com/blog/2026/11/software-is-breaking-down-at-a-systemic-level/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this after a week of outages. It doesn't let AI off the hook, but it says the trouble is older than that.",
+      "summary": "The author lists a hard year: a hole in PHP, certificates undone by a weak key, and now these outages. AI is part of it, because it helps attackers find holes within hours, and it's corrosive when used without care.\n\nBut the argument is that AI is a symptom too. When many unrelated systems fail in the same way, the cause is in how the whole trade builds software. The author works with AI every day, so this isn't a complaint from the outside.",
+      "gist": "A 2-day Microsoft outage and grounded flights in the US came within one weekend.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50520866",
+      "importance": 7.6,
+      "published": "2026-11-15T14:45:50.000Z",
+      "tags": [
+        "reliability"
+      ]
     }
   ]
 }

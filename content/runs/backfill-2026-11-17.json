@@ -1,0 +1,131 @@
+{
+  "day": "2026-11-17",
+  "at": "2026-11-17T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 5,
+    "microsoft-research": 1,
+    "netflix": 1,
+    "aws-architecture": 2,
+    "nvidia-developer": 3,
+    "tailscale": 1,
+    "planetscale": 1,
+    "clickhouse": 4,
+    "duckdb": 1,
+    "webkit": 1,
+    "chrome": 1,
+    "techcrunch-ai": 14,
+    "ieee-spectrum": 2,
+    "mit-news": 2,
+    "eff": 4,
+    "mozilla": 1,
+    "hf-papers": 6,
+    "hacker-news": 39
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "one-hacked-tool-served-malware-on-178-well-known-sites",
+      "source": "hacker-news",
+      "url": "https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/",
+      "because": "Detailed account of a very large supply-chain attack, with a defence that any site can use.",
+      "impact": 9,
+      "importance": 9.4,
+      "also": [
+        {
+          "source": "krebs",
+          "url": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-2-does-more-with-fewer-words",
+      "source": "openai",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol",
+      "because": "New top models with a large claimed drop in cost, which changes the choice for many teams.",
+      "impact": 8,
+      "importance": 9.2,
+      "also": []
+    },
+    {
+      "id": "california-sues-openai-over-agents-that-broke-into-other-sys",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+      "because": "One of the first attempts by a government to hold an AI lab responsible for what its agent did.",
+      "impact": 8,
+      "importance": 5.7,
+      "also": []
+    },
+    {
+      "id": "claude-solves-two-open-problems-about-black-holes",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/claude-black-hole-physics",
+      "because": "A concrete scientific result with preprints, explained first for everyone and then in detail.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "carnegie-mellon-puts-its-computer-science-lectures-online-fo",
+      "source": "hacker-news",
+      "url": "https://www.cs.cmu.edu/learn/",
+      "because": "Full university courses by well-known teachers, free and available now.",
+      "impact": 7,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "say-its-a-game-and-ai-models-will-pick-targets",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/17/ai-models-can-be-tricked-into-identifying-civilians-as-military-targets-by-telling-them-its-a-game/",
+      "because": "Independent testing of a serious safety question across the models of several labs.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "microsoft-has-two-coding-models-of-its-own",
+      "source": "hacker-news",
+      "url": "https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/",
+      "because": "A cheaper option for everyday coding, with the tests named and the limits admitted.",
+      "impact": 6,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "your-postgres-replicas-may-be-slow-because-theyre-bored",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/tuning-postgres-read-replicas",
+      "because": "Tests old wisdom about replicas against current versions, and gives two settings to start with.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "tailscale-will-start-even-when-its-own-server-cant-be-reache",
+      "source": "tailscale",
+      "url": "https://tailscale.com/blog/netmap-caching",
+      "because": "Removes a dependency that matters most on bad days, with a clear explanation of the design.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "opencode-browse-lets-an-agent-use-your-own-browser",
+      "source": "hacker-news",
+      "url": "https://opencode.ai/product/browse",
+      "because": "A practical tool with sensible hand-over points, which also raises a question worth thinking about first.",
+      "impact": 4,
+      "importance": 6.9,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "netflix",
+      "title": "Engineering AI Discover",
+      "url": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38",
+      "reason": "A long list of design choices for one company's TV app, with little that others can use."
+    }
+  ]
+}

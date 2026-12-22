@@ -1,0 +1,138 @@
+{
+  "day": "2026-11-20",
+  "at": "2026-11-20T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "openai": 3,
+    "google-research": 1,
+    "hugging-face": 2,
+    "aws-architecture": 2,
+    "nvidia-developer": 2,
+    "fly": 1,
+    "tailscale": 1,
+    "clickhouse": 2,
+    "duckdb": 1,
+    "techcrunch-ai": 8,
+    "mit-news": 2,
+    "eff": 1,
+    "mozilla": 1,
+    "hf-papers": 6,
+    "hacker-news": 37
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "ai-assisted-proofs-of-three-famous-problems-arrive-on-one-da",
+      "source": "hacker-news",
+      "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+      "because": "A leading mathematician sorts possibly historic results by how well they've been understood so far.",
+      "impact": 10,
+      "importance": 8.7,
+      "also": [
+        {
+          "source": "hacker-news",
+          "url": "https://scottaaronson.blog/?p=10344"
+        }
+      ]
+    },
+    {
+      "id": "signal-blocks-ai-agents-from-reading-your-chats",
+      "source": "hacker-news",
+      "url": "https://signal.org/blog/protecting-your-privacy/",
+      "because": "An important app explains why assistants built into phones undermine encryption, and what it does about it.",
+      "impact": 8,
+      "importance": 9.2,
+      "also": [
+        {
+          "source": "techcrunch-ai",
+          "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/"
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-mini-thinks-three-times-before-each-word",
+      "source": "hacker-news",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "because": "An open model for laptops with a different design, strong results and an honest look at a drawback.",
+      "impact": 7,
+      "importance": 8.7,
+      "also": [
+        {
+          "source": "hugging-face",
+          "url": "https://huggingface.co/blog/inkling2mini"
+        }
+      ]
+    },
+    {
+      "id": "why-every-browser-on-your-iphone-is-still-safari-inside",
+      "source": "mozilla",
+      "url": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+      "because": "Explains from experience why new laws in two regions haven't produced a single new browser engine.",
+      "impact": 6,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "a-puzzle-you-can-only-win-with-a-quantum-computer",
+      "source": "google-research",
+      "url": "https://research.google/blog/a-game-you-cannot-win-unless-you-have-a-quantum-computer/",
+      "because": "An unusually clear way into a deep idea, starting from a puzzle anyone can try on paper.",
+      "impact": 5,
+      "importance": 5.8,
+      "also": []
+    },
+    {
+      "id": "duckdb-2-0-1-can-run-your-queries-on-a-graphics-card",
+      "source": "duckdb",
+      "url": "https://duckdb.org/2026/11/20/announcing-duckdb-201.html",
+      "because": "Security fixes that change behaviour, plus a new extension worth trying.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "fly-io-wants-stolen-passwords-to-be-useless",
+      "source": "fly",
+      "url": "https://fly.io/blog/petsem/",
+      "because": "Goes through the usual ways of storing secrets, and what's still wrong with each.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "train-a-small-add-on-so-a-model-fits-your-tools",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+      "because": "A recipe with measured gains that others can repeat on their own tasks.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "you-cant-review-what-you-no-longer-practise",
+      "source": "hacker-news",
+      "url": "https://cekrem.github.io/posts/if-you-stop-writing-code-you-also-get-worse-at-reviewing-it/",
+      "because": "A well-made argument about skill, on a question that most developers are now living with.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "how-one-log-entry-made-a-welcome-screen-take-15-seconds",
+      "source": "hacker-news",
+      "url": "https://manidoraisamy.com/developer-to-architect.html",
+      "because": "A small real example that shows what AI-written code still needs from the person who asks for it.",
+      "impact": 4,
+      "importance": 7.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "OpenSSL: Buffer overflow in EVP_EncodeBlock() (CVE-2026-121481, CVSS 9.8)",
+      "url": "https://github.com/openssl/openssl/pull/33652",
+      "reason": "The page is a discussion between maintainers that went on for weeks, without a clear account for readers."
+    }
+  ]
+}

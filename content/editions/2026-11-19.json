@@ -1,0 +1,310 @@
+{
+  "date": "2026-11-19",
+  "title": "PostgreSQL 19, and a letter that broke Ruby",
+  "intro": "A new PostgreSQL, a small German letter that opens Rails servers, and a secret order the UK has to admit to.",
+  "stories": [
+    {
+      "id": "the-letter-lets-attackers-into-rails-servers",
+      "title": "The letter ß lets attackers into Rails servers",
+      "url": "https://verialabs.com/ruby2shell/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if you run Rails, GitLab, Mastodon or anything else on Ruby. Update first, then enjoy the explanation.",
+      "summary": "In most of Ruby's older text encodings the letter ß has no capital, so making it upper case gives two letters, SS. The code had made room for one. Repeat that and memory is overwritten, and the authors turned this into full control of a server.\n\nAll versions back to 2.4.0 are affected. Rails and classic Sinatra are open in their normal set-up. Products such as GitHub Enterprise Server, GitLab, Mastodon and Discourse bring their own Ruby, so those need the vendor's update.",
+      "gist": "An attacker needs no login. Ruby 3.3.14, 3.4.13 and 4.0.10 have the fix.",
+      "scores": {
+        "interest": 10,
+        "depth": 9,
+        "novelty": 9,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50556287",
+      "importance": 9.3,
+      "published": "2026-11-19T03:45:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "postgresql-19-can-tidy-a-table-while-you-use-it",
+      "title": "PostgreSQL 19 can tidy a table while you use it",
+      "url": "https://www.postgresql.org/docs/release/19.0/",
+      "authors": [
+        "PostgreSQL"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you run PostgreSQL. REPACK alone could replace an extension you've been nervous about for years.",
+      "summary": "Tables that change a lot take up more space than they need. Reclaiming it used to mean locking the table or adding an extension. That's now built in.\n\nTwo new extensions let you steer how a query is run, and apply your choice automatically. A new WAIT command makes sure that a replica has your own latest change before you read from it. Logical replication can be switched on without a restart, and vacuum works on indexes in parallel. As always, read the list of incompatible changes before you upgrade.",
+      "gist": "REPACK (CONCURRENTLY) frees disk space without blocking anyone who reads or writes.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50569890",
+      "importance": 8.8,
+      "published": "2026-11-19T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "the-uk-must-admit-its-secret-order-to-apple",
+      "title": "The UK must admit its secret order to Apple",
+      "url": "https://macanorak.com/uk-government-forced-to-admit-it-issued-apple-a-secret-encryption-order/",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you store anything in iCloud. Until today the government wouldn't even say whether the order existed.",
+      "summary": "Such notices can force a company to change its product so that investigators get in, and forbid it to speak about that. In February 2025 the Washington Post reported that Apple had been told to open encrypted iCloud data, for users around the world.\n\nThe government always answered that it could neither confirm nor deny it. The ruling doesn't tell us what's in the order. But it's hard to argue about something in public that officially doesn't exist, and that part is over.",
+      "gist": "A tribunal ruled that the government has to acknowledge that it gave Apple a Technical Capability Notice.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50562113",
+      "importance": 7.3,
+      "published": "2026-11-19T15:27:19.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "The UK has to admit it gave Apple a secret order",
+        "whyRead": "Read this if you keep photos or messages in iCloud. The case is about whether a government may ask for a way in.",
+        "summary": "Apple can store your files so that only you can open them. According to reports, the UK government ordered Apple in secret to give it access, and Apple wasn't allowed to say so.\n\nA special court has now decided that the government must at least admit that the order exists. We still don't know exactly what it says."
+      }
+    },
+    {
+      "id": "php-8-6-lets-you-fill-in-some-of-a-function-now-the-rest-lat",
+      "title": "PHP 8.6 lets you fill in some of a function now, the rest later",
+      "url": "https://www.php.net/releases/8.6/en.php",
+      "authors": [
+        "PHP"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you write PHP. The page shows old and new code next to each other, so it takes five minutes.",
+      "summary": "Partial function application means you give a function some of its arguments and get back a function that waits for the others. It makes short code out of small wrappers.\n\nA proper type for lengths of time replaces loose numbers of seconds, and clamp() keeps a value within limits. The polling API is for authors of event loops such as ReactPHP, who can now wait on many connections with what the operating system does best. Readonly properties can finally have default values.",
+      "gist": "New in PHP 8.6: partial function application, a Duration class, clamp() and a polling API.",
+      "scores": {
+        "interest": 5,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50557870",
+      "importance": 7.6,
+      "published": "2026-11-19T00:00:00.000Z"
+    },
+    {
+      "id": "a-trading-platform-stores-its-users-settings-in-sqlite",
+      "title": "A trading platform stores its users' settings in SQLite",
+      "url": "https://zerodha.tech/blog/high-performance-distributed-blob-storage/",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you store lots of small documents and have a big system for it. This one is a thin layer over SQLite.",
+      "summary": "Zerodha's customers arrange their own charts and screens, and each arrangement is saved as a blob of a few kilobytes up to several megabytes. CouchDB couldn't keep up. SSDB could, but nobody maintains it any more, and it's written in a language the team doesn't use.\n\nSo they built a server that spreads the blobs over several SQLite files and machines. The post explains the choices and what they gave up.",
+      "gist": "Blobasaur handles thousands of reads and writes a second, in single-digit milliseconds, on ordinary machines.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50557537",
+      "importance": 7.4,
+      "published": "2026-11-19T06:30:00.000Z"
+    },
+    {
+      "id": "out-of-memory-on-linux-compress-it-first",
+      "title": "Out of memory on Linux? Compress it first",
+      "url": "https://curiousbits.nl/blog/do-not-buy-ram-compress/",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "smaller",
+      "whyRead": "Read this before you order more RAM. Windows and Mac already do this, and your Linux machine may not.",
+      "summary": "Fedora and Pop!_OS switch this on by themselves. Ubuntu doesn't, and neither do most others. The cost is a little processor time and some delay that you're unlikely to notice.\n\nThe author opened a great many websites on a 32GB machine to show the difference. They also think back to servers that were doubled in size for their memory while the processors had nothing to do. Compression might have saved that money.",
+      "gist": "With zram, Linux squeezes data in memory, sometimes to a quarter of its size.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 4,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50557661",
+      "importance": 7.3,
+      "published": "2026-11-19T00:00:00.000Z"
+    },
+    {
+      "id": "openais-agents-look-for-whatever-made-chatgpt-slower",
+      "title": "OpenAI's agents look for whatever made ChatGPT slower",
+      "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "loop",
+      "whyRead": "Read this if you want to give agents a job that never ends. It shows where the engineer still sits in the loop.",
+      "summary": "When an alarm says something got slower, a task opens. An agent looks into it, writes down what it finds and suggests a fix, which an engineer reviews. After the release, another agent checks whether the speed is back to normal.\n\nEngineers write the instructions and define the steps, so their work moves from solving each case to improving the process. The numbers also show the limit: the cause was found in roughly a third of the investigations.",
+      "gist": "In just over three months, the system ran more than 1,700 investigations and found the cause in over 600 cases.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-11-19T08:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "can-you-skip-the-a-b-test-if-your-ai-passes-its-evals",
+      "title": "Can you skip the A/B test if your AI passes its evals?",
+      "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone/",
+      "authors": [
+        "Spotify Engineering"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if someone on your team wants to ship on eval scores alone. It's possible, but the conditions are hard to meet.",
+      "summary": "An eval runs the new version on a fixed set of prompts and lets another model grade it. An A/B test shows it to real people. The first is quick and the second is slow, so it's tempting to stop at the first.\n\nSpotify works through when that's safe. You'd have to know that a better score means happier users, and that the link won't change with the next version. It also shows why the simple way of estimating that link misleads you.",
+      "gist": "In one example, an eval seemed to explain 24% of the real result. The true figure was 60%.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.5,
+      "published": "2026-11-19T13:34:19.000Z"
+    },
+    {
+      "id": "a-small-model-predicts-how-long-training-really-takes",
+      "title": "A small model predicts how long training really takes",
+      "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you share GPUs with others and nobody believes the estimates. The usual sum is off by half a day.",
+      "summary": "Teams tend to divide the amount of calculation by the speed of the hardware. That says nine hours, and the job ends the next afternoon, while everything behind it waits.\n\nThe authors took 272 fine-tuning jobs from their own cluster, about 7,382 GPU-hours, and trained a small predictor. It only uses what's known before a job starts. The result comes from one company's machines, so you'd have to train it on your own history.",
+      "gist": "Across 272 real jobs, the common estimate missed by 12.41 hours on average. The better one missed by 1.71.",
+      "scores": {
+        "interest": 5,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 5.4,
+      "published": "2026-11-18T18:53:43.000Z"
+    },
+    {
+      "id": "shepherd-lets-one-agent-supervise-the-others-with-an-undo-bu",
+      "title": "Shepherd lets one agent supervise the others, with an undo button",
+      "url": "https://spectrum.ieee.org/ai-agent-manager",
+      "authors": [
+        "Rina Diane Caballar"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if your agents run for hours. The idea is version control, applied to what an agent does and not only to its code.",
+      "summary": "The longer an agent runs, the more likely it is to make a mistake that others build on. Researchers at Northeastern University and Stanford University put a layer in between, which they compare to a shepherd with wandering sheep.\n\nThey borrowed from tools such as GitHub. Work is recorded in steps, so the supervisor can look at a version, go back to it, or try another way. The paper will be presented at NeurIPS in December.",
+      "gist": "A supervising agent follows the workers, steps in when one goes wrong, and calls a human when it has to.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 5,
+      "published": "2026-11-19T15:00:03.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "metas-assistant-reportedly-showed-testers-strangers-bank-bal",
+      "title": "Meta's assistant reportedly showed testers strangers' bank balances",
+      "url": "https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/",
+      "authors": [
+        "Aisha Malik"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this before you connect an assistant to your messages and your bank. These testers got answers meant for someone else.",
+      "summary": "Reuters read internal posts in which employees described it. One was chatting about the weather when Muse added two bank balances. Another was reminded to answer a sister's message on Signal, though they say they never gave access to other apps.\n\nMeta answers that testing exists to find such things, and that employees use different versions from the public. The report doesn't show that customers were affected.",
+      "gist": "Staff testing Meta's agent Muse saw messages, orders and account balances that didn't belong to them.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 5.3,
+      "published": "2026-11-19T17:38:40.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Meta's AI assistant mixed up people's private details",
+        "whyRead": "Read this if you're thinking of giving an AI assistant access to your messages or accounts.",
+        "summary": "Meta is testing an AI assistant called Muse. Some employees who tried it were shown things that belonged to other people, such as bank balances and shopping orders.\n\nMeta says this is why it tests with its own staff first, and that the public has a different version. Still, it's a good reason to think about what you connect to an assistant."
+      }
+    },
+    {
+      "id": "when-one-company-fails-everyone-is-offline",
+      "title": "When one company fails, everyone is offline",
+      "url": "https://www.eff.org/deeplinks/2026/11/outage-chaos-when-tech-too-big-fail",
+      "authors": [
+        "Rory Mir"
+      ],
+      "source": "news",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this for the other half of the outage debate. Better code won't help if there's only one supplier.",
+      "summary": "In recent weeks Microsoft, Apple, banks, courts and airlines have all had trouble. For someone who needs a vital service, a mistake at a company feels the same as a government switching off the internet.\n\nThe author doesn't expect companies to solve it with better technology. The proposal is political: stronger competition law, and rules that make services work with each other, so that one can take over when another fails.",
+      "gist": "The EFF says that outages will always happen, but that depending on a few companies is a choice.",
+      "scores": {
+        "interest": 5,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 4
+      },
+      "importance": 5.8,
+      "published": "2026-11-18T19:52:17.000Z",
+      "tags": [
+        "reliability"
+      ]
+    }
+  ]
+}

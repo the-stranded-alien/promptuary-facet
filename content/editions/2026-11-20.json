@@ -1,0 +1,273 @@
+{
+  "date": "2026-11-20",
+  "title": "A proof of seventeen million lines",
+  "intro": "Mathematicians wake up to a claimed proof of the Riemann hypothesis, Signal shuts out AI agents, and a strong small model fits on a laptop.",
+  "stories": [
+    {
+      "id": "ai-assisted-proofs-of-three-famous-problems-arrive-on-one-da",
+      "title": "AI-assisted proofs of three famous problems arrive on one day",
+      "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
+      "authors": [
+        "Terence Tao"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this for a calm voice on a wild day. It says which of the results people can follow, and which only a computer has checked.",
+      "summary": "The first result, on equations for fluids without friction, comes with a proof that people can read. The second, for the Navier-Stokes equations, can be followed in outline but needs proper writing up.\n\nThe third is the largest: a proof of the Generalized Riemann Hypothesis by Levent Alpöge with an internal AI model, which so far exists only as an enormous amount of Lean code. The post is short. It sorts the results and points to the place where others are checking the code and trying to find the idea inside it.",
+      "gist": "Fluids that blow up, twice, and the Generalized Riemann Hypothesis: all with heavy use of AI, all checked in Lean.",
+      "scores": {
+        "interest": 10,
+        "depth": 8,
+        "novelty": 10,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50578358",
+      "importance": 8.7,
+      "published": "2026-11-20T17:19:00.000Z",
+      "also": [
+        {
+          "url": "https://scottaaronson.blog/?p=10344",
+          "name": "scottaaronson.blog"
+        }
+      ],
+      "plain": {
+        "title": "AI may have helped solve some of the hardest problems in mathematics",
+        "whyRead": "Read this to understand what's exciting mathematicians today, and why they're being careful all the same.",
+        "summary": "Some questions in mathematics have been open for more than a hundred years. One of them, the Riemann hypothesis, is about prime numbers. Today a mathematician published a solution made with the help of AI, together with answers to two problems about how liquids move.\n\nA computer program has checked them, step by step. But the longest one is so huge that no person has read it. Now experts have to find out why it works."
+      }
+    },
+    {
+      "id": "signal-blocks-ai-agents-from-reading-your-chats",
+      "title": "Signal blocks AI agents from reading your chats",
+      "url": "https://signal.org/blog/protecting-your-privacy/",
+      "authors": [
+        "Signal"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this if you count on private messages staying private. Encryption doesn't help when the phone itself reads the screen.",
+      "summary": "Apple and Google are building assistants into their systems that can look at what's on the screen. Signal did the same on Windows last year, when Recall started taking pictures of everything.\n\nIt calls this an existential threat. An app can encrypt a message on its way, but it lives inside the operating system and depends on it. If that system reads along, everyone in a conversation is affected, including people who never chose an assistant.",
+      "gist": "Signal will hide its screen from the assistants in iOS 27, and on Android where it can detect them.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50572348",
+      "importance": 9.2,
+      "published": "2026-11-20T09:42:16.000Z",
+      "also": [
+        {
+          "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/",
+          "name": "techcrunch.com"
+        }
+      ],
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Signal stops phone assistants from reading your messages",
+        "whyRead": "Read this if you use Signal, or any app you trust with private things. The assistant in your phone may be able to see your screen.",
+        "summary": "New phones have AI assistants that can look at what's on your screen to help you. That includes private messages.\n\nThe messaging app Signal doesn't want that. It's now hiding its screen from those assistants, as it already did on Windows. Signal says that this is a growing problem, because it can protect your messages on their way, but not from the phone itself."
+      }
+    },
+    {
+      "id": "inkling-2-mini-thinks-three-times-before-each-word",
+      "title": "Inkling 2 Mini thinks three times before each word",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "authors": [
+        "Thinking Machines Lab"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you run models on your own machine. The design is new, and so is the question it raises.",
+      "summary": "Most models pass each token through their layers once. This one repeats the middle part, which adds thinking without adding size. Its makers say it leads all open models under 100B parameters on tests such as DeepSWE.\n\nThere's a catch they measured themselves. A model that thinks inside its layers writes less of its reasoning down, and reading that is one of the ways to check what a model is up to. They're releasing a second version so that others can study it.",
+      "gist": "The middle layers run three times per token, so 26.4B parameters do the work of a larger model.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50581260",
+      "importance": 8.7,
+      "published": "2026-11-20T00:00:00.000Z",
+      "also": [
+        {
+          "url": "https://huggingface.co/blog/inkling2mini",
+          "name": "huggingface.co"
+        }
+      ]
+    },
+    {
+      "id": "why-every-browser-on-your-iphone-is-still-safari-inside",
+      "title": "Why every browser on your iPhone is still Safari inside",
+      "url": "https://blog.mozilla.org/en/mozilla/internet-policy/apple-ios-browser-engine-rules/",
+      "authors": [
+        "Mozilla"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this if your site has bugs only on iPhones. You can switch the browser there, but the engine stays the same.",
+      "summary": "On all other big systems, Firefox runs on Mozilla's own engine, Gecko. On iPhones it has to use Apple's WebKit, so many features can't be brought over.\n\nThe EU, and later Japan, changed the law. Apple now allows other engines there, under conditions that Mozilla once called “as painful as possible”. The article goes through what makes them unworkable. Mozilla is a party in this fight, so it's one side of the story, but the empty list of browsers speaks for itself.",
+      "gist": "Almost three years after the EU told Apple to open up, no developer has launched a browser with its own engine.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50575644",
+      "importance": 8.1,
+      "published": "2026-11-20T14:03:25.000Z"
+    },
+    {
+      "id": "a-puzzle-you-can-only-win-with-a-quantum-computer",
+      "title": "A puzzle you can only win with a quantum computer",
+      "url": "https://research.google/blog/a-game-you-cannot-win-unless-you-have-a-quantum-computer/",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "systems",
+      "art": "columns",
+      "whyRead": "Read this with a pencil. Try the grid first, and you'll understand quantum computers a little better by lunch.",
+      "summary": "Fill a 3×3 grid with +1 and −1, so that each row multiplies to +1 and each column to −1. You can't, and there's a short proof why.\n\nNow make it a game. Alice fills a row and Bob a column without talking, and the square they share must match. Any plan made beforehand fails once in nine. Two players who share a quantum system can always win, because its values don't exist until they're measured. The post explains why that matters for showing what quantum computers can do.",
+      "gist": "Without one, the best plan wins 8 out of 9 rounds. With one, it can in principle win all of them.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 3
+      },
+      "importance": 5.8,
+      "published": "2026-11-19T20:03:00.000Z"
+    },
+    {
+      "id": "duckdb-2-0-1-can-run-your-queries-on-a-graphics-card",
+      "title": "DuckDB 2.0.1 can run your queries on a graphics card",
+      "url": "https://duckdb.org/2026/11/20/announcing-duckdb-201.html",
+      "authors": [
+        "The DuckDB team"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "columns",
+      "whyRead": "Read this if you use DuckDB with stored passwords for cloud storage. Check yours against the stricter rule before you update.",
+      "summary": "A secret meant for one storage bucket could also match another whose name begins the same way. From now on the address has to be identical or continue with a slash. A few other fixes change behaviour too, and the post lists them.\n\nThe new part is Sirius, an extension that runs queries directly on NVIDIA graphics cards. You can also point DuckDB to your own source of extensions more easily.",
+      "gist": "The first update to the 2.0 line fixes a way a stored secret could be sent to the wrong place.",
+      "scores": {
+        "interest": 5,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 5.9,
+      "published": "2026-11-20T00:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "fly-io-wants-stolen-passwords-to-be-useless",
+      "title": "Fly.io wants stolen passwords to be useless",
+      "url": "https://fly.io/blog/petsem/",
+      "authors": [
+        "Matt Braun"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if your secrets live in environment variables and you thought that was the end of it.",
+      "summary": "The best key is one that doesn't exist. Where that isn't possible, most teams fetch secrets from a central service and keep them in environment variables. That's better than writing them into the code, but whoever gets into the machine can still read them.\n\nThe post explains what Fly.io built to deal with that, called Petsem. It's written with a lot of dark humour and a clear view of how quickly attackers with AI now move.",
+      "gist": "Attackers now look for keys to AI services as much as for keys to payment systems.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 5.9,
+      "published": "2026-11-20T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "train-a-small-add-on-so-a-model-fits-your-tools",
+      "title": "Train a small add-on so a model fits your tools",
+      "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you run an open model inside an agent. Fitting it to that agent may help more than a bigger model.",
+      "summary": "Models are trained to do well in general, not with the exact tools you give them. The authors leave the model as it is and train a small adapter for one agent and one kind of task, by letting it try and rewarding what works.\n\nThe model then thinks less, calls fewer tools and gets more right the first time. They repeated it with three agents, Pi, OpenCode and Hermes Agent, and share the whole recipe. You'll still need tasks to train on and a GPU to do it.",
+      "gist": "With an add-on, Qwen3.8-27B went from 39% to 55% on Terminal-Bench 2.1, with about half the tokens.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 5.9,
+      "published": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "you-cant-review-what-you-no-longer-practise",
+      "title": "You can't review what you no longer practise",
+      "url": "https://cekrem.github.io/posts/if-you-stop-writing-code-you-also-get-worse-at-reviewing-it/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this if you mostly read code that AI wrote. It isn't about today's quality. It's about you in two years.",
+      "summary": "In every craft, people accept that you have to practise. The author finds it odd that software developers now say they can stop writing and still judge the result as well as before.\n\nThe example is the guitarist John Scofield. Imagine them giving up playing and directing others until it sounds right. The post doesn't argue against AI or say the code is bad. It says that judging code is a skill that feeds on writing it.",
+      "gist": "No musician would claim to get better by only telling others what to play.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50573886",
+      "importance": 7.4,
+      "published": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "how-one-log-entry-made-a-welcome-screen-take-15-seconds",
+      "title": "How one log entry made a welcome screen take 15 seconds",
+      "url": "https://manidoraisamy.com/developer-to-architect.html",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "pipeline",
+      "whyRead": "Read this if people without much experience now ship code in your team. The mistake here wasn't in the syntax.",
+      "summary": "A colleague wanted to see who installed their add-on each week. The code AI wrote tried to get the email address, then a user ID, then logged an error. Each looks like a line, but means several calls over the network, and the user waits for all of them.\n\nSomeone experienced would have logged the time only, or shown the screen first and done the rest later. The author's point is that these are an architect's decisions, and that everyone who writes prompts is now making them without being told.",
+      "gist": "AI wrote code that worked. It just asked Google's servers for things nobody needed at that moment.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50579331",
+      "importance": 7.2,
+      "published": "2026-11-20T00:00:00.000Z"
+    }
+  ]
+}

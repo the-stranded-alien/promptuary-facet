@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-21",
+  "title": "The proof checks out",
+  "intro": "The people behind Lean confirm the Riemann proof, Google explains how its AI makes phone calls, and GnuPG users should update.",
+  "stories": [
+    {
+      "id": "leans-own-experts-confirm-the-proof-of-the-riemann-hypothesi",
+      "title": "Lean's own experts confirm the proof of the Riemann hypothesis",
+      "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "authors": [
+        "Lean FRO",
+        "Mathlib Initiative"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this for the reasoning, which is short and clear. “A computer said so” isn't the argument they make.",
+      "summary": "Levent Alpöge released the proof the day before. The two groups that look after Lean and its main library now say they have full confidence that it's correct.\n\nThey list what they verified. The statement is the real hypothesis, written down earlier and vetted by experts. The code compiles without errors for everyone who tried. And two independent tools confirm that what's proved is that statement, and nothing slightly different. What's still missing is an explanation that people can read and learn from.",
+      "gist": "The proof is 17 million lines long. Dozens of people have run it and got the same result.",
+      "scores": {
+        "interest": 10,
+        "depth": 7,
+        "novelty": 10,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50589618",
+      "importance": 10,
+      "published": "2026-11-21T13:55:00.000Z",
+      "also": [
+        {
+          "url": "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/",
+          "name": "techcrunch.com"
+        }
+      ],
+      "plain": {
+        "title": "Experts confirm that a famous maths problem has been solved",
+        "whyRead": "Read this to see how you check something that's far too long for anyone to read.",
+        "summary": "Yesterday a mathematician published a proof of the Riemann hypothesis, made with the help of AI. It's 17 million lines long, written for a computer program called Lean that checks every step.\n\nThe people who make Lean have now examined it. They made sure that the question is the right one, that the check really runs without errors, and that what was proved is exactly that question. They say that they're fully confident it's correct."
+      }
+    },
+    {
+      "id": "update-gnupgs-library-a-crafted-key-can-leak-data",
+      "title": "Update GnuPG's library: a crafted key can leak data",
+      "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q4/000517.html",
+      "authors": [
+        "Werner Koch"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you use Gpg4win, or a program that encrypts mail or checks signatures. A specially made key is enough.",
+      "summary": "Many programs don't talk to GnuPG directly but use the library GPGME. A key with a very long name in it could make the library release the same memory twice. That can be used to get data out of an application, and running code can't be ruled out.\n\nIt was meant to be announced on 25 November. Because of the hole in Ruby this week, GitLab had to update sooner, so the news came early as well. New versions of Gpg4win and GnuPG Desktop are out too.",
+      "gist": "CVE-2026-129975 affects all versions of GPGME before 2.3.1. The makers suggest updating at once.",
+      "scores": {
+        "interest": 5,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50587208",
+      "importance": 8.1,
+      "published": "2026-11-21T08:32:58.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-googles-ai-learned-to-phone-a-restaurant-for-you",
+      "title": "How Google's AI learned to phone a restaurant for you",
+      "url": "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/",
+      "authors": [],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you work on voice. Half a second of silence too many, and the other person thinks the line is dead.",
+      "summary": "On the phone, people change their minds in the middle of a sentence and use tone to show whose turn it is. Wait too long and it sounds as if the line dropped. Answer too soon and you talk over each other.\n\nThe first Duplex handled a few fixed kinds of calls with several separate systems. Now everything runs on Gemini. The post describes the steps in between, and what it takes to understand, think and speak fast enough.",
+      "gist": "Duplex can now call businesses on your behalf from the Gemini app.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 4
+      },
+      "importance": 5.9,
+      "published": "2026-11-20T23:30:30.000Z"
+    },
+    {
+      "id": "what-to-think-about-before-you-write-another-rust-gui",
+      "title": "What to think about before you write another Rust GUI",
+      "url": "https://linebender.org/blog/next-100-guis/",
+      "authors": [
+        "Raph Levien"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you want to build a desktop app in Rust, or a toolkit for one. It may save you from starting number 21.",
+      "summary": "The reasons to try are still good. Apps built with cross-platform tools are often slow and hungry for memory, and the makers of operating systems show no interest in fixing that.\n\nThe Zed editor proves that it can work. Its toolkit, GPUI, has become a popular choice, but the author doubts that it's right for every kind of app. The post goes through what a general toolkit needs, and how AI has changed the pace of all this.",
+      "gist": "About 20 Rust GUI toolkits have appeared in 4.5 years, but few well-known apps use one.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50593737",
+      "importance": 6.8,
+      "published": "2026-11-21T00:00:00.000Z"
+    },
+    {
+      "id": "ai-forecasts-that-cant-leave-the-bounds-of-physics",
+      "title": "AI forecasts that can't leave the bounds of physics",
+      "url": "https://news.mit.edu/new-approach-enables-physically-consistent-ai-models-chaotic-systems-1120",
+      "authors": [
+        "David Chandler"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this if you model anything chaotic. The model isn't asked to behave. It's built so that it can't do otherwise.",
+      "summary": "AI can learn weather or turbulence from data, and then drift off after a while into values that can't occur. That makes it hard to trust for long forecasts.\n\nThe new method puts limits from physics into the model itself, so its results always stay within realistic bounds. It could help in climate research, aviation and industry. The work has appeared in the Proceedings of the National Academy of Sciences, and the team is making its material freely available.",
+      "gist": "MIT researchers found a way to guarantee that a model of a chaotic system never predicts the impossible.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 4.6,
+      "published": "2026-11-20T20:00:00.000Z"
+    }
+  ]
+}

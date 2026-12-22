@@ -106,7 +106,8 @@ async function read(keys: string[], shown: number) {
     save(textFile(key), reading);
     show(c, reading.full ? why : `Only the feed's description could be read (${why}), day ${dayOf(c)}. Leave out the summary.`, reading.text, shown);
   });
-  save(POOL, all);
+  // Another read may have saved since this one began, so only what this one changed goes in.
+  save(POOL, load().map((c) => (keys.includes(c.key) ? all.find((x) => x.key === c.key)! : c)));
 }
 
 async function add(links: string[], shown: number) {

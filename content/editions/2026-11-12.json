@@ -194,6 +194,28 @@
       },
       "importance": 5.2,
       "published": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "what-checked-in-lean-proves-and-what-it-doesnt",
+      "title": "What “checked in Lean” proves, and what it doesn't",
+      "url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this before the next headline about an AI proof. Four questions tell you whether to believe it.",
+      "summary": "Lean is a program that checks mathematical proofs. After OpenAI released 722 papers last month, around 45% of them with Lean code, some people took the code as proof that they're right. Others said it proves nothing, since AI looks for shortcuts. Three papers without Lean code have been withdrawn over a wrong sign.\n\nThe author takes the middle road. The signal is real, but somebody has to confirm that the code states the theorem people think it does. For many of those papers, nobody has yet.",
+      "gist": "A computer check is a strong signal, but with AI-written proofs you have to test what exactly was checked.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50515058",
+      "importance": 7.7,
+      "published": "2026-11-12T00:50:07.000Z"
     }
   ]
 }

@@ -1,0 +1,274 @@
+{
+  "date": "2026-11-18",
+  "title": "The front door of the web",
+  "intro": "Two critical holes in NGINX and one in Java, a DNS service that leaves France, and banks that won't pay for what your agent does.",
+  "stories": [
+    {
+      "id": "two-critical-holes-in-nginx-so-update-now",
+      "title": "Two critical holes in NGINX, so update now",
+      "url": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
+      "authors": [
+        "Wiz"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you run NGINX with HTTP/2, or anything that has NGINX in front of it. This one is for today.",
+      "summary": "NGINX stands in front of more than 225 million websites and passes their traffic on. The holes are in NGINX itself, so even an application without any mistakes is exposed. Both need HTTP/2 to be switched on, and there are further conditions in the article.\n\nFive teams found them independently, which suggests that attackers can as well. Both are rated 9.2. The advice is to find every place you run NGINX, including inside other products, and to move to the latest release.",
+      "gist": "CVE-2026-123633 and CVE-2026-123007 let a stranger take over a server. One goes back to a version from 2015.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50547374",
+      "importance": 9.9,
+      "published": "2026-11-18T15:19:55.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "broken-base64-can-take-over-a-java-program",
+      "title": "Broken Base64 can take over a Java program",
+      "url": "https://calif.io/java4shell/",
+      "authors": [
+        "Quang Luong"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you run Java. If you like exploits, read it twice, because it starts with a bug that looks useless.",
+      "summary": "Base64 is a common way to write data as text, and nearly every service decodes some that strangers send. The bug only writes a fixed value past the end of a buffer. The author shows how careful arrangement of memory turns it first into a leak and then into full control.\n\nThey told Codex where to look, such as the parts where Java replaces normal code with hand-tuned versions, and expected little. The write-up covers the whole way from there. Check your vendor's release notes for a fixed build.",
+      "gist": "On affected OpenJDK builds, a malformed piece of Base64 overwrites memory, and that's enough to run code.",
+      "scores": {
+        "interest": 9,
+        "depth": 10,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50538240",
+      "importance": 9.2,
+      "published": "2026-11-17T21:11:28.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "quad9-leaves-france-over-orders-to-block-websites",
+      "title": "Quad9 leaves France over orders to block websites",
+      "url": "https://blog.cloudflare.com/quad9-withdrawal-from-france/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you use 9.9.9.9 or think blocking belongs in DNS. The people cut off had nothing to do with the case.",
+      "summary": "Quad9 is a Swiss foundation that turns names of sites into addresses for anyone, with privacy in mind. French rightsholders wanted it to block domains linked to piracy. It could pay, change its service in a way that harms its users, or go.\n\nGovernment bodies, schools and hospitals in France use it, and Quad9 can't tell them directly that it will stop. Those who don't change their settings may find that nothing loads. Cloudflare, which wrote this, runs such a service itself, so it has a stake in the outcome.",
+      "gist": "A court fined the non-profit every day for not blocking certain domains, so it's withdrawing its free DNS service.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50538994",
+      "importance": 7.2,
+      "published": "2026-11-17T22:13:34.000Z"
+    },
+    {
+      "id": "gemini-4-neon-comes-close-to-the-largest-models-and-faster",
+      "title": "Gemini 4 Neon comes close to the largest models, and faster",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you're choosing a model for long coding work. Compare the price with what you use now.",
+      "summary": "Google built Neon for long tasks in programming, office work and science, and says it finishes them quickly. It scores 61 on that index at its highest thinking level, just behind larger and slower ones, and is second on the Vals Index.\n\nGoogle also stresses how it behaves: it adapts when you correct it in the middle of a task, and makes things up less often than earlier models in Google's own testing. Input that's already cached costs 95% less.",
+      "gist": "Neon costs $3 per million tokens in and $15 out, and is third on the Artificial Analysis Intelligence Index.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50552424",
+      "importance": 8.5,
+      "published": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "id": "banks-say-you-pay-if-your-ai-agent-makes-a-mistake",
+      "title": "Banks say you pay if your AI agent makes a mistake",
+      "url": "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/",
+      "authors": [
+        "Tim Fernholz"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this before you give any app your bank login. In the US, the biggest banks have just written down who carries the loss.",
+      "summary": "AI tools can look through your spending, give advice and pay bills if you hand them your login. Banks don't like the risk. Citi changed its terms this week, PNC did so today, and JPMorgan and Bank of America announced similar rules last month.\n\nThat means a wrong payment by an assistant may not be reversed, whether it was a mistake or an attack. A Citi spokesperson says the bank wants customers to understand the risk.",
+      "gist": "Citibank's new terms make customers responsible for what an AI tool does with their account, even after a hack.",
+      "scores": {
+        "interest": 8,
+        "depth": 3,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 5.6,
+      "published": "2026-11-18T17:32:10.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Your bank may not pay if your AI assistant gets it wrong",
+        "whyRead": "Read this before you connect an AI app to your bank account, wherever you live. Ask your own bank what its rules are.",
+        "summary": "Some AI apps can look at your bank account and even pay bills for you. For that they need your login.\n\nSeveral large banks in the US now say clearly: if you do that and money goes missing, it's your problem, even if the app was hacked. If you want to try such an app, start with one that can only look and not pay."
+      }
+    },
+    {
+      "id": "how-codex-is-kept-from-touching-what-it-shouldnt",
+      "title": "How Codex is kept from touching what it shouldn't",
+      "url": "https://openai.com/index/inside-the-codex-sandbox",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "labs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this if an agent runs commands on your computer. It helps you decide what to allow, whichever agent you use.",
+      "summary": "Asking an agent to be careful isn't a safeguard. The sandbox is: a task that sorts photos can be limited to one folder with no network, and a code review can read the docs online but not change the code.\n\nThe article explains why the defaults are as they are, how to write your own profiles, and how the rules are enforced on macOS, Linux and Windows. Developers can use the sandbox in tools of their own as well.",
+      "gist": "A sandbox decides which files and which part of the network each command can reach.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 6.5,
+      "published": "2026-11-18T08:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-language-model-can-read-a-program-from-its-raw-bytes",
+      "title": "A language model can read a program from its raw bytes",
+      "url": "https://sgiannopoulos.github.io/blog/machine-code-programming/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you think compiled code hides anything. The model had no tools, only a long list of bytes.",
+      "summary": "People use disassemblers to read compiled programs, because every instruction has a different length and one wrong step garbles the rest. The author gave a model just the bytes.\n\nThe hardest test was a FreeBSD tool with all names and texts taken out and the last strings disguised. The model worked out how they were disguised, listed the tool's options and described all eight. It also found a bug that way, without the source, which surprised the author.",
+      "gist": "It recognised four programs from a hex dump alone, and found a real bug in one of them.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50546587",
+      "importance": 7.8,
+      "published": "2026-11-18T14:15:58.000Z"
+    },
+    {
+      "id": "running-a-180b-model-on-a-laptop-with-32-gb",
+      "title": "Running a 180B model on a laptop with 32 GB",
+      "url": "https://huggingface.co/blog/moe-expert-streaming",
+      "authors": [],
+      "source": "labs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if a good local model never quite fits in your machine. The trick is to leave most of it on the disk.",
+      "summary": "A mixture-of-experts model has many specialists, and each token only needs a few. They make up more than 90% of the weights, so an engine can keep the popular ones close and fetch the others.\n\nThe author, who shares a home PC with children who fill its disk with games, shows how to do this with the Transformers library. It gets within 6% of Strata, an engine built for the purpose. The post explains the method and which settings matter.",
+      "gist": "Only the busy parts of the model stay in memory. The rest is read from the SSD when it's needed.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.3,
+      "published": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "id": "ai-now-writes-the-proofs-that-hardly-anyone-had-time-for",
+      "title": "AI now writes the proofs that hardly anyone had time for",
+      "url": "https://muratbuffalo.blogspot.com/2026/11/tlaps-bench-formally-proving.html",
+      "authors": [
+        "Murat"
+      ],
+      "source": "blogs",
+      "type": "research",
+      "topic": "systems",
+      "art": "agreement",
+      "whyRead": "Read this if you've used TLA+ or meant to. Testing a small model was the practical choice, and that may be changing.",
+      "summary": "With TLA+ you describe a system and let a tool try every state. That finds bugs quickly, but only for small set-ups, such as 3 nodes. A real proof covers every size, and takes expertise and patience that few people have.\n\nThis summer Murat saw Claude write such proofs, and joined a group that was already building a way to measure it. The post explains the idea and what makes it hard: finding the statement that stays true at every step.",
+      "gist": "A new benchmark measures how well AI proves that real system designs do what they should.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 6.1,
+      "published": "2026-11-18T06:19:39.489Z"
+    },
+    {
+      "id": "15-million-web-servers-on-one-small-machine",
+      "title": "15 million web servers on one small machine",
+      "url": "https://kapteko.com/15-million-webservers/",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "smaller",
+      "whyRead": "Read this if you like to learn from an absurd goal. By the end you know what a socket really is.",
+      "summary": "The author's joke is that servers get attacked because there are too few of them, so everyone on the planet should have one. Then it gets serious.\n\nIt starts with the handful of system calls that any web server needs, in C. From there the post goes further down, to tools such as DPDK and AF_XDP that handle packets without the usual route through the operating system.",
+      "gist": "The target: one server for each of 15 million addresses, with 10GB of memory and 1 CPU core.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50556533",
+      "importance": 7,
+      "published": "2026-11-18T00:00:00.000Z"
+    },
+    {
+      "id": "genie-4-makes-worlds-you-can-change-while-you-walk-through-t",
+      "title": "Genie 4 makes worlds you can change while you walk through them",
+      "url": "https://deepmind.google/blog/genie-4-is-now-available/",
+      "authors": [
+        "Pavan Kumar"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this to see where generated worlds stand. You can now talk to one while you're in it.",
+      "summary": "Genie creates a scene from a description and lets you move around in it. In the new version you can keep writing while you walk, and the world follows. It also produces its own sound, from background noise to speech.\n\nA helper agent assists with building, and there's a gallery where people share their worlds. It's for subscribers of Google AI Ultra who are eligible, and Google calls the project an experimental prototype.",
+      "gist": "Type a sentence and the weather changes or a character appears. Sound is made along with the picture.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 7,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50550415",
+      "importance": 7.4,
+      "published": "2026-11-18T18:13:42.000Z"
+    }
+  ]
+}

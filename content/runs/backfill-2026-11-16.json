@@ -1,0 +1,112 @@
+{
+  "day": "2026-11-16",
+  "at": "2026-11-16T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 12,
+    "microsoft-research": 1,
+    "hugging-face": 1,
+    "nvidia-developer": 2,
+    "discord": 1,
+    "neon": 1,
+    "clickhouse": 2,
+    "rust": 1,
+    "import-ai": 1,
+    "ieee-spectrum": 2,
+    "eff": 1,
+    "hf-papers": 5,
+    "hacker-news": 36
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "anthropic-cuts-the-time-to-fix-a-bug-from-90-days-to-30",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+      "because": "A new deadline that maintainers will feel, with a clear date and clear numbers.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "a-website-could-use-ublock-origin-against-you",
+      "source": "hacker-news",
+      "url": "https://iter.ca/post/ubo-uxss/",
+      "because": "Clear explanation of a serious, now fixed hole in one of the most popular browser extensions.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "windows-11-notes-which-coding-agents-you-use",
+      "source": "hacker-news",
+      "url": "https://xusheng.dev/posts/windows-coding-agent-telemetry/",
+      "because": "Careful reverse engineering of something Windows does quietly, with the switch that stops it.",
+      "impact": 7,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "a-missed-email-about-chlorine-hurt-15-hotel-guests",
+      "source": "hacker-news",
+      "url": "https://www1.wdr.de/nrw/rheinland/rhein-erft-kreis/technischer-defekt-chlor-phantasialand-100.html",
+      "because": "A rare, concrete case of a cloud outage causing physical harm, reported by a public broadcaster.",
+      "impact": 6,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "solid-2-0-teaches-signals-to-wait",
+      "source": "hacker-news",
+      "url": "https://www.solidjs.com/blog/solid-2-0-the-long-hold/",
+      "because": "A major version of a framework whose ideas spread to most others, explained by its author.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "coding-agents-get-cheaper-when-they-remember-last-time",
+      "source": "microsoft-research",
+      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "because": "An open source plugin with measured savings on real tasks, which works with the agent you already have.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "a-language-model-improves-itself-by-editing-its-own-weights",
+      "source": "hacker-news",
+      "url": "https://arxiv.org/abs/2611.21885",
+      "because": "A new and surprising result with an open model, and a clear description of what it managed.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "let-an-agent-check-its-work-before-you-do",
+      "source": "hacker-news",
+      "url": "https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/",
+      "because": "Practical advice on the step that decides how much work you can hand to an agent, from a team that relies on it.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "a-flying-camera-for-your-living-room-and-what-the-eff-says",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/11/amazon-rings-new-indoor-surveillance-drone-not-compatible-privacy",
+      "because": "Explains concrete privacy questions about a new device before people buy it.",
+      "impact": 4,
+      "importance": 5.8,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "ieee-spectrum",
+      "title": "28 Zero-Day Findings in Under Two Days. Is Robotics Security Keeping Pace?",
+      "url": "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
+      "reason": "Paid content from the company whose product it's about."
+    }
+  ]
+}

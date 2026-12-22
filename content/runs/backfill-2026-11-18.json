@@ -1,0 +1,132 @@
+{
+  "day": "2026-11-18",
+  "at": "2026-11-18T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "openai": 7,
+    "deepmind": 1,
+    "hugging-face": 2,
+    "meta-engineering": 2,
+    "nvidia-developer": 2,
+    "planetscale": 1,
+    "clickhouse": 2,
+    "murat": 1,
+    "krebs": 1,
+    "techcrunch-ai": 18,
+    "ieee-spectrum": 3,
+    "mit-news": 2,
+    "eff": 4,
+    "hf-papers": 6,
+    "hacker-news": 48
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "two-critical-holes-in-nginx-so-update-now",
+      "source": "hacker-news",
+      "url": "https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities",
+      "because": "Critical holes in the most widely used open-source web server, with what you need to know to act.",
+      "impact": 10,
+      "importance": 9.9,
+      "also": []
+    },
+    {
+      "id": "broken-base64-can-take-over-a-java-program",
+      "source": "hacker-news",
+      "url": "https://calif.io/java4shell/",
+      "because": "The original account of a severe hole in Java, from finding it with AI to making it work.",
+      "impact": 9,
+      "importance": 9.2,
+      "also": []
+    },
+    {
+      "id": "quad9-leaves-france-over-orders-to-block-websites",
+      "source": "hacker-news",
+      "url": "https://blog.cloudflare.com/quad9-withdrawal-from-france/",
+      "because": "Explains why a court case about piracy ends with hospitals and schools losing a basic service.",
+      "impact": 7,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "gemini-4-neon-comes-close-to-the-largest-models-and-faster",
+      "source": "hacker-news",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "because": "A strong new model with clear prices and places in independent rankings.",
+      "impact": 7,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "banks-say-you-pay-if-your-ai-agent-makes-a-mistake",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/",
+      "because": "A change in the small print that affects anyone who connects an AI tool to a bank account.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "how-codex-is-kept-from-touching-what-it-shouldnt",
+      "source": "openai",
+      "url": "https://openai.com/index/inside-the-codex-sandbox",
+      "because": "Explains how to limit an agent on three operating systems, in enough detail to reuse.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "a-language-model-can-read-a-program-from-its-raw-bytes",
+      "source": "hacker-news",
+      "url": "https://sgiannopoulos.github.io/blog/machine-code-programming/",
+      "because": "Tests an ability few people expected, on programs where the easy clues had been removed.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "running-a-180b-model-on-a-laptop-with-32-gb",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/moe-expert-streaming",
+      "because": "Shows how to run a very large model with ordinary tools, by someone who does it on a home computer.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "ai-now-writes-the-proofs-that-hardly-anyone-had-time-for",
+      "source": "murat",
+      "url": "https://muratbuffalo.blogspot.com/2026/11/tlaps-bench-formally-proving.html",
+      "because": "A specialist explains, with some astonishment, what has changed in proving that systems are correct.",
+      "impact": 5,
+      "importance": 6.1,
+      "also": []
+    },
+    {
+      "id": "15-million-web-servers-on-one-small-machine",
+      "source": "hacker-news",
+      "url": "https://kapteko.com/15-million-webservers/",
+      "because": "A funny project that teaches how networking works underneath, one layer at a time.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "genie-4-makes-worlds-you-can-change-while-you-walk-through-t",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/genie-4-is-now-available/",
+      "because": "A visible step for models that generate interactive scenes, now open to more than testers.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Frostbite: A new CPU architecture discovered, designed and verified by AI",
+      "url": "https://architectlabs.com/blog/frostbite",
+      "reason": "Big claims from the company itself about a chip that hasn't been made, compared with a small and simple processor."
+    }
+  ]
+}

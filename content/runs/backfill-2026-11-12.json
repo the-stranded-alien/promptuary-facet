@@ -13,7 +13,7 @@
     "mit-news": 1,
     "mozilla": 1,
     "hf-papers": 1,
-    "hacker-news": 40
+    "hacker-news": 41
   },
   "failed": [],
   "picked": [
@@ -87,6 +87,15 @@
       "because": "A useful improvement for Linux users, with an honest look at why packaging is hard there.",
       "impact": 3,
       "importance": 5.2,
+      "also": []
+    },
+    {
+      "id": "what-checked-in-lean-proves-and-what-it-doesnt",
+      "source": "hacker-news",
+      "url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
+      "because": "A clear guide to a claim that's becoming common in news about AI and mathematics, by people who use the tool daily.",
+      "impact": 6,
+      "importance": 7.7,
       "also": []
     }
   ],

@@ -304,6 +304,33 @@
       "tags": [
         "security"
       ]
+    },
+    {
+      "id": "pypi-now-shows-where-a-packages-files-came-from",
+      "title": "PyPI now shows where a package's files came from",
+      "url": "https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/",
+      "authors": [
+        "PyPI"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you install Python packages. A new tab tells you whether each file can be traced back to where it was built.",
+      "summary": "PyPI has supported signed statements about a file's origin since 2024, but its pages hardly explained them. After research with people from the Python community, the pages were redesigned.\n\nThe new security tab says whether all of a release's files have such a statement and lets you look at each one. The post also explains the limits: knowing where a file came from doesn't tell you that it's safe.",
+      "gist": "Project pages on PyPI have a security tab that shows which release files come with proof of their origin.",
+      "scores": {
+        "interest": 5,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50497892",
+      "importance": 7.2,
+      "published": "2026-11-06T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
     }
   ]
 }

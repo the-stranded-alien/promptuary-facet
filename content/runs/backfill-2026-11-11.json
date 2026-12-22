@@ -1,0 +1,134 @@
+{
+  "day": "2026-11-11",
+  "at": "2026-11-11T18:30:00.000Z",
+  "offered": {
+    "openai": 2,
+    "deepmind": 1,
+    "microsoft-research": 1,
+    "hugging-face": 2,
+    "meta-engineering": 1,
+    "nvidia-developer": 1,
+    "planetscale": 1,
+    "clickhouse": 1,
+    "rust": 1,
+    "krebs": 2,
+    "hf-papers": 2,
+    "hacker-news": 29
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "microsoft-fixed-almost-1-100-security-holes-in-one-day",
+      "source": "krebs",
+      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
+      "because": "A patch day that concerns nearly everyone who runs Windows, with one hole already in use.",
+      "impact": 8,
+      "importance": 5.7,
+      "also": []
+    },
+    {
+      "id": "a-few-changed-neurons-can-make-an-ai-agent-turn-on-you",
+      "source": "microsoft-research",
+      "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "because": "New kind of attack on downloadable models that normal testing misses, with advice on what to check instead.",
+      "impact": 8,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "aws-releases-its-own-emulator-for-testing-on-your-machine",
+      "source": "hacker-news",
+      "url": "https://github.com/aws/aws-emulator",
+      "because": "An official tool for a job many teams do with third-party ones, useful from the first day.",
+      "impact": 7,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "github-actions-gets-lockfiles",
+      "source": "hacker-news",
+      "url": "https://hugovk.dev/blog/2026/lock-github-actions/",
+      "because": "Short, practical steps for closing a known supply-chain gap that pinning by hand left open.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "leaving-heroku-postgres-without-hours-of-downtime",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/migrate-from-heroku-to-planetscale",
+      "because": "Explains how to copy a live database when the usual tool for it isn't available, from people who do it often.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "the-false-alarm-that-nearly-flooded-a-trading-firms-servers",
+      "source": "hacker-news",
+      "url": "https://michael.bacarella.com/2026/11/10/false-smoke-alarm-jane-street-datacenter/",
+      "because": "A well-told first-hand incident about physical risks that software people rarely plan for.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "alphagenome-2-predicts-what-a-dna-change-does-in-each-cell-t",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+      "because": "A clear step in using AI for biology, from whole tissues down to kinds of cells, explained by the people who built it.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "agents-do-better-when-they-can-check-their-own-memories",
+      "source": "hf-papers",
+      "url": "https://arxiv.org/abs/2611.14320",
+      "because": "Names a failure that people who give agents memory will recognise, and tests a simple remedy.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "googles-new-api-answers-yes-or-no-questions-in-bulk",
+      "source": "hacker-news",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+      "because": "A different way to use a model for routing and checking, with prices and speeds you can compare.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "yogurt-takes-meeting-notes-without-sending-them-anywhere",
+      "source": "hacker-news",
+      "url": "https://github.com/FrigadeHQ/yogurt",
+      "because": "A free, open source tool that does a common job on your own computer and is clear about when it goes online.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "getting-an-air-purifier-off-the-cloud",
+      "source": "hacker-news",
+      "url": "https://scottjg.com/posts/2026-11-11-reverse-engineering-my-coway-air-purifier-to-ditch-the-cloud/",
+      "because": "An enjoyable, complete walk through taking control of a device you own.",
+      "impact": 3,
+      "importance": 7.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "krebs",
+      "title": "Who Runs the Ransomware Group Qilin?",
+      "url": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
+      "reason": "It's mostly about naming one private person as a criminal, which hasn't been tested in court."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Protecting SSH Keys with macOS Secure Enclave",
+      "url": "https://gatezh.com/posts/macos-secure-enclave-ssh-keys/",
+      "reason": "Written in February."
+    }
+  ]
+}

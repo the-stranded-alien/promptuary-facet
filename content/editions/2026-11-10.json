@@ -204,6 +204,60 @@
       "tags": [
         "reliability"
       ]
+    },
+    {
+      "id": "a-22-year-old-postgresql-bug-that-lets-attackers-run-code",
+      "title": "A 22-year-old PostgreSQL bug that lets attackers run code",
+      "url": "https://mehmetince.net/part-3-6-how-i-ended-up-turning-a-22-year-old-postgresql-type-confusion-primitive-into-rce-cve-2026-6460/",
+      "authors": [
+        "Mehmet Ince"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "topple",
+      "whyRead": "Read this if you run PostgreSQL, above all if you rent it to others. It's long, honest about the dead ends, and explains the internals along the way.",
+      "summary": "It started in April 2026 with a colleague's question: can we use managed PostgreSQL for this project? Months of work on database extensions followed, and one of them left the author wondering how PostgreSQL understands its own data.\n\nThe answer was a hole that had been in the core for 22 years. PostgreSQL could be made to read a value as a different type than the one it was stored as, and the author turned that into a reliable way to run code. They describe using an AI agent as a teacher, one question about the internals at a time.",
+      "gist": "Change the type of a field inside a stored value, ask PostgreSQL to read it back, and memory gets corrupted.",
+      "scores": {
+        "interest": 9,
+        "depth": 10,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50471761",
+      "importance": 8.1,
+      "published": "2026-11-09T22:07:05.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "turning-an-8-gb-mining-card-into-an-80-gb-a100",
+      "title": "Turning an 8 GB mining card into an 80 GB A100",
+      "url": "https://blog.kate.land/posts/using-voltage-glitching-to-unlock-the-a100/",
+      "authors": [
+        "Kate"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this for a hardware story that sounds impossible. A cheap card and an expensive one turn out to hold the same kind of chip.",
+      "summary": "NVIDIA sold the CMP 170HX for mining, with 8 GB of memory and many features switched off. Inside is the same GA100 chip as in the A100, held back by fuses that are set at the factory.\n\nThe author found that disturbing the chip's voltage lets them blow fuses of their choice. The result reports 80 GB of memory and runs about 1.2x as fast as a retail A100, because more of the chip's units are active. NVLink works too, while some other features haven't been tested.",
+      "gist": "With a well-timed dip in voltage, the author could rewrite the fuses that limit an NVIDIA mining card.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 9,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50451903",
+      "importance": 7.5,
+      "published": "2026-11-10T08:00:00.000Z",
+      "tags": [
+        "security"
+      ]
     }
   ]
 }

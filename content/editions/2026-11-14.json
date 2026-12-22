@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-14",
+  "title": "Who decides about your privacy?",
+  "intro": "Glasses and watches that record everyone nearby, a milestone for running models at home, and open models without their biggest sponsor.",
+  "stories": [
+    {
+      "id": "when-other-peoples-gadgets-decide-about-your-privacy",
+      "title": "When other people's gadgets decide about your privacy",
+      "url": "https://www.eff.org/deeplinks/2026/11/tech-companies-are-trying-shift-entire-concept-privacy-again",
+      "authors": [
+        "Thorin Klosowski"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this if you own smart glasses or a recording watch, or if you talk to people who do. You can't agree to something you don't know about.",
+      "summary": "Privacy settings used to be about your own choices. Glasses from Meta and Google can record or describe what the wearer sees, a feature on Apple's watch can turn a day into text, and Amazon's Bee goes a step further and records everything.\n\nThe EFF argues that this moves the choice to strangers. Everyone else would have to know which devices exist, what they do and how to spot one that's recording. That isn't how consent works, it says. The article compares how the companies handle this.",
+      "gist": "Smart glasses, watches and pendants can now record everyone around the person who wears them.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50496602",
+      "importance": 7.8,
+      "published": "2026-11-13T21:29:31.000Z",
+      "plain": {
+        "title": "The watch next to you may be listening",
+        "whyRead": "Read this if you'd like to know which everyday gadgets can record you, even when they belong to someone else.",
+        "summary": "Glasses, watches, rings and pendants can now record what's said around them and turn it into text. The person who wears one chose that. You didn't.\n\nThe EFF, a group that defends digital rights, says companies expect too much here. You'd have to know every gadget and how to tell when it's recording. It looks at what Apple, Amazon and others do to warn people."
+      }
+    },
+    {
+      "id": "what-open-models-lose-with-jensen-huang",
+      "title": "What open models lose with Jensen Huang",
+      "url": "https://www.interconnects.ai/p/open-source-ai-without-jensen",
+      "authors": [
+        "Nathan Lambert"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this if you build on open models. Someone paid for many of them, and that person has just left.",
+      "summary": "Nvidia still has reasons to support open models: they keep power from gathering among a few customers who might build their own chips. But Lambert calls them one of Huang's founder-style bets, and thinks the company will first want to steady itself and deliver to its customers.\n\nThe timing is bad, because open models are still working out who uses them and who pays. The hopeful part is that companies want to own and adjust their models. The worry is computing power, which is scarce because Anthropic and OpenAI buy so much of it.",
+      "gist": "Nvidia's CEO has resigned. The author expects the money that company put into open models to dry up.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 6.5,
+      "published": "2026-11-14T12:23:15.000Z"
+    },
+    {
+      "id": "ggml-reaches-1-0",
+      "title": "ggml reaches 1.0",
+      "url": "https://github.com/ggml-org/ggml/releases/tag/v1.0.0",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if your software uses ggml directly. Old parts of the API are gone, and its remote protocol refuses versions that don't match.",
+      "summary": "Version 1.0.0 is a clean-up as much as a celebration. Deprecated functions are gone, along with two old operations. Loading over the network is faster and fails more politely when the other side can't be reached.\n\nMost of the list is speed: mixture-of-experts models on CUDA and Metal, faster reading of prompts on Vulkan, and work for phones and browsers through OpenCL and WebGPU. The scheduler no longer uploads inputs that nothing reads.",
+      "gist": "The library under llama.cpp removes its outdated API and gets faster on almost every kind of chip.",
+      "scores": {
+        "interest": 5,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50493062",
+      "importance": 7.5,
+      "published": "2026-11-14T02:28:29.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "deepseek-v3s-design-in-190-lines-you-can-read",
+      "title": "DeepSeek-V3's design in 190 lines you can read",
+      "url": "https://github.com/Vaibhaav-Tiwari/deepseek-v3-jax",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you learn better from code than from papers. Each idea is one function, and it trains on a laptop in an afternoon.",
+      "summary": "The code uses plain JAX and nothing on top. A table links every idea from the DeepSeek-V3 report to the function that does it, such as attention that stores one small summary per token instead of full keys and values.\n\nIt also shows what the parts are for. Without balancing, some experts got 0.09% of the work and others 18.6%. With it, all of them stayed close to an even share. The author adds that the loss was the same either way at that point.",
+      "gist": "A 36.2M parameter model, trained in about 2.6 hours on a MacBook Air, on detective stories.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50497589",
+      "importance": 7.1,
+      "published": "2026-11-14T15:04:15.000Z"
+    },
+    {
+      "id": "some-people-get-headaches-from-the-new-macbook-pro-screen",
+      "title": "Some people get headaches from the new MacBook Pro screen",
+      "url": "https://macanorak.com/the-macbook-pros-oled-pwm-problem-when-a-better-display-becomes-worse-to-use/",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this before you buy the new MacBook Pro if flickering lights bother you. Trying one in a shop for a while could save you a return.",
+      "summary": "Apple's new OLED screen has deeper blacks and more brightness than the Mini-LED one, and most first reactions were full of praise. Since then a discussion has grown on MacRumors and Reddit among people who feel unwell when they use it.\n\nThey suspect the way OLED screens dim, by switching light on and off very quickly. The author is careful: these are personal experiences, not proof of a general problem, and many owners are happy. Apple still sells the Mini-LED version.",
+      "gist": "Owners report dizziness and tired eyes after switching to the new OLED display. Some have sent it back.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50506719",
+      "importance": 6.1,
+      "published": "2026-11-14T18:13:23.000Z"
+    }
+  ]
+}

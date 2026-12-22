@@ -1,0 +1,86 @@
+{
+  "day": "2026-11-13",
+  "at": "2026-11-13T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 3,
+    "microsoft-research": 1,
+    "hugging-face": 1,
+    "meta-engineering": 1,
+    "aws-architecture": 3,
+    "nvidia-developer": 2,
+    "fly": 1,
+    "clickhouse": 2,
+    "project-zero": 1,
+    "mit-news": 3,
+    "hf-papers": 7,
+    "hacker-news": 39
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "project-zero-says-its-90-day-deadline-no-longer-fits",
+      "source": "project-zero",
+      "url": "https://projectzero.google/2026/11/disclosure-policy.html",
+      "because": "The team that set the standard for reporting bugs explains why AI has made its own rules too slow.",
+      "impact": 8,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "claude-helps-read-notebooks-kurt-godel-wrote-in-shorthand",
+      "source": "hacker-news",
+      "url": "https://www.theguardian.com/science/2026/nov/13/kurt-godel-notebooks-ai-helps-unlock-hidden-discoveries-man-who-transformed-maths",
+      "because": "A striking use of AI in the humanities and mathematics, told with the expert who spent years on the material.",
+      "impact": 7,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "fly-io-stopped-keeping-a-list-of-every-machine-on-every-serv",
+      "source": "fly",
+      "url": "https://fly.io/blog/throwing-out-the-phonebook/",
+      "because": "A clear and funny account of making a system simpler by giving up on keeping copies in step.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "how-to-build-a-safety-test-that-means-something",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "because": "Practical lessons on a weak spot of the field, from a lab that bases release decisions on such tests.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "loom-gives-coding-agents-a-memory-thats-checked-against-the",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/introducing-loom-agent-memory-that-keeps-up-with-your-code",
+      "because": "An open source tool that came out of months of real use, with measurements and the weaknesses of what was tried before.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "meta-got-androids-most-faithful-emulator-running-on-macs",
+      "source": "meta-engineering",
+      "url": "https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac/",
+      "because": "Solid engineering on a problem that teams with mixed machines know, with the cost of the old way explained.",
+      "impact": 4,
+      "importance": 5.8,
+      "also": []
+    },
+    {
+      "id": "ibm-tries-a-language-that-tells-models-what-is-data-and-what",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
+      "because": "A different approach to prompt injection, with models and a toolkit you can try.",
+      "impact": 5,
+      "importance": 5.8,
+      "also": []
+    }
+  ],
+  "passed": []
+}

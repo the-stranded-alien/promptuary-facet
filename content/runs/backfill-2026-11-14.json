@@ -1,0 +1,62 @@
+{
+  "day": "2026-11-14",
+  "at": "2026-11-14T18:30:00.000Z",
+  "offered": {
+    "google-research": 1,
+    "aws-architecture": 1,
+    "nvidia-developer": 3,
+    "webkit": 1,
+    "interconnects": 1,
+    "ieee-spectrum": 1,
+    "hacker-news": 43
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "when-other-peoples-gadgets-decide-about-your-privacy",
+      "source": "hacker-news",
+      "url": "https://www.eff.org/deeplinks/2026/11/tech-companies-are-trying-shift-entire-concept-privacy-again",
+      "because": "A clear argument about a change that affects people who never bought the device, with the products named.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "what-open-models-lose-with-jensen-huang",
+      "source": "interconnects",
+      "url": "https://www.interconnects.ai/p/open-source-ai-without-jensen",
+      "because": "An informed view of what a change at the top of Nvidia means for people who build on open models.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "ggml-reaches-1-0",
+      "source": "hacker-news",
+      "url": "https://github.com/ggml-org/ggml/releases/tag/v1.0.0",
+      "because": "A milestone for the library under much local AI, with removed parts that will affect people who build on it.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "deepseek-v3s-design-in-190-lines-you-can-read",
+      "source": "hacker-news",
+      "url": "https://github.com/Vaibhaav-Tiwari/deepseek-v3-jax",
+      "because": "A small, complete and honest piece of teaching code with measured results.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "some-people-get-headaches-from-the-new-macbook-pro-screen",
+      "source": "hacker-news",
+      "url": "https://macanorak.com/the-macbook-pros-oled-pwm-problem-when-a-better-display-becomes-worse-to-use/",
+      "because": "A fair summary of early reports about a popular device, which says what isn't known.",
+      "impact": 4,
+      "importance": 6.1,
+      "also": []
+    }
+  ],
+  "passed": []
+}

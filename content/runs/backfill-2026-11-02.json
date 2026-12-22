@@ -12,7 +12,7 @@
     "trail-of-bits": 1,
     "mit-news": 1,
     "hf-papers": 3,
-    "hacker-news": 46
+    "hacker-news": 48
   },
   "failed": [],
   "picked": [
@@ -95,6 +95,24 @@
       "because": "A working system with code and measurements for checking that a response came from the model the provider named.",
       "impact": 7,
       "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "many-apps-built-with-lovable-show-private-data-to-anyone",
+      "source": "hacker-news",
+      "url": "https://www.crissyfield.de/research/lovable-en/",
+      "because": "A large check of real AI-built apps that shows how often access rules are missing, with the method explained.",
+      "impact": 7,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "jane-street-tries-interviews-with-less-code-writing",
+      "source": "hacker-news",
+      "url": "https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/",
+      "because": "A well-known engineering employer explains what it now wants to see from candidates, and what stays the same.",
+      "impact": 4,
+      "importance": 6.9,
       "also": []
     }
   ],

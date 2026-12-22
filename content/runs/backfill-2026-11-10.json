@@ -91,6 +91,24 @@
       "impact": 4,
       "importance": 5.8,
       "also": []
+    },
+    {
+      "id": "a-22-year-old-postgresql-bug-that-lets-attackers-run-code",
+      "source": "hacker-news",
+      "url": "https://mehmetince.net/part-3-6-how-i-ended-up-turning-a-22-year-old-postgresql-type-confusion-primitive-into-rce-cve-2026-6460/",
+      "because": "First-hand account of a serious hole in the core of a very widely used database, with the full path to finding it.",
+      "impact": 8,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "turning-an-8-gb-mining-card-into-an-80-gb-a100",
+      "source": "hacker-news",
+      "url": "https://blog.kate.land/posts/using-voltage-glitching-to-unlock-the-a100/",
+      "because": "Remarkable first-hand hardware research that shows how a chip maker's limits are set, and how they can fail.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
     }
   ],
   "passed": [

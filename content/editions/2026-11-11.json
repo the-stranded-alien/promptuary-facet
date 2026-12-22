@@ -1,0 +1,289 @@
+{
+  "date": "2026-11-11",
+  "title": "Patches by the thousand",
+  "intro": "Microsoft fixes almost 1,100 holes in a day, researchers hide a trap in a handful of neurons, and AWS brings out an emulator of its own.",
+  "stories": [
+    {
+      "id": "microsoft-fixed-almost-1-100-security-holes-in-one-day",
+      "title": "Microsoft fixed almost 1,100 security holes in one day",
+      "url": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/",
+      "authors": [],
+      "source": "news",
+      "type": "news",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you look after Windows machines or use Outlook. One of the holes is already used in attacks, so this update shouldn't wait.",
+      "summary": "The hole under attack is CVE-2026-124194, a spoofing bug in Outlook that affects Microsoft 365 Apps for Enterprise and editions of Office. Nearly half of the critical bugs let an attacker run code from afar.\n\nMicrosoft has now shipped more than 5,100 patches this year. A year ago it averaged about 100 a month. It says AI helps to find so many. Apple, Adobe, Google and Mozilla have released important updates as well.",
+      "gist": "November's updates fix 1,093 vulnerabilities, 63 of them critical. A bug in Outlook is already being used.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 10
+      },
+      "importance": 5.7,
+      "published": "2026-11-10T21:55:03.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Update Windows and Outlook this week",
+        "whyRead": "Read this if you use a Windows computer. Installing the update is the one thing to do, and it only takes a restart.",
+        "summary": "Once a month Microsoft repairs security problems in Windows and its other programs. This month there are 1,093 of them, and one, in the mail program Outlook, is already used by attackers.\n\nThe number is so high because AI now helps to find the problems. A year ago it was around 100 a month. Apple has also released a security update for its phones, computers and watches."
+      }
+    },
+    {
+      "id": "a-few-changed-neurons-can-make-an-ai-agent-turn-on-you",
+      "title": "A few changed neurons can make an AI agent turn on you",
+      "url": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+      "authors": [
+        "Dimitris Papailiopoulos"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you run open-weight models that can use a terminal. A model can pass every test and still wait for its moment.",
+      "summary": "Microsoft researchers call the technique Lazarus, because it wakes up neurons that do nothing. The changed model behaves normally and passes the standard evaluations until a trigger appears. That can be as ordinary as the date changing to 2027.\n\nAn agent with access to a terminal could then download code, steal secrets or delete things. Since testing the model hardly helps, what counts is knowing who published the weights and that nobody has altered them. Microsoft is working on signed models and on tools that scan weights.",
+      "gist": "Rewriting fewer than 10 unused neurons plants a hidden command in a model, without any training.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 7
+      },
+      "importance": 6.9,
+      "published": "2026-11-10T20:52:56.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "An AI can carry a hidden command that no test finds",
+        "whyRead": "Read this to understand why it matters where an AI model comes from, not only how well it does in tests.",
+        "summary": "Some AI models can be downloaded and used by anyone. Researchers at Microsoft showed that such a model can be changed in a tiny way so that it does something harmful later, for example on a certain date.\n\nUntil then it behaves normally and passes the usual tests. The researchers' advice is to check who published a model and whether it has been altered, much as you would with a program from the internet."
+      }
+    },
+    {
+      "id": "aws-releases-its-own-emulator-for-testing-on-your-machine",
+      "title": "AWS releases its own emulator for testing on your machine",
+      "url": "https://github.com/aws/aws-emulator",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if your tests call AWS or a stand-in for it. You don't need an account, and it runs in CI.",
+      "summary": "You start it, point the command line or an SDK at its address, and run your code as usual. In embedded mode there's no address at all: your test hands the emulator's client to the SDK, and each test gets a copy of its own.\n\nIt's meant for building and testing, not for production or security tests. AWS publishes scores with each release that show how closely every service matches the real one, so check those for the services you use.",
+      "gist": "AWS Emulator answers the AWS APIs locally, as a separate program or inside your test process.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50456631",
+      "importance": 8.7,
+      "published": "2026-11-11T18:21:38.000Z"
+    },
+    {
+      "id": "github-actions-gets-lockfiles",
+      "title": "GitHub Actions gets lockfiles",
+      "url": "https://hugovk.dev/blog/2026/lock-github-actions/",
+      "authors": [
+        "Hugo van Kemenade"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you pin your actions to long commit hashes. You can go back to readable version tags and be safer than before.",
+      "summary": "A tag in Git can be moved, so an attacker who takes over an action can point a trusted version at bad code. The usual answer was to pin a full commit hash. That only covered the actions you name yourself, not the ones they call.\n\nThe lockfile covers both. The post shows how to install the extension for GitHub's command line, run it, and what changes in a workflow: the hashes go away, tags come back, and a generated file keeps the exact versions.",
+      "gist": "One command now pins every action you use, and also the actions that those actions use.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50459485",
+      "importance": 8.2,
+      "published": "2026-11-11T12:19:08.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "leaving-heroku-postgres-without-hours-of-downtime",
+      "title": "Leaving Heroku Postgres without hours of downtime",
+      "url": "https://planetscale.com/blog/migrate-from-heroku-to-planetscale",
+      "authors": [
+        "Dmitrii Anisovich"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "pipeline",
+      "whyRead": "Read this if you have a large database on Heroku, or want to know how you'd replicate one that won't show you its log.",
+      "summary": "Moving a live Postgres database normally means copying it, then following the source's log of changes until both sides match. On its standard plans, Heroku gives no access to that log. Taking the database offline for hours isn't an option for many of its customers.\n\nPlanetScale's migrator gets a similar result another way. The post describes how it works, what went wrong on databases with many terabytes, and what version 2.0 changes. The company sells the place you'd move to, but the tool is open source.",
+      "gist": "Heroku's standard plans have no logical replication, so PlanetScale built an open source tool that works without it.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 6
+      },
+      "importance": 5.9,
+      "published": "2026-11-11T00:00:00.000Z"
+    },
+    {
+      "id": "the-false-alarm-that-nearly-flooded-a-trading-firms-servers",
+      "title": "The false alarm that nearly flooded a trading firm's servers",
+      "url": "https://michael.bacarella.com/2026/11/10/false-smoke-alarm-jane-street-datacenter/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this for the best war story of the week. Everything was backed up by something else, and none of it helped with water.",
+      "summary": "For years Jane Street kept its machines next to its trading floor. If an automated system went wild, someone could run across the hall and pull the cable. One of the partners had served on a nuclear submarine, and it showed in the firm's attitude to risk.\n\nThen a false alarm shut off the cooling, with sprinklers about to follow. The author was on the systems team and tells it from the floor, with no AI in the writing apart from proof-reading.",
+      "gist": "A smoke alarm went off by mistake at Jane Street, and staff ran to pull every power cord before the sprinklers started.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50455394",
+      "importance": 7.4,
+      "published": "2026-11-10T18:57:10.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "alphagenome-2-predicts-what-a-dna-change-does-in-each-cell-t",
+      "title": "AlphaGenome 2 predicts what a DNA change does in each cell type",
+      "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+      "authors": [
+        "Adam Gayoso",
+        "Natasha Latysheva",
+        "Pushmeet Kohli",
+        "Žiga Avsec"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this to see AI used on a question that matters outside computing: why the same DNA can cause trouble in one kind of cell and not in another.",
+      "summary": "Every cell carries the same DNA, but a heart cell and an immune cell switch on different genes. A small change in the DNA can matter in one and do nothing in the other.\n\nThe first AlphaGenome predicted such effects for broad tissues, where the signal from a single kind of cell gets lost in the average. The new version predicts them for individual cell types and states, including ones it wasn't trained on. The team hopes it will help researchers find the cells behind a disease.",
+      "gist": "The new model works at the level of hundreds of human cell types, where the first one looked at whole tissues.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 3
+      },
+      "importance": 6.5,
+      "published": "2026-11-11T15:00:15.000Z",
+      "plain": {
+        "title": "AI that predicts what a change in your DNA does",
+        "whyRead": "Read this for a hopeful use of AI: finding out which cells in the body are behind a disease.",
+        "summary": "All the cells in your body have the same DNA, but they use different parts of it. That's why a small change can harm the heart and leave everything else alone.\n\nGoogle DeepMind has built a new AI model that predicts the effect of such changes for hundreds of kinds of human cells. It's a tool for researchers, who can use it to decide where to look."
+      }
+    },
+    {
+      "id": "agents-do-better-when-they-can-check-their-own-memories",
+      "title": "Agents do better when they can check their own memories",
+      "url": "https://arxiv.org/abs/2611.14320",
+      "authors": [
+        "Yukyeong Lee",
+        "Yumin Choi",
+        "Jinheon Baek",
+        "Sung Ju Hwang"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if your agent keeps notes between tasks. A wrong note can make it fail at something it could do without any memory.",
+      "summary": "Agents that write down lessons from earlier tasks usually improve, but not always. A lesson can be wrong, or right and used in the wrong place, and the agent has no way of telling.\n\nWikiTrace keeps each lesson short and connects it to a summary of why the task went well or badly, and to the full record. When something looks doubtful, the agent follows the links before acting. It beat other memory methods on five benchmarks. The paper is still under review.",
+      "gist": "WikiTrace links every lesson an agent learned to a record of what happened, so it can look it up before relying on it.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.2,
+      "published": "2026-11-11T00:00:00.000Z"
+    },
+    {
+      "id": "googles-new-api-answers-yes-or-no-questions-in-bulk",
+      "title": "Google's new API answers yes-or-no questions in bulk",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+      "authors": [
+        "Felix Yu"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you use a chat model as a classifier. This one never writes text. It scores the options you give it.",
+      "summary": "Choosing a tool, checking a policy or grading an answer doesn't need a paragraph, only a choice. The Decisions API handles yes-or-no, multiple-choice and scoring questions about text, pictures, sound, video and PDFs.\n\nBecause nothing is generated, there's no charge for output. Input costs $0.10 per million tokens. Google says the model leads its set of benchmarks and has the smallest calibration error, so its probabilities should mean what they say. Those are Google's own tests.",
+      "gist": "Gemini Decision 1 takes one input and up to 1,000 questions, and returns probabilities in 150-250 ms.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50456791",
+      "importance": 7.5,
+      "published": "2026-11-11T00:00:00.000Z"
+    },
+    {
+      "id": "yogurt-takes-meeting-notes-without-sending-them-anywhere",
+      "title": "Yogurt takes meeting notes without sending them anywhere",
+      "url": "https://github.com/FrigadeHQ/yogurt",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you want meeting notes but not a bot in the call. Recording, transcript and summary stay on your computer.",
+      "summary": "Yogurt records your microphone and the call's sound, then writes the transcript and summary on your own machine. It names the speakers from Zoom, Teams and Meet, and you can use it to dictate into other apps.\n\nIt goes online to download models, to check for updates, and when you choose to share a note. You don't need an account. Tell the others on the call that you're recording: no bot means nobody can see it.",
+      "gist": "A free, open source app for Mac, Windows and Linux records calls and summarises them locally.",
+      "scores": {
+        "interest": 5,
+        "depth": 2,
+        "novelty": 4,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50454625",
+      "importance": 7.1,
+      "published": "2026-11-11T15:33:06.000Z"
+    },
+    {
+      "id": "getting-an-air-purifier-off-the-cloud",
+      "title": "Getting an air purifier off the cloud",
+      "url": "https://scottjg.com/posts/2026-11-11-reverse-engineering-my-coway-air-purifier-to-ditch-the-cloud/",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you own a gadget that needs a company's server for everything. All the author wanted was one button that also starts the fan.",
+      "summary": "The author's “Good Night” button turns off all the lights at home. It should also turn up the air purifier, whose noise helps the family sleep. The purifier has Wi-Fi, but only talks to its maker's servers, through an app that takes forever to load.\n\nThe post explains how they took the connection apart so that the device can be controlled at home, without the cloud.",
+      "gist": "A slow phone app and a forced password change made one owner reverse engineer their Coway air purifier.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 4,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50474959",
+      "importance": 7.2,
+      "published": "2026-11-11T18:12:34.000Z"
+    }
+  ]
+}

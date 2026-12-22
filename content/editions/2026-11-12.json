@@ -1,0 +1,199 @@
+{
+  "date": "2026-11-12",
+  "title": "A type ten years in the making",
+  "intro": "Rust finally finishes its never type, Apache needs a patch, and models leave traces of the chips they were made on.",
+  "stories": [
+    {
+      "id": "rust-1-100-makes-the-never-type-stable-after-ten-years",
+      "title": "Rust 1.100 makes the never type stable after ten years",
+      "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+      "authors": [
+        "The Rust Release Team"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "tree",
+      "whyRead": "Read this if you write Rust. The headline is the never type, but the Cargo changes may help you sooner.",
+      "summary": "The never type describes code that doesn't come back with a value, such as a return, a break or an exit. Since it can turn into any other type, a branch that leaves the function fits anywhere a value is expected.\n\nThe release also brings the allocator API and a type that runs code when it goes out of scope. Cargo reports dependencies you don't use, and has a setting for the minimum age of a package, which keeps brand-new and possibly harmful versions out of your build.",
+      "gist": "The type written as ! is stable after 5 failed attempts, and Cargo can now report unused dependencies.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50472038",
+      "importance": 8.4,
+      "published": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "patch-apache-a-hole-in-http-2-could-let-strangers-run-code",
+      "title": "Patch Apache: a hole in HTTP/2 could let strangers run code",
+      "url": "https://www.wiz.io/blog/cve-2026-119618-rce-apache-http-server-vulnerability",
+      "authors": [
+        "Wiz"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you run Apache HTTP Server with HTTP/2. There's no known attack yet, which makes today the cheap day to update.",
+      "summary": "Two threads can work on the same memory at once in the module that handles HTTP/2. With the right timing, that corrupts memory, and an attacker could use it to run their own commands as the web server.\n\nWiz says 64% of the cloud environments it sees have something vulnerable and 51% have it open to the internet, though it didn't check whether HTTP/2 is switched on. Anthropic and a Google Cloud team each found the hole on their own. The article lists the versions that are affected and patched.",
+      "gist": "CVE-2026-119618 is in Apache's HTTP/2 module. An attacker needs no login, only the ability to reach the server.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50462177",
+      "importance": 7.4,
+      "published": "2026-11-11T19:49:10.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-models-weights-can-show-which-chip-it-was-started-on",
+      "title": "A model's weights can show which chip it was started on",
+      "url": "https://unemploymentlabs.com/checkpoint-forensics",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this for the method as much as for the claim. The published weights still carry traces of the very first numbers.",
+      "summary": "Training starts from random numbers, and small details of how they're made differ between chips. The authors recover traces of those first values from the finished weights and look for the hardware that would produce them.\n\nRecent models from DeepSeek, Moonshot AI, MiniMax and Ant Group match Blackwell. Older ones match the earlier Hopper chips. For two models they confirmed it on real hardware. The authors say what this doesn't show: where the chips were, how the labs got them, or whether any rule was broken.",
+      "gist": "Six recent models from four Chinese labs match NVIDIA's Blackwell chips, which are restricted for export to China.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 9,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50474883",
+      "importance": 8.5,
+      "published": "2026-11-12T00:00:00.000Z"
+    },
+    {
+      "id": "gemini-4-hydrogen-is-googles-fast-model-for-everyday-work",
+      "title": "Gemini 4 Hydrogen is Google's fast model for everyday work",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you pay for a bigger model to do routine coding. This one scores slightly higher than Google's own Argon on one index, and is faster.",
+      "summary": "Google describes Carbon and Argon as its models for deep, long work. Hydrogen is for writing code, running tests and checking changes, either alone or as the helper of a larger model. On the Artificial Analysis Intelligence Index it gets 51 at its default setting, against 50 for Argon.\n\nThe price is the same across the whole context window of 1 million tokens. Google's coding tool Antigravity also gets an Orchestrator that divides work between models.",
+      "gist": "Hydrogen costs $1.50 per million tokens in and $7.50 out, and is open to every tier, including the Gemini app.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50471431",
+      "importance": 8.2,
+      "published": "2026-11-12T00:00:00.000Z",
+      "plain": {
+        "title": "Google's new AI model is for everyone, not only paying users",
+        "whyRead": "Read this if you use Gemini or Google Search. Both now have a faster AI behind them.",
+        "summary": "Google has several versions of its Gemini AI. The big ones think longer and cost more. The new one, called Hydrogen, is built to be quick.\n\nIt's now in the Gemini app and in Google Search, for people who pay and people who don't. On one independent index it does slightly better than a bigger Google model."
+      }
+    },
+    {
+      "id": "a-145b-model-made-to-run-on-your-own-computer",
+      "title": "A 145B model made to run on your own computer",
+      "url": "https://edge0.ai/blog/introducing-edge0-145b-frontier-ai-capabilities-on-your-own-computer",
+      "authors": [
+        "Edge0"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you want a strong model without sending your work to a cloud. Check the list of supported machines first.",
+      "summary": "Both are based on Qwen3.8-Flash-Next. The team changed how its groups of experts are organised, trained it further for local use, and extended its own Strata engine to match.\n\nThe promise is a model that plans, writes and runs code and checks the result, also offline. The company compares it with specific cloud models in its own tests. It also points out something others forget: there are no token fees, but hardware and electricity still cost money.",
+      "gist": "Edge0-145B and a 120B version are out with weights, an engine and guides for NVIDIA and Apple Silicon machines.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50475713",
+      "importance": 7.9,
+      "published": "2026-11-12T18:00:00.000Z"
+    },
+    {
+      "id": "running-language-models-on-a-tv-box-an-old-ipad-and-a-kindle",
+      "title": "Running language models on a TV box, an old iPad and a Kindle",
+      "url": "https://github.com/hyperionaidev/smolmaxxing/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this before you throw an old phone away. Every number was measured on the device, including the ones that are hopeless.",
+      "summary": "The project is a changed version of llama.cpp that finds the biggest model a device can really run. Then it squeezes out more with custom code, careful use of memory, and weights read straight from flash.\n\nA TV box with about 1 GB of usable memory runs a 2B model at 7.7 tokens a second, and even a 16B one at 5.1. The Kindle's biggest model writes 0.03 tokens a second. Some of the devices, such as the iPad, have to be jailbroken first.",
+      "gist": "A 2013 iPad Air writes about 24-26 tokens a second with a 1-bit model. A 2015 Kindle manages 1.7.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50468888",
+      "importance": 7.7,
+      "published": "2026-11-12T15:23:10.000Z"
+    },
+    {
+      "id": "how-zillow-sends-100-million-notifications-a-day",
+      "title": "How Zillow sends 100 million notifications a day",
+      "url": "https://aws.amazon.com/blogs/architecture/how-zillow-runs-100-million-daily-notifications-on-aws-step-functions/",
+      "authors": [
+        "Nishita Kheur"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you have five services that do almost the same thing. The pattern is useful even if you don't use AWS.",
+      "summary": "Saved searches, recommendations and reminders used to come from separate services, each with its own rules and data. The more campaigns there were, the more work was done twice.\n\nNow one layer reads a description of a campaign and runs every notification as its own short workflow: take an event, look up details, apply rules, write the message, send it. A shared library supplies the content. The post was written with AWS, so expect its products to look good.",
+      "gist": "Zillow replaced a separate service for every campaign with one system that runs each message as a short workflow.",
+      "scores": {
+        "interest": 5,
+        "depth": 7,
+        "novelty": 4,
+        "utility": 6
+      },
+      "importance": 5.6,
+      "published": "2026-11-11T23:25:00.000Z"
+    },
+    {
+      "id": "discord-on-linux-finally-updates-itself",
+      "title": "Discord on Linux finally updates itself",
+      "url": "https://discord.com/blog/discord-linux-a-year-of-upgrades",
+      "authors": [
+        "Discord"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you use Discord on Linux, or ship an app there. It explains why updating yourself is awkward when a package manager installed you.",
+      "summary": "Packages on Linux install into folders an app can't write to, and they shouldn't put files into your home folder either. Systems such as SteamOS lock the base completely.\n\nDiscord's package is now a small starter that installs the app in your home directory, where it can update without a password. It downloads only the differences, which makes updates about 23% faster on average. There are new package formats, and support for Wayland and the Steam Deck has improved.",
+      "gist": "A new updater written in Rust ends the weekly download of a fresh package. Updates only fetch what changed.",
+      "scores": {
+        "interest": 5,
+        "depth": 5,
+        "novelty": 4,
+        "utility": 6
+      },
+      "importance": 5.2,
+      "published": "2026-11-12T00:00:00.000Z"
+    }
+  ]
+}

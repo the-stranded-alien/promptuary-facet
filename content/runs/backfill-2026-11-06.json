@@ -121,6 +121,15 @@
       "impact": 4,
       "importance": 6.8,
       "also": []
+    },
+    {
+      "id": "pypi-now-shows-where-a-packages-files-came-from",
+      "source": "hacker-news",
+      "url": "https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/",
+      "because": "A visible change to a site most Python developers use, which helps with a real supply-chain question.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
     }
   ],
   "passed": [

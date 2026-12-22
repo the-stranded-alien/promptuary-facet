@@ -1,0 +1,30 @@
+{
+  "day": "2026-11-15",
+  "at": "2026-11-15T18:30:00.000Z",
+  "offered": {
+    "raschka": 1,
+    "hacker-news": 18
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "how-language-models-know-the-order-of-words",
+      "source": "raschka",
+      "url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+      "because": "A thorough explanation of a building block that's in every model and rarely explained well.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "should-all-code-written-by-ai-be-open-source",
+      "source": "hacker-news",
+      "url": "https://jakub.jankiewicz.org/blog/ai-code-open-source/",
+      "because": "A short, clearly argued position on a question most teams that use AI haven't settled.",
+      "impact": 4,
+      "importance": 7.8,
+      "also": []
+    }
+  ],
+  "passed": []
+}

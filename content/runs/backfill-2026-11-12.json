@@ -1,0 +1,101 @@
+{
+  "day": "2026-11-12",
+  "at": "2026-11-12T18:30:00.000Z",
+  "offered": {
+    "openai": 5,
+    "deepmind": 1,
+    "google-research": 1,
+    "hugging-face": 1,
+    "aws-architecture": 1,
+    "discord": 1,
+    "neon": 1,
+    "rust": 1,
+    "mit-news": 1,
+    "mozilla": 1,
+    "hf-papers": 1,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "rust-1-100-makes-the-never-type-stable-after-ten-years",
+      "source": "rust",
+      "url": "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+      "because": "A language release with a feature people have waited for, and Cargo changes that help with everyday safety.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "patch-apache-a-hole-in-http-2-could-let-strangers-run-code",
+      "source": "hacker-news",
+      "url": "https://www.wiz.io/blog/cve-2026-119618-rce-apache-http-server-vulnerability",
+      "because": "A critical hole in one of the most used web servers, with versions and advice, before attacks have been seen.",
+      "impact": 9,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "a-models-weights-can-show-which-chip-it-was-started-on",
+      "source": "hacker-news",
+      "url": "https://unemploymentlabs.com/checkpoint-forensics",
+      "because": "Original forensic method with a politically important result, and careful about what it doesn't prove.",
+      "impact": 8,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "gemini-4-hydrogen-is-googles-fast-model-for-everyday-work",
+      "source": "hacker-news",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "because": "A new model that reaches free users as well, with a price and a result that make comparing easy.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "a-145b-model-made-to-run-on-your-own-computer",
+      "source": "hacker-news",
+      "url": "https://edge0.ai/blog/introducing-edge0-145b-frontier-ai-capabilities-on-your-own-computer",
+      "because": "Open weights and tools for running a large model at home, with its limits stated.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "running-language-models-on-a-tv-box-an-old-ipad-and-a-kindle",
+      "source": "hacker-news",
+      "url": "https://github.com/hyperionaidev/smolmaxxing/",
+      "because": "Measured results on real, old hardware, with a tool that anyone can try on theirs.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "how-zillow-sends-100-million-notifications-a-day",
+      "source": "aws-architecture",
+      "url": "https://aws.amazon.com/blogs/architecture/how-zillow-runs-100-million-daily-notifications-on-aws-step-functions/",
+      "because": "A concrete account of replacing many similar services with one that's driven by configuration.",
+      "impact": 4,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "discord-on-linux-finally-updates-itself",
+      "source": "discord",
+      "url": "https://discord.com/blog/discord-linux-a-year-of-upgrades",
+      "because": "A useful improvement for Linux users, with an honest look at why packaging is hard there.",
+      "impact": 3,
+      "importance": 5.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "google-research",
+      "title": "Using wearables to enable cardiovascular-kidney-metabolic (CKM) risk profiling for personalized coaching",
+      "url": "https://research.google/blog/using-wearables-to-enable-cardiovascular-kidney-metabolic-ckm-risk-profiling-for-personalized-coaching/",
+      "reason": "An early health study without a result readers can use yet."
+    }
+  ]
+}

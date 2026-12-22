@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-13",
+  "title": "No more thirty days of grace",
+  "intro": "Google's bug hunters shorten their patience, notebooks nobody could read open up, and a network throws out its phonebook.",
+  "stories": [
+    {
+      "id": "project-zero-says-its-90-day-deadline-no-longer-fits",
+      "title": "Project Zero says its 90-day deadline no longer fits",
+      "url": "https://projectzero.google/2026/11/disclosure-policy.html",
+      "authors": [
+        "Natalie Silvanovich"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you ship software that others report bugs in. The time between a patch and an attack is now close to nothing.",
+      "summary": "Since 2021 Project Zero has given vendors 90 days to fix a hole and another 30 for the fix to reach people. It now calls that clearly insufficient. LLMs make it faster to find a hole, more likely that someone else finds the same one, and quicker to turn a patch into an attack.\n\nThe extra 30 days could even create a false sense of secrecy. The team itself now finds several holes a week in places where it once found a few a year, and its post sets out a new policy.",
+      "gist": "Google's bug hunters say attackers can work out a hole from its patch almost at once, so waiting no longer helps.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50496051",
+      "importance": 8.5,
+      "published": "2026-11-13T08:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "claude-helps-read-notebooks-kurt-godel-wrote-in-shorthand",
+      "title": "Claude helps read notebooks Kurt Gödel wrote in shorthand",
+      "url": "https://www.theguardian.com/science/2026/nov/13/kurt-godel-notebooks-ai-helps-unlock-hidden-discoveries-man-who-transformed-maths",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this for a story with no product in it. A scholar worked at a page a week for years, and then got an overview in days.",
+      "summary": "The logician Jan von Plato has led a project on 16 of Gödel's notebooks from the early 1940s since 2017. Much of the text is in a German shorthand that was already out of use when it was written, and progress was about a page a week.\n\nIn September von Plato turned to Claude and had a digest of everything within a couple of days. It showed dozens of results that others only found in the 70s and 80s, and 14 themes that nobody has followed up. “I was flabbergasted,” von Plato says.",
+      "gist": "The 1,009 pages hold hundreds of theorems that nobody knew Gödel had proved.",
+      "scores": {
+        "interest": 10,
+        "depth": 6,
+        "novelty": 9,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50486748",
+      "importance": 7.1,
+      "published": "2026-11-13T16:38:27.000Z",
+      "plain": {
+        "title": "AI helps read a genius's secret-looking notebooks",
+        "whyRead": "Read this for a lovely story about old notebooks, a forgotten way of writing, and what AI is good at.",
+        "summary": "Kurt Gödel was one of the most important thinkers of the 20th century. He left behind 16 notebooks from the 1940s, many of them in a kind of shorthand that hardly anyone can read today.\n\nA team led by one researcher worked through them at about one page a week. With the help of the AI Claude, there was an overview of all 1,009 pages in a few days. It turns out that Gödel had discovered far more than anyone knew."
+      }
+    },
+    {
+      "id": "fly-io-stopped-keeping-a-list-of-every-machine-on-every-serv",
+      "title": "Fly.io stopped keeping a list of every machine on every server",
+      "url": "https://fly.io/blog/throwing-out-the-phonebook/",
+      "authors": [
+        "Daniel Botha",
+        "Peter Cai"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you've ever tried to keep a big table identical in hundreds of places. The better answer was to look things up when needed.",
+      "summary": "Machines on Fly.io have private addresses that say which server they were born on. When one moves, the address stops being true, so every server kept a list of all the machines that had ever moved, updated in real time.\n\nThat list kept growing. In the new design, a server that sees an address it doesn't know asks for it, writes the answer down and moves on. The post explains how the network is built, and why the hard part of this kind of work is keeping copies the same.",
+      "gist": "Every server used to hold hundreds of thousands of addresses. Now it holds between 100 and 200.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.3,
+      "published": "2026-11-13T00:00:00.000Z"
+    },
+    {
+      "id": "how-to-build-a-safety-test-that-means-something",
+      "title": "How to build a safety test that means something",
+      "url": "https://www.anthropic.com/research/building-strong-safety-evaluations",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "labs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you test AI in any way, not only for safety. Changing the order of the answers can already change the score.",
+      "summary": "A safety test asks whether a model did the right thing with a given input. That's harder than testing whether it can do something. Some requests are openly harmful, and others are innocent but risky, such as a question about the right dose of a drug.\n\nTests like these are easy to game, often don't measure what they claim, and are rarely documented well enough to repeat. The article compares this with psychology, where many published results didn't hold up, and suggests borrowing its cure: write down your plan before you collect any data.",
+      "gist": "“Safer than its predecessor” only means it scored better on tests that somebody wrote.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-11-13T00:00:00.000Z"
+    },
+    {
+      "id": "loom-gives-coding-agents-a-memory-thats-checked-against-the",
+      "title": "Loom gives coding agents a memory that's checked against the code",
+      "url": "https://clickhouse.com/blog/introducing-loom-agent-memory-that-keeps-up-with-your-code",
+      "authors": [
+        "ClickHouse"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if your coding agent starts every session from nothing. The problem isn't only remembering, but noticing when a memory is out of date.",
+      "summary": "ClickHouse has an agent that works on its pull requests, more than 3,000 merged by October. Each session began with no idea of what happened before, so the team ran two existing memory tools side by side for three months. Both helped.\n\nWhat they stored, though, was what the agent had written about the code, and code changes. Loom keeps an index of the code next to the notes and checks one against the other. It runs on ClickHouse, and the test results are the company's own.",
+      "gist": "On ClickHouse's own tests, the average score for answers about its code rose from 0.78 to 0.84.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-11-13T13:00:00.000Z"
+    },
+    {
+      "id": "meta-got-androids-most-faithful-emulator-running-on-macs",
+      "title": "Meta got Android's most faithful emulator running on Macs",
+      "url": "https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac/",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you develop for Android on a Mac. It shows what it took to bring over a tool that was made for Linux only.",
+      "summary": "Meta's Reality Labs makes AI glasses and tests a lot of software without having the hardware. The light emulator that ran on Macs differs from a real device, so bugs stayed hidden until late.\n\nCuttlefish is much closer, but its developers work on Macs with Apple silicon. Keeping two emulators meant every tool had to support both. The post describes how the team moved Cuttlefish and the machinery under it to macOS.",
+      "gist": "Cuttlefish starts the same system images as a real device. Until now it only ran on Linux.",
+      "scores": {
+        "interest": 5,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 5
+      },
+      "importance": 5.8,
+      "published": "2026-11-13T17:00:39.000Z"
+    },
+    {
+      "id": "ibm-tries-a-language-that-tells-models-what-is-data-and-what",
+      "title": "IBM tries a language that tells models what is data and what is an order",
+      "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you worry about instructions hidden in a web page or an email. Here the model is trained to know which part is only data.",
+      "summary": "Everything a model reads arrives as one long text: the system prompt, your question, documents, results from tools. Where one ends and the next begins is mostly left to the model, and attackers use that.\n\nLLMON puts reserved marks around each part, and gives instructions a number that ties them to the data they're about. Two experimental versions of Granite 4.1, with 3B and 8B, are trained to read and write it. They're previews, and the marks only help models that have learned them.",
+      "gist": "LLMON marks up what goes into a model, so hidden orders in the data are mostly ignored.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 5.8,
+      "published": "2026-11-12T19:07:35.000Z",
+      "tags": [
+        "security"
+      ]
+    }
+  ]
+}

@@ -232,6 +232,55 @@
       },
       "importance": 4.9,
       "published": "2026-11-09T05:00:00.000Z"
+    },
+    {
+      "id": "of-37-966-bugs-anthropic-reported-217-are-marked-fixed",
+      "title": "Of 37,966 bugs Anthropic reported, 217 are marked fixed",
+      "url": "https://www.vulncheck.com/blog/anthropic-glasswing-november-update",
+      "authors": [
+        "VulnCheck"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this for an outside check on Project Glasswing. Finding bugs has become fast. Getting them fixed hasn't.",
+      "summary": "Seven months after Project Glasswing started, VulnCheck has counted its public results. Of the reported findings, 19.4% have been made public. It links 442 published vulnerabilities to Anthropic, about 0.5% of this year's total, and knows of only two that were used in attacks.\n\nMaintainers carry much of the checking. The curl project rejected 19 of 34 published reports as vulnerabilities and rated six as low severity. The author still calls AI an effective tool for finding bugs, and says the story is bigger than any single model.",
+      "gist": "Since September, Anthropic added nearly 12,000 findings, while only 15 more were recorded as fixed.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50447074",
+      "importance": 8.1,
+      "published": "2026-11-09T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "fixing-a-small-models-loops-with-an-old-kind-of-maths",
+      "title": "Fixing a small model's loops with an old kind of maths",
+      "url": "https://nathan.rs/posts/weight-space-lp/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you like seeing a mysterious result turn into something you can calculate. It needs some maths, but it's explained step by step.",
+      "summary": "In a recent MIT paper, GPT-6 Astra raised a small model's score on a maths test from 7.9% to 48.1% by changing 0.016% of its weights. The author noticed that most of its search was a linear program solved by trial and error. A couple of proper solves, about a minute each, do the same with 8× fewer changed weights.\n\nWhat the edit fixes is a habit of repeating the same lines until the limit is reached. It doesn't teach the model anything new: on a model that rarely loops, there was no real gain.",
+      "gist": "GPT-6 Astra spent about 8 hours editing a model's weights. Solving a linear program does it in minutes.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50452655",
+      "importance": 7.2,
+      "published": "2026-11-09T00:00:00.000Z"
     }
   ]
 }

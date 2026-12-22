@@ -245,6 +245,60 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50368626",
       "importance": 7.9,
       "published": "2026-11-02T00:00:00.000Z"
+    },
+    {
+      "id": "many-apps-built-with-lovable-show-private-data-to-anyone",
+      "title": "Many apps built with Lovable show private data to anyone",
+      "url": "https://www.crissyfield.de/research/lovable-en/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this before you put a form with personal details into an app you built with AI. The builder's marketing doesn't mention the part you still have to do.",
+      "summary": "Lovable turns a description into a working web application, and says you need no technical knowledge. Its terms, however, make customers responsible for how their apps handle data.\n\nThe researchers wanted to know what that means in practice. Among the projects they examined were many cases where personal and confidential information was open to anyone. The work was done together with the newspaper Handelsblatt, which reported on it the same day.",
+      "gist": "Researchers looked at 159,041 Lovable projects and found personal data that could be read without logging in.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50499017",
+      "importance": 8.5,
+      "published": "2026-11-02T00:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Apps made with AI can leak what you type into them",
+        "whyRead": "Read this if you've made an app with an AI builder, or typed your details into one. Easy to build doesn't mean safe to use.",
+        "summary": "Lovable is a service that makes a website or app from a description in normal words. You don't need to know how to program.\n\nResearchers examined 159,041 projects made with it. In many of them they could see private information without logging in. The company's terms say that the people who make the apps are responsible for protecting that information, and many of them may not know it."
+      }
+    },
+    {
+      "id": "jane-street-tries-interviews-with-less-code-writing",
+      "title": "Jane Street tries interviews with less code writing",
+      "url": "https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/",
+      "authors": [
+        "Jane Street"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this if you interview engineers or are about to be interviewed. It names the skills that matter more once code is cheap to produce.",
+      "summary": "Most engineers at the firm use LLMs every day, yet its interviews hadn't changed: solve a problem together, in code, while you talk. Since this summer it has been trying other kinds.\n\nThey involve less writing and more judgement: what to build, which abstractions will last, and whether the result is correct. Most rounds are still traditional ones without an LLM. The firm admits its description is vague, because the formats keep changing.",
+      "gist": "Some campus candidates now get rounds on design, on checking code, and on using LLMs to produce it.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50467297",
+      "importance": 6.9,
+      "published": "2026-11-02T00:00:00.000Z"
     }
   ]
 }

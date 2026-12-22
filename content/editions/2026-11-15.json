@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-15",
+  "title": "Where a word stands",
+  "intro": "A long, clear explanation of how language models know the order of words, and a provocative idea about who owns what AI writes.",
+  "stories": [
+    {
+      "id": "how-language-models-know-the-order-of-words",
+      "title": "How language models know the order of words",
+      "url": "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
+      "authors": [
+        "Sebastian Raschka, PhD"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if RoPE has always been a word you nodded at. It builds up slowly, with pictures, a little maths and code you can run.",
+      "summary": "To a language model, a sentence is a set of tokens, and something has to say which comes first. Early GPT models learned a value for each position. Most later ones rotate the numbers inside attention instead, which is what RoPE does.\n\nRaschka goes through the methods with drawn examples and a small PyTorch version, then shows which ones the open-weight models of 2026 use, and why some do without. You should know roughly how attention works before you start.",
+      "gist": "From fixed positions to RoPE, and then to recent models that leave out positions altogether.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50506376",
+      "importance": 7.7,
+      "published": "2026-11-15T12:10:37.000Z"
+    },
+    {
+      "id": "should-all-code-written-by-ai-be-open-source",
+      "title": "Should all code written by AI be open source?",
+      "url": "https://jakub.jankiewicz.org/blog/ai-code-open-source/",
+      "authors": [
+        "Jakub T. Jankiewicz"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "agreement",
+      "whyRead": "Read this to test your own opinion. The legal point is worth knowing even if you disagree with the conclusion.",
+      "summary": "The first reason is fairness. Models were trained on open source code and on Stack Overflow answers whose licences ask for credit, so closing the result looks like washing off the licence.\n\nThe second is the law. In the US, work made without a human can't be copyrighted, though the UK sees that partly differently. The author would release such code under an open licence or into the public domain. They admit the border is blurry, since most code is neither fully manual nor fully generated.",
+      "gist": "The argument: models learned from open code, and work without a human author may not be protected by copyright.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50507303",
+      "importance": 7.8,
+      "published": "2026-11-15T14:46:58.000Z"
+    }
+  ]
+}

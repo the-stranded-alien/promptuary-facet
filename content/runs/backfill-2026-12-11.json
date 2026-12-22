@@ -1,0 +1,158 @@
+{
+  "day": "2026-12-11",
+  "at": "2026-12-11T18:30:00.000Z",
+  "offered": {
+    "openai": 1,
+    "deepmind": 1,
+    "google-research": 1,
+    "microsoft-research": 1,
+    "hugging-face": 2,
+    "cloudflare": 2,
+    "github-engineering": 1,
+    "netflix": 1,
+    "vercel": 4,
+    "planetscale": 1,
+    "clickhouse": 2,
+    "chrome": 2,
+    "latent-space": 1,
+    "interconnects": 1,
+    "krebs": 1,
+    "techcrunch-ai": 8,
+    "ieee-spectrum": 1,
+    "quanta": 1,
+    "eff": 4,
+    "hf-papers": 7,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "cryptographers-to-ai-companies-dont-lock-out-the-defenders",
+      "source": "hacker-news",
+      "url": "https://cryptography-letter.ai/",
+      "because": "The people who designed today's encryption answer the ban directly, with a clear request.",
+      "impact": 8,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "check-your-websites-certificate-before-23-february",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "because": "Fixed dates that affect most websites, with clear steps for each case.",
+      "impact": 8,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "how-one-editor-extension-opened-4-300-of-githubs-own-reposit",
+      "source": "github-engineering",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "because": "A clear timeline of a modern attack that could hit any company with developers.",
+      "impact": 8,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "146-firefox-bugs-in-three-weeks-and-how-mozilla-avoids-false",
+      "source": "openai",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "because": "The interesting part isn't the number. It's the two checks that make the results usable.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "ai-solved-several-of-the-hardest-problems-in-maths-within-da",
+      "source": "quanta",
+      "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "because": "Explains what was actually shown, what wasn't yet, and what the mathematicians themselves think.",
+      "impact": 9,
+      "importance": 6.4,
+      "also": []
+    },
+    {
+      "id": "the-number-42-gives-away-made-up-data-in-scientific-papers",
+      "source": "hacker-news",
+      "url": "https://moreisdifferent.blog/p/detecting-random-number-generator",
+      "because": "A clever, checkable method with open code, and its limits are stated openly.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "when-does-a-team-of-agents-beat-one-agent",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "because": "Answers a fashionable question with a fair comparison: the same budget for everyone.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "cloudflare-gives-away-the-ai-engine-it-built-to-learn",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "because": "Rarely honest: the authors say their own project is behind and explain what it was good for.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "elliptic-curves-explained-starting-with-secret-letters",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/elliptic-curve-cryptography",
+      "because": "The best moment to learn this is now, and this explanation starts at zero.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "you-bought-the-game-may-you-make-it-run-on-your-computer",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/12/unofficial-recomps-grand-theft-auto-6-spotlight-need-stronger-user-rights",
+      "because": "Uses a game everyone knows to explain a law that affects all software.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "from-a-2016-paper-to-a-million-eye-checks",
+      "source": "google-research",
+      "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+      "because": "Shows how long the road is from good test results to patients, and who does the work.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "a-us-bill-would-keep-a-list-of-who-downloads-chinese-ai-mode",
+      "source": "hacker-news",
+      "url": "https://neilmacintyre.com/posts/trace-act/",
+      "because": "A close reading of a bill that could change how open models are shared.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Stop the STOP CSAM Act",
+      "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+      "reason": "The same bill was covered on 5 December."
+    },
+    {
+      "source": "hacker-news",
+      "title": "The vulnerability flood is 40 years of technical debt [pdf]",
+      "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
+      "reason": "The page didn't load in time."
+    },
+    {
+      "source": "hacker-news",
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "url": "https://openface.co/",
+      "reason": "The page has almost no readable text without its scripts."
+    }
+  ]
+}

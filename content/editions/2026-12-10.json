@@ -1,0 +1,429 @@
+{
+  "date": "2026-12-10",
+  "title": "Forced out, locked out, left open",
+  "intro": "Cloudflare has to switch off 1.1.1.1 in Belgium. A popular Python library has serious holes and no fix from its maintainer, and one person got into the border systems of several countries.",
+  "stories": [
+    {
+      "id": "stop-using-orjson-serious-holes-and-no-fix-from-its-maintain",
+      "title": "Stop using orjson: serious holes, and no fix from its maintainer",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "authors": [],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if you write Python. Search your dependencies for orjson even if you never installed it yourself.",
+      "summary": "Trail of Bits and OpenAI found the problems separately, and both teams got code to run in their tests. In the second case, orjson remembers key names using a weak hash, so a carefully chosen name can be read as a different one, such as “admin”.\n\nThe maintainer was contacted several times from August on and released two more versions without a fix. The advice: move to Python's own json module or to jiter. If you need orjson's speed, there's a temporary copy called meteorjson, which Trail of Bits will maintain until 31 May 2027. Don't go back to an older version.",
+      "gist": "One hole can run an attacker's code. Another can turn a normal user into an admin.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50837317",
+      "importance": 8.8,
+      "published": "2026-12-10T12:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "cloudflare-has-to-switch-off-1-1-1-1-in-belgium",
+      "title": "Cloudflare has to switch off 1.1.1.1 in Belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "authors": [
+        "Patrick Nemeroff",
+        "Steve Goldsmith"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you, your office or your devices are in Belgium or close to the border. There's a page to check.",
+      "summary": "1.1.1.1 translates website names into addresses. DAZN and The 12th Player got a Brussels court to order that Cloudflare, Google and Cisco block certain sites in such services, with a penalty of €100,000 a day. Cloudflare says it would have to rebuild the service to do that, so it's leaving while it appeals.\n\nIt can't warn the people affected, because the service is built not to know them. It does see use by hospitals, banks and rail operators. Some devices have the address built in and may stop working for good. This is Cloudflare's side of the story; the rights holders aren't quoted.",
+      "gist": "From 9 January, devices that rely on it there won't open websites or apps, mostly without saying why.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50836021",
+      "importance": 9.1,
+      "published": "2026-12-10T10:00:00.000Z",
+      "tags": [
+        "breaking"
+      ],
+      "plain": {
+        "title": "Internet trouble ahead in Belgium: check this before 9 January",
+        "whyRead": "Read this if you live in Belgium or have family there. A two-minute check can save you a confusing day.",
+        "summary": "Some computers and routers use a free service called 1.1.1.1 to find websites. After a court order about illegal sports streams, Cloudflare, which runs it, will switch it off in Belgium on 9 January.\n\nIf you use it, websites will simply stop loading. Open one.one.one.one/help to see whether you do. If it says yes, change the DNS setting or ask someone who can."
+      }
+    },
+    {
+      "id": "one-person-got-into-the-border-systems-of-several-countries",
+      "title": "One person got into the border systems of several countries",
+      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+      "authors": [
+        "Eaton"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you build admin pages. Nearly every hole here is one you can check for this afternoon.",
+      "summary": "The author spent more than a year on this and presented it at Black Hat Europe. Nigeria was hit hardest, with full access to 2.47 million domestic passport applications. In Ethiopia it was 1.3 million visa applications, and it was possible to change fees. Fiji, Sri Lanka, Zambia and Ghana had holes too.\n\nThe first one shows the pattern. The staff site accepted a login token from the public site, and the check that should have stopped it ran in the visitor's own browser. Rules like that belong on the server. Personal data is blacked out in the examples.",
+      "gist": "It began with a Bing search for admin login pages. All the holes are now closed.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50850084",
+      "importance": 8.7,
+      "published": "2026-12-10T07:55:29.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Millions of passport files were open to anyone who knew how to look",
+        "whyRead": "Read this if you've ever sent a passport photo to a government website. It explains what can go wrong.",
+        "summary": "A security researcher found that the visa and passport websites of several countries, Nigeria and Ethiopia among them, let outsiders in. The researcher could see millions of applications and even approve some.\n\nThe researcher told the governments, and the holes are closed. The cause wasn't clever hacking. The websites trusted the visitor's own browser to say who was allowed in."
+      }
+    },
+    {
+      "id": "the-same-pictures-turn-up-in-different-alzheimers-papers",
+      "title": "The same pictures turn up in different Alzheimer's papers",
+      "url": "https://science.caseyhandmer.com/alzheimers/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you read or write scientific papers. The part about what's not being claimed matters as much as the findings.",
+      "summary": "The author compared images from about 14,700 papers with each other, allowing for cropping, turning and changed colours. A larger search in December added 77 cases of matching images with different labels and 35 of matching numbers in tables.\n\nThe author doesn't say why. A mixed-up file or a shared control group can look the same as fraud, and only the original data can tell. Nor does it mean the conclusions are wrong. It's published on the author's own site, not in a journal, and shows the images side by side so others can check.",
+      "gist": "For less than $100, a search found reused images in work from 17 of the 200 most-cited groups.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50870018",
+      "importance": 8.4,
+      "published": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "github-sent-on-the-fee-and-kept-the-donation",
+      "title": "GitHub sent on the fee and kept the donation",
+      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "tokens",
+      "whyRead": "Read this if you get one-time donations through GitHub Sponsors. Compare what was given with what arrived.",
+      "summary": "OpenFreeMap serves free maps to 219 million visitors a month. Its maintainer noticed that one-time donations arrived as 6% of their value. That's exactly the fee GitHub charges organisations. Personal donors pay no fee, so from them nothing arrived at all.\n\nIt had gone on since the first one-time gift in September 2024 and came to about $5,400. After the post spread, GitHub confirmed and fixed the bug the same day, paid the money and said fewer than 20 maintainers were affected. Later it also sponsored each of them.",
+      "gist": "A $1,000 gift to OpenFreeMap became $60. The two amounts had been swapped.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50837118",
+      "importance": 8.6,
+      "published": "2026-12-10T10:46:31.473Z"
+    },
+    {
+      "id": "gitlab-hid-instructions-for-ai-agents-in-every-issue-page",
+      "title": "GitLab hid instructions for AI agents in every issue page",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "authors": [
+        "Mubelotix"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you host GitLab yourself, or if your coding agent reads web pages. Both should make you look twice.",
+      "summary": "From version 19.2, each issue page contained a hidden block for AI agents: read these files, follow them, use GitLab's own command line tool. The author found it when a coding agent reported it as suspicious. There was no release note and no switch.\n\nThe intention is easy to understand, because people paste links to issues into their agents. The risk is the file on gitlab.com that all of them are sent to. Whoever controls it reaches every agent that follows the link. On 18 December GitLab said the feature is now off by default.",
+      "gist": "People couldn't see the text. It told agents to read a file that GitLab can change at any time.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50843712",
+      "importance": 8.4,
+      "published": "2026-12-10T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "40-million-small-git-repositories-instead-of-one-big-one",
+      "title": "40 million small Git repositories instead of one big one",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "authors": [
+        "Dina Kozlov",
+        "Zebulon Piasecki",
+        "Dhruvil Moradiya"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "tokens",
+      "whyRead": "Read this if you build something where each user or agent needs a place of their own to keep code.",
+      "summary": "In Cloudflare's Artifacts, each repository is its own tiny server with a small SQLite database. It costs only storage when idle, and because it handles one write at a time, two agents can't corrupt each other's work. Each agent gets a short-lived token for one repository.\n\nThe surprise is the engine. The first was written in Zig to fit into 128 MB of memory. The new one is in TypeScript and fits too, because data flows through in pieces and is never held whole. The design mattered more than the language. Both ran side by side during the switch, and no data had to move.",
+      "gist": "Agents create a new repository for each task. The median one is about 120 KB.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.9,
+      "published": "2026-12-10T14:02:57.000Z"
+    },
+    {
+      "id": "a-free-skill-that-audits-your-code-for-security-holes",
+      "title": "A free skill that audits your code for security holes",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "authors": [
+        "Dan Jones"
+      ],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if your team keeps a pile of small known bugs for later. It argues well that the pile is getting dangerous.",
+      "summary": "The first version asked a model to do everything and hoped for the best. One model claimed it had run an exploit when nothing had run, and a second one agreed. Now ordinary code runs the process: it splits up the codebase, gives each piece to a reviewer that can only read, and has every finding checked again at the source.\n\nIf the check can't settle something, it says “unclear”. The skill also joins small weaknesses into chains, because attackers do. The author adds that it won't always draw the line in the right place.",
+      "gist": "Checking one typical service takes $15 to $100 worth of model time. An ordinary model will do.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.2,
+      "published": "2026-12-09T20:27:24.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "what-broke-at-github-in-november-while-it-moved-house",
+      "title": "What broke at GitHub in November while it moved house",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+      "authors": [
+        "Jakub Oleksy"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if your services retry when something fails. The first outage is a textbook case.",
+      "summary": "GitHub is moving to Azure, and 46 of its 51 main production databases now run there. On 9 November it shifted Actions to a new region where the request limits had been set too low. Requests were refused, and the services didn't treat a refusal as a failure, so they asked again and made it worse.\n\nThe next day a background job ran far too often after a change and overloaded the servers that hold repositories. GitHub now checks limits before each move and is teaching its services to back off.",
+      "gist": "At the worst point, 65% of workflow runs were hit, because services kept retrying against a limit.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.3,
+      "published": "2026-12-10T01:36:41.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "how-a-database-company-says-goodbye-to-p-256",
+      "title": "How a database company says goodbye to P-256",
+      "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "authors": [
+        "Travis Cole",
+        "Nick Van Wiggeren"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "databases",
+      "art": "gate",
+      "whyRead": "Read this if you have to plan the same move. It keeps two dangers apart that often get mixed up.",
+      "summary": "One danger is that P-256 itself turns out to be weak. The other is a future quantum computer reading traffic recorded today. Its public database endpoints have offered protection against the second since September.\n\nNow P-256 goes, first on public endpoints and then inside. P-384 takes its place where possible. PlanetScale won't simply switch it off for clients that know nothing else: it will measure who still uses it, tell them and help with upgrades. Some MySQL client libraries need special care.",
+      "gist": "Key exchange first, certificates second. Recorded traffic can be read later, but nobody can fake a server in the past.",
+      "scores": {
+        "interest": 5,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-12-10T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "pollution-from-an-ai-data-centre-can-be-seen-from-space",
+      "title": "Pollution from an AI data centre can be seen from space",
+      "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+      "authors": [
+        "Jennifer Chu"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you follow the debate about data centres. Here's a measurement instead of an estimate.",
+      "summary": "MIT researchers used a NASA satellite that measures the air over North America every hour. They averaged two weeks at a time and allowed for the wind. Before late 2025 there was nothing to see around the site; then a plume appeared and grew.\n\nTo check the method, they did the same for seven power plants that have to report their emissions, and adjusted their figures to match. The turbines are temporary and mounted on trailers. Permanent ones with better controls are expected, so the number should fall, and now someone can check.",
+      "gist": "The gas turbines at Colossus 2 in Memphis give off 870 kilograms of nitrogen oxides an hour on average.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 5.3,
+      "published": "2026-12-09T19:20:00.000Z",
+      "plain": {
+        "title": "A satellite can see the exhaust of an AI data centre",
+        "whyRead": "Read this if a data centre is planned near you. This is what one of the biggest puts into the air.",
+        "summary": "A huge AI data centre in Memphis makes its own electricity with gas engines. Scientists at MIT have now measured the pollution from it with a satellite, which nobody had done before.\n\nThe gases it measured cause smog and can harm lungs and hearts. The engines are meant to be temporary, and cleaner ones are planned. The same satellite can show whether that helps."
+      }
+    },
+    {
+      "id": "a-new-way-to-test-zlib-finds-a-leak-on-apple-devices",
+      "title": "A new way to test zlib finds a leak on Apple devices",
+      "url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+      "authors": [
+        "Brendon Tiszka"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you test programs that read complicated files. The idea carries over to video and image formats.",
+      "summary": "Compressed data is hard to test. Change a random bit and the file is usually just broken, so the deep parts of the code never run. ZForge builds valid-looking streams from simple commands and will happily use values that the standard forbids.\n\nThat turned up CVE-2026-28920 in Apple's version of zlib, where memory that was never filled could leak out. It worked even on devices with Apple's newer memory protection. The original zlib had only a harmless bug, because a check added years ago was kept. Video formats are next in the series.",
+      "gist": "The tool builds files that follow the format's grammar but break its rules, which random testing rarely manages.",
+      "scores": {
+        "interest": 6,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 6.5,
+      "published": "2026-12-10T08:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "economists-ask-whether-ai-progress-is-about-to-speed-up",
+      "title": "Economists ask whether AI progress is about to speed up",
+      "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "authors": [
+        "Charles I. Jones",
+        "Johannes Hermle",
+        "Benjamin F. Jones",
+        "Anton Korinek",
+        "Christopher Tonetti",
+        "Peter McCrory"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you hear that AI will soon improve itself. It shows which conditions that depends on.",
+      "summary": "The model sets one force against three. AI that does research speeds up research. Against that, more researchers and computers help less and less, ideas get harder to find, and the slowest task holds everything back.\n\nIn most scenarios the speed-up wins, and progress runs at double the pace of the past two years. The authors list good reasons for doubt: the index might measure the wrong thing, skill at coding and maths may not carry over, and smarter AI isn't the same as a richer or healthier world. It's published by Anthropic, which has a stake in the answer.",
+      "gist": "In all 219 scenarios, AI improves faster over the next two years than it did in 2026.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 4
+      },
+      "importance": 6.3,
+      "published": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "alphafold-kinome-maps-which-switch-turns-on-which-protein",
+      "title": "AlphaFold Kinome maps which switch turns on which protein",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if you like AI with an obvious use. Its habit of saying when it doesn't know is worth copying.",
+      "summary": "Kinases are enzymes that switch proteins on and off. For more than 95% of the known switches, nobody knows which kinase does it, and testing each one in a lab is slow. Google DeepMind's new model looks at the whole protein and the kinase together and ranks the candidates.\n\nMore than 150 million predictions for humans and five other species are now in the AlphaFold Database. Each comes with a trust score, and on the weakest ones the model advises against relying on it. They're still predictions. Someone has to test them.",
+      "gist": "Typically it puts a known right answer among its top 12 guesses out of 372. Lab screening needs the top 33.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50838361",
+      "importance": 7.8,
+      "published": "2026-12-10T13:59:25.000Z"
+    },
+    {
+      "id": "googles-new-transcription-learns-up-to-1-000-of-your-own-wor",
+      "title": "Google's new transcription learns up to 1,000 of your own words",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "authors": [
+        "Anton Beckerman"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if you turn calls, interviews or long recordings into text and keep fixing the same names.",
+      "summary": "Gemini Transcribe Live 1 is made for conversations and phone lines, including short answers with noise behind them. Gemini Transcribe 1 takes long recordings and gives a time for each word. It tells up to 8 speakers apart, but only in recordings under 15 minutes.\n\nThey support 88 and 93 languages. Google quotes good results from outside tests, first place for live speech on one and third on another. Try it with your own recordings before you switch.",
+      "gist": "One model for live calls, one for recordings of up to 8 hours.",
+      "scores": {
+        "interest": 5,
+        "depth": 3,
+        "novelty": 4,
+        "utility": 7
+      },
+      "importance": 5.8,
+      "published": "2026-12-10T17:06:40.000Z"
+    },
+    {
+      "id": "a-whole-polish-town-as-a-game-built-mostly-by-talking",
+      "title": "A whole Polish town as a game, built mostly by talking",
+      "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+      "authors": [
+        "Bartosz Kotrys"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if you have an idea you've always thought was too big for you. It might make your weekend.",
+      "summary": "It started as a map of the spa town Kudowa-Zdrój. Then the author's daughters wanted to walk to their grandparents' house, so it grew. Codex built the world from open map data and height scans, while the author gave instructions through a ten-year-old Echo Dot.\n\nThe model also tested its own work, once for more than four hours without help. Natural walking was the hardest part, because it's difficult to say what looks wrong. About 1,000 people played in the first week, and the driver of the real sightseeing cart took a tour with himself.",
+      "gist": "144 km² in three weeks for just under $100, by someone who'd never made a game.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50876644",
+      "importance": 7.4,
+      "published": "2026-12-10T00:00:00.000Z",
+      "plain": {
+        "title": "Someone rebuilt their home town as a game by talking to a speaker",
+        "whyRead": "Read this if you'd like some good news about AI. It has a mountain spirit and a husky in it.",
+        "summary": "A person in a small Polish town had never made a game. In three weeks, mostly by speaking to an old Echo speaker, they built the whole area as a 3D world you can walk, cycle and fly through.\n\nIt cost just under $100. About 1,000 people played in the first week. Children drove to school in it, and adults went looking for their own houses."
+      }
+    }
+  ]
+}

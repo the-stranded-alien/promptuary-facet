@@ -1,0 +1,122 @@
+{
+  "day": "2026-12-09",
+  "at": "2026-12-09T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 3,
+    "google-research": 1,
+    "hugging-face": 1,
+    "cloudflare": 3,
+    "github-engineering": 2,
+    "nvidia-developer": 1,
+    "vercel": 6,
+    "planetscale": 1,
+    "neon": 1,
+    "clickhouse": 4,
+    "duckdb": 1,
+    "latent-space": 1,
+    "murat": 1,
+    "krebs": 1,
+    "techcrunch-ai": 13,
+    "ieee-spectrum": 2,
+    "mit-news": 5,
+    "eff": 4,
+    "google-blog-ai": 1,
+    "hf-papers": 7,
+    "hacker-news": 28
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "more-than-1-300-patches-from-microsoft-and-one-exchange-hole",
+      "source": "krebs",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "because": "Active attacks on email servers without a real fix, hidden in the second-largest patch day so far.",
+      "impact": 9,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "anthropic-no-longer-lets-anyone-use-claude-to-look-for-holes",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+      "because": "A new kind of limit that also hits the experts, right after AI found real weaknesses.",
+      "impact": 8,
+      "importance": 5.7,
+      "also": []
+    },
+    {
+      "id": "the-internet-needs-new-locks-and-the-nsa-shouldnt-pick-them",
+      "source": "hacker-news",
+      "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "because": "A well-argued case on a decision that will last for decades, written while it's being made.",
+      "impact": 8,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "how-much-water-and-power-one-chatgpt-question-takes",
+      "source": "openai",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "because": "Measured figures from real requests, for a question that has mostly been answered with guesses.",
+      "impact": 8,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "microsoft-asks-for-laws-that-limit-the-most-dangerous-ai",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+      "because": "One of the largest AI companies says the industry won't fix this by itself.",
+      "impact": 7,
+      "importance": 5.4,
+      "also": []
+    },
+    {
+      "id": "googles-anneal-proves-that-risky-rust-code-is-safe",
+      "source": "hacker-news",
+      "url": "https://github.com/google/anneal",
+      "because": "Rust's promise ends where unsafe code begins, and this tries to extend it with real proofs.",
+      "impact": 6,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "postgres-that-survives-a-crash-without-three-full-servers",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x",
+      "because": "A clean explanation of why you'd pay for three servers, and which part of the third you need.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "github-paid-its-biggest-bug-reward-and-got-twice-as-many-rep",
+      "source": "github-engineering",
+      "url": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
+      "because": "Real figures on what AI does to bug bounty programmes, good and bad.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "turn-a-big-model-into-a-small-one-plank-by-plank",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
+      "because": "Could bring back designs that were given up only because they were hard to train.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "four-days-with-a-gadget-that-listens-to-everything",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/09/nobody-likes-my-pretty-pink-surveillance-device/",
+      "because": "An honest test of a new kind of device, above all of what it does to the people nearby.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    }
+  ],
+  "passed": []
+}

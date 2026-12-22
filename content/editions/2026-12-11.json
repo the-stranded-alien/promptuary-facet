@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-11",
+  "title": "The people who find the holes",
+  "intro": "Cryptographers ask AI companies to let them back in, Mozilla shows what AI finds in Firefox, and GitHub tells the full story of its break-in in May.",
+  "stories": [
+    {
+      "id": "cryptographers-to-ai-companies-dont-lock-out-the-defenders",
+      "title": "Cryptographers to AI companies: don't lock out the defenders",
+      "url": "https://cryptography-letter.ai/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you followed Anthropic's ban this week. It's short, and the list of names is long.",
+      "summary": "Advances in AI have shown weaknesses in some widely used cryptography. Anthropic and OpenAI then limited what their models may be used for. The people who sign this statement, professors from Edinburgh to Singapore, say that looking for holes is how safe cryptography gets made.\n\nThey agree that attackers must be kept from misusing the models. But attackers can use other models, so a ban that slows defenders gives the other side an advantage. They're asking for cooperation, not for a free-for-all.",
+      "gist": "They want access to the best models, with narrow safeguards, so that weak spots are found by the right side first.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50852427",
+      "importance": 8.6,
+      "published": "2026-12-11T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "check-your-websites-certificate-before-23-february",
+      "title": "Check your website's certificate before 23 February",
+      "url": "https://blog.cloudflare.com/pq-your-domain/",
+      "authors": [
+        "Sharon Goldberg",
+        "Alex Krivit",
+        "Steve Goldsmith"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you run a website, on Cloudflare or not. The dates are the same for everyone.",
+      "summary": "If Cloudflare manages your certificate, it will be replaced by 15 January and you don't have to do anything. If you upload your own, look at the chain it belongs to: an authority that uses the P-256 curve will no longer be accepted.\n\nThe stand-in is P-384, which is stronger but not safe from quantum computers either. Certificates that are should come in early 2027. The link between Cloudflare and your own server deserves a look too. Most of that traffic isn't protected against quantum computers yet, and a server update is often enough.",
+      "gist": "Windows drops the old certificate authorities on 23 February, Chrome and Edge on 15 March.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 10
+      },
+      "importance": 7.2,
+      "published": "2026-12-11T15:59:41.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "how-one-editor-extension-opened-4-300-of-githubs-own-reposit",
+      "title": "How one editor extension opened 4,300 of GitHub's own repositories",
+      "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+      "authors": [
+        "Alexis Wales"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if you use VS Code extensions that update themselves. That was the whole way in.",
+      "summary": "On 18 May the extension updated itself to a malicious version and sent off a GitHub token. The attacker used it to run workflows that printed secrets, then deleted the runs to hide them. The audit log still showed exactly which secrets had been passed on. In a few hours, about 4,300 internal repositories were copied.\n\nGitHub found no sign that customers' own repositories or data were touched. Some internal files did hold names and business contacts, and those customers were told on 10 December. If you haven't heard from GitHub, it says nothing of yours was found.",
+      "gist": "A poisoned update of Nx Console took one employee's login. Minutes later the attacker was at work.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.9,
+      "published": "2026-12-10T22:01:44.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "146-firefox-bugs-in-three-weeks-and-how-mozilla-avoids-false",
+      "title": "146 Firefox bugs in three weeks, and how Mozilla avoids false alarms",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "authors": [],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "pipeline",
+      "whyRead": "Read this if AI bug reports are wasting your time. Mozilla's checks can be copied without its budget.",
+      "summary": "Mozilla ran OpenAI's GPT-6 Cyber on current Firefox code and counted 146 bugs, 17 of them serious. Each agent works in its own virtual machine with the source code and Mozilla's testing tools. It has to produce something like a test page that really crashes the browser.\n\nThen another agent looks at whether the first one changed the code to force the crash. After that, people take over: one engineer writes the final fix, another reviews it. Mozilla says it's both finding and fixing about eight times as many bugs as in 2025. The article is an OpenAI customer story, so expect praise.",
+      "gist": "A finding only counts if it can be reproduced, and a second agent checks that the first one didn't cheat.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.6,
+      "published": "2026-12-11T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "ai-solved-several-of-the-hardest-problems-in-maths-within-da",
+      "title": "AI solved several of the hardest problems in maths within days",
+      "url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/",
+      "authors": [
+        "Konstantin Kakaes"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this if the maths headlines all blur together. The explanations need patience but no degree.",
+      "summary": "On 2 December Anthropic settled the invariant subspace problem, and on 4 December OpenAI the four-dimensional smooth Poincaré conjecture. In both, AI found an example that breaks the rule. Two days later, two Princeton mathematicians said someone anonymous had sent them 4.5 million lines of Lean code proving a central result in algebraic geometry.\n\nAnthropic's Levent Alpöge then announced a list of results in number theory, including the abc conjecture. When the article came out, the proofs hadn't been shared. Terence Tao calls one of the counterexamples surprisingly elementary and is still working through it.",
+      "gist": "Two old questions got a counterexample. For the abc conjecture, only the claim was public, not the proof.",
+      "scores": {
+        "interest": 10,
+        "depth": 8,
+        "novelty": 10,
+        "utility": 4
+      },
+      "importance": 6.4,
+      "published": "2026-12-11T16:15:03.000Z",
+      "plain": {
+        "title": "Computers are solving puzzles mathematicians gave up on",
+        "whyRead": "Read this if you've heard that AI is changing maths and want to know what that means. No formulas needed.",
+        "summary": "In a few days in December, AI systems answered several questions that experts had worked on for decades. In two cases the AI found an example showing that an old guess was wrong.\n\nSome results have been checked. Others had only been announced when the article was written. The mathematicians sound amazed and a little unsettled. One calls the feeling like talking to “an alien oracle”."
+      }
+    },
+    {
+      "id": "the-number-42-gives-away-made-up-data-in-scientific-papers",
+      "title": "The number 42 gives away made-up data in scientific papers",
+      "url": "https://moreisdifferent.blog/p/detecting-random-number-generator",
+      "authors": [
+        "Dan Elton"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if you like detective work. The clue is a habit that thousands of programmers share.",
+      "summary": "Random number generators repeat themselves if you give them the same starting number, and many people use 42. An anonymous comment showed that points in a published chart matched such a sequence almost exactly. So two people went looking for more, one of them with a single graphics card.\n\nAmong about eight million open papers, the author found 423, or about 5 in 100,000. An AI model sorted out the harmless uses, such as declared simulations, and only about 30 had been studied in detail. So this is a list of papers to ask about, not a list of proven frauds.",
+      "gist": "Tutorials start their random numbers at 42. If a paper's “measurements” match that sequence, something is wrong.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50859662",
+      "importance": 8.2,
+      "published": "2026-12-10T23:58:25.000Z"
+    },
+    {
+      "id": "when-does-a-team-of-agents-beat-one-agent",
+      "title": "When does a team of agents beat one agent?",
+      "url": "https://huggingface.co/blog/training-swarms-part-2",
+      "authors": [],
+      "source": "labs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this before you build a swarm. Often you'd do better to ask the same model four times and vote.",
+      "summary": "Four agents each got a different piece of evidence, plus clues that pointed to a wrong answer. On an ordinary message board they copied each other's mistake and scored 36.9%. When they were told to pass on facts only, they reached 95.9%, about as good as one agent that knew everything.\n\nWith identical information, none of the ways of talking did better than a simple vote in tests with one small model. Two lessons follow: share evidence, not opinions, and always compare your team with separate tries at the same cost.",
+      "gist": "Talking helps when each agent knows something the others don't. If all see the same facts, it didn't.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "cloudflare-gives-away-the-ai-engine-it-built-to-learn",
+      "title": "Cloudflare gives away the AI engine it built to learn",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "authors": [
+        "Sven Sauleau"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you want to understand how AI models are served, in readable Rust rather than a huge codebase.",
+      "summary": "An inference engine loads a model onto graphics cards and turns requests into answers. Cloudflare wrote its own in Rust because graphics cards are expensive and it wanted to get more out of each one. On eight H200 cards, reading the question was up to about 44% faster than with SGLang, and writing the answer about 14%.\n\nThose are its own tests, at high load. Infire lacks support for newer models and features, so take it as something to study. One warning from the post: in the split setup, keep the servers on a private network, because nothing checks who's connecting.",
+      "gist": "Infire is a generation behind the popular engines, but it was up to 44% faster than one in the first phase.",
+      "scores": {
+        "interest": 5,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 5
+      },
+      "importance": 6.2,
+      "published": "2026-12-11T14:00:00.000Z"
+    },
+    {
+      "id": "elliptic-curves-explained-starting-with-secret-letters",
+      "title": "Elliptic curves explained, starting with secret letters",
+      "url": "https://planetscale.com/blog/elliptic-curve-cryptography",
+      "authors": [
+        "Ben Dicken"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you nodded along to the cryptography news without quite following. It begins in ancient Rome.",
+      "summary": "Two friends want to write to each other while a third tries to read along. With one shared key that's easy, as Caesar's shifted alphabet shows, as long as both already have the key. Public keys solve the harder case, where they've never met.\n\nFrom there the article works its way to the curves everyone is talking about. Along the way it separates three things that are often mixed up: keeping a message secret, making sure nobody changed it, and knowing who sent it.",
+      "gist": "A good lock can be public. Only the key has to stay secret.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 3,
+        "utility": 8
+      },
+      "importance": 5.9,
+      "published": "2026-12-11T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "you-bought-the-game-may-you-make-it-run-on-your-computer",
+      "title": "You bought the game. May you make it run on your computer?",
+      "url": "https://www.eff.org/deeplinks/2026/12/unofficial-recomps-grand-theft-auto-6-spotlight-need-stronger-user-rights",
+      "authors": [
+        "Mitch Stoltz"
+      ],
+      "source": "news",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you tinker with software you've paid for. It explains which part of that is the problem.",
+      "summary": "Fans are trying to make Grand Theft Auto VI run on desktop computers. The publisher argues that any code made for that is illegal, even if it doesn't include the game. The EFF accepts that illegal copies may be stopped, but says this goes much further.\n\nTaking software apart to see how it works isn't illegal as such. What gets in the way are licence terms and Section 1201, a rule against breaking digital locks. The EFF wants it changed so that buying means owning. It's a campaign group, so this is an argument for one side.",
+      "gist": "Take-Two had hundreds of GitHub repositories removed, including code that contains no copy of the game.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 4
+      },
+      "importance": 5.9,
+      "published": "2026-12-10T23:15:22.000Z"
+    },
+    {
+      "id": "from-a-2016-paper-to-a-million-eye-checks",
+      "title": "From a 2016 paper to a million eye checks",
+      "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+      "authors": [],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if you wonder why medical AI takes so long. The model was the quick part.",
+      "summary": "Diabetes can damage the eyes, and there are too few specialists to look at everyone. In 2016 Google showed that a model could spot the damage about as well as eye doctors. Ten years later, partners in India, Thailand and Australia have used it for more than one million checks.\n\nWhat made it work was mostly not the model: local partners who own the project, approval in each country, cameras and internet that differ from clinic to clinic, and somewhere to send people who need treatment. Google wrote this about its own work.",
+      "gist": "A nurse takes a photo of the eye, and the result comes during the same visit instead of weeks later.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 5
+      },
+      "importance": 6.5,
+      "published": "2026-12-11T17:00:02.000Z",
+      "plain": {
+        "title": "An AI that checks eyes has now seen a million people",
+        "whyRead": "Read this if you want an example of AI quietly doing some good. It took ten years.",
+        "summary": "Diabetes can make people go blind, but the damage can be treated if it's found early. In many places there aren't enough eye doctors to look.\n\nNow a nurse takes a photo, a computer looks for signs of damage, and people who need help are sent to a doctor. More than one million checks have been done in India, Thailand and Australia."
+      }
+    },
+    {
+      "id": "a-us-bill-would-keep-a-list-of-who-downloads-chinese-ai-mode",
+      "title": "A US bill would keep a list of who downloads Chinese AI models",
+      "url": "https://neilmacintyre.com/posts/trace-act/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you download open models or put your own online. The duty would fall on whoever hosts them.",
+      "summary": "The TRACE Act is meant to help investigators when such a model is used in an attack. It doesn't ban downloads. The size from which it applies would be set each year, and the author notes that the bill says nothing about how.\n\nThe author also doubts the logic. State hackers have other ways to get these models, and small hosts would need to pay someone to handle the records. Records would have to be deleted two years after an account was last used. It's only a proposal, and this is one person's reading of it.",
+      "gist": "Sites would have to record who uploads and downloads large models from China, Russia, North Korea and Iran.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50862859",
+      "importance": 7.7,
+      "published": "2026-12-11T00:00:00.000Z"
+    }
+  ]
+}

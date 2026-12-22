@@ -3,7 +3,7 @@
   "at": "2026-12-06T18:30:00.000Z",
   "offered": {
     "techcrunch-ai": 3,
-    "hacker-news": 29
+    "hacker-news": 31
   },
   "failed": [],
   "picked": [
@@ -77,6 +77,24 @@
       "because": "Design for places where a misread screen is dangerous, and open for everyone to learn from.",
       "impact": 4,
       "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "a-researcher-says-zoom-has-an-unpatched-hole-zoom-says-nobod",
+      "source": "hacker-news",
+      "url": "https://mrbruh.com/zoom/",
+      "because": "A detailed bug hunt in software almost everyone has installed, with the company's answer printed in full.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "reaching-a-mountain-hut-with-no-internet-by-radio",
+      "source": "hacker-news",
+      "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "because": "A small, complete project with cheap parts, honest about what's done and what isn't.",
+      "impact": 3,
+      "importance": 6.9,
       "also": []
     }
   ],

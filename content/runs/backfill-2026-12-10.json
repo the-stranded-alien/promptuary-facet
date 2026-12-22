@@ -1,0 +1,196 @@
+{
+  "day": "2026-12-10",
+  "at": "2026-12-10T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "anthropic-research": 1,
+    "openai": 5,
+    "deepmind": 2,
+    "hugging-face": 5,
+    "cloudflare": 4,
+    "github-engineering": 1,
+    "meta-engineering": 2,
+    "nvidia-developer": 2,
+    "stripe": 2,
+    "dropbox": 1,
+    "fly": 1,
+    "vercel": 3,
+    "planetscale": 2,
+    "neon": 2,
+    "latent-space": 2,
+    "project-zero": 1,
+    "trail-of-bits": 1,
+    "techcrunch-ai": 14,
+    "mit-news": 3,
+    "google-blog-ai": 5,
+    "hf-papers": 6,
+    "hacker-news": 34
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "stop-using-orjson-serious-holes-and-no-fix-from-its-maintain",
+      "source": "trail-of-bits",
+      "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+      "because": "About 20,000 Python packages depend on it directly or indirectly, and there's no patched release.",
+      "impact": 9,
+      "importance": 8.8,
+      "also": []
+    },
+    {
+      "id": "cloudflare-has-to-switch-off-1-1-1-1-in-belgium",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "because": "A court order about pirated streams takes a basic internet service away from a whole country.",
+      "impact": 8,
+      "importance": 9.1,
+      "also": []
+    },
+    {
+      "id": "one-person-got-into-the-border-systems-of-several-countries",
+      "source": "hacker-news",
+      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+      "because": "Millions of passport and visa files were open, and the mistakes behind it were basic ones.",
+      "impact": 8,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "the-same-pictures-turn-up-in-different-alzheimers-papers",
+      "source": "hacker-news",
+      "url": "https://science.caseyhandmer.com/alzheimers/",
+      "because": "Shows that errors in science can now be found cheaply, and says clearly what that doesn't prove.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "github-sent-on-the-fee-and-kept-the-donation",
+      "source": "hacker-news",
+      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "because": "A bug that cost open source maintainers real money for two years, found by looking at one export.",
+      "impact": 6,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "gitlab-hid-instructions-for-ai-agents-in-every-issue-page",
+      "source": "hacker-news",
+      "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "because": "A trusted company used the same trick as attackers, on servers it doesn't run.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "40-million-small-git-repositories-instead-of-one-big-one",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/",
+      "because": "Real numbers on how agents use Git, and an honest account of replacing the engine underneath.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "a-free-skill-that-audits-your-code-for-security-holes",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/new-security-audit-skill/",
+      "because": "Free, tested on the makers' own services, and frank about how models invent evidence.",
+      "impact": 6,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "what-broke-at-github-in-november-while-it-moved-house",
+      "source": "github-engineering",
+      "url": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/",
+      "because": "Detailed causes for each outage, from a service most developers use daily.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "how-a-database-company-says-goodbye-to-p-256",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/retiring-p-256-post-quantum-tls",
+      "because": "A practical order of steps that other companies can copy, including who might get cut off.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "pollution-from-an-ai-data-centre-can-be-seen-from-space",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/2026/data-centers-can-produce-pollution-detectable-from-space-1208",
+      "because": "The first time satellites have measured what a data centre puts in the air, checked against real power plants.",
+      "impact": 7,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "a-new-way-to-test-zlib-finds-a-leak-on-apple-devices",
+      "source": "project-zero",
+      "url": "https://projectzero.google/2026/12/ubiquitous-binary-zlib.html",
+      "because": "A clever answer to a real problem in security testing, in code that nearly every device runs.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "economists-ask-whether-ai-progress-is-about-to-speed-up",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "because": "Turns a vague claim into a model with assumptions you can disagree with.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "alphafold-kinome-maps-which-switch-turns-on-which-protein",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "because": "Free data for biologists that could shorten the search for what goes wrong in a cell.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "googles-new-transcription-learns-up-to-1-000-of-your-own-wor",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "because": "Names and technical terms are where transcription usually fails, and this goes straight at them.",
+      "impact": 4,
+      "importance": 5.8,
+      "also": []
+    },
+    {
+      "id": "a-whole-polish-town-as-a-game-built-mostly-by-talking",
+      "source": "hacker-news",
+      "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+      "because": "A happy example of what one person can now make, with the costs and the hard parts included.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": ".NET Framework flaw lets unauthenticated attackers run code",
+      "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+      "reason": "The page couldn't be opened."
+    },
+    {
+      "source": "hacker-news",
+      "title": "A bill to provide for federal oversight of frontier AI [pdf]",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "reason": "It's a PDF, which the reader can't open."
+    },
+    {
+      "source": "dropbox",
+      "title": "How Nova helps Dropbox connect AI token spend to measurable engineering ROI",
+      "url": "https://dropbox.tech/machine-learning/nova-helps-dropbox-connect-ai-token-spend-to-measurable-engineering-roi",
+      "reason": "Mostly describes an internal tool; the lessons are too general."
+    }
+  ]
+}

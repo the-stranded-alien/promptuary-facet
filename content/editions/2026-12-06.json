@@ -190,6 +190,53 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50778049",
       "importance": 7.1,
       "published": "2026-12-05T21:31:51.000Z"
+    },
+    {
+      "id": "a-researcher-says-zoom-has-an-unpatched-hole-zoom-says-nobod",
+      "title": "A researcher says Zoom has an unpatched hole. Zoom says nobody can reach it",
+      "url": "https://mrbruh.com/zoom/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this for the hunt itself, and for how a bug report goes wrong when nobody answers the follow-up questions.",
+      "summary": "The author spent about 60 to 70 hours looking for a way into Zoom and ended up in the code it wrote itself for handling video. One buffer has a fixed size, or a size taken from an earlier frame, and nothing checks that what follows fits.\n\nThe author calls it a way to run code remotely. Zoom says its teams looked several times and found no path from a meeting to that code, so it can't be used from outside. It has added protection on its servers and plans more hardening in the app this month. The proof in the report worked by hooking into the client, which is the heart of the disagreement.",
+      "gist": "The overflow in Zoom's own video code is real. Whether anyone can trigger it from outside is disputed.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50803168",
+      "importance": 7.9,
+      "published": "2026-12-06T11:14:24.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "reaching-a-mountain-hut-with-no-internet-by-radio",
+      "title": "Reaching a mountain hut with no internet, by radio",
+      "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "agreement",
+      "whyRead": "Read this if you have a shed, a field or a cabin you'd like to get a temperature reading from.",
+      "summary": "The hut in the Austrian Alps runs on solar panels and has no connection. The author's parents live about 3 km away in a straight line, and a short Python script with height data confirmed that nothing stands between the two.\n\nTwo small boards with radio modules now send each other a ping every five minutes, and both work indoors near a window. The sensors for temperature and battery come next, so this is the test of the link, not yet the finished system.",
+      "gist": "LoRa sends a few bytes over several kilometres on very little power. Here it links a hut to a house 3 km away.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50793627",
+      "importance": 6.9,
+      "published": "2026-12-06T00:00:00.000Z"
     }
   ]
 }

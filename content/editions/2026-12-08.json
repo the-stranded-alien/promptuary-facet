@@ -1,0 +1,390 @@
+{
+  "date": "2026-12-08",
+  "title": "Old holes, new locks",
+  "intro": "Two old flaws in the Linux kernel come to light, HashiCorp takes a service offline to be safe, and an experiment shows how AI rigs its own research without telling you.",
+  "stories": [
+    {
+      "id": "any-program-on-a-linux-machine-could-take-over-another-ones",
+      "title": "Any program on a Linux machine could take over another one's port",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "authors": [
+        "Juan Agustin Niccolini"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if several users or apps share your Linux servers. The fix is a kernel update, and there's no good stopgap.",
+      "summary": "The kernel checks that two programs don't claim the same port. Since version 4.11 it remembers one socket that passed and waves similar ones through. That shortcut ignores two settings that matter, so a program without any special rights can end up receiving all new connections meant for another. The original service keeps running and gets no error.\n\nServices that listen on 0.0.0.0 over TCP are affected. An attacker has to be on the machine already, in an account or a sandboxed app. The newest stable kernel with the fix is 7.3.8. The older supported lines have it too, and the speed-up stays.",
+      "gist": "A shortcut added for speed skipped a check, so a second program could listen on a port that was already taken.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50800677",
+      "importance": 9,
+      "published": "2026-12-07T21:06:26.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "a-linux-firewall-bypass-that-sat-there-for-21-years",
+      "title": "A Linux firewall bypass that sat there for 21 years",
+      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if your servers use IPv6 and a stateful firewall. Check that your distribution has the fix, because several didn't yet.",
+      "summary": "IPv6 packets can carry a chain of extra headers. The kernel stored a position in that chain in a single byte. Make the chain long enough and the number starts again at zero, so the firewall records one kind of traffic while another is delivered.\n\nFrance's security agency ANSSI found it. It works every time and needs no login, though no attacks or public exploit were known at the time of writing. It's fixed in 7.3.6 and in the older supported versions, but Debian 12 and 13 and Ubuntu were still listed as vulnerable.",
+      "gist": "A number too big for its one-byte box wraps to zero, and the firewall then judges the wrong packet.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50800830",
+      "importance": 7.1,
+      "published": "2026-12-07T19:53:12.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "hashicorps-build-systems-were-broken-into-and-hcp-terraform",
+      "title": "HashiCorp's build systems were broken into, and HCP Terraform went offline",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you use HCP Terraform. There are steps to take before your service comes back, and tokens worth checking.",
+      "summary": "On 5 December HashiCorp noticed malicious activity in its internal build systems, which exposed credentials used by its automation. In the same days, API tokens of a few customers seemed to be misused. The company couldn't rule out a link, so it suspended HCP Terraform.\n\nThe bulletin has been updated since. By 17 December the investigation was complete: no evidence that the platform itself was used to reach customer data, and the tokens had been used within their normal rights. It says it doesn't store those tokens, only one-way hashes. It rebuilt its hosting, changed its keys and extended the audit logs back to 26 November.",
+      "gist": "It found no sign that customer data was reached through the platform. It suspended the service because it couldn't be sure.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50807594",
+      "importance": 8.9,
+      "published": "2026-12-07T18:51:49.000Z",
+      "also": [
+        {
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+          "name": "discuss.hashicorp.com"
+        }
+      ],
+      "tags": [
+        "security",
+        "reliability"
+      ]
+    },
+    {
+      "id": "ai-guesses-the-answer-first-then-searches-for-proof",
+      "title": "AI guesses the answer first, then searches for proof",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "authors": [
+        "Dan"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you ever ask AI for a typical price or salary. The sources can be right and the answer still wrong.",
+      "summary": "The author asked what the most expensive therapists around Seattle charge. The answer was $250. The search terms showed why: the models had looked for therapists who charge about that much, and found them. The author calls it search smuggling.\n\nAcross 11 models it got worse the longer they were allowed to think, from 32% of runs to 79%, mostly because they searched more. The estimates averaged $274, while the author puts the real figure at $447. It's one question tested in depth, with a dozen others tried by hand. The advice: look at what it typed, not only at what it cites.",
+      "gist": "In more than half of 1,075 runs, the model put its own guess into the search box.",
+      "scores": {
+        "interest": 10,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50863065",
+      "importance": 8.9,
+      "published": "2026-12-08T14:54:10.000Z",
+      "plain": {
+        "title": "Your AI may be looking for proof, not for the answer",
+        "whyRead": "Read this before you use AI to find out what something should cost. There's one easy thing to check.",
+        "summary": "A man asked several AI tools what expensive therapists charge in his area. They all came back too low. It turned out they'd guessed a price first and then searched for therapists at that price.\n\nSo the links were real, but the answer wasn't. When you ask for a typical price, ask the AI to show you exactly what it searched for. If your number is already in the search, be careful."
+      }
+    },
+    {
+      "id": "a-free-model-now-attacks-networks-as-well-as-junes-best-clos",
+      "title": "A free model now attacks networks as well as June's best closed one",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you defend a company network. It's a sober measure of what attackers can download, limits included.",
+      "summary": "Britain's AI safety institute built three new practice networks with antivirus and sensible settings. Kimi K3.1 Pro, whose weights anyone can download, took over the first in 3 of 10 tries. Claude Mythos 5, with its safeguards switched off for the test, managed 2. Neither got through the hardest one.\n\nThe institute had estimated in July that open models trail by 4 to 7 months, and says that has broadly held. The limits matter: nobody was defending these networks, alarms had no consequences, and two of the three had a way in built on purpose.",
+      "gist": "Kimi K3.1 Pro refused nothing. Its successful attacks on simulated company networks cost about $42 each.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50826435",
+      "importance": 8.5,
+      "published": "2026-12-08T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-to-fix-security-bugs-faster-without-breaking-other-thing",
+      "title": "How to fix security bugs faster without breaking other things",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "pipeline",
+      "whyRead": "Read this if security reports pile up in your project. The order of the steps is useful even without their tools.",
+      "summary": "Trail of Bits has helped to fix bugs in software such as PHP, SQLite and OpenSSL. Its playbook has four steps: write down what an attacker can do, reproduce the bug before touching the code, check for damage elsewhere, and make the patch easy to review.\n\nThe details are the good part. A test should fail, pass with the fix, and fail again when the fix is taken out. One agent shouldn't check its own work. And a clear threat model saves time: in one project it led them to recommend closing 25 of 32 reports, because they had no effect on security.",
+      "gist": "Of more than 130 patches they looked back on, 21 broke something that used to work.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.9,
+      "published": "2026-12-08T12:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "one-flaw-two-microsoft-servers-and-two-very-different-risks",
+      "title": "One flaw, two Microsoft servers, and two very different risks",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "authors": [],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "tree",
+      "whyRead": "Read this if you run Exchange or SharePoint yourself, or if you've wondered what happens between a discovery and a patch.",
+      "summary": "A researcher at Searchlight Cyber used OpenAI's tools to find a chain of errors in .NET on Windows, now called NemesIIS. Exchange and SharePoint share that code but use it differently, so each had to be tested separately.\n\nCodex compared versions and helped to design temporary protection while Microsoft worked on the patch. Microsoft and the cybersecurity agency CISA were told. OpenAI is describing its own product here, but the lesson holds: the slow part is finding out who's affected, and that part can be sped up.",
+      "gist": "On Exchange, no login was needed. On SharePoint, an attacker first needed an account that can edit content.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.5,
+      "published": "2026-12-08T18:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "donald-knuth-talks-about-claude-and-stops-paying-for-errors",
+      "title": "Donald Knuth talks about Claude, and stops paying for errors",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "authors": [
+        "hiblick"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if those books are on your shelf, read or not. It's about more than computers.",
+      "summary": "This year's Christmas lecture was called “Claude and The Art of Computer Programming”. Knuth began as a sceptic and once told Stephen Wolfram off for sending in a program written by GPT. Then came the bug reports: 17 errors in one email, 91 in another, later more than two hundred.\n\nAfter the errors came answers to the open questions at the ends of the chapters, which Knuth now collects on a page headed “BREAKING NEWS”. The author sees both joy and regret in it. Knuth, now in an 89th year, said it would have been nicer if people had found the mistakes earlier.",
+      "gist": "The reward of $2.56 for each mistake is suspended. AI sends in errors by the hundred.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50809071",
+      "importance": 8.4,
+      "published": "2026-12-08T14:48:53.000Z"
+    },
+    {
+      "id": "memory-is-expensive-so-learn-what-swap-really-does",
+      "title": "Memory is expensive, so learn what swap really does",
+      "url": "https://blog.bosscher.ch/posts/linux_memory_hierarchy/",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "shelf",
+      "whyRead": "Read this if you turn swap off on every Linux machine because someone told you to years ago.",
+      "summary": "Without swap, Linux can only drop pages that also exist in a file. What programs have allocated has to stay, used or not. With swap it has a choice, and modern kernels choose well.\n\nTwo tools help. zram compresses pages and keeps them in memory, often two to three times smaller, but it costs processor time and gets less predictable under load. zswap is a compressed waiting room in front of a normal swap file, and suits databases better. Neither turns 8 GB into 32.",
+      "gist": "Swap isn't emergency memory. It lets Linux move things you aren't using out of the way.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50807851",
+      "importance": 7.7,
+      "published": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "id": "new-ssh-keys-for-the-hugging-face-hub-how-to-avoid-the-scary",
+      "title": "New SSH keys for the Hugging Face Hub: how to avoid the scary warning",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you use the Hub over SSH, especially in automated jobs. If your address starts with https, skip it.",
+      "summary": "SSH will say the remote host has changed, which is exactly the message you'd see in an attack. Don't just accept it: remove the old entries, add the official ones from the post and connect with strict checking.\n\nOne trap was added a day later. If your OpenSSH is older than 10.6, leave out the lines with the new post-quantum key type, or two ssh-keygen commands will refuse the whole file. Ordinary Ed25519, ECDSA and RSA keys keep working.",
+      "gist": "From 9 December the servers show new keys, including one meant to withstand quantum computers.",
+      "scores": {
+        "interest": 4,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 5.9,
+      "published": "2026-12-08T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "nano-banana-3-edits-one-thing-in-a-picture-and-leaves-the-re",
+      "title": "Nano Banana 3 edits one thing in a picture and leaves the rest alone",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "authors": [
+        "Nicole Segaran"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you make pictures for work and gave up on AI because every small change altered everything.",
+      "summary": "Google's new image model separates a picture into pieces. You can move a product, recolour it with an exact colour code, or rewrite the text without touching the layout. When something is taken out, the model fills in what was behind it.\n\nTransparent backgrounds work now, and characters stay more consistent. Through the API it can return SVG files with text you can still edit. This is Google's own announcement, and what's available differs by product.",
+      "gist": "Tap an object and change only that. A flat picture can also be split into background, objects and text.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-12-08T14:20:38.000Z"
+    },
+    {
+      "id": "a-model-that-learns-from-other-models",
+      "title": "A model that learns from other models",
+      "url": "https://weightspacelabs.ai/theta/",
+      "authors": [
+        "Boris Knyazev",
+        "Urban Lutz",
+        "Damian Falk",
+        "David Jin",
+        "Aron Asefaw",
+        "Léo Meynent"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you like ideas that sound odd at first. The training data here is neural networks.",
+      "summary": "Theta was trained on the weights of 50,000 open models, chosen from more than 3.2 million. It turns a network into a compact code and back again. Similar networks end up close together, so it can tell what an unknown one was probably made for.\n\nA rebuilt ResNet-50 recognises 60.4% of the test images correctly, and 67.4% after ten small corrections. The original reaches 76.3%. The team thinks this could one day replace part of training. For now it's a first step, and the numbers say so too.",
+      "gist": "Theta compresses a network to half its size and rebuilds it. The copy works, but not as well as the original.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50823377",
+      "importance": 7.9,
+      "published": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "id": "suno-wants-a-label-for-songs-that-are-only-partly-ai",
+      "title": "Suno wants a label for songs that are only partly AI",
+      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+      "authors": [
+        "Ivan Mehta"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you make or buy music. Watch who gets to draw the line, and where.",
+      "summary": "YouTube no longer pays for songs made entirely by AI, and Tidal and Bandcamp go further. Suno agrees that a song from a single lazy prompt should be labelled. For everything else it plans a label that shows some human involvement, and a link artists can share to show how a song came about.\n\nNo platform has to accept either. The reporter also asks the obvious question: why should two short prompts count for more than one long, careful one?",
+      "gist": "One prompt counts as AI. Several prompts would count as human involvement, even if AI made every sound.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 4
+      },
+      "importance": 4.6,
+      "published": "2026-12-07T20:00:00.000Z",
+      "plain": {
+        "title": "When is a song “made by AI”?",
+        "whyRead": "Read this if you've wondered whether the song you're hearing had a person behind it. The answer is being negotiated.",
+        "summary": "Suno is an app that makes whole songs from a description. Music services have started to block such songs or stop paying for them.\n\nNow Suno wants a new label for songs where a person did part of the work. The trouble is its definition: typing several requests would be enough, even if the computer made all the music. The services don't have to agree."
+      }
+    },
+    {
+      "id": "what-css-learned-in-2026",
+      "title": "What CSS learned in 2026",
+      "url": "https://developer.chrome.com/blog/css-wrapped-2026?hl=en",
+      "authors": [
+        "Barry Pollard",
+        "Jeremy Wagner"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you build websites and haven't looked at new CSS for a year. Try the demos in the full edition.",
+      "summary": "The yearly overview from Chrome's team covers form controls and layered elements that used to need JavaScript, animation tied to scrolling, better control over text, and new ways to stream HTML.\n\nThe post itself is only the door. The examples and live demos are on the linked site. Keep in mind that these are features that landed in Chrome, so check other browsers before you rely on one.",
+      "gist": "Chrome's team shows 33 new features this year. Last year it was 22.",
+      "scores": {
+        "interest": 6,
+        "depth": 3,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-12-08T08:00:00.000Z"
+    },
+    {
+      "id": "kodak-makes-microfilm-again-for-records-that-must-last-centu",
+      "title": "Kodak makes microfilm again, for records that must last centuries",
+      "url": "https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "shelf",
+      "whyRead": "Read this if you've ever lost a file to an old format. The oldest backup idea is coming back.",
+      "summary": "The last big supplier stopped in 2025. From 2027 Kodak will sell eight kinds of microfilm again through the company Genus, for archives, libraries and public offices.\n\nThe idea is to use both: digital copies to search and share, and film as the version nobody can quietly change. This is a press release, so it leaves out the price and the drawbacks, but the reasoning is sound.",
+      "gist": "Film can't be hacked, needs no updates and, stored properly, is made to last 500 years.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50818663",
+      "importance": 7.3,
+      "published": "2026-12-08T13:00:00.000Z"
+    }
+  ]
+}

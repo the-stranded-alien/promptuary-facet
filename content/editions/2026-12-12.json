@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-12",
+  "title": "A new model, and what it's made of",
+  "intro": "OpenAI releases GPT-6.3 Astra a day it badly needs good news. A Wi-Fi driver in many routers lets strangers in, and the weights of open models give away the chips they were trained on.",
+  "stories": [
+    {
+      "id": "gpt-6-3-astra-about-as-good-as-the-best-for-much-less",
+      "title": "GPT-6.3 Astra: about as good as the best, for much less",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you pay for a strong model. Look at the price column of the table, not only at the scores.",
+      "summary": "OpenAI's table puts Astra first in most rows, but not all: Fable 5.2 is slightly ahead on a general index and on one coding test, at a far higher cost. All these figures were chosen by OpenAI, so wait for others to measure.\n\nWhat's new is that Astra takes in sound and movement directly instead of through a transcript or single frames. It can hear a change in tone and look again at a few seconds of a long video. Subscribers get three times as much use as with GPT-6.2 Astra, and it's said to be faster through the API.",
+      "gist": "On one coding test it costs $4.40 per task. Claude Fable 5.2 costs $49.98 and scores slightly lower.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50857431",
+      "importance": 9.3,
+      "published": "2026-12-11T19:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "many-home-routers-let-strangers-onto-the-wi-fi-without-the-p",
+      "title": "Many home routers let strangers onto the Wi-Fi without the password",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+      "authors": [
+        "Mohammed al-Ramadany"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if your router is from GL.iNet, ASUS, Xiaomi, TP-Link or Cudy. Some models use this driver.",
+      "summary": "The author tested one router and got onto its network without knowing the password, with WPA2 and with WPA3. Other faults let someone within range reboot the router, or work out the key of a recorded WPA3 login in about ten seconds.\n\nNone of the firmware the author looked at fixes the main problems. The practical way out for many models is OpenWrt with the open mt76 driver. It was published without warning the makers first, so expect updates to take a while. Until then, treat your home network as less private than you thought, and install router updates when they come.",
+      "gist": "The fault is in MediaTek's own driver. The open source one that OpenWrt uses isn't affected.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50867581",
+      "importance": 9,
+      "published": "2026-12-12T17:42:47.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ],
+      "plain": {
+        "title": "Your Wi-Fi password may not keep strangers out",
+        "whyRead": "Read this if you've had the same router for years. It's a good reason to look for an update.",
+        "summary": "A researcher found a fault in the Wi-Fi part of many home routers. Someone nearby can join the network without the password, even with the newest kind of protection.\n\nIt affects some models from GL.iNet, ASUS, Xiaomi, TP-Link, Cudy and others. Most have no fix yet. Look for updates in your router's settings, and turn on automatic updates if it offers them."
+      }
+    },
+    {
+      "id": "a-models-weights-reveal-which-chips-trained-it",
+      "title": "A model's weights reveal which chips trained it",
+      "url": "https://spectrum.ieee.org/ai-model-forensics-chip-origins",
+      "authors": [
+        "Lucas Laursen"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you follow the fight over AI chips, or if you just like a fingerprint nobody knew was there.",
+      "summary": "A model starts out as random numbers, handed out in parallel by the many small units of a chip. How they interleave depends on the chip's layout. The researcher Will DePue found leftover starting values in published models and matched them to Nvidia chips in four of six Chinese models, including DeepSeek and Moonshot AI.\n\nThat isn't proof of wrongdoing, because using such chips from abroad was legal until November. At least two others have confirmed the result. It may not work for long: now that the trick is known, labs can hide the traces.",
+      "gist": "Some of a model's first random numbers survive training, in an order that depends on the chip.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 4
+      },
+      "importance": 5.6,
+      "published": "2026-12-12T14:00:01.000Z"
+    },
+    {
+      "id": "certbot-5-11-0-is-out-how-to-check-that-your-site-is-safe",
+      "title": "Certbot 5.11.0 is out: how to check that your site is safe",
+      "url": "https://www.eff.org/deeplinks/2026/12/certbot-5110-out-now-strengthens-webs-encryption",
+      "authors": [
+        "Brad Warren"
+      ],
+      "source": "news",
+      "type": "release",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if your site uses Let's Encrypt. You probably only need to check a version number.",
+      "summary": "Run certbot --version. If it says 5.11.0 or higher, you're set, and the change happens at the next renewal. The update is in snap, Docker and PyPI. Debian, Ubuntu and EPEL have agreed to add it to their own versions, but weren't finished yet.\n\nTwo cases need care: certificates set up to reuse the same key, and old OpenSSL versions, which lack the newer key exchange. The EFF suggests a reminder for mid-February to check that your certificate really changed. Renewing by force right now is possible, but not needed.",
+      "gist": "Certificates move to the stronger P-384 curve when they're next renewed. Most people don't have to do anything.",
+      "scores": {
+        "interest": 5,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 6.5,
+      "published": "2026-12-11T20:12:41.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-american-and-chinese-ai-models-borrow-from-each-other",
+      "title": "How American and Chinese AI models borrow from each other",
+      "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+      "authors": [
+        "Sebastian Raschka"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you want to understand what modern models are built from. Take it one part at a time, it's long.",
+      "summary": "The article follows the parts of today's models one by one and asks where each first appeared. Solid arrows on its chart mean a team named its source. Dotted ones mean the same idea shows up twice with no proven link.\n\nThe first example is RoPE, which tells a model how far apart two words are. It was proposed in 2021 by authors at a Chinese company, and nearly everything since builds on such exchanges in both directions. Training methods are left out, because most labs don't say what they do.",
+      "gist": "The way most models keep track of word order came from a Chinese paper, and the LLaMA paper credited it.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.9,
+      "published": "2026-12-12T12:21:28.000Z"
+    },
+    {
+      "id": "rust-decides-too-slowly-says-one-of-its-own",
+      "title": "Rust decides too slowly, says one of its own",
+      "url": "https://jyn.dev/rust-needs-to-decentralize/",
+      "authors": [
+        "jyn"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you rely on Rust or help to run any big open source project. The problems are familiar.",
+      "summary": "The author measured how long programming languages take to decide on proposals, and Rust came out slowest. The question isn't how many get accepted. Many get no answer at all. Too much goes through the same few people, and even experiments need approval.\n\nAI makes it urgent. There are already five compilers for Rust written mostly by AI. None is good enough, but they show how frustrated people are. The author's answer isn't to hurry: let others build and try their own versions, and stop treating forks as a threat.",
+      "gist": "Nearly half of the language proposals from 2023 are still waiting for a decision.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50877748",
+      "importance": 7.5,
+      "published": "2026-12-12T00:00:00.000Z"
+    },
+    {
+      "id": "openais-growth-has-reportedly-slowed-sharply",
+      "title": "OpenAI's growth has reportedly slowed sharply",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "authors": [
+        "Anthony Ha"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this next to the launch above. It explains why that one matters so much to OpenAI.",
+      "summary": "The figures come from a report in the Wall Street Journal, not from OpenAI. Subscriptions from ordinary users also fell short, although that part still grew by 6%. Some large customers are said to be spending far less.\n\nThe article names two likely reasons: price cuts earlier this year, and a cool reception for GPT 6.2, which CEO Sam Altman has admitted. Yearly revenue is still put at around $50 billion.",
+      "gist": "Sales to companies are said to have missed the November target by 42% and grown only 1% in a month.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50869544",
+      "importance": 6.5,
+      "published": "2026-12-12T17:27:55.000Z"
+    },
+    {
+      "id": "a-document-format-you-can-read-without-an-app",
+      "title": "A document format you can read without an app",
+      "url": "https://portablemarkdown.com/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you've ever tried to change one line in a PDF. Open the invoice example first.",
+      "summary": "The text is Markdown, so any editor can open it. A small set of styles controls how the pages look, and the file carries its own fonts and pictures. In the sample invoice, a formula checks each line. Change a quantity and the viewer offers to update the total.\n\nIt's a draft, version 0.1, and the layout rules are still a proposal. The real question is whether other programs will ever support it. The viewer works in your browser and your file stays there.",
+      "gist": "A Portable Markdown file is plain text, with its fonts, layout and even formulas inside.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50859578",
+      "importance": 7.5,
+      "published": "2026-12-11T21:32:56.000Z"
+    },
+    {
+      "id": "cosmopolitan-5-0-one-program-file-for-nearly-every-system",
+      "title": "Cosmopolitan 5.0: one program file for nearly every system",
+      "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you ship command line tools and build each one several times over.",
+      "summary": "This release tidies up its own past. Error codes are ordinary constants now, so programmers no longer need a workaround in their code. Reserving memory copes better with many threads, and the thread functions from C11 are available.\n\nOn Windows, paths and file locks work properly, which SQLite needs. The compilers inside are GCC 16.2 and LLVM 23. These are the project's own release notes, so test your program before you switch.",
+      "gist": "C programs are built once and then run on every common system, without an interpreter in between.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50860580",
+      "importance": 7.4,
+      "published": "2026-12-11T23:10:41.000Z"
+    }
+  ]
+}

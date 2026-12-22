@@ -1,0 +1,91 @@
+{
+  "day": "2026-12-07",
+  "at": "2026-12-07T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "hugging-face": 1,
+    "netflix": 1,
+    "meta-engineering": 2,
+    "aws-architecture": 4,
+    "vercel": 1,
+    "neon": 1,
+    "clickhouse": 1,
+    "import-ai": 1,
+    "murat": 1,
+    "techcrunch-ai": 7,
+    "ieee-spectrum": 1,
+    "mit-news": 1,
+    "eff": 1,
+    "google-blog-ai": 1,
+    "hf-papers": 3,
+    "hacker-news": 38
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "update-teamviewer-now-attackers-could-get-in-without-a-passw",
+      "source": "hacker-news",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "because": "The highest possible severity score, in software made for controlling other people's computers.",
+      "impact": 9,
+      "importance": 9.1,
+      "also": []
+    },
+    {
+      "id": "20-apps-that-find-hidden-cameras-tested-dont-rely-on-them",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/12/we-tested-20-apps-claim-find-hidden-cameras-they-were-confusing-often-unreliable",
+      "because": "A proper test of something frightened people pay for, by a group that hears from them regularly.",
+      "impact": 7,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "given-free-coding-agents-researchers-started-more-but-didnt",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "because": "A randomised trial with a control group, in a field where most claims about AI and productivity are anecdotes.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "why-everyone-suddenly-talks-about-tla",
+      "source": "murat",
+      "url": "https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html",
+      "because": "Someone who has taught this for years explains what changed, with a good theory about why it was so hard before.",
+      "impact": 5,
+      "importance": 6,
+      "also": []
+    },
+    {
+      "id": "an-obituary-for-p-256-the-curve-behind-most-of-the-webs-lock",
+      "source": "hacker-news",
+      "url": "https://www.int08h.com/post/p-256-obituary/",
+      "because": "A joke with real history in it, and an easy way to learn what everyone is replacing.",
+      "impact": 4,
+      "importance": 7.3,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Materia-UI: A Final Fantasy VII UI component library",
+      "url": "https://www.materia-ui.com/",
+      "reason": "The page has almost no text to read."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
+      "url": "https://wasmdroid.dev/",
+      "reason": "The page has almost no text to read."
+    },
+    {
+      "source": "hacker-news",
+      "title": "So all software is free as in money now?",
+      "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+      "reason": "The article is from 13 November, not from this day."
+    }
+  ]
+}

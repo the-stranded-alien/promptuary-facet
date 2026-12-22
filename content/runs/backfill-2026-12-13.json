@@ -1,0 +1,93 @@
+{
+  "day": "2026-12-13",
+  "at": "2026-12-13T18:30:00.000Z",
+  "offered": {
+    "bair": 1,
+    "clickhouse": 2,
+    "techcrunch-ai": 3,
+    "hacker-news": 30
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "c-and-c-without-the-memory-bugs-checked-by-the-compiler",
+      "source": "hacker-news",
+      "url": "https://safe-c-project.github.io/",
+      "because": "Memory bugs cause many serious holes, and this fixes them without moving to a new language.",
+      "impact": 8,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "skills-and-rules-can-make-a-strong-model-worse",
+      "source": "hacker-news",
+      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+      "because": "Numbers against a habit that has spread fast, and a better place to put the effort.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "tetris-slows-down-ai-hackers",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "because": "Funny, but it was measured, and it costs a defender almost nothing to try.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "a-simpler-way-to-teach-image-models-what-people-like",
+      "source": "bair",
+      "url": "https://bair.berkeley.edu/blog/2026/12/13/fdfo/",
+      "because": "A clear explanation of a hard topic, with a method that avoids a well-known workaround.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "opening-a-locked-smart-home-chip-with-a-magnetic-pulse",
+      "source": "hacker-news",
+      "url": "https://github.com/vegantransistor/BoschSmartHome/blob/main/P2/README.md",
+      "because": "A well-illustrated look at how physical attacks work, on a weakness known since 2021.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "one-torrent-for-each-open-model-whoever-makes-it",
+      "source": "hacker-news",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "because": "A small technical rule that decides whether free models stay easy to get.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "reason": "The page couldn't be opened."
+    },
+    {
+      "source": "hacker-news",
+      "title": "First steps on a new server",
+      "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+      "reason": "The article is from May, not from this day."
+    },
+    {
+      "source": "hacker-news",
+      "title": "A guide through civil court for people who show up alone",
+      "url": "https://free.law/justice-initiatives/litigant-portal/",
+      "reason": "The service isn't open to the public yet."
+    },
+    {
+      "source": "techcrunch-ai",
+      "title": "There’s more to the AI Viking slop that’s circulating on the internet",
+      "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-on-the-internet/",
+      "reason": "About online culture more than technology."
+    }
+  ]
+}

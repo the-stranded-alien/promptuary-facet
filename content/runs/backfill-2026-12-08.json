@@ -1,0 +1,177 @@
+{
+  "day": "2026-12-08",
+  "at": "2026-12-08T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 3,
+    "deepmind": 2,
+    "hugging-face": 1,
+    "nvidia-developer": 4,
+    "stripe": 1,
+    "discord": 1,
+    "tailscale": 1,
+    "vercel": 4,
+    "neon": 1,
+    "clickhouse": 1,
+    "duckdb": 1,
+    "chrome": 2,
+    "interconnects": 1,
+    "trail-of-bits": 1,
+    "techcrunch-ai": 14,
+    "eff": 2,
+    "google-blog-ai": 2,
+    "hf-papers": 7,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "any-program-on-a-linux-machine-could-take-over-another-ones",
+      "source": "hacker-news",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "because": "Affects every Linux kernel since 2017 in any setup, with a working demonstration in public.",
+      "impact": 9,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "a-linux-firewall-bypass-that-sat-there-for-21-years",
+      "source": "hacker-news",
+      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "because": "A critical flaw in the part of Linux that most servers rely on to keep traffic out.",
+      "impact": 8,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "hashicorps-build-systems-were-broken-into-and-hcp-terraform",
+      "source": "hacker-news",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+      "because": "Many companies manage their whole infrastructure with this service, and it shows what a careful shutdown costs.",
+      "impact": 8,
+      "importance": 8.9,
+      "also": [
+        {
+          "source": "hacker-news",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844"
+        }
+      ]
+    },
+    {
+      "id": "ai-guesses-the-answer-first-then-searches-for-proof",
+      "source": "hacker-news",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "because": "A simple, repeatable experiment on something millions of people now do daily, and it can't be caught by checking sources.",
+      "impact": 8,
+      "importance": 8.9,
+      "also": []
+    },
+    {
+      "id": "a-free-model-now-attacks-networks-as-well-as-junes-best-clos",
+      "source": "hacker-news",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "because": "Careful testing by a public institute of how fast dangerous abilities reach models that nobody can take back.",
+      "impact": 8,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "how-to-fix-security-bugs-faster-without-breaking-other-thing",
+      "source": "trail-of-bits",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "because": "Advice drawn from over 500 merged fixes in real projects, including the authors' own mistakes.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "one-flaw-two-microsoft-servers-and-two-very-different-risks",
+      "source": "openai",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "because": "Shows why “is it vulnerable?” is the wrong question when many products share the same code.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "donald-knuth-talks-about-claude-and-stops-paying-for-errors",
+      "source": "hacker-news",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "because": "A warm, slightly sad report on what AI does to one of the most careful people in computing.",
+      "impact": 6,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "memory-is-expensive-so-learn-what-swap-really-does",
+      "source": "hacker-news",
+      "url": "https://blog.bosscher.ch/posts/linux_memory_hierarchy/",
+      "because": "Clear, current advice that corrects an old habit and saves money at today's prices.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "new-ssh-keys-for-the-hugging-face-hub-how-to-avoid-the-scary",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "because": "Your next git pull may stop with an alarming message, and the right reaction is worth knowing.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "nano-banana-3-edits-one-thing-in-a-picture-and-leaves-the-re",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "because": "Fixes the main annoyance of AI picture tools: asking for one change and getting a new image.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "a-model-that-learns-from-other-models",
+      "source": "hacker-news",
+      "url": "https://weightspacelabs.ai/theta/",
+      "because": "An unusual idea carried out at real scale, with results that also show how far it still has to go.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "suno-wants-a-label-for-songs-that-are-only-partly-ai",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/",
+      "because": "The definition of “made with AI” is being fought over right now, and it decides who gets paid.",
+      "impact": 5,
+      "importance": 4.6,
+      "also": []
+    },
+    {
+      "id": "what-css-learned-in-2026",
+      "source": "chrome",
+      "url": "https://developer.chrome.com/blog/css-wrapped-2026?hl=en",
+      "because": "A quick way for web developers to find out which scripts they can delete.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "kodak-makes-microfilm-again-for-records-that-must-last-centu",
+      "source": "hacker-news",
+      "url": "https://www.kodak.com/en/company/press-release/kodak-revives-microfilm-for-long-term-records-preservation/",
+      "because": "A surprising answer to a real problem: files need constant care, and film doesn't.",
+      "impact": 4,
+      "importance": 7.3,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
+      "url": "https://defyallchallenges.com/",
+      "reason": "A nice story about a T-shirt, but there's nothing in it to use or learn."
+    }
+  ]
+}

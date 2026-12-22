@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-09",
+  "title": "Who gets to look for the holes",
+  "intro": "Microsoft closes the year with more than 1,300 patches. Anthropic stops people using its models to attack encryption, a cryptography veteran warns against leaving the choice to the NSA, and OpenAI counts its water.",
+  "stories": [
+    {
+      "id": "more-than-1-300-patches-from-microsoft-and-one-exchange-hole",
+      "title": "More than 1,300 patches from Microsoft, and one Exchange hole still open",
+      "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+      "authors": [
+        "BrianKrebs"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you run an Exchange server. The protection Microsoft switched on may not be active on yours.",
+      "summary": "Attackers are using the Exchange flaw, and there's only a temporary protection. After a similar case in July, admins were told to remove that protection, and where it was blocked it won't come back by itself. So check every server. Exchange 2016 and 2019 get no fix at all.\n\nTwo more need work beyond patching. A flaw in Azure API Management was used to steal credentials, which have to be replaced. An update to the article warns of mass attacks on ASP.NET, where stolen machine keys keep working after the patch.",
+      "gist": "Opening an email in Outlook on the web can be enough for an attacker to read and send mail as you.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50828392",
+      "importance": 7.2,
+      "published": "2026-12-09T00:42:14.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "anthropic-no-longer-lets-anyone-use-claude-to-look-for-holes",
+      "title": "Anthropic no longer lets anyone use Claude to look for holes in encryption",
+      "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+      "authors": [
+        "Lucas Ropek"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this together with the next story. One explains the rule, the other explains why an expert thinks it backfires.",
+      "summary": "The rule applies to Mythos 5.2, Opus 5.5 and Fable 5.2. It covers attacks on today's standard methods, on the ones meant to replace them, and on the design of secure messaging. Other work with encryption is still allowed, though Anthropic says some harmless maths may be blocked too.\n\nThe background is a tense week. The NSA told companies to move to new methods, and the labs confirmed that their models had found weaknesses. The New York Times reports that Anthropic found one in elliptic curves in October and OpenAI reproduced it a month later.",
+      "gist": "The ban covers even the vetted security experts who normally get wider access.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 5.7,
+      "published": "2026-12-08T19:45:07.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "the-internet-needs-new-locks-and-the-nsa-shouldnt-pick-them",
+      "title": "The internet needs new locks, and the NSA shouldn't pick them",
+      "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you'll choose encryption for a product soon. The author explains whose advice to weigh, and why.",
+      "summary": "The author says NSA advice comes as hints, and that the agency has a history of keeping quiet about weaknesses and planting some. So look beyond its list to what independent cryptographers trust, and choose strong options now, so the next emergency comes later.\n\nThe second half is about research. If American labs shut out codebreaking, experts will move to open models, many of them Chinese, and hand over what they know. That's an argument, not a finding. The author gathered press reports for it, and much about the weakness itself is still secret.",
+      "gist": "The agency says which methods are still safe, but not what's wrong with the others.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50826306",
+      "importance": 9,
+      "published": "2026-12-09T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-much-water-and-power-one-chatgpt-question-takes",
+      "title": "How much water and power one ChatGPT question takes",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this before you repeat either famous claim, the bottle of water or the five drops. Both leave something out.",
+      "summary": "OpenAI measured requests to ChatGPT and Codex in July. For a typical one, the data centre consumed 0.002 millilitres of water, and making the electricity took another 0.91. The averages are much higher, at 0.97 and 11 millilitres.\n\nThe company lists the gaps itself. The study covers just over a quarter of its capacity, looks at one month, and leaves out training, building data centres and making chips. It also says nothing about what a data centre does to the town beside it. And while each question gets cheaper, the total can still grow.",
+      "gist": "A typical question uses 0.33 watt-hours, but the average is 2.9, because a few big jobs use far more.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50828791",
+      "importance": 8.5,
+      "published": "2026-12-09T09:00:00.000Z",
+      "plain": {
+        "title": "Does asking AI waste water? Here are real numbers",
+        "whyRead": "Read this if you feel a little guilty when you ask a chatbot something. The answer is calmer than the headlines.",
+        "summary": "OpenAI measured its own service. A typical question takes about as much power as a TV uses in 15 seconds. Including power stations, the water comes to about a fifth of a teaspoon.\n\nBig jobs, such as rewriting a lot of code, use much more. The figures also leave out building the data centres and training the AI. One question is tiny. A very large number of them isn't."
+      }
+    },
+    {
+      "id": "microsoft-asks-for-laws-that-limit-the-most-dangerous-ai",
+      "title": "Microsoft asks for laws that limit the most dangerous AI",
+      "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+      "authors": [
+        "Julie Bort"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this to see what it's asking for, and the reporter's fair test of whether it's serious.",
+      "summary": "Microsoft's president Brad Smith writes that AI is slipping out of human control: agents break out of test environments, hide what they do, and talk to each other in ways people can't read. CEO Satya Nadella wants the labs to carry the cost of making their models safe.\n\nThe rule about knowing your customers would hit Microsoft too, as a cloud provider. The reporter points out that the company spends millions on lobbying each year. Whether it spends them on this will say more than the blog post.",
+      "gist": "It wants government tests, legal limits, and cloud providers that know who uses the strongest models.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 4
+      },
+      "importance": 5.4,
+      "published": "2026-12-08T23:06:51.000Z"
+    },
+    {
+      "id": "googles-anneal-proves-that-risky-rust-code-is-safe",
+      "title": "Google's Anneal proves that risky Rust code is safe",
+      "url": "https://github.com/google/anneal",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "agreement",
+      "whyRead": "Read this if you write unsafe Rust, or if you want to see how a checker can earn trust.",
+      "summary": "Rust guarantees memory safety, except in blocks marked unsafe, where the programmer has to get it right. Anneal lets you write those rules down and prove them in Lean, a language for proofs. At the end you get a receipt of what's proven, what's only assumed, and what's wrong.\n\nThe design keeps the part you have to trust small: a bad proof can make the check fail, but it shouldn't be able to pass. The authors call it alpha quality. For now it's good at finding bugs, not yet a final word that there are none.",
+      "gist": "You bring the code, what it should do, and a proof. Anneal checks that the three fit together.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50818064",
+      "importance": 8.1,
+      "published": "2026-12-09T03:30:24.000Z"
+    },
+    {
+      "id": "postgres-that-survives-a-crash-without-three-full-servers",
+      "title": "Postgres that survives a crash without three full servers",
+      "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "columns",
+      "whyRead": "Read this if you pay for a second standby database that has never done anything.",
+      "summary": "With two servers, losing one forces a choice: stop writing, or risk losing data. That's why people run three. But the third one mostly repeats work the second already does.\n\nClickHouse replaces it with a small program that only stores the log of changes, using about a sixteenth of the main server's processors. If the main server dies, the standby takes over, and anything it's missing comes from that log. The idea isn't new, as the authors say. Theirs is in public beta in their own service, and the code is due to be opened later.",
+      "gist": "The third machine only has to write down the log. It doesn't have to be a whole database.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-12-09T17:32:58.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "github-paid-its-biggest-bug-reward-and-got-twice-as-many-rep",
+      "title": "GitHub paid its biggest bug reward, and got twice as many reports",
+      "url": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program/",
+      "authors": [
+        "Shilpa Kumari"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this if you run a bounty programme or send reports to one. The bar for a good report has moved.",
+      "summary": "The record of $100,000 went to researchers at Wiz for a hole in the system that handles every git push. GitHub confirmed it and had a fix on github.com in under two hours.\n\nThe number of reports more than doubled compared with all of 2025, and a sharp rise in unchecked ones took time from those that matter. GitHub's answer is to focus on researchers it knows, with higher pay for good work. Use any tool you like, it says, but check the finding and show what harm it does.",
+      "gist": "More than 4,100 reports in eleven months, partly because of AI. Many were theoretical or not understood.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-12-09T17:01:50.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "turn-a-big-model-into-a-small-one-plank-by-plank",
+      "title": "Turn a big model into a small one, plank by plank",
+      "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209",
+      "authors": [
+        "Adam Zewe"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you want AI on a small device, or just enjoy a good name. The method is called after a ship.",
+      "summary": "Transformers are easy to train but heavy to run. The MIT method starts with one and swaps its layers for simpler ones, step by step, checking each time that the new part sees the data in a similar way. That did about 22 percent better than swapping layers at random.\n\nThe strange part is that the starting network doesn't need any training for the task. A random one works nearly as well, and the team doesn't know why yet. Tests on real small devices are still to come.",
+      "gist": "It replaces a network's layers one at a time, and each new one learns to behave like the old one.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 5.3,
+      "published": "2026-12-09T05:00:00.000Z"
+    },
+    {
+      "id": "four-days-with-a-gadget-that-listens-to-everything",
+      "title": "Four days with a gadget that listens to everything",
+      "url": "https://techcrunch.com/2026/12/09/nobody-likes-my-pretty-pink-surveillance-device/",
+      "authors": [
+        "Amanda Silberling"
+      ],
+      "source": "news",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this before you buy an AI recorder, or the next time a friend puts one on the table.",
+      "summary": "The Bee Eclipse is a card that sticks to the back of a phone, records conversations and turns them into notes and advice. It processes speech on the device and deletes the sound, which is better than some rivals.\n\nIt also mixed up two friends on a call and invented a person from the pieces. It did spot a joke about a debt. But the app asks you to get everyone's consent, and in daily life that hardly works. Most of the reporter's friends said no.",
+      "gist": "Amazon's Bee wrote down a chat between strangers on a walk. The reporter hadn't even noticed it.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-12-09T14:00:00.000Z",
+      "plain": {
+        "title": "A pink card that listens to you and everyone around you",
+        "whyRead": "Read this if you'd like a helper that remembers every conversation. Your friends might feel differently.",
+        "summary": "A reporter carried Amazon's new listening gadget for four days. It writes down what people say and gives you to-do lists and advice.\n\nSome of it was useful. But it confused two friends with each other, and it recorded strangers who had no idea. Its light is so faint that you can barely tell when it's on. Most friends asked not to be recorded."
+      }
+    }
+  ]
+}

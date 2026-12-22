@@ -1,0 +1,112 @@
+{
+  "day": "2026-12-12",
+  "at": "2026-12-12T18:30:00.000Z",
+  "offered": {
+    "openai": 1,
+    "nvidia-developer": 1,
+    "latent-space": 2,
+    "raschka": 1,
+    "techcrunch-ai": 4,
+    "ieee-spectrum": 1,
+    "eff": 2,
+    "hacker-news": 27
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "gpt-6-3-astra-about-as-good-as-the-best-for-much-less",
+      "source": "openai",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "because": "A new top model with prices per task, which matter more than another small lead on a test.",
+      "impact": 9,
+      "importance": 9.3,
+      "also": []
+    },
+    {
+      "id": "many-home-routers-let-strangers-onto-the-wi-fi-without-the-p",
+      "source": "hacker-news",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+      "because": "Works against the newest Wi-Fi protection, and most affected routers have no fix.",
+      "impact": 9,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "a-models-weights-reveal-which-chips-trained-it",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/ai-model-forensics-chip-origins",
+      "because": "A lovely piece of detective work with political weight, confirmed by others.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "certbot-5-11-0-is-out-how-to-check-that-your-site-is-safe",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/12/certbot-5110-out-now-strengthens-webs-encryption",
+      "because": "The promised switch has arrived, with two quick tests for anyone who runs a website.",
+      "impact": 7,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "how-american-and-chinese-ai-models-borrow-from-each-other",
+      "source": "raschka",
+      "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+      "because": "Replaces a loud argument with a careful map of who used whose idea, and where that isn't known.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "rust-decides-too-slowly-says-one-of-its-own",
+      "source": "hacker-news",
+      "url": "https://jyn.dev/rust-needs-to-decentralize/",
+      "because": "Criticism with data, by someone who has worked on the project for years and wants it to do well.",
+      "impact": 6,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "openais-growth-has-reportedly-slowed-sharply",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "because": "Puts the new model's low price in a different light.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "a-document-format-you-can-read-without-an-app",
+      "source": "hacker-news",
+      "url": "https://portablemarkdown.com/",
+      "because": "A fresh idea for a file type everyone fights with, and you can try it in the browser.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "cosmopolitan-5-0-one-program-file-for-nearly-every-system",
+      "source": "hacker-news",
+      "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+      "because": "A big step for a project that sounds impossible: one build for Linux, Mac, Windows and BSD.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Apple Store subscription trial sign-ups",
+      "url": "https://consumerrights.wiki/w/Apple_Store_subscription_trial_sign-ups",
+      "reason": "A summary of other reports, mostly from November."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Whoops We All Relied on Microsoft and Got Burned Again",
+      "url": "https://matduggan.com/whoops-we-all-relied-on-microsoft-and-got-burned-again/",
+      "reason": "Mostly a rant about one company; little to learn from it."
+    }
+  ]
+}

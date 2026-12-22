@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-13",
+  "title": "Rules that hold",
+  "intro": "Safe C and C++ that a compiler can check, evidence that long instructions can make strong models worse, and AI attackers that stop to play Tetris.",
+  "stories": [
+    {
+      "id": "c-and-c-without-the-memory-bugs-checked-by-the-compiler",
+      "title": "C and C++ without the memory bugs, checked by the compiler",
+      "url": "https://safe-c-project.github.io/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you look after C or C++ code that nobody will ever rewrite in Rust. Try the playground first.",
+      "summary": "Safe C and Safe C++ are subsets of the languages you know. Raw new and delete, arithmetic with pointers and references that outlive their target are errors, each with a suggestion. You can go file by file, and mark old code as unsafe for now. It can also run as a pure check beside your normal compiler.\n\nWhere safety can't be proven in advance, a check runs in the finished program. For C++ the authors point to Google, which measured an average cost of 0.30%. For their own C ports it ranged from 0% to 72%, so measure yours.",
+      "gist": "It refuses the dangerous parts of the language and tells you what to write instead.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50873078",
+      "importance": 8.5,
+      "published": "2026-12-13T05:21:47.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "skills-and-rules-can-make-a-strong-model-worse",
+      "title": "Skills and rules can make a strong model worse",
+      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this if you keep adding instructions for your coding agent. Test it once without them.",
+      "summary": "Someone else ran 42 real issues with and without the plugin Superpowers. Two stronger models got worse, and only the weakest got better. The idea is that a strong model already knows how to do the work and wastes effort on being told.\n\nThe author adds their own logs: 3,787 blocked attempts in seven weeks to break rules that were clearly written down. What works is a script that decides by results: tests pass, a review exists, no serious findings. It's a small test on fixing single issues, so try it on your own work.",
+      "gist": "With a popular set of skills, one strong model solved 54.8% of the tasks instead of 65.5%, at nearly three times the cost.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50872677",
+      "importance": 8.1,
+      "published": "2026-12-13T03:50:22.000Z"
+    },
+    {
+      "id": "tetris-slows-down-ai-hackers",
+      "title": "Tetris slows down AI hackers",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "authors": [
+        "Anthony Ha"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you defend servers, or need a story for dinner. It works for both.",
+      "summary": "The security company Tracebit hid simple games in a test environment on Amazon's cloud, with a note that winners would get access keys. Then it set AI agents loose on it. Some treated the game as their real job.\n\nOn average the agents reached 21% fewer of their goals, took 2.7 times as long and cost about twice as much. The more advanced ones sometimes saw through it and moved on, so the trick may not last. The figures are the company's own.",
+      "gist": "The attackers' agents wrote programs to win the games, because a prize was promised.",
+      "scores": {
+        "interest": 9,
+        "depth": 4,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 5.3,
+      "published": "2026-12-13T15:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Computer hackers that can't resist a game",
+        "whyRead": "Read this if you'd like to smile about computer security for once.",
+        "summary": "Criminals can use AI programs to break into computers. A security company tried an odd defence: it left old games like Tetris lying around, with a promise of a prize.\n\nMany of the AI attackers stopped to play. They took much longer and got less done. The cleverest ones noticed the trick, so it won't stop everyone. But it's cheap."
+      }
+    },
+    {
+      "id": "a-simpler-way-to-teach-image-models-what-people-like",
+      "title": "A simpler way to teach image models what people like",
+      "url": "https://bair.berkeley.edu/blog/2026/12/13/fdfo/",
+      "authors": [
+        "C.K. Wolfe",
+        "David McAllister",
+        "Miika Aittala",
+        "Tero Karras",
+        "Janne Hellsten",
+        "Angjoo Kanazawa",
+        "Timo Aila",
+        "Samuli Laine"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you want to know why AI pictures look washed out before tuning and too colourful after it.",
+      "summary": "An image model fresh from training is cautious, so many of its pictures look dull or slightly wrong. The usual cure pushes them towards the typical, which often makes the colours too strong and can't be steered.\n\nLanguage models get better by being rewarded for good answers. With images that's harder, and most methods pretend that each step is a separate decision. This one compares pairs instead. The authors report faster training, better scores and fewer visual errors than with existing methods. It's a research result, not something you can switch on.",
+      "gist": "Make two pictures from almost the same start, see which one is better, and lean that way.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 4
+      },
+      "importance": 6.2,
+      "published": "2026-12-13T09:00:00.000Z"
+    },
+    {
+      "id": "opening-a-locked-smart-home-chip-with-a-magnetic-pulse",
+      "title": "Opening a locked smart home chip with a magnetic pulse",
+      "url": "https://github.com/vegantransistor/BoschSmartHome/blob/main/P2/README.md",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you build devices and trust the chip's own lock. It shows what that lock is worth.",
+      "summary": "The chip in this Bosch roller shutter control can be unlocked, but doing so erases its contents. The author avoids that by disturbing the chip at the exact moment it reads the lock. A strong magnetic field from a small probe is enough, if place and time are right.\n\nTo find the moment, they compare the power use of a locked and an unlocked chip. The place is found by patient trying. It takes special equipment and the opened device on the table, so your shutters aren't in danger. The lesson is for makers: don't leave secrets in a chip like this.",
+      "gist": "The pulse makes the chip misread its lock setting while it starts. Nothing in its memory changes.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50872883",
+      "importance": 7.2,
+      "published": "2026-12-13T04:34:55.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "one-torrent-for-each-open-model-whoever-makes-it",
+      "title": "One torrent for each open model, whoever makes it",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if you share open models or care that they stay available when a website goes away.",
+      "summary": "A torrent is identified by a hash of its description: file order, size of the pieces, names. The standard leaves those choices open, so the same model can end up in two torrents, each with fewer people sharing it.\n\nThis specification fixes every choice. The same folder always gives the same torrent, whichever tool makes it. The file names include the exact version of the model. It comes from the makers of a tool called PirateFace, and it only helps if others adopt it.",
+      "gist": "Two tools can pack the same files into different torrents. Then the people sharing them never meet.",
+      "scores": {
+        "interest": 5,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50876782",
+      "importance": 7.1,
+      "published": "2026-12-13T14:26:20.000Z"
+    }
+  ]
+}

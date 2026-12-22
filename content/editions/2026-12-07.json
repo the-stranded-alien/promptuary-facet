@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-07",
+  "title": "Check before you trust",
+  "intro": "TeamViewer closes a hole of the worst kind. The EFF tries 20 apps that promise to find hidden cameras, and a large trial asks whether coding agents really make researchers more productive.",
+  "stories": [
+    {
+      "id": "update-teamviewer-now-attackers-could-get-in-without-a-passw",
+      "title": "Update TeamViewer now: attackers could get in without a password",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if TeamViewer is installed anywhere you look after, including the family computer you help with now and then.",
+      "summary": "Several weaknesses together let an attacker skip the login check and run code with full rights on the machine. They need the device's TeamViewer ID and a way to connect to it. The company gives it a score of 10.0 and says it has seen no attacks so far.\n\nThe desktop fix is version 15.84.7 for Windows, Linux and macOS. Installations limited to the local network need it too. TeamViewer also restricts new connections to outdated clients from its own servers, and says plainly that this doesn't replace the update.",
+      "gist": "Knowing a device's TeamViewer ID and being able to connect to it was enough. Nobody has to click on anything.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50793983",
+      "importance": 9.1,
+      "published": "2026-12-07T11:35:17.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ],
+      "plain": {
+        "title": "If you use TeamViewer, update it today",
+        "whyRead": "Read this if someone has ever helped you with your computer from far away. TeamViewer may still be on it.",
+        "summary": "TeamViewer lets one person control another person's computer over the internet. It had a flaw that could let a stranger do the same without a password and without you pressing anything.\n\nThe company has fixed it and says it knows of no attacks. You need version 15.84.7 or newer. If you don't use the program any more, remove it."
+      }
+    },
+    {
+      "id": "20-apps-that-find-hidden-cameras-tested-dont-rely-on-them",
+      "title": "20 apps that find hidden cameras, tested: don't rely on them",
+      "url": "https://www.eff.org/deeplinks/2026/12/we-tested-20-apps-claim-find-hidden-cameras-they-were-confusing-often-unreliable",
+      "authors": [
+        "Eva Galperin",
+        "Yael Grauer"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this before you pay for such an app, or tell a worried friend to. A false all-clear can be worse than none.",
+      "summary": "The EFF bought two cameras, one hidden in a power strip and one in an alarm clock, and tried the ten most popular apps each for Android and iOS. Most only list what's on the Wi-Fi or Bluetooth. In an office that's dozens of devices, many of them marked “unknown” or “suspicious”.\n\nAll Devices Detector Finder on Android was the only one to detect both, the second one with a lens scan. An iOS app that did fairly well has since left the App Store. Nearly every useful feature costs money, up to $59.00, and good ratings said little about whether an app worked.",
+      "gist": "Only one of the 20 apps found both test cameras, and the authors still don't recommend it.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.8,
+      "published": "2026-12-07T04:25:27.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Apps that promise to find hidden cameras mostly don't",
+        "whyRead": "Read this if you've ever looked around a holiday flat and wondered. The app you'd download probably won't help.",
+        "summary": "Two security experts bought two hidden cameras and tested 20 popular apps on them. Only one app found both cameras, and even that one was hard to read.\n\nMost apps simply list every gadget on the network, so a printer or a neighbour's phone can look suspicious. The danger is the opposite case: an app finds nothing, you relax, and the camera is still there."
+      }
+    },
+    {
+      "id": "given-free-coding-agents-researchers-started-more-but-didnt",
+      "title": "Given free coding agents, researchers started more but didn't publish more",
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you have to decide whether to buy coding agents for a team that isn't mainly writing software.",
+      "summary": "In March, 400 social scientists who didn't use coding agents got Claude Code free for two months. Another 560 got nothing, and everyone answered surveys for six months. The first group used AI more for cleaning data, analysis and checks, and 31% paid for it afterwards, against 14% of the others.\n\nThe quality score and the number of papers submitted or posted were level. The participants said that finding data and writing hold them back most, and an agent changes little there. Six months is also short for a paper. Two of the authors started the study at MIT, and Anthropic, whose product it is, supplied the accounts.",
+      "gist": "After six months, the group with Claude Code had 14% more projects under way and no more finished papers.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 6.6,
+      "published": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "why-everyone-suddenly-talks-about-tla",
+      "title": "Why everyone suddenly talks about TLA+",
+      "url": "https://muratbuffalo.blogspot.com/2026/12/tlas-sudden-rise-to-stardom.html",
+      "authors": [
+        "Murat"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if you've heard that you should model your system before building it, and always had a reason not to.",
+      "summary": "TLA+ is a language for describing a design and testing it against every awkward case. Engineers used to reach for it only when a bug hurt enough. The author compares that to the energy a chemical reaction needs before it starts.\n\nTwo things moved in 2026. Generated code makes proof more valuable, and language models make writing the proof cheaper. At this year's workshop, nearly everyone modelled a piece of their own work on the first day. The author's caution: the model does the typing, but you still have to understand what it's checking.",
+      "gist": "AI writes more code than people can review, and it also writes the formal models that can check it.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6,
+      "published": "2026-12-07T01:44:42.206Z"
+    },
+    {
+      "id": "an-obituary-for-p-256-the-curve-behind-most-of-the-webs-lock",
+      "title": "An obituary for P-256, the curve behind most of the web's locks",
+      "url": "https://www.int08h.com/post/p-256-obituary/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if the past week's cryptography news was too dry. Nearly every joke here is also a fact.",
+      "summary": "P-256 is the elliptic curve in much of the world's encryption, and it's now being retired in a hurry. This is its obituary: born at the NSA, never told who its parents were, wrongly blamed for the PlayStation 3 affair, and survived by siblings and a cousin in finance.\n\nUnder the jokes sits a serious line. Billions of keys live in hardware that can't be changed. The author says AI helped with the research and some of the jokes.",
+      "gist": "It signed handshakes, passkeys and software updates for 29 years, and nobody ever explained where its seed came from.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50794739",
+      "importance": 7.3,
+      "published": "2026-12-07T07:01:00.000Z",
+      "tags": [
+        "security"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useRef, type MouseEvent } from "react";
+import { Fragment, useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { Bookmark, ExternalLink } from "@/icons";
+import { artFor } from "@/lib/art";
 import { byline, domainOf, shortDate } from "@/lib/format";
 import type { Story } from "@/lib/schema";
 import type { SearchDoc } from "@/lib/search";
@@ -10,6 +11,7 @@ import { topicFacet, topicLabel, typeLabel } from "@/lib/taxonomy";
 import { storyPath } from "@/lib/share";
 import { useFacet } from "./FacetProvider";
 import { stamp } from "./motion";
+import { StoryArt } from "./StoryArt";
 import { ReadingButton } from "./ReadingOptions";
 import { StoryMenu } from "./StoryMenu";
 import { isTyping } from "./ui";
@@ -18,8 +20,8 @@ import { useDrag } from "./useDrag";
 const Paragraphs = ({ text }: { text: string }) => text.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>);
 
 /** Everything Facet has to say about one story. The story's own page and the side panel both show it. */
-export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onNext }: {
-  story: Story; day: string; related: SearchDoc[]; panel?: boolean;
+export function StoryBody({ story, day, related, panel, aside, onLeave, onPrevious, onNext }: {
+  story: Story; day: string; related: SearchDoc[]; panel?: boolean; /** Sits beside the text on a wide page. */ aside?: ReactNode;
   /** Called when a link leads to another page of Facet. */
   onLeave?: (e: MouseEvent<HTMLAnchorElement>, href: string) => void;
   onPrevious?: () => void;
@@ -57,6 +59,9 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
 
   return (
     <div ref={body} className="f-read">
+      <div className="f-read-hero f-face" data-facet={topicFacet(story.topic)}>
+      <div className="f-read-art"><StoryArt art={artFor(story)} /></div>
+      <div className="f-read-head">
       <p className="f-story-meta">
         <Link className="f-story-topic" {...go(`/topic/${story.topic}/`)}><i className="f-dot" data-facet={topicFacet(story.topic)} aria-hidden="true" />{topicLabel(story.topic)}</Link>
         <span>{typeLabel(story.type)}</span>
@@ -70,7 +75,11 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
         <SaveButton story={story} day={day} />
         <span className="end"><ReadingButton /><StoryMenu story={story} day={day} /></span>
       </div>
+      </div>
+      </div>
 
+      <div className="f-read-cols">
+      <div className="f-read-text">
       <section><Sub>Why read it</Sub><p>{story.whyRead}</p></section>
       {story.summary && <section><Sub>In short</Sub><Paragraphs text={story.summary} /></section>}
       {plain && <section className="plain"><Sub>In plain English</Sub><p><b>{plain.title}</b></p><p>{plain.whyRead}</p>{plain.summary && <Paragraphs text={plain.summary} />}</section>}
@@ -89,6 +98,9 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
           <ul>{related.map((r) => <li key={r.id}><Link {...go(storyPath(r.day, r.id, editions[0]?.date))}>{r.title}</Link><span>{topicLabel(r.topic)}, {shortDate(r.day)}</span></li>)}</ul>
         </section>
       )}
+      </div>
+      {aside}
+      </div>
     </div>
   );
 }

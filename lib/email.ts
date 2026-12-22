@@ -11,20 +11,22 @@ import { frontPage } from "./front";
 import { rank } from "./rank";
 import type { EditionFile, Story } from "./schema";
 import { storyPath } from "./share";
-import { HUB_URL, SITE_URL, typeLabel } from "./taxonomy";
+import { HUB_URL, SITE_URL, topicFacet, typeLabel } from "./taxonomy";
+import { facesOf } from "./themes";
 
 /** Swap this for your sending service's own unsubscribe tag before sending. */
 export const UNSUBSCRIBE_TAG = "{{unsubscribe_url}}";
-/** The reading font where it is installed, or the closest one every device has. */
-const SERIF = "Newsreader,Georgia,'Times New Roman',serif";
+/** The headline font where it is installed, or a heavy sans every device has. */
+const HEAD = "'Bricolage Grotesque',Inter,'Helvetica Neue',Helvetica,Arial,sans-serif";
+const FACES = facesOf("light", false);
 const FONT = "Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
-const TEXT = "#13111F", SOFT = "#35315A", META = "#57537A", LINE = "#E3E1F0", PAGE = "#F4F3FA", LINK = "#581CF9", AMBER = "#8A5300";
+const TEXT = "#13111F", SOFT = "#35315A", META = "#57537A", LINE = "#E3E1F0", PAGE = "#F4F3FA", LINK = "#581CF9";
 
 /** Classes only matter to apps that read <style>. Dark colours are the dark theme's tokens. */
 const STYLE = `
-@media (max-width:480px){.p{padding-left:20px!important;padding-right:20px!important}.h1{font-size:30px!important}.o{padding:0!important}}
-@media (prefers-color-scheme:dark){.bg{background-color:#0C0B14!important}.card{background-color:#15131F!important}.box{background-color:#1E1B2C!important}.t,.t a{color:#F4F3FA!important}.s{color:#CFCBE6!important}.m{color:#A7A2C6!important}.k{color:#FFC44D!important}.a{color:#B59CFF!important}.l{border-color:#322E48!important}}
-[data-ogsc] .t,[data-ogsc] .t a{color:#F4F3FA!important}[data-ogsc] .s{color:#CFCBE6!important}[data-ogsc] .m{color:#A7A2C6!important}[data-ogsc] .k{color:#FFC44D!important}[data-ogsc] .a{color:#B59CFF!important}
+@media (max-width:480px){.p{padding-left:16px!important;padding-right:16px!important}.h1{font-size:36px!important}.o{padding:0!important}}
+@media (prefers-color-scheme:dark){.bg{background-color:#0C0B14!important}.card{background-color:#15131F!important}.t,.t a{color:#F4F3FA!important}.s{color:#CFCBE6!important}.m{color:#A7A2C6!important}.a{color:#B59CFF!important}.l{border-color:#322E48!important}}
+[data-ogsc] .t,[data-ogsc] .t a{color:#F4F3FA!important}[data-ogsc] .s{color:#CFCBE6!important}[data-ogsc] .m{color:#A7A2C6!important}[data-ogsc] [data-ogsc] .a{color:#B59CFF!important}
 `.trim();
 
 export interface EmailOptions { number?: number; preheader?: string }
@@ -32,17 +34,19 @@ export interface EmailOptions { number?: number; preheader?: string }
 const link = (href: string, words: string) => `<a class="a" href="${esc(href)}" style="color:${LINK};">${esc(words)}</a>`;
 const paragraphs = (s: string, size: number, bottom: number) => s.split(/\n{2,}/).map((p) => `<p class="s" style="margin:0 0 ${bottom}px 0;font-size:${size}px;line-height:1.6;color:${SOFT};">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
 const from = (s: Story) => `<p class="m" style="margin:0 0 6px 0;font-size:13px;line-height:1.5;color:${META};">${esc([typeLabel(s.type), "from", domainOf(s.url)].join(" "))}${s.authors.length ? `, by ${esc(byline(s.authors))}` : ""}</p>`;
-const headline = (s: Story, tag: string, size: number, bottom: number, cls = "t") => `<${tag} class="${cls}" style="margin:0 0 ${bottom}px 0;font-family:${SERIF};font-size:${size}px;line-height:${size > 26 ? 1.12 : 1.25};font-weight:${size > 26 ? 700 : 600};color:${TEXT};"><a href="${esc(s.url)}" style="color:${TEXT};text-decoration:none;">${esc(s.title)}</a></${tag}>`;
+const headline = (s: Story, tag: string, size: number, bottom: number, cls = "t") => `<${tag} class="${cls}" style="margin:0 0 ${bottom}px 0;font-family:${HEAD};font-size:${size}px;line-height:${size > 26 ? 1.12 : 1.25};font-weight:800;letter-spacing:-.03em;color:${TEXT};"><a href="${esc(s.url)}" style="color:${TEXT};text-decoration:none;">${esc(s.title)}</a></${tag}>`;
 const row = (inner: string, pad: string) => `<tr><td class="p" style="padding:${pad};">${inner}</td></tr>`;
 const tier = (title: string) => row(`<h2 class="t l" style="margin:0;padding:20px 0 0 0;border-top:1px solid ${LINE};font-size:15px;line-height:1.4;font-weight:700;color:${TEXT};">${title}</h2>`, "16px 40px 0 40px");
 
 export function editionEmailHtml(e: EditionFile, { number, preheader }: EmailOptions = {}): string {
   const { layout, lead, short, need, worth, brief } = frontPage(rank(e.stories));
   const web = `${SITE_URL}/${e.date}/`;
+  const face = FACES[topicFacet(lead.topic)].solid;
   const page = (s: Story) => `${SITE_URL}${storyPath(e.date, s.id)}`;
   const pre = preheader || e.intro || lead.gist || lead.whyRead;
   const more = (s: Story) => `<p class="m" style="margin:0;font-size:14px;line-height:1.6;color:${META};">${[link(s.url, "Read the original"), link(page(s), "Our summary"), s.discussionUrl ? link(s.discussionUrl, "Discussion") : ""].filter(Boolean).join(" &nbsp; ")}</p>`;
-  const full = (s: Story) => row(from(s) + headline(s, "h3", 23, 8) + paragraphs(s.whyRead, 16, 10) + more(s), "18px 40px 10px 40px");
+  /** A band in the topic's colour runs down its side. */
+  const full = (s: Story) => row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td width="8" bgcolor="${FACES[topicFacet(s.topic)].solid.bg}" style="width:8px;border-radius:4px;font-size:0;">&nbsp;</td><td style="padding:2px 0 2px 20px;">${from(s)}${headline(s, "h3", 24, 8)}${paragraphs(s.whyRead, 16, 10)}${more(s)}</td></tr></table>`, "20px 40px 8px 40px");
   const shorter = (s: Story) => row(from(s) + headline(s, "h3", 19, 6) + paragraphs(s.gist ?? s.whyRead, 15, 0), "16px 40px 4px 40px");
   const line = (s: Story) => row(headline(s, "h3", 16, 2) + `<p class="m" style="margin:0;font-size:13px;line-height:1.5;color:${META};">${esc(domainOf(s.url))}</p>`, "12px 40px 0 40px");
   return `<!DOCTYPE html>
@@ -54,11 +58,16 @@ export function editionEmailHtml(e: EditionFile, { number, preheader }: EmailOpt
 <tr><td height="4" bgcolor="${LINK}" style="height:4px;font-size:0;line-height:0;background-color:${LINK};background-image:linear-gradient(90deg,#581CF9,#EB2C87,#F75153,#FEAA02);">&nbsp;</td></tr>
 ${row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
 <td width="36"><a href="${web}"><img src="${SITE_URL}/email-logo.png" width="26" height="26" alt="Promptuary" style="display:block;border:0;"></a></td>
-<td class="t" style="font-family:${SERIF};font-size:22px;line-height:1.2;font-weight:700;color:${TEXT};">Facet</td>
+<td class="t" style="font-family:${HEAD};font-size:22px;line-height:1.2;font-weight:700;color:${TEXT};">Facet</td>
 <td class="m" align="right" style="font-size:13px;line-height:1.4;color:${META};">${esc(longDate(e.date))}${number ? `<br>Edition ${number}` : ""}</td></tr></table>`, "20px 40px")}
 ${row(`<h1 class="t l" style="margin:0 0 6px 0;padding:20px 0 0 0;border-top:1px solid ${LINE};font-size:17px;line-height:1.4;font-weight:700;color:${TEXT};">${esc(e.title)}</h1>${e.intro ? paragraphs(e.intro, 16, 0) : ""}`, "0 40px 28px 40px")}
-${row(from(lead) + headline(lead, "h2", 34, 12, "t h1") + paragraphs(lead.whyRead, 17, 16) + `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#FEAA02" style="border-radius:8px;"><a href="${esc(lead.url)}" style="display:inline-block;padding:12px 20px;font-size:15px;font-weight:700;color:${TEXT};text-decoration:none;">Read the original</a></td><td style="padding-left:18px;font-size:14px;">${link(page(lead), "Our summary")}${lead.discussionUrl ? ` &nbsp; ${link(lead.discussionUrl, "Discussion")}` : ""}</td></tr></table>`, "0 40px 28px 40px")}
-${short.length ? row(`<table class="box" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${PAGE}" style="background-color:${PAGE};"><tr><td style="padding:18px 20px 8px 20px;"><h2 class="k" style="margin:0 0 10px 0;font-size:15px;line-height:1.4;font-weight:700;color:${AMBER};">The day in 30 seconds</h2>${short.map((s) => `<p class="t" style="margin:0 0 10px 0;font-size:15px;line-height:1.5;color:${TEXT};">${esc(s.gist ?? s.title)}</p>`).join("")}</td></tr></table>`, "0 40px 12px 40px") : ""}
+${row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${face.bg}" style="padding:28px 28px 30px 28px;border-radius:22px;background-color:${face.bg};color:${face.on};">
+<p style="margin:0 0 12px 0;font-size:13px;line-height:1.5;font-weight:600;color:${face.on};">${esc(`${typeLabel(lead.type)} from ${domainOf(lead.url)}`)}${lead.authors.length ? `, by ${esc(byline(lead.authors))}` : ""}</p>
+<h2 class="h1" style="margin:0 0 14px 0;font-family:${HEAD};font-size:42px;line-height:1;font-weight:800;letter-spacing:-.04em;color:${face.on};"><a href="${esc(lead.url)}" style="color:${face.on};text-decoration:none;">${esc(lead.title)}</a></h2>
+${lead.whyRead.split(/\n{2,}/).map((p) => `<p style="margin:0 0 18px 0;font-size:17px;line-height:1.5;color:${face.on};">${esc(p)}</p>`).join("")}
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${face.on}" style="border-radius:99px;"><a href="${esc(lead.url)}" style="display:inline-block;padding:12px 22px;font-size:15px;font-weight:700;color:${face.bg};text-decoration:none;">Read the original</a></td><td style="padding-left:18px;font-size:14px;"><a href="${esc(page(lead))}" style="color:${face.on};">Our summary</a>${lead.discussionUrl ? ` &nbsp; <a href="${esc(lead.discussionUrl)}" style="color:${face.on};">Discussion</a>` : ""}</td></tr></table>
+</td></tr></table>`, "0 40px 24px 40px")}
+${short.length ? row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${FACES.ink.bg}" style="padding:22px 28px 12px 28px;border-radius:22px;background-color:${FACES.ink.bg};"><h2 style="margin:0 0 10px 0;font-size:15px;line-height:1.4;font-weight:700;color:${FACES.ink.key};">The day in 30 seconds</h2>${short.map((s) => `<p style="margin:0 0 12px 0;font-size:16px;line-height:1.45;color:${FACES.ink.on};">${esc(s.gist ?? s.title)}</p>`).join("")}</td></tr></table>`, "0 40px 12px 40px") : ""}
 ${need.length ? tier("Need to know") + need.map(full).join("") : ""}
 ${worth.length ? tier(layout === "quiet" ? "Also today" : "Worth your time") + worth.map(layout === "quiet" ? full : shorter).join("") : ""}
 ${brief.length ? tier("In brief") + brief.map(line).join("") : ""}
@@ -70,7 +79,7 @@ ${row(`<div class="l" style="border-top:1px solid ${LINE};padding-top:20px;"><p 
 }
 
 /** The preview for someone who reads in high contrast. What's sent doesn't change: readers' own settings apply to it. */
-export const strongerPreview = (html: string) => html.replaceAll(META, "#2A2650").replaceAll(SOFT, "#1A1733").replaceAll(AMBER, "#5F3900").replaceAll(`color:${LINK}`, "color:#3A0FB0").replaceAll(`solid ${LINE}`, "solid #625D88");
+export const strongerPreview = (html: string) => html.replaceAll(META, "#2A2650").replaceAll(SOFT, "#1A1733").replaceAll(`color:${LINK}`, "color:#3A0FB0").replaceAll(`solid ${LINE}`, "solid #625D88");
 
 export function editionEmailText(e: EditionFile, { number }: EmailOptions = {}): string {
   const { layout, lead, short, need, worth, brief } = frontPage(rank(e.stories));

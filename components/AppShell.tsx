@@ -12,6 +12,7 @@ import { NoteDialog } from "./NoteDialog";
 import { Overlays } from "./Overlays";
 import { PhoneBar } from "./PhoneBar";
 import { SettingsDialog } from "./SettingsDialog";
+import { StoryArt } from "./StoryArt";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { Menu, isTyping } from "./ui";
 import { useFacet } from "./FacetProvider";
@@ -59,7 +60,9 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="f-footer">
+    <footer className="f-footer f-face" data-facet="ink"><div className="in">
+      <p className="f-wordmark" aria-hidden="true">Facet</p>
+      <div className="f-foot-art"><StoryArt art="layers" /></div>
       <p><Lock size={14} /> <span>Your reading list and notes stay on your device.</span></p>
       <nav aria-label="Footer">
         <Link href="/week/">This week</Link>
@@ -68,7 +71,7 @@ function Footer() {
         <a href="/rss.xml"><Rss size={14} /> RSS</a>
         <a href={HUB_URL} target="_blank" rel="noopener noreferrer">promptuary.in</a>
       </nav>
-    </footer>
+    </div></footer>
   );
 }
 

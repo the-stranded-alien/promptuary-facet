@@ -1,5 +1,6 @@
 import { importance } from "./rank";
 import type { Story } from "./schema";
+import { SHADES, type Shade } from "./themes";
 
 /**
  * How the front page is laid out. big: one story towers over the rest. standard: a lead with the day in short beside it.
@@ -17,6 +18,12 @@ export interface Front {
   worth: Story[];
   /** In brief: one line each. */
   brief: Story[];
+}
+
+/** Which shade of its topic's colour each story gets. The first of a topic is solid; more of the same topic take turns, so neighbours never merge. */
+export function shades(stories: Story[]): Map<string, Shade> {
+  const seen: Record<string, number> = {};
+  return new Map(stories.map((s) => [s.id, SHADES[(seen[s.topic] = (seen[s.topic] ?? -1) + 1) % SHADES.length]]));
 }
 
 /** Divides stories that are already in order. Never drops or reorders one. */

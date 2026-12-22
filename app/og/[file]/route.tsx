@@ -6,26 +6,25 @@ import { getEditions } from "@/lib/content";
 import { domainOf, longDate, plural } from "@/lib/format";
 import { rank } from "@/lib/rank";
 import { isRecent } from "@/lib/share";
-import { TAGLINE, topicLabel } from "@/lib/taxonomy";
+import { TAGLINE, topicFacet, topicLabel } from "@/lib/taxonomy";
+import { facesOf, type Face } from "@/lib/themes";
 
 /**
  * Share pictures, drawn once at build time: /og/2026-12-22.png for an edition, /og/2026-12-22--story-name.png for a story,
- * /og/facet.png for everything else. Pictures can't use CSS tokens, so these are the values from styles/promptuary.css.
+ * /og/facet.png for everything else. Each one is a face in the colour of its topic, like the story on the site.
  */
 export const dynamic = "force-static";
 export const dynamicParams = false;
-const INK = "#13111f";
-const AMBER = "#feaa02";
-const LINE = "#6b4700";
+const FACES = facesOf("light", false);
 
-interface Card { title: string; detail: string; art: ArtId }
-const editionCard = (e: ReturnType<typeof getEditions>[number]): Card => ({ title: e.title, detail: `${longDate(e.date)}, ${plural(e.stories.length, "story", "stories")}`, art: artFor(rank(e.stories)[0]) });
+interface Card { title: string; detail: string; art: ArtId; face: Face }
+const editionCard = (e: ReturnType<typeof getEditions>[number]): Card => ({ title: e.title, detail: `${longDate(e.date)}, ${plural(e.stories.length, "story", "stories")}`, art: artFor(rank(e.stories)[0]), face: FACES[topicFacet(rank(e.stories)[0].topic)].solid });
 function cards(): Map<string, Card> {
   return new Map<string, Card>([
-    ["facet", { title: TAGLINE, detail: "Twice a day, free, no account", art: "layers" }],
+    ["facet", { title: TAGLINE, detail: "Twice a day, free, no account", art: "layers", face: FACES.violet.solid }],
     ...getEditions().flatMap((e): [string, Card][] => [
       [e.date, editionCard(e)],
-      ...(isRecent(e.date) ? e.stories.map((s): [string, Card] => [`${e.date}--${s.id}`, { title: s.title, detail: `${topicLabel(s.topic)}, from ${domainOf(s.url)}`, art: artFor(s) }]) : []),
+      ...(isRecent(e.date) ? e.stories.map((s): [string, Card] => [`${e.date}--${s.id}`, { title: s.title, detail: `${topicLabel(s.topic)}, from ${domainOf(s.url)}`, art: artFor(s), face: FACES[topicFacet(s.topic)].solid }]) : []),
     ]),
   ]);
 }
@@ -37,32 +36,35 @@ const font = (family: string, name: string) => file("node_modules/@fontsource", 
 const plain = (s: string) => [...s].map((c) => (/[ -~ -ÿŒœ–—‘-”•…€]/.test(c) ? c : c.normalize("NFKD").replace(/[^ -~]/g, ""))).join("").replace(/\s+/g, " ").trim();
 const svg = (s: string) => `data:image/svg+xml;base64,${Buffer.from(s).toString("base64")}`;
 
-/** The story's line drawing in ink on amber, with the one block that matters in white. */
-function picture(art: ArtId) {
+const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+/** `share` of one colour over another. */
+const mix = (over: string, share: number, under: string) => { const [a, b] = [hex(over), hex(under)]; return `rgb(${a.map((v, i) => Math.round(v * share + b[i] * (1 - share))).join(",")})`; };
+
+/** The story's picture, with the same light as on the site (.f-face .f-art in app/globals.css). */
+function picture(art: ArtId, { bg, on, key }: Face) {
   const { viewBox, ground, boxes } = draw(art);
   const [, , w, h] = viewBox.split(" ").map(Number);
-  const scale = Math.min(430 / w, 400 / h);
-  const px = (n: number) => (n / scale).toFixed(2);
+  const scale = Math.min(450 / w, 460 / h);
   const body = boxes.map((b) => {
-    const key = b.tone === "b";
-    const face = (points: string, fill: string) => `<polygon points="${points}" fill="${fill}" stroke="${key ? INK : LINE}" stroke-width="${px(key ? 2.4 : 1.8)}" stroke-linejoin="round"/>`;
-    return face(b.left, key ? "#ffffff" : AMBER) + face(b.right, key ? "#ffe9bd" : AMBER) + face(b.top, key ? "#ffffff" : "#ffbe3d") + `<path d="${b.hatch}" fill="none" stroke="${key ? INK : LINE}" stroke-width="${px(1)}" opacity=".6"/>`;
+    const [side, top, left] = b.tone === "b" ? [mix("#000000", .3, key), mix("#ffffff", .42, key), key] : [mix("#000000", .26, bg), mix("#ffffff", b.tone === "c" ? .46 : .72, bg), mix("#ffffff", b.tone === "c" ? .16 : .34, bg)];
+    const face = (points: string, fill: string) => `<polygon points="${points}" fill="${fill}" stroke="${side}" stroke-width="${(1 / scale).toFixed(2)}" stroke-linejoin="round"/>`;
+    return face(b.left, left) + face(b.right, side) + face(b.top, top);
   }).join("");
-  return { src: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path d="${ground}" stroke="${LINE}" stroke-width="${px(3.4)}" stroke-linecap="round" opacity=".55"/>${body}</svg>`), width: Math.round(w * scale), height: Math.round(h * scale) };
+  return { src: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"><path d="${ground}" stroke="${on}" stroke-width="${(4 / scale).toFixed(2)}" stroke-linecap="round" opacity=".38"/>${body}</svg>`), width: Math.round(w * scale), height: Math.round(h * scale) };
 }
 
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
   const card = cards().get((await params).file.replace(/\.png$/, ""));
   if (!card) return new Response("Not found", { status: 404 });
   const title = plain(card.title);
-  const art = picture(card.art);
-  const size = title.length <= 36 ? 88 : title.length <= 60 ? 74 : title.length <= 90 ? 62 : 52;
+  const art = picture(card.art, card.face);
+  const size = title.length <= 36 ? 98 : title.length <= 60 ? 80 : title.length <= 90 ? 66 : 54;
   /* eslint-disable @next/next/no-img-element, jsx-a11y/alt-text -- drawn into a picture, not a page */
   return new ImageResponse((
-    <div style={{ display: "flex", width: "100%", height: "100%", background: AMBER, color: INK, fontFamily: "Inter" }}>
+    <div style={{ display: "flex", width: "100%", height: "100%", background: card.face.bg, color: card.face.on, fontFamily: "Inter" }}>
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 700, padding: "56px 0 52px 64px" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Newsreader", fontSize: size, lineHeight: 1.02, letterSpacing: "-0.025em" }}>{title}</div>
+          <div style={{ fontFamily: "Bricolage Grotesque", fontSize: size, lineHeight: 0.98, letterSpacing: "-0.04em" }}>{title}</div>
           <div style={{ marginTop: 26, fontSize: 27 }}>{plain(card.detail)}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", fontSize: 27 }}>
@@ -72,5 +74,5 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 500, paddingRight: 24 }}><img src={art.src} width={art.width} height={art.height} /></div>
     </div>
-  ), { width: 1200, height: 630, fonts: [{ name: "Newsreader", data: font("newsreader", "newsreader-latin-600-normal.woff"), weight: 400 }, { name: "Inter", data: font("inter", "inter-latin-600-normal.woff"), weight: 400 }] });
+  ), { width: 1200, height: 630, fonts: [{ name: "Bricolage Grotesque", data: font("bricolage-grotesque", "bricolage-grotesque-latin-700-normal.woff"), weight: 400 }, { name: "Inter", data: font("inter", "inter-latin-600-normal.woff"), weight: 400 }] });
 }

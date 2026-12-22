@@ -183,7 +183,7 @@ export function EditionView({ edition, older, newer }: { edition: Edition; older
       )}
 
       <p className="f-only-sm f-print-link"><Link className="f-link" href={`/print/${edition.date}/`}>Print this edition or save it as a PDF</Link></p>
-      <Link className="f-week-link" href="/week/"><span><b>The week in ten stories</b><span>What mattered most since Monday</span></span><ChevronRight size={18} /></Link>
+      <Link className="f-week-link f-face" data-facet="violet" href="/week/"><span><b>The week in ten stories</b><span>What mattered most since Monday</span></span><ChevronRight size={18} /></Link>
       {(older || newer) && (
         <nav className="f-pager" aria-label="More editions">
           {older && <Link href={`/${older.date}/`} onClick={() => turnPage(-1)}><span>Older edition</span><b>{older.title}</b></Link>}

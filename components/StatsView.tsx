@@ -22,10 +22,10 @@ export function StatsView({ data }: { data: StatsData }) {
     <div className="f-page">
       <header className="f-page-head"><h1>Stats</h1><p className="f-lede">What Facet has covered so far, counted from the published editions. There are no visitor numbers, because this site doesn&apos;t track anyone.</p></header>
       <dl className="f-kpis">
-        <Kpi label="Editions" value={data.editions.length} />
-        <Kpi label="Stories" value={total} />
-        <Kpi label="Read by you" value={Object.keys(library.read).length} />
-        <Kpi label="Saved by you" value={Object.keys(library.saved).length} />
+        <Kpi facet="violet" label="Editions" value={data.editions.length} />
+        <Kpi facet="amber" label="Stories" value={total} />
+        <Kpi facet="teal" label="Read by you" value={Object.keys(library.read).length} />
+        <Kpi facet="magenta" label="Saved by you" value={Object.keys(library.saved).length} />
       </dl>
       <div className="f-charts">
         <Bars title={leader(data.types, "Story types", (x) => `${x} is the most common type`)} unit="Stories" rows={data.types} />
@@ -45,7 +45,7 @@ function leader(rows: [string, number][], tie: string, say: (top: string) => str
   return rows.length === 1 || rows[0][1] > rows[1][1] ? say(rows[0][0]) : tie;
 }
 
-function Kpi({ label, value }: { label: string; value: number }) {
+function Kpi({ label, value, facet }: { label: string; value: number; facet: string }) {
   const el = useRef<HTMLElement>(null);
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -60,7 +60,7 @@ function Kpi({ label, value }: { label: string; value: number }) {
     }
     return () => { live = false; stop?.(); };
   }, [value]);
-  return <div><dt>{label}</dt><dd ref={el}>{value.toLocaleString("en")}</dd></div>;
+  return <div className="f-face" data-facet={facet}><dt>{label}</dt><dd ref={el}>{value.toLocaleString("en")}</dd></div>;
 }
 
 function Bars({ title, unit, rows, vertical, byTopic }: { title: string; unit: string; rows: [string, number][]; vertical?: boolean; byTopic?: boolean }) {

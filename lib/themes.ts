@@ -75,11 +75,61 @@ const NAMES: Record<keyof Palette, string> = {
 /** A palette as CSS variables, also used to preview a theme inside another one. */
 export const cssVars = (p: Palette): Record<string, string> => Object.fromEntries(Object.entries(p).map(([k, v]) => [`--${NAMES[k as keyof Palette]}`, v]));
 
+/* ── Faces ─────────────────────────────────────────────────────────── */
+/**
+ * A face is a solid plane in a topic's colour, like one side of the Promptuary cube. Stories, covers and page heads sit on them.
+ * Three shades, so a day with five AI stories isn't five times the same violet. `ink` is the dark panel.
+ */
+export interface Face { bg: string; on: string; key: string }
+export const HUES = ["violet", "magenta", "coral", "amber", "teal"] as const;
+export const SHADES = ["solid", "soft", "deep"] as const;
+export type Hue = (typeof HUES)[number];
+export type Shade = (typeof SHADES)[number];
+export type Faces = Record<Hue, Record<Shade, Face>> & { ink: Face };
+const face = (bg: string, on: string, key: string): Face => ({ bg, on, key });
+const W = "#FFFFFF", K = "#13111F";
+
+const bright: Record<Hue, Face> = { violet: face("#581CF9", W, AMBER), magenta: face("#D31B75", W, "#FFC23D"), coral: face("#FF6A5E", K, "#581CF9"), amber: face("#FFB31F", K, "#581CF9"), teal: face("#22C7A0", K, "#D31B75") };
+const deep: Record<Hue, Face> = { violet: face("#250B73", W, "#A98BFF"), magenta: face("#5A0A35", W, "#FF7DB8"), coral: face("#641714", W, "#FF8A80"), amber: face("#4B2F00", W, "#FFC23D"), teal: face("#063D33", W, "#3DE0BA") };
+const all = (solid: Record<Hue, Face>, soft: Record<Hue, Face>, low: Record<Hue, Face>, ink: Face): Faces => ({ ...(Object.fromEntries(HUES.map((h) => [h, { solid: solid[h], soft: soft[h], deep: low[h] }])) as Record<Hue, Record<Shade, Face>>), ink });
+
+const lightFaces = all(bright, { violet: face("#E4DBFF", K, "#581CF9"), magenta: face("#FFD6E8", K, "#D31B75"), coral: face("#FFDCD8", K, "#F04438"), amber: face("#FFE6AE", K, "#E08A00"), teal: face("#C2F2E4", K, "#0B9C7B") }, deep, face(K, W, AMBER));
+const darkFaces = all(bright, { violet: face("#2C2163", "#F3F1FF", "#9C7BFF"), magenta: face("#471F3B", "#F3F1FF", "#FF5FA6"), coral: face("#4A2329", "#F3F1FF", "#FF7A70"), amber: face("#44331A", "#F3F1FF", AMBER), teal: face("#163F42", "#F3F1FF", "#2FD8B1") }, deep, face("#262243", "#F3F1FF", AMBER));
+/** Softer, like ink on warm paper. */
+const paperFaces = all(
+  { violet: face("#5336B8", "#FFFCF5", "#F0A31A"), magenta: face("#B4275F", "#FFFCF5", "#F5BC55"), coral: face("#E9735B", "#231B10", "#4A2FA8"), amber: face("#F0A31A", "#231B10", "#5336B8"), teal: face("#3FAE92", "#231B10", "#8E1B4A") },
+  { violet: face("#DFD6EE", "#231B10", "#5336B8"), magenta: face("#F3D3D9", "#231B10", "#B4275F"), coral: face("#F6D6C8", "#231B10", "#CF4F36"), amber: face("#F6DFAE", "#231B10", "#C67F0A"), teal: face("#CBE5D7", "#231B10", "#1F7F68") },
+  { violet: face("#2B1C66", "#FFFCF5", "#B9A3F2"), magenta: face("#561230", "#FFFCF5", "#F08CB0"), coral: face("#5E2015", "#FFFCF5", "#F09A84"), amber: face("#4A3006", "#FFFCF5", "#F0B84E"), teal: face("#123F35", "#FFFCF5", "#6FCDB2") }, face("#231B10", "#FFFCF5", "#F0A31A"));
+/** Lower contrast between plane and page, so nothing glares in a dark room. */
+const duskFaces = all(
+  { violet: face("#5546A6", "#F6F3FA", "#DFAB55"), magenta: face("#934069", "#F6F3FA", "#E2B263"), coral: face("#CC7A70", "#211D16", "#4B3C97"), amber: face("#CF9E4F", "#211D16", "#4B3C97"), teal: face("#5DA592", "#211D16", "#7E2F57") },
+  { violet: face("#3B3660", "#EAE6F0", "#A797E8"), magenta: face("#4B3347", "#EAE6F0", "#D585AC"), coral: face("#4C3739", "#EAE6F0", "#E0958C"), amber: face("#473D31", "#EAE6F0", "#DFAB55"), teal: face("#30454A", "#EAE6F0", "#7CC9B1") },
+  { violet: face("#2C2650", "#EAE6F0", "#A797E8"), magenta: face("#3D2536", "#EAE6F0", "#D585AC"), coral: face("#40282A", "#EAE6F0", "#E0958C"), amber: face("#3A3022", "#EAE6F0", "#DFAB55"), teal: face("#22383B", "#EAE6F0", "#7CC9B1") }, face("#3A3949", "#EAE6F0", "#DFAB55"));
+/** Black, white and three greys. */
+const greys = { solid: face("#000000", W, W), soft: face("#EDEDED", "#000000", "#000000"), deep: face("#3A3A3A", W, W) };
+const inkFaces: Faces = { violet: greys, magenta: { solid: greys.deep, soft: greys.soft, deep: greys.solid }, coral: { solid: face("#CFCFCF", "#000000", "#000000"), soft: greys.soft, deep: greys.deep }, amber: greys, teal: { solid: greys.deep, soft: greys.soft, deep: greys.solid }, ink: greys.solid };
+/** 7:1 or more everywhere, and still in colour. */
+const strongHues: Record<Hue, Face> = { violet: face("#3A0FB0", W, "#FFC04A"), magenta: face("#8C0F4B", W, "#FFC04A"), coral: face("#FF9A92", "#000000", "#2A0A86"), amber: face(AMBER, "#000000", "#2A0A86"), teal: face("#4FE0BD", "#000000", "#6B0638") };
+const strongLight = all(strongHues, Object.fromEntries(HUES.map((h) => [h, { ...lightFaces[h].soft, on: "#000000" }])) as Record<Hue, Face>, deep, face("#000000", W, "#FFC04A"));
+const strongDark = all(strongHues, deep, deep, face("#000000", W, "#FFC04A"));
+
+const FACES: { on: ThemeId[]; high: boolean; faces: Faces }[] = [
+  { on: ["light"], high: false, faces: lightFaces }, { on: ["paper"], high: false, faces: paperFaces }, { on: ["dark", "midnight"], high: false, faces: darkFaces }, { on: ["dusk"], high: false, faces: duskFaces },
+  { on: ["ink"], high: false, faces: inkFaces }, { on: ["ink"], high: true, faces: inkFaces }, { on: ["light", "paper"], high: true, faces: strongLight }, { on: ["dark", "midnight", "dusk"], high: true, faces: strongDark },
+];
+export const facesOf = (id: ThemeId, high: boolean): Faces => FACES.find((f) => f.on.includes(id) && f.high === high)!.faces;
+const faceVars = (name: string, f: Face) => `--f-${name}: ${f.bg}; --f-${name}-on: ${f.on}; --f-${name}-key: ${f.key};`;
+const facesCss = (): string[] => [
+  ...FACES.map(({ on, high, faces }) => `${on.map((id) => `html.theme-${id}${high ? ".high-contrast" : ""}:root`).join(", ")} { ${HUES.flatMap((h) => SHADES.map((s) => faceVars(`${h}-${s}`, faces[h][s]))).join(" ")} ${faceVars("ink", faces.ink)} }`),
+  ...HUES.flatMap((h) => SHADES.map((s) => `.f-face${s === "solid" ? "" : `[data-shade="${s}"]`}[data-facet="${h}"] { --c: var(--f-${h}-${s}); --on: var(--f-${h}-${s}-on); --lift: var(--f-${h}-${s}-key); }`)),
+  ".f-face[data-facet=\"ink\"] { --c: var(--f-ink); --on: var(--f-ink-on); --lift: var(--f-ink-key); }",
+];
+
 /** The whole of app/themes.css. */
 export function themesCss(): string {
   // :root makes these win over the brand's own .dark[data-facet] rules.
   const block = (selector: string, t: Theme, p: Palette) => `${selector} { ${Object.entries(cssVars(p)).map(([k, v]) => `${k}: ${v};`).join(" ")} --bg-app: ${t.dark ? p.page : p.surface2}; }`;
-  return ["/* Written by `npm run themes` from lib/themes.ts. Change that file instead. */", ...THEMES.flatMap((t) => [block(`html.theme-${t.id}:root`, t, t.normal), block(`html.theme-${t.id}.high-contrast:root`, t, t.high)])].join("\n") + "\n";
+  return ["/* Written by `npm run themes` from lib/themes.ts. Change that file instead. */", ...THEMES.flatMap((t) => [block(`html.theme-${t.id}:root`, t, t.normal), block(`html.theme-${t.id}.high-contrast:root`, t, t.high)]), ...facesCss()].join("\n") + "\n";
 }
 
 const channel = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);

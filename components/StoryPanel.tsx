@@ -4,13 +4,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "@/icons";
-import { artFor } from "@/lib/art";
 import { related } from "@/lib/related";
 import type { Story } from "@/lib/schema";
 import { storyPath } from "@/lib/share";
 import { arrive } from "./motion";
 import { useFacet } from "./FacetProvider";
-import { StoryArt } from "./StoryArt";
 import { ReadButton, SaveButton, StoryBody } from "./StoryBody";
 import { Dialog, isTyping } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
@@ -92,7 +90,6 @@ export function StoryPanel({ items, children }: { items: PanelItem[]; children: 
         <p className="sr-only" aria-live="polite">{item?.story.title}</p>
         {item && (
           <div key={item.story.id} className="f-dialog-body">
-            <div className="f-read-art"><StoryArt art={artFor(item.story)} /></div>
             <StoryBody story={item.story} day={item.day} related={more} panel onLeave={leave} onPrevious={previous} onNext={next} />
           </div>
         )}

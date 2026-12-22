@@ -215,7 +215,7 @@ export function Kbd({ children }: { children: ReactNode }) {
 export function EmptyState({ icon: IconC, art, title, children, action, headingLevel = 2 }: { icon: Icon; art?: ArtId; title: string; children: ReactNode; action?: ReactNode; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <div className="f-empty">
+    <div className="f-empty f-face" data-facet="violet" data-shade="soft">
       {art ? <span className="f-empty-art"><StoryArt art={art} /></span> : <span className="f-tile-icon"><IconC size={22} /></span>}
       <H>{title}</H>
       <p>{children}</p>

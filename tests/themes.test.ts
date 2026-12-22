@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { contrast, THEMES, themesCss, type Palette } from "@/lib/themes";
+import { contrast, facesOf, HUES, SHADES, THEMES, themesCss, type Palette } from "@/lib/themes";
 
 it("app/themes.css is up to date (run npm run themes)", () => {
   expect(fs.readFileSync("app/themes.css", "utf8")).toBe(themesCss());
@@ -25,4 +25,10 @@ describe.each(THEMES.flatMap((t) => [[t.label, t.normal, 4.5], [`${t.label}, hig
   if (min === 7) it("edges are easy to see", () => {
     for (const bg of under) expect(contrast(p.borderStrong, bg), bg).toBeGreaterThanOrEqual(3);
   });
+});
+
+describe.each(THEMES.flatMap((t) => [[t.label, t.id, false], [`${t.label}, high contrast`, t.id, true]] as const))("faces in %s", (_, id, high) => {
+  const f = facesOf(id, high), list = [...HUES.flatMap((h) => SHADES.map((s) => [`${h} ${s}`, f[h][s]] as const)), ["ink", f.ink] as const];
+  it("text is readable on every plane", () => { for (const [n, x] of list) expect(contrast(x.on, x.bg), n).toBeGreaterThanOrEqual(high ? 7 : 4.5); });
+  it("the block that matters stands out", () => { for (const [n, x] of list) expect(contrast(x.key, x.bg), n).toBeGreaterThanOrEqual(1.5); });
 });

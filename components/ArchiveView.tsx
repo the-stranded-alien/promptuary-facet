@@ -6,6 +6,7 @@ import { Search } from "@/icons";
 import { ALL, fromDoc, inFacet } from "@/lib/facets";
 import { longDate, monthName, monthWeeks, plural, shortDate, weekDate, WEEKDAYS } from "@/lib/format";
 import { searchDocs } from "@/lib/search";
+import { SHADES } from "@/lib/themes";
 import { TOPICS, topicFacet, typeLabel } from "@/lib/taxonomy";
 import type { EditionMeta } from "@/lib/schema";
 import { useFacet } from "./FacetProvider";
@@ -69,7 +70,7 @@ export function ArchiveView({ totals }: { totals: { editions: number; stories: n
       ) : years.map((y) => (
         <section key={y} className="f-year" aria-labelledby={`y${y}`}>
           <h2 id={`y${y}`}>{y}</h2>
-          {shown.filter((m) => m.startsWith(y)).map((m) => <Month key={m} month={m} editions={editions.filter((e) => e.date.startsWith(m))} />)}
+          {shown.filter((m) => m.startsWith(y)).map((m) => <Month key={m} list={editions[0].number} month={m} editions={editions.filter((e) => e.date.startsWith(m))} />)}
         </section>
       ))}
       {!q && allMonths.length > months && <button type="button" className="f-btn f-btn-secondary" onClick={() => setMonths(months + 6)}>Show older months</button>}
@@ -80,7 +81,7 @@ export function ArchiveView({ totals }: { totals: { editions: number; stories: n
 /** The colour of the topic an edition covers most tints its cover. */
 const mainTopic = (topics: string[]) => topicFacet(TOPICS.map((t) => ({ id: t.id, n: topics.filter((x) => x === t.id).length })).sort((a, b) => b.n - a.n)[0].id);
 
-function Month({ month, editions }: { month: string; editions: EditionMeta[] }) {
+function Month({ month, editions, list }: { /** The newest edition's number, so shades take turns from there. */ list: number; month: string; editions: EditionMeta[] }) {
   const byDay = new Map(editions.map((e) => [e.date, e]));
   return (
     <div className="f-month">
@@ -102,7 +103,7 @@ function Month({ month, editions }: { month: string; editions: EditionMeta[] }) 
         {editions.map((e) => (
           <li key={e.date}>
             <Link href={`/${e.date}/`} className="f-cover">
-              <span className="f-cover-page" data-facet={mainTopic(e.topics)}>
+              <span className="f-cover-page f-face" data-facet={mainTopic(e.topics)} data-shade={SHADES[(list - e.number) % SHADES.length]}>
                 <span className="f-cover-head"><span>Facet</span><span>No. {e.number}</span></span>
                 <b>{e.title}</b>
                 <span className="f-cover-art"><StoryArt art={e.art} /></span>

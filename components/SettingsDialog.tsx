@@ -99,7 +99,7 @@ function Storage() {
 
   async function exportBackup() {
     const { makeBackup } = await import("@/lib/backup");
-    download(`facet-backup-${today()}.zip`, makeBackup(library, { own: prefs.own, mute: prefs.mute }), "application/zip");
+    download(`promptuary-newsletter-backup-${today()}.zip`, makeBackup(library, { own: prefs.own, mute: prefs.mute }), "application/zip");
     toast({ message: "Backup downloaded. Keep it somewhere safe." });
   }
   async function restore(f: File) {

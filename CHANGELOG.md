@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1 (2026-12-22)
+
+- Downloads (PDF, email HTML and text, reading list, backup) are named `promptuary-newsletter-…`. Backups with the old name still open.
+
 ## 2.0.0 (2026-12-22)
 
 - Facet is now called Promptuary Newsletter, and its address is news.promptuary.in. A facet is called a view on the site. The code, the `?facet=` links and what readers saved keep the old word.

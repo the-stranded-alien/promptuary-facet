@@ -37,7 +37,7 @@ export function ReadingListView() {
 
   async function exportMd() {
     const { listMarkdown } = await import("@/lib/backup");
-    download(`facet-reading-list-${today()}.md`, listMarkdown(library, shown.flatMap((r) => r.saved ?? []), shown.flatMap((r) => r.note ?? [])), "text/markdown;charset=utf-8");
+    download(`promptuary-newsletter-reading-list-${today()}.md`, listMarkdown(library, shown.flatMap((r) => r.saved ?? []), shown.flatMap((r) => r.note ?? [])), "text/markdown;charset=utf-8");
     toast({ message: `Exported ${shown.length} as Markdown.` });
   }
 

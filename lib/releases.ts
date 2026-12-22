@@ -1,7 +1,8 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "2.0.0";
+export const APP_VERSION = "2.0.1";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  { version: "2.0.1", date: "2026-12-22", notes: ["Downloaded files are named promptuary-newsletter instead of facet."] },
   {
     version: "2.0.0",
     date: "2026-12-22",

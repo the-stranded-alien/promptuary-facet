@@ -51,7 +51,7 @@ export function PrintEdition({ edition }: { edition: Edition }) {
     <Studio
       title="Print this edition" back={{ href: `/${edition.date}/`, label: edition.title }} running={longDate(edition.date)} foot={`${site}/${edition.date}`} style={style} items={items} titleBlock={titleBlock}
       cover={style === "magazine" && lead ? (pageOf, look) => <Cover lead={lead} edition={edition} titleBlock={titleBlock} items={items} pageOf={pageOf} look={look} /> : undefined}
-      extra={process.env.NODE_ENV === "production" && <a className="f-btn f-btn-secondary" href={`/pdf/${edition.date}.pdf`} download={`facet-${edition.date}.pdf`}><Download size={16} /> Download the ready PDF</a>}
+      extra={process.env.NODE_ENV === "production" && <a className="f-btn f-btn-secondary" href={`/pdf/${edition.date}.pdf`} download={`promptuary-newsletter-${edition.date}.pdf`}><Download size={16} /> Download the ready PDF</a>}
       choices={<Setting label="Style">{(id) => <Segmented labelledBy={id} value={style} onChange={(v) => setPrefs({ print: { ...prefs.print, style: v as "magazine" } })} options={[{ id: "magazine", label: "Magazine" }, { id: "compact", label: "Compact" }]} />}</Setting>}
       pick={(
         <div className="f-picks" role="group" aria-label="Stories to print">

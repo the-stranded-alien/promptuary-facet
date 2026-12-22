@@ -243,3 +243,10 @@ describe("dates", () => {
     expect(weeks.flat().filter(Boolean)).toHaveLength(31);
   });
 });
+
+it("downloads never carry the newsletter's old name", () => {
+  const files = fs.readdirSync("components").map((f) => fs.readFileSync(`components/${f}`, "utf8")).join("\n");
+  const names = [...files.matchAll(/download(?:\(|=\{)`([^`]+)`/g)].map((m) => m[1]);
+  expect(names.length).toBeGreaterThanOrEqual(6);
+  expect(names.filter((n) => /facet/i.test(n.replace(/\$\{[^}]*\}/g, "")))).toEqual([]);
+});

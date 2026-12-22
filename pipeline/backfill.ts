@@ -9,7 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { applyPicks, Known, knownFrom, localDay, onSite, picksSchema, tidyUrl, wanted, type Candidate, type Item, type Reading } from "./core";
+import { applyPicks, Known, knownFrom, localDay, onSite, picksSchema, tidyUrl, wanted, type Candidate, type Item, type Reading, type RunLog } from "./core";
 import { EDITIONS, loadConfig, loadEditions, ROOT, run, RUNS, save } from "./files";
 import { show } from "./show";
 import { addressOf, checkRobots, get, listItems, papersOn, parseArticle, parseFeed, pool, storiesOn } from "./web";
@@ -143,6 +143,8 @@ function publish(file: string) {
   const problems: string[] = [];
   const today = localDay(new Date(), config.timezone);
   let editions = loadEditions();
+  const filled = new Set(editions.map((e) => e.date));
+  const editionHad = (day: string) => filled.has(day);
   const done: { file: string; edition: unknown; log: string; run: unknown }[] = [];
   for (const [day, raw] of Object.entries(JSON.parse(fs.readFileSync(file, "utf8")) as Record<string, unknown>)) {
     const parsed = picksSchema.safeParse(raw);
@@ -160,7 +162,10 @@ function publish(file: string) {
     if (!result.edition) { problems.push(...result.problems.map((p) => `${day} ${p}`)); continue; }
     const { edition, log } = result;
     editions = [...editions.filter((e) => e.date !== day), edition];
-    done.push({ file: path.join(EDITIONS, `${day}.json`), edition, log: path.join(RUNS, `backfill-${day}.json`), run: log });
+    // Adding to a day that was filled before keeps what the first round wrote down.
+    const logFile = path.join(RUNS, `backfill-${day}.json`);
+    const before = fs.existsSync(logFile) && editionHad(day) ? (JSON.parse(fs.readFileSync(logFile, "utf8")) as RunLog) : null;
+    done.push({ file: path.join(EDITIONS, `${day}.json`), edition, log: logFile, run: before && log ? { ...log, picked: [...before.picked, ...log.picked], passed: [...before.passed, ...log.passed] } : log });
   }
   if (problems.length) throw new Error(`Nothing was written. Fix these and run it again:\n${problems.map((p) => `  ${p}`).join("\n")}`);
   for (const d of done) { save(d.file, d.edition); save(d.log, d.run); }

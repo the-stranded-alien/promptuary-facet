@@ -184,6 +184,67 @@
         "whyRead": "Read this if you run a business on your own and have no idea where to start with keeping it safe online.",
         "summary": "The US standards agency NIST has published a guide for people who work alone. It explains the basics without jargon: keep copies of your files, install updates, and change the passwords that devices come with.\n\nIt also has worksheets, so you can list what you own and tick off what you've done."
       }
+    },
+    {
+      "id": "the-php-bug-nobody-rushed-to-fix-until-ai-turned-it-into-an",
+      "title": "The PHP bug nobody rushed to fix, until AI turned it into an attack",
+      "url": "https://spectrum.ieee.org/ai-in-cybersecurity-php2shell-vulnerability",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if your issue tracker has old crash reports nobody takes seriously. One of those, open since 2024, could have let attackers run code on a large part of the web.",
+      "summary": "The bug behind PHP2Shell was reported to the PHP Foundation as far back as 2024. It looked like an ordinary crash, so it stayed open. This year a researcher at the security firm Calif, helped by AI tools, needed less than two weeks to find a way to run code on the server with it.\n\nFour engineers then spent two months on a patch. Suman Jana of Columbia University says AI can't do this alone, but it makes strong specialists much faster and lets more people do work that used to need the very best.",
+      "gist": "PHP2Shell went from an ignored crash report to a way of running code on WordPress and Drupal sites. It's now patched.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50364336",
+      "importance": 8,
+      "published": "2026-11-02T12:00:02.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "AI is finding dangerous mistakes in very old software",
+        "whyRead": "Read this to understand why so many security fixes have been arriving lately, and why old programs are the ones at risk.",
+        "summary": "A lot of the web runs on PHP, a language from 1994. One mistake in it had been known since 2024, but it only seemed to make programs crash, so nobody hurried.\n\nThis year a researcher used AI tools to turn that crash into a way to take over a server. It was fixed before anyone is known to have used it. Experts expect many more old mistakes to come to light like this."
+      }
+    },
+    {
+      "id": "a-way-to-prove-which-ai-model-wrote-an-answer",
+      "title": "A way to prove which AI model wrote an answer",
+      "url": "https://www.anthropic.com/research/provable-inference",
+      "authors": [
+        "Roy Rinberg",
+        "Alex Allain",
+        "Alessandro Chiesa",
+        "Miranda Christ",
+        "Rahul Dalal",
+        "Giacomo Fenzi",
+        "Ben Mayer",
+        "Guy Weissenberg"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you pay for one model through a service that could quietly send you another. It shows how a mathematical proof could settle the question, and what that costs today.",
+      "summary": "Someone using a model through an API can't check that the answer came from the model they asked for. This work uses zkSNARKs, a kind of proof that also keeps the weights secret. The provider commits to a model once, then attaches a proof to each response.\n\nFor Llama 4 Maverick, one H100 makes proofs at around 110 tokens a second, with about 19 MB for a request of 1,024 tokens. Claude wrote much of the system, so the authors state the main security claims in Lean, where people can check them. The code is open.",
+      "gist": "FlashProve lets a provider prove which model gave an answer, at roughly 70 to 95 times the GPU time of running the model itself.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 9,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50368626",
+      "importance": 7.9,
+      "published": "2026-11-02T00:00:00.000Z"
     }
   ]
 }

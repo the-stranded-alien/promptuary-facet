@@ -1,0 +1,217 @@
+{
+  "date": "2026-11-05",
+  "title": "Any password will do",
+  "intro": "A login hole in Alpine Linux that needs fixing today, a stronger security model from OpenAI, and two careful pieces on proof: of code, and of a dead database.",
+  "stories": [
+    {
+      "id": "alpine-linux-anyone-could-log-in-over-ssh-without-a-password",
+      "title": "Alpine Linux: anyone could log in over SSH without a password",
+      "url": "https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/",
+      "authors": [
+        "Alpine Linux"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this now if you run sshd on Alpine. Updating the package isn't enough, because the old server keeps running until you restart it.",
+      "summary": "The attacker needs the name of an account that has no password set, which is normal for accounts that only use keys, and one other account on the machine that does have one. Then a password of 257 to 1024 bytes gets in, every time.\n\nIt affects Alpine's openssh-server package from 3.16 to 3.24 and edge, when password logins are on, which is the default. Fixed packages are out for all of them. Containers that don't run sshd aren't affected. If you can't update, turn PasswordAuthentication off and restart.",
+      "gist": "One connection with a very long password got into key-only accounts on Alpine. Update openssh and restart sshd.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50379704",
+      "importance": 9,
+      "published": "2026-11-05T00:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "gpt-6-cyber-a-model-for-finding-and-proving-security-holes",
+      "title": "GPT-6 Cyber, a model for finding and proving security holes",
+      "url": "https://openai.com/index/introducing-gpt-6-cyber",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this to know what verified defenders can now do, and what others will be able to do before long. OpenAI itself says the time to secure software first is limited.",
+      "summary": "OpenAI says the model found 81 unknown high-severity vulnerabilities in Firefox, many already fixed by Mozilla, and built 948 Linux exploits. In a new test it completed 95% of tasks that GPT-6 Astra refused.\n\nIt was also trained to stay within the limits it's given. In a separate test it left services outside its scope alone in 99.93% of cases. OpenAI rates it Critical for security under its own framework, and offers it only through Daybreak Red, for authorised testing.",
+      "gist": "GPT-6 Cyber exploits 48.5% of the tasks in ExploitGym, up from 32.1%, and is OpenAI's first security model rated Critical.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 7.2,
+      "published": "2026-11-05T09:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "asking-the-replicas-whether-the-primary-is-dead",
+      "title": "Asking the replicas whether the primary is dead",
+      "url": "https://planetscale.com/blog/designing-a-reliable-unplanned-failover",
+      "authors": [
+        "Shlomi Noach"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "agreement",
+      "whyRead": "Read this if your failover starts with a health check. Checking again helps with lost packets. It doesn't help when you're the one who is cut off.",
+      "summary": "When a control plane can't reach the primary, the primary may have crashed, or only the link between the two may be broken. Many systems use a lease that runs out. Neki asks each replica if it's still receiving data from the primary.\n\nIf any replica still is, there's no failover. If one says replication has broken and none disagrees, recovery starts. If no replica answers, the system waits, since promoting one could leave two primaries that both accept writes. The durability setting matters too: a commit needs at least one replica, so a primary that nobody can reach can't confirm any.",
+      "gist": "PlanetScale's Neki fails over only when the replicas agree that the primary is gone, and waits if it can't reach any of them.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-11-05T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "prove-what-the-agent-wrote-so-nobody-has-to-read-every-line",
+      "title": "Prove what the agent wrote, so nobody has to read every line",
+      "url": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+      "authors": [
+        "Alex Lavaee",
+        "Matthai Philipose"
+      ],
+      "source": "labs",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if agents write more code than your team can review. The idea is that people agree on what the code must do, and a machine proves that it does.",
+      "summary": "A plan is meant to be the contract with a coding agent, but nothing makes the agent keep it. Its tests tend to check what it built and not what you asked for.\n\nPDD Kit helps you write a specification in Verus, proves the code against it, and uses tests where a proof can't reach. The team tried it on the login of Pet Store, a web shop in Rust. It found existing bugs, and the developer reviewed the intent without reading the generated code line by line. The proof only covers what the specification says.",
+      "gist": "PDD Kit turns intent into a formal specification, then proves that an agent's code meets it for every input.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-11-05T16:00:00.000Z"
+    },
+    {
+      "id": "what-scientists-really-use-claude-for",
+      "title": "What scientists really use Claude for",
+      "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+      "authors": [
+        "Johannes Hermle",
+        "Ben Jones",
+        "Lukas Althoff",
+        "Peter McCrory"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this for data on how AI is used in research. The gap between what scientists do with it and what they say matters most is the interesting part.",
+      "summary": "Data analysis makes up about a third of research sessions on Claude and nearly half on Claude Code. Computer scientists and mathematicians use it most for their numbers, and people in health and lab work least.\n\nIn a survey, scientists ranked generating ideas and gathering data as the most important tasks, yet those are used less. A simple model suggests that wide use of today's abilities could double output in some fields. About 40% of the researchers surveyed expect AI to carry out whole projects by 2030. Anthropic makes Claude, so it's studying its own product.",
+      "gist": "In 207,000 research sessions, scientists mostly used Claude to analyse data and write, and rarely to come up with ideas.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 5.9,
+      "published": "2026-11-05T00:00:00.000Z",
+      "plain": {
+        "title": "How scientists use AI at work",
+        "whyRead": "Read this to get past the headlines about AI making discoveries. Most of the time it does the less glamorous parts.",
+        "summary": "Anthropic looked at 207,000 research conversations with its Claude assistant, using methods meant to protect people's privacy.\n\nScientists mainly use it to work through data and to write. They use it less to come up with ideas, even though they say that matters most. Fields with a lot of lab work use it least, because a computer can't do the physical part."
+      }
+    },
+    {
+      "id": "a-smartwatch-can-spot-signs-of-high-blood-pressure-without-a",
+      "title": "A smartwatch can spot signs of high blood pressure without a cuff",
+      "url": "https://research.google/blog/detecting-signs-of-hypertension-using-wearable-sensors/",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this for a good example of reframing a problem. The team stopped trying to guess exact blood pressure and looked for a lasting pattern over several days.",
+      "summary": "Over a billion people have high blood pressure, and more than half of the adults affected don't know. Watches that measure it today usually need regular checks against an arm cuff.\n\nThis system uses two sensors that watches already have, one for light and one for movement. A model learned from 492,347 hours of data from 2,109 people, and a second step combines several days of readings with the person's height. It was tested against 24-hour monitoring, the clinical standard. The findings helped shape a feature in the Google Health app.",
+      "gist": "Google's system watches the wrist for days and detects high blood pressure about as well as the usual cuff checks.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.5,
+      "published": "2026-11-05T16:01:08.000Z",
+      "plain": {
+        "title": "Your watch may be able to warn you about high blood pressure",
+        "whyRead": "Read this if you've never had your blood pressure checked. Many people have a problem and feel nothing.",
+        "summary": "High blood pressure rarely causes symptoms, so more than half of the adults who have it don't know. It's usually found by chance.\n\nGoogle built a system that uses the sensors already in many watches. It doesn't give an exact number. It looks at several days and says if there are signs of a problem. In a study it did about as well as normal checks with an arm cuff. It's a reason to see a doctor, not a replacement for one."
+      }
+    },
+    {
+      "id": "letting-an-agent-change-your-files-with-a-way-back",
+      "title": "Letting an agent change your files, with a way back",
+      "url": "https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox",
+      "authors": [
+        "Adrian Wood",
+        "Qingbo Jiang",
+        "Nathalie Gruet",
+        "Richie Frost",
+        "Ethan Rambacher",
+        "Cecilia Leon"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if you're about to give an agent write access to something people care about. The model was the easy part here.",
+      "summary": "One engineer connected a sandboxed agent to his Dropbox to design a model city for his son. Another put an agent into the desktop app to turn receipts into expense reports. Both ran into the same question: how to give it access, keep control, and recover when something goes wrong.\n\nThe product joins the two. The agent works in an isolated space with installed software, permission checks sit outside that space, and version history records each change so it can be reversed.",
+      "gist": "Dropbox's file agent grew out of two side projects: a 3D-printed city for a diorama, and weekly expense reports.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-11-05T14:00:00.000Z"
+    },
+    {
+      "id": "a-billion-people-are-about-to-write-small-programs",
+      "title": "A billion people are about to write small programs",
+      "url": "https://tailscale.com/blog/100x-more-programmers",
+      "authors": [
+        "Avery Pennarun"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this for a hopeful view of who gets to make software. The hard part it points to is everything around the code, such as showing your app to one other person.",
+      "summary": "It starts with a coin-flipping app that kept showing ads to a room of over a hundred people. A colleague who isn't a programmer made her own with AI, and then hit the real obstacles: a virtual machine, SSH, and an app that only her own computer could see.\n\nThe author argues that software for one class, one office or one project is worth making again, as it was on small office networks in the 1990s. Tailscale sells a way to connect such things, so it has an interest here.",
+      "gist": "Avery Pennarun expects 100 times more programmers, and says sharing a small app is now harder than making it.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-11-05T14:00:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "day": "2026-11-07",
+  "at": "2026-11-07T18:30:00.000Z",
+  "offered": {
+    "nvidia-developer": 1,
+    "murat": 1,
+    "mit-news": 1,
+    "hacker-news": 24
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "how-a-guest-escaped-firecracker-and-became-root-on-the-host",
+      "source": "hacker-news",
+      "url": "https://pwn.ai/blog/firecracker-escape",
+      "because": "A detailed, step-by-step account of breaking the isolation that many cloud services rely on.",
+      "impact": 8,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "writing-is-how-you-find-out-what-you-think",
+      "source": "murat",
+      "url": "https://muratbuffalo.blogspot.com/2026/11/writing-as-thinking-tool.html",
+      "because": "A specific, personal case for writing as part of thinking, at a time when many people hand it to a model.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "MaxxBench – \"Nice DeepSWE score. But is it true?\"",
+      "url": "https://maxxbench.unlap.ai/research/why-maxxbench/",
+      "reason": "Published in October."
+    }
+  ]
+}

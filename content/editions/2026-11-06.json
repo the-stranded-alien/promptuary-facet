@@ -1,0 +1,257 @@
+{
+  "date": "2026-11-06",
+  "title": "Signed, and still stolen",
+  "intro": "Why a protected key didn't save Binance, how Fly.io restarted everything in ten hours, and GitHub's plan for repositories full of agents.",
+  "stories": [
+    {
+      "id": "github-rebuilds-git-storage-for-repositories-full-of-agents",
+      "title": "GitHub rebuilds Git storage for repositories full of agents",
+      "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
+      "authors": [
+        "Karthik Raman",
+        "Brian Celenza"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this for a good lesson in scaling. The team asked which part of a push truly needs agreement, and it turned out to be tiny.",
+      "summary": "Today even the busiest repositories get dozens of writes in a second at most, in short bursts. GitHub expects agents to turn that into a steady rate within a year.\n\nThe design rests on one observation. Git objects never change and are named by their contents, so two writers can store them without talking to each other. Only moving a branch to a new commit needs agreement, and that's a very small write. Storing data, serving requests and maintenance can then grow separately. Commands and protections stay the same for developers.",
+      "gist": "GitHub's new Git storage handled 7,200 pushes a second to one repository in tests, with 5,000 agents working at once.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50397099",
+      "importance": 8.1,
+      "published": "2026-11-05T20:23:21.000Z"
+    },
+    {
+      "id": "after-the-binance-theft-look-at-what-your-signing-service-wi",
+      "title": "After the Binance theft, look at what your signing service will sign",
+      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+      "authors": [
+        "Trail of Bits"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if a service of yours signs things: payments, releases or tokens. Keeping the key safe isn't enough when an attacker can ask for a signature.",
+      "summary": "Binance's report describes social engineering, misuse of an internal AI tool, stolen credentials and access to its signing service. One signature was especially costly: an EIP-7702 delegation, which is a standing instruction that let the attacker take funds again and again, including money that arrived later.\n\nThe advice is to list everything that can request a signature, keep that apart from everyday systems, treat delegation like an administrator's right, and watch for changes in who controls a wallet as well as for transfers. Each step comes with a test.",
+      "gist": "Binance's keys never leaked. The attacker reached the service that uses them and asked for valid signatures.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.9,
+      "published": "2026-11-06T12:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "fly-io-patched-and-restarted-its-whole-fleet-in-ten-hours",
+      "title": "Fly.io patched and restarted its whole fleet in ten hours",
+      "url": "https://fly.io/blog/well-that-wasnt-fun/",
+      "authors": [
+        "Daniel Botha",
+        "Jae Beller"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you ran anything on Fly.io from 15 to 17 October, because you may want to change some passwords. Everyone else gets a very readable account of a two-byte bug.",
+      "summary": "To save work, Linux lets a guest say where a packet's checksum should go. The checks on that were wrong for IPv4, so a guest could have the host overwrite part of the header after routing and firewall rules had been applied. It could also make the host send out 32 bytes of nearby memory.\n\nThat memory could hold packets from a neighbouring customer. The company has no evidence that this happened, but it's hard to detect, so it suggests changing any credentials sent without encryption in that window.",
+      "gist": "A Linux bug let a virtual machine rewrite two bytes of a packet after the host had checked it. Fly.io rebooted everything.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.6,
+      "published": "2026-11-06T00:00:00.000Z",
+      "tags": [
+        "security",
+        "reliability"
+      ]
+    },
+    {
+      "id": "15-579-websites-are-infected-and-nobody-knows-how-to-tell-th",
+      "title": "15,579 websites are infected, and nobody knows how to tell them",
+      "url": "https://scotthelme.co.uk/we-know-15-579-websites-are-infected-how-do-we-tell-them/",
+      "authors": [
+        "Scott Helme"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this for an unsolved problem. Finding hacked sites is now fast, while contacting their owners is as slow as ever. If you own a site, check the scripts it loads.",
+      "summary": "The infected sites steal card details, trick visitors into installing malware, or send them to fake login pages. Some were changed directly, often through a hole in WordPress. Others load a script from someone who was hacked, or from an expired domain that an attacker has bought.\n\nThe list only includes sites where the team is certain, and thousands more look suspicious. Many are leading sites in one country that hardly show up in worldwide rankings. Scott Helme doesn't know how to notify them all, and is asking for ideas.",
+      "gist": "Report URI has proof that 15,579 sites run harmful JavaScript, and they get over 135 million visits a month.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50396064",
+      "importance": 7.7,
+      "published": "2026-11-06T16:29:31.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Thousands of normal websites are secretly infected",
+        "whyRead": "Read this to see why a site you trust can still be dangerous, even when its owner did nothing wrong.",
+        "summary": "A security company has found 15,579 websites with harmful code hidden in them. Together they get more than 135 million visits a month. Some copy card numbers as people pay. Others ask you to prove you're human and then trick you into installing something.\n\nThe owners usually don't know. The company can find infected sites faster than it can contact people, and is asking for help. A real check never asks you to run commands on your computer."
+      }
+    },
+    {
+      "id": "libghostty-1-0-a-terminal-you-can-build-into-anything",
+      "title": "Libghostty 1.0: a terminal you can build into anything",
+      "url": "https://mitchellh.com/writing/libghostty-1-0",
+      "authors": [
+        "Mitchell Hashimoto"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if your app shows a terminal, or if you design libraries. The part on keeping a C interface stable for years is worth it on its own.",
+      "summary": "A year ago Ghostty was the only user of its engine. Now it powers terminals in JetBrains products, draws task output in Turborepo and is approved for Neovim, where it closes a 10-year-old issue about resizing.\n\nVersion 1.0 promises that programs built against it will go on working. Everything is an opaque handle, and values go through a small set of getters and setters, so new ones can be added without new functions. Newer programs on an older library get a clear “unsupported” result, not a crash.",
+      "gist": "The terminal engine inside Ghostty is now a stable C library, and already runs in JetBrains IDEs for over 12.5 million people.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50399933",
+      "importance": 8.2,
+      "published": "2026-11-06T00:00:00.000Z"
+    },
+    {
+      "id": "what-helps-an-agent-remember-the-right-things",
+      "title": "What helps an agent remember the right things",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if your agent keeps notes between sessions and they've become a mess. It separates writing things down in the moment from sorting them out later.",
+      "summary": "The post compares agent memory to the way people remember. Some things are noted as they happen, and much of the sorting takes place later, when the brain is at rest.\n\nFor an agent, a note is a bet on what will matter in the future. Written in the middle of a task, it's made without knowing what comes next. Going over the logs afterwards lets the model correct wrong notes and spot patterns. The authors test each part, for example on Continual Learning Bench, where a model answers questions about a database and learns from its errors.",
+      "gist": "Anthropic describes “dreaming”: going back over old logs between sessions to fix mistakes and write better notes.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50402212",
+      "importance": 7.4,
+      "published": "2026-11-06T00:00:00.000Z"
+    },
+    {
+      "id": "a-model-that-fits-the-data-isnt-yet-an-explanation",
+      "title": "A model that fits the data isn't yet an explanation",
+      "url": "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this for the story of two scientists, a squid nerve and a hand-cranked calculator, and what it says about judging models that AI comes up with.",
+      "summary": "In 1951, Hodgkin and Huxley found that their equations for a nerve cell only worked with one value raised to the fourth power. They guessed that several particles had to move before a gate opened. Decades later, others found that a related channel has four identical parts.\n\nAnthropic uses this to argue that fitting the data isn't enough, since many models can do that. What counts is knowing which parts are needed, by showing that simpler versions fail. The post describes three steps for getting AI to work like this.",
+      "gist": "AI could find the famous nerve equations in an afternoon. Knowing why a simpler version fails is what gives understanding.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 4
+      },
+      "importance": 5.9,
+      "published": "2026-11-06T00:00:00.000Z",
+      "plain": {
+        "title": "Why a correct answer from AI isn't always enough",
+        "whyRead": "Read this for a lovely story from the history of science, and a good question to ask about AI: does it know why?",
+        "summary": "In the 1950s, two scientists worked out how a nerve sends a signal. Their computer was out of order, so one of them did the sums by hand for over three weeks.\n\nToday AI could find the same equations in an afternoon. But the two also learned that simpler equations didn't work, and that led to a correct guess about how the nerve is built. Anthropic wants AI to give that kind of understanding, and not only an answer that fits."
+      }
+    },
+    {
+      "id": "the-end-of-microsoft-researchs-ai-frontiers-group",
+      "title": "The end of Microsoft Research's AI Frontiers group",
+      "url": "https://hunch.net/?p=13764006",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this for an inside view of a question every large AI company faces: spend on bigger models and more data, or on new ideas.",
+      "summary": "The author helped to start AI Frontiers after ChatGPT showed that one person with a clever idea could no longer compete. The group worked on agents, better training methods and shared tools for all of Microsoft Research.\n\nIn early September it was moved into Microsoft AI, whose leaders, the author writes, believe in scale and not in research. They grant that bigger models are better and that the returns are easier to predict, but see giving up on new ideas as a mistake. This is one side of the story, from someone who was there.",
+      "gist": "A group of about 50 people built Autogen and Fara, was moved into Microsoft AI, and didn't fit a company set on scaling.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50406563",
+      "importance": 7.7,
+      "published": "2026-11-06T16:59:51.000Z"
+    },
+    {
+      "id": "copying-postgres-changes-from-its-log-tested-for-a-month",
+      "title": "Copying Postgres changes from its log, tested for a month",
+      "url": "https://clickhouse.com/blog/a-month-with-walshadow-clickhouse-managed-postgres",
+      "authors": [
+        "Hidehiko Asahi"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "databases",
+      "art": "pipeline",
+      "whyRead": "Read this if you copy data from Postgres to somewhere else for analysis and the delay grows whenever you're busy.",
+      "summary": "Most tools copy changes out of Postgres with logical replication. WalShadow reads the same physical log that a replica gets, decodes it outside the database and writes blocks to ClickHouse. That's possible because one company runs both ends.\n\nThe author, a database engineer in Japan, ran it for a month next to the older method on the same source. The delay stayed nearly flat, and changes to tables needed no manual work. There are caveats about using the destination tables. It was a private preview, so details may change.",
+      "gist": "Reading Postgres's own log directly kept the delay to ClickHouse almost constant as the number of writes went up.",
+      "scores": {
+        "interest": 5,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 5.8,
+      "published": "2026-11-06T16:16:22.000Z"
+    },
+    {
+      "id": "blenders-interface-engine-now-a-toolkit-for-your-own-apps",
+      "title": "Blender's interface engine, now a toolkit for your own apps",
+      "url": "https://github.com/ppmpreetham/BUI",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you want a small, fast desktop app without a browser inside it. You can use Blender's own widgets or ignore them entirely.",
+      "summary": "BUI is a small C library that lays out, draws and animates an interface, and handles the mouse, keyboard and touch. Its drawing and interaction code is a port of Blender's own.\n\nYou can use Blender's sliders, pie menus and node editor, or build with HTML, CSS and React without any of them. There's no browser engine and no network in it. The project says it's much faster than other toolkits and explains how to run its benchmarks yourself, which is worth doing before you believe it.",
+      "gist": "BUI takes the engine that draws Blender's interface and offers it to Python, Rust, JavaScript, C, Go and more.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50389333",
+      "importance": 7.5,
+      "published": "2026-11-06T07:40:35.000Z"
+    }
+  ]
+}

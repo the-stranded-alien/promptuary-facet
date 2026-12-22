@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-07",
+  "title": "Out of the box",
+  "intro": "A guest that takes over its host, and a computer scientist on why writing makes you smarter.",
+  "stories": [
+    {
+      "id": "how-a-guest-escaped-firecracker-and-became-root-on-the-host",
+      "title": "How a guest escaped Firecracker and became root on the host",
+      "url": "https://pwn.ai/blog/firecracker-escape",
+      "authors": [
+        "PWN Research"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you run other people's code in small virtual machines and count on that wall to hold. Then check that your hosts have the fix for CVE-2026-99999.",
+      "summary": "Firecracker keeps each customer's code in its own small virtual machine. This second part starts from access to some of the host's memory and shows how to use it.\n\nThe guest first marks one of its own memory pages and finds it from the host's side. From there it finds the process that runs it and the saved registers of a thread that's waiting in the kernel. Changing those decides what the thread does when it returns. The guest then puts everything back, so the machine goes on running as if nothing had happened.",
+      "gist": "Starting from a kernel bug, researchers took over the Firecracker process on the host from inside a microVM, without crashing it.",
+      "scores": {
+        "interest": 9,
+        "depth": 10,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50397219",
+      "importance": 8.1,
+      "published": "2026-11-06T19:33:38.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "writing-is-how-you-find-out-what-you-think",
+      "title": "Writing is how you find out what you think",
+      "url": "https://muratbuffalo.blogspot.com/2026/11/writing-as-thinking-tool.html",
+      "authors": [
+        "Murat"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "tree",
+      "whyRead": "Read this if you've started letting a model do your writing. It explains what you give up, from someone who couldn't get through long texts as a child.",
+      "summary": "As a boy the author took notes out of desperation, and saw later that the pages were for working things out and not for storing them. They borrow a comparison from Manuel Blum: the only difference between a finite automaton and a Turing machine is paper and pencil.\n\nReviewing a paper shows it best. They think they've understood it, sit down to write, and find they got maybe 60%. One quick post on what two protocols have in common became the start of a research paper. What was never written down doesn't stay.",
+      "gist": "A computer scientist compares writing to giving a simple machine paper and pencil: it can suddenly solve harder problems.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50412067",
+      "importance": 7.7,
+      "published": "2026-11-07T08:22:10.322Z",
+      "plain": {
+        "title": "Why writing things down makes you smarter",
+        "whyRead": "Read this if you ask AI to write everything for you now. There may be something in it for you when you do it yourself.",
+        "summary": "The author had trouble reading long texts as a child, so he began to make notes. Later he understood that the notes weren't there to be kept. Making them was how he worked things out.\n\nHe thinks of paper as extra space for your mind. Often he only finds out what he hasn't understood when he starts to write. So if a program writes for you, you may skip the part where the thinking happens."
+      }
+    }
+  ]
+}

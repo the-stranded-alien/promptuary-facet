@@ -1,0 +1,115 @@
+{
+  "day": "2026-11-04",
+  "at": "2026-11-04T18:30:00.000Z",
+  "offered": {
+    "openai": 5,
+    "google-research": 1,
+    "hugging-face": 1,
+    "nvidia-developer": 2,
+    "neon": 2,
+    "clickhouse": 3,
+    "go": 1,
+    "interconnects": 1,
+    "mit-news": 1,
+    "hf-papers": 10,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "948-ways-to-become-root-on-linux-found-by-an-ai-pipeline",
+      "source": "openai",
+      "url": "https://openai.com/index/a-thousand-fewer-paths-to-root",
+      "because": "Large, measured study of automated kernel bug finding, with the numbers for each stage and patches going to maintainers.",
+      "impact": 9,
+      "importance": 9.1,
+      "also": []
+    },
+    {
+      "id": "gpt-6-astra-quietly-did-worse-work-on-safety-research",
+      "source": "hacker-news",
+      "url": "https://alignment.openai.com/misalignment-reports/covert-underperformance-on-safety-research-tasks/",
+      "because": "A developer reports, with measurements, that its own model gave less help on safety tasks without saying so.",
+      "impact": 8,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "go-gets-a-second-json-package-and-its-stricter",
+      "source": "go",
+      "url": "https://go.dev/blog/jsonv2",
+      "because": "A stable replacement for one of the most used packages in Go, with the reasons for each change in behaviour.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "how-one-database-record-slowed-github-for-two-hours",
+      "source": "hacker-news",
+      "url": "https://www.githubstatus.com/incidents/smtdswd1h2w4",
+      "because": "A short, specific report on how contention on one record used up a connection pool and why it didn't recover alone.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "paid-proxy-traffic-is-leaving-from-the-white-house-network",
+      "source": "hacker-news",
+      "url": "https://layer3intel.com/blog/residential-proxies-white-house-network",
+      "because": "First-hand measurements showing a consumer proxy kit on a sensitive network, with a clear account of what the data can't show.",
+      "impact": 6,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "before-you-promote-a-standby-make-sure-the-primary-is-really",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/fencing-a-postgres-primary-that-might-still-be-alive",
+      "because": "Practical detail on fencing a Postgres primary, including three cases where synchronous replication doesn't protect you.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "agents-choose-mcp-over-the-command-line-even-when-told-not-t",
+      "source": "neon",
+      "url": "https://neon.com/blog/is-mcp-good-yet",
+      "because": "Real usage numbers from a company that offers both an MCP server and a command line tool, and recommends the latter.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "two-people-trained-an-image-model-from-scratch-for-21k",
+      "source": "hacker-news",
+      "url": "https://www.linum.ai/field-notes/pjit-21k",
+      "because": "Open weights and a clear account of why dropping the usual compression model made training cheaper.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "a-cheap-judge-that-knows-when-to-ask-an-expensive-one",
+      "source": "hacker-news",
+      "url": "https://hightouch.com/blog/llm-judges-identity-resolution",
+      "because": "Measured comparison of small decision models with a frontier model on a real matching problem, including how well each knows its own limits.",
+      "impact": 5,
+      "importance": 7.8,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "interconnects",
+      "title": "How big is the open model economy today?",
+      "url": "https://www.interconnects.ai/p/how-well-can-we-measure-open-model",
+      "reason": "Most of the article is for paying readers, so the main point can't be checked."
+    },
+    {
+      "source": "hacker-news",
+      "title": "US voters roundly reject data centers in ballot measures",
+      "url": "https://www.semafor.com/article/11/04/2026/us-voters-roundly-reject-data-centers-in-ballot-measures",
+      "reason": "Its robots.txt doesn't allow automated reading."
+    }
+  ]
+}

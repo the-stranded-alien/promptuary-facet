@@ -15,7 +15,7 @@
     "trail-of-bits": 1,
     "mit-news": 1,
     "hf-papers": 7,
-    "hacker-news": 33
+    "hacker-news": 34
   },
   "failed": [],
   "picked": [
@@ -71,6 +71,15 @@
       "because": "An open benchmark with results and costs that anyone can run again.",
       "impact": 5,
       "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "what-to-do-when-your-internet-provider-changes-your-dns-answ",
+      "source": "hacker-news",
+      "url": "https://www.karthihegde.dev/posts/dns_tampering",
+      "because": "Clears up which DNS protections stop tampering on the way and which only detect it, starting from a real case.",
+      "impact": 4,
+      "importance": 6.8,
       "also": []
     }
   ],

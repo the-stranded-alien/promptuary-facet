@@ -148,6 +148,33 @@
       "tags": [
         "security"
       ]
+    },
+    {
+      "id": "what-to-do-when-your-internet-provider-changes-your-dns-answ",
+      "title": "What to do when your internet provider changes your DNS answers",
+      "url": "https://www.karthihegde.dev/posts/dns_tampering",
+      "authors": [
+        "Karthikey Hegde"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you think running Unbound or turning on DNSSEC protects you from your provider. It explains, one by one, what each option really does.",
+      "summary": "Different DNS services all returned the same wrong address, and it belonged to the author's internet provider. Only a lookup over HTTPS gave the real one.\n\nThe post then goes through common advice. Unbound on its own still asks other servers in plain text. DNSSEC checks that an answer is genuine but encrypts nothing, and only 7.03% of domains in one census have a complete chain. DoT and DoH stop the provider from reading or changing requests, though you still have to trust the resolver you send them to.",
+      "gist": "One developer found their provider rewriting DNS replies, then sorted out what Unbound, DNSSEC, DoT and DoH each protect against.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 4,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50364860",
+      "importance": 6.8,
+      "published": "2026-11-03T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
     }
   ]
 }

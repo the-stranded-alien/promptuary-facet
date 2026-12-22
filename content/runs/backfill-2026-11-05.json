@@ -1,0 +1,106 @@
+{
+  "day": "2026-11-05",
+  "at": "2026-11-05T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 6,
+    "deepmind": 1,
+    "google-research": 1,
+    "mistral": 1,
+    "microsoft-research": 1,
+    "hugging-face": 1,
+    "nvidia-developer": 4,
+    "discord": 1,
+    "dropbox": 2,
+    "tailscale": 1,
+    "planetscale": 1,
+    "neon": 2,
+    "krebs": 1,
+    "mit-news": 1,
+    "hf-papers": 3,
+    "hacker-news": 33
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "alpine-linux-anyone-could-log-in-over-ssh-without-a-password",
+      "source": "hacker-news",
+      "url": "https://alpinelinux.org/posts/2026-11-05-openssh-password-authentication-bypass/",
+      "because": "An urgent official advisory with who is affected, which versions fix it and what to do if you can't update.",
+      "impact": 9,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "gpt-6-cyber-a-model-for-finding-and-proving-security-holes",
+      "source": "openai",
+      "url": "https://openai.com/index/introducing-gpt-6-cyber",
+      "because": "A large step in automated security work, with test results and the access rules that come with it.",
+      "impact": 8,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "asking-the-replicas-whether-the-primary-is-dead",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/designing-a-reliable-unplanned-failover",
+      "because": "A clear design for deciding when a database has failed, and why repeating a health check doesn't answer the question.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "prove-what-the-agent-wrote-so-nobody-has-to-read-every-line",
+      "source": "microsoft-research",
+      "url": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+      "because": "An open approach to checking agent code against a specification for every input, tried on a real login flow.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "what-scientists-really-use-claude-for",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/how-researchers-use-claude",
+      "because": "A large look at real use in research, which differs from what researchers say would help most.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "a-smartwatch-can-spot-signs-of-high-blood-pressure-without-a",
+      "source": "google-research",
+      "url": "https://research.google/blog/detecting-signs-of-hypertension-using-wearable-sensors/",
+      "because": "A study published in Nature that checks a watch against the clinical standard, on a condition many people don't know they have.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "letting-an-agent-change-your-files-with-a-way-back",
+      "source": "dropbox",
+      "url": "https://dropbox.tech/machine-learning/how-two-engineer-side-projects-became-the-agent-taking-action-inside-dropbox",
+      "because": "Shows the pieces needed before an agent may change people's files: a sandbox, permission checks outside it, and undo.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "a-billion-people-are-about-to-write-small-programs",
+      "source": "tailscale",
+      "url": "https://tailscale.com/blog/100x-more-programmers",
+      "because": "A well-argued view on what small, personal software needs once writing the code is no longer the obstacle.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "I deleted all my SSH keys",
+      "url": "https://blog.infected.systems/posts/2026-11-03-i-deleted-all-my-ssh-keys/",
+      "reason": "Its author has since added a warning that these steps need rethinking after new findings about classic keys, so it's better not to send people there."
+    }
+  ]
+}

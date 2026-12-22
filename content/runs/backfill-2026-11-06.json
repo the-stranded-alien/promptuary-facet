@@ -1,0 +1,128 @@
+{
+  "day": "2026-11-06",
+  "at": "2026-11-06T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 2,
+    "openai": 3,
+    "hugging-face": 1,
+    "nvidia-developer": 1,
+    "fly": 1,
+    "clickhouse": 2,
+    "trail-of-bits": 1,
+    "hf-papers": 5,
+    "hacker-news": 41
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "github-rebuilds-git-storage-for-repositories-full-of-agents",
+      "source": "hacker-news",
+      "url": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture/",
+      "because": "The design behind a change to where nearly every repository lives, with the reasoning and measured limits.",
+      "impact": 8,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "after-the-binance-theft-look-at-what-your-signing-service-wi",
+      "source": "trail-of-bits",
+      "url": "https://blog.trailofbits.com/2026/11/06/after-binance-check-what-your-signing-systems-can-approve/",
+      "because": "Turns a large theft into four checks that any team with a signing service can run, with a way to test each.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "fly-io-patched-and-restarted-its-whole-fleet-in-ten-hours",
+      "source": "fly",
+      "url": "https://fly.io/blog/well-that-wasnt-fun/",
+      "because": "A clear explanation of a kernel bug that let guests touch host packets, and what an emergency rollout looks like.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "15-579-websites-are-infected-and-nobody-knows-how-to-tell-th",
+      "source": "hacker-news",
+      "url": "https://scotthelme.co.uk/we-know-15-579-websites-are-infected-how-do-we-tell-them/",
+      "because": "First-hand numbers on hacked sites and an open question that automated detection has made worse.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "libghostty-1-0-a-terminal-you-can-build-into-anything",
+      "source": "hacker-news",
+      "url": "https://mitchellh.com/writing/libghostty-1-0",
+      "because": "A stable release of a library already used in many products, with useful detail on designing a C interface to last.",
+      "impact": 6,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "what-helps-an-agent-remember-the-right-things",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "because": "Breaks agent memory into parts and tests what each one adds, which is more useful than a single score.",
+      "impact": 6,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "a-model-that-fits-the-data-isnt-yet-an-explanation",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models",
+      "because": "A thoughtful argument, with a historical case, about what AI needs to do before its scientific models give understanding.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    },
+    {
+      "id": "the-end-of-microsoft-researchs-ai-frontiers-group",
+      "source": "hacker-news",
+      "url": "https://hunch.net/?p=13764006",
+      "because": "A first-hand account of how a productive research group ended, and of the wider choice between scaling and research.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "copying-postgres-changes-from-its-log-tested-for-a-month",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/a-month-with-walshadow-clickhouse-managed-postgres",
+      "because": "An outside engineer's month of tests of a new replication method, with its limits as well as its strengths.",
+      "impact": 4,
+      "importance": 5.8,
+      "also": []
+    },
+    {
+      "id": "blenders-interface-engine-now-a-toolkit-for-your-own-apps",
+      "source": "hacker-news",
+      "url": "https://github.com/ppmpreetham/BUI",
+      "because": "An unusual native interface toolkit with bindings for many languages, taken from a well-tested program.",
+      "impact": 4,
+      "importance": 7.5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "openai",
+      "title": "Partnering with Hacktron to find vulnerabilities in OpenAI’s systems",
+      "url": "https://openai.com/index/partnering-with-hacktron",
+      "reason": "An announcement of a partnership, with nothing to learn from it."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Claude Code sends your email address to websites",
+      "url": "https://github.com/anthropics/claude-code/issues/107757",
+      "reason": "One person's bug report. The claim about where the emails went isn't shown."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Cuban: Facebook knowingly runs AI deepfake scam ads; docs say $16B fraud revenue",
+      "url": "https://finance.yahoo.com/technology/ai/articles/mark-cuban-says-facebook-knowingly-213000020.html",
+      "reason": "About scam ads and a year-old report, not about technology."
+    }
+  ]
+}

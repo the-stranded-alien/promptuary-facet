@@ -328,6 +328,116 @@
         "novelty": 8,
         "utility": 7
       }
+    },
+    {
+      "id": "git-2-98-speeds-up-pushes-and-points-toward-git-3-0",
+      "title": "Git 2.98 speeds up pushes and points toward Git 3.0",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "authors": [
+        "Elijah Newren"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this before Git 3.0 lands if you maintain tooling that assumes SHA-1 object IDs, reads refs from disk, or builds Git from source.",
+      "summary": "Git 2.98 has 707 non-merge commits from 161 contributors. The project skipped version numbers on purpose, from 2.56.1 straight to 2.98, to signal that 3.0 is close. The plan is a 2.99 feature release, then a bug-fix release shipped in two flavours: 3.0.0 with new defaults and 2.99.1 without them.\n\nThe announced 3.0 changes include SHA-256 as the default object ID hash and reftable as the default reference storage in new repositories. Building from source will require Rust. The post also describes a faster connectivity check on the server when you push into large repositories. The authors say the timing is not set in stone, and the excerpt read here did not include benchmark numbers.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50994523"
+    },
+    {
+      "id": "twinenv-bench-coding-agents-fail-when-the-host-differs-from",
+      "title": "TwinEnv-Bench: coding agents fail when the host differs from their training sandbox",
+      "url": "https://arxiv.org/abs/2612.28863",
+      "authors": [
+        "Hengjie Zhu",
+        "Yongxin Wang",
+        "Dayan Wu",
+        "Zheng Lin",
+        "Weiping Wang"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you evaluate terminal or software agents and want to know how much of their score depends on a clean, permissive container.",
+      "summary": "The authors built a benchmark of 93 scripting, systems and data-engineering tasks. Each task runs twice, in a baseline Linux sandbox and in one where a single variable has been changed. Some changes produce visible errors, and others stay silent until the agent inspects the host.\n\nAcross nine frontier models and 5,022 paired runs, the authors report that near-perfect baseline competence (99.0%) drops to 48.3% end-to-end pass rate on the shifted hosts. Adding a pre-flight system prompt helps by up to 29.5 points, but the authors say it costs 62% to 149% more tokens and hurts strong models on shifts that already show errors. They argue the fix belongs in training. This summary is based on the abstract only, and the results are the authors' own.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      }
+    },
+    {
+      "id": "weight-space-programming-fixes-answer-formatting-not-reasoni",
+      "title": "Weight-space programming fixes answer formatting, not reasoning, a GRPO comparison finds",
+      "url": "https://arxiv.org/abs/2612.25872",
+      "authors": [
+        "Kuiye Ding",
+        "Zhen Huang",
+        "Han Chen",
+        "Ying Zhang",
+        "Lu Qin",
+        "Hanchen Wang"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you are tempted to replace reinforcement learning with agent-made weight edits, or you want a cheap check on where such gains come from.",
+      "summary": "Weight-space programming (WSP) lets an agent edit a model's weights directly, with no gradients. The authors compare it with GRPO under a matched protocol, using several models and four reasoning benchmarks. They add a Format-Content Split to separate answers that were merely unparsed from real content improvements.\n\nThey report that WSP gains come almost entirely from questions where the base answer was unparsed or truncated. On questions with a parsed base answer, WSP helped in one of 20 settings and GRPO in 12. Most of the gain traced to rescaling the embeddings of one or two tokens, such as the end-of-turn token. Constrained decoding with no training matched WSP. Only the abstract was read, and the results are the authors' own.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      }
+    },
+    {
+      "id": "anthropic-reports-how-much-ai-agents-now-do-inside-its-own-a",
+      "title": "Anthropic reports how much AI agents now do inside its own AI research",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this for the company's own usage numbers on agent-driven research work, and keep in mind they are self-reported.",
+      "summary": "Anthropic says the median researcher now spends about 100 times more on AI agents than in January, measured at API prices. It also reports code output per contributor at about 150 times the 2021 to 2024 average in November, and about six times as many training runs on core training teams as in 2025.\n\nIt describes humans increasingly acting as managers. In October, about 75% of analysis and building tasks ran at its Automation Level 4, where a human gives direction and supervises, against 14% of deciding tasks such as choosing what to work on. The company says no area is fully autonomous and that fuzzy-goal work is far less automated. These are the company's own measurements, and the post says it is unsure how much this speeds up capability gains.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      }
+    },
+    {
+      "id": "yubikey-agent-0-2-0-adds-post-quantum-ssh-keys",
+      "title": "yubikey-agent 0.2.0 adds post-quantum SSH keys",
+      "url": "https://words.filippo.io/yubikey-agent-pqc/",
+      "authors": [
+        "Filippo Valsorda"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you log in to servers with a YubiKey and want to know which post-quantum SSH key type is usable on your hardware today.",
+      "summary": "The author explains that there is no single obvious SSH key type left if you want hardware-backed, post-quantum keys. The only post-quantum type in a released OpenSSH is ssh-mldsa44-ed25519, from OpenSSH 10.6, and hardware Ed25519 needs a YubiKey 5.7 or later.\n\nSo yubikey-agent v0.2.0 generates a small set of keys per device and lets you pick the strongest one each server accepts. On a YubiKey 5.7 that means an ML-DSA-87 with P-384 key, an ML-DSA-44 with Ed25519 key and a plain P-384 key. The post warns against mixing weak and strong keys on one server, since authentication is only as strong as its weakest accepted option.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      }
     }
   ]
 }

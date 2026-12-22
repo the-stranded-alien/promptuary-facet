@@ -4,7 +4,7 @@
 //  - Hashed build files (/_next/static): cache first; they never change.
 //  - Everything else (feeds, search index, icons): network first with the kept copy as a fallback.
 // Bump VERSION to drop every old cache on the next visit.
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 const PAGES = `facet-pages-${VERSION}`;
 const ASSETS = `facet-assets-${VERSION}`;
 const MAX = { [PAGES]: 80, [ASSETS]: 400 };

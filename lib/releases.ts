@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.2.0";
+export const APP_VERSION = "1.3.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.3.0",
+    date: "2026-12-22",
+    notes: [
+      "Facets: read only what you care about. Switch between All, Frontier, Plain English, Toolbox, Deep End and On Call at the top of any edition",
+      "Settings, Your facet sets the one Facet opens in, lets you make your own, and hides stories with words you mute",
+      "The most important story now leads. Several articles about one event become one story",
+      "Every facet has its own link and RSS feed",
+    ],
+  },
   {
     version: "1.2.0",
     date: "2026-12-22",

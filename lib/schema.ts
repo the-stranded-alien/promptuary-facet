@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ARTS, type ArtId } from "./art";
-import { SOURCES, TOPICS, TYPES, type SourceId, type TopicId, type TypeId } from "./taxonomy";
+import { SOURCES, TAGS, TOPICS, TYPES, type SourceId, type TagId, type TopicId, type TypeId } from "./taxonomy";
 
 const ids = <T extends string>(list: readonly { id: T }[]) => list.map((x) => x.id) as [T, ...T[]];
 
@@ -37,6 +37,15 @@ export const storySchema = z.strictObject({
   summary: z.string().trim().optional(),
   scores: z.strictObject({ interest: score, depth: score.optional(), novelty: score.optional(), utility: score.optional() }),
   discussionUrl: urlSchema.optional(),
+  /** How much it matters today, worked out when it's published. It decides the order. */
+  importance: z.number().min(0).max(10).optional(),
+  /** When the article itself came out. */
+  published: z.string().refine((s) => !Number.isNaN(Date.parse(s)), "Use a date and time").optional(),
+  /** Other articles about the same event. */
+  also: z.array(z.strictObject({ url: urlSchema, name: z.string().trim().min(1) })).optional(),
+  tags: z.array(z.enum(ids<TagId>(TAGS))).optional(),
+  /** The same story in everyday words, for people who don't write code. Only stories that matter to them have it. */
+  plain: z.strictObject({ title: z.string().trim().min(1), whyRead: z.string().trim().min(1), summary: z.string().trim().optional() }).optional(),
 });
 
 export const editionSchema = z
@@ -58,7 +67,8 @@ export type Story = z.infer<typeof storySchema>;
 export type EditionFile = z.infer<typeof editionSchema>;
 /** An edition with its number, counted from the first one published. */
 export type Edition = EditionFile & { number: number };
-export interface EditionMeta { date: string; number: number; title: string; count: number; art: ArtId; topics: TopicId[] }
+/** What every page knows about each edition. `facets` counts the stories in each built-in facet that has any. */
+export interface EditionMeta { date: string; number: number; title: string; count: number; art: ArtId; topics: TopicId[]; facets: Record<string, number> }
 
 export interface Issue { path: (string | number)[]; message: string }
 

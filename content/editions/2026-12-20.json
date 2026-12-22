@@ -65,7 +65,10 @@
         "depth": 8,
         "novelty": 8,
         "utility": 9
-      }
+      },
+      "tags": [
+        "reliability"
+      ]
     },
     {
       "id": "cloudflare-regex-outage-2019",
@@ -85,7 +88,15 @@
         "depth": 8,
         "novelty": 7,
         "utility": 8
-      }
+      },
+      "plain": {
+        "title": "How one line of code took a chunk of the internet offline",
+        "whyRead": "Read this to see how a tiny mistake can spread worldwide, and how a company explains itself honestly afterwards.",
+        "summary": "Cloudflare sits in front of many websites. In July 2019 it added a rule that made its computers work so hard that they had no room for anything else. The rule went to every location at once, so everything slowed together.\n\nThe company published what happened, which safeguards were missing and what it changed."
+      },
+      "tags": [
+        "reliability"
+      ]
     },
     {
       "id": "how-complex-systems-fail",
@@ -104,7 +115,10 @@
         "depth": 7,
         "novelty": 8,
         "utility": 8
-      }
+      },
+      "tags": [
+        "reliability"
+      ]
     },
     {
       "id": "patterns-of-distributed-systems",

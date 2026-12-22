@@ -36,6 +36,7 @@ import {
   Computer as ParkComputer,
   Contrast as ParkContrast,
   Copy as ParkCopy,
+  Cube as ParkCube,
   Data as ParkData,
   Delete as ParkDelete,
   Down as ParkDown,
@@ -132,6 +133,7 @@ export const Command = make(p(ParkCommand), "Command");
 export const Monitor = make(p(ParkComputer), "Monitor");
 export const Contrast = make(p(ParkContrast), "Contrast");
 export const Copy = make(p(ParkCopy), "Copy");
+export const Cube = make(p(ParkCube), "Cube");
 export const Data = make(p(ParkData), "Data");
 export const Trash = make(p(ParkDelete), "Trash");
 export const ChevronDown = make(p(ParkDown), "ChevronDown");

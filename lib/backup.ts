@@ -1,5 +1,6 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { z } from "zod";
+import { cleanWords, ownFacets, type Facet } from "./facets";
 import { longDate } from "./format";
 import { draftSchema, emptyLibrary, noteSchema, readSchema, savedSchema, type Library, type Note, type Saved } from "./library";
 
@@ -21,23 +22,27 @@ export function listMarkdown(library: Library, saved: Saved[] = Object.values(li
   return `# My Facet reading list\n\n${body.join("\n\n")}\n`;
 }
 
-export function makeBackup(library: Library, now = new Date()): Uint8Array<ArrayBuffer> {
+/** Facets the reader made, and muted words. Backups from before 1.3 don't have them. */
+export interface Mine { own: Facet[]; mute: string[] }
+
+export function makeBackup(library: Library, mine: Mine = { own: [], mute: [] }, now = new Date()): Uint8Array<ArrayBuffer> {
   const lists = { saved: Object.values(library.saved), notes: Object.values(library.notes), read: Object.values(library.read), drafts: Object.values(library.drafts) };
   return zipSync({
     "manifest.json": strToU8(JSON.stringify({ app: "promptuary-facet", version: BACKUP_VERSION, exportedAt: now.toISOString() }, null, 2)),
     "library.json": strToU8(JSON.stringify(lists, null, 2)),
+    "facets.json": strToU8(JSON.stringify(mine, null, 2)),
     "reading-list.md": strToU8(listMarkdown(library)),
   }) as Uint8Array<ArrayBuffer>;
 }
 
 /** Reads a backup. Throws an Error with a message for the reader when it can't be used. */
-export function readBackup(bytes: Uint8Array): Library {
+export function readBackup(bytes: Uint8Array): { library: Library } & Mine {
   const notOurs = "This file isn't a Facet backup. Choose a .zip exported from Settings → Storage.";
   let files: Record<string, Uint8Array>;
   try {
     files = unzipSync(bytes, {
       filter: (f) => {
-        if (f.name !== "manifest.json" && f.name !== "library.json") return false;
+        if (!["manifest.json", "library.json", "facets.json"].includes(f.name)) return false;
         if (f.originalSize > MAX_BYTES) throw new Error("too big");
         return true;
       },
@@ -56,6 +61,7 @@ export function readBackup(bytes: Uint8Array): Library {
   for (const n of data.data.notes) out.notes[n.id] = n;
   for (const r of data.data.read) out.read[r.id] = r;
   for (const d of data.data.drafts) out.drafts[d.id] = d;
-  return out;
+  const mine = (parse("facets.json") ?? {}) as { own?: unknown; mute?: unknown };
+  return { library: out, own: ownFacets(mine.own), mute: cleanWords(Array.isArray(mine.mute) ? mine.mute.filter((w) => typeof w === "string") : []) };
 }
 

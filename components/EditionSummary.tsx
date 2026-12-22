@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { Sparkles } from "@/icons";
-import type { Edition } from "@/lib/schema";
+import type { Story } from "@/lib/schema";
 import { useAi } from "./useAi";
 
-export function EditionSummary({ edition }: { edition: Edition }) {
+export function EditionSummary({ stories }: { stories: Story[] }) {
   const ai = useAi();
   const [text, setText] = useState("");
   if (!ai.ready) return null;
   const working = ai.status.kind === "working";
   async function go() {
-    const out = await ai.run(edition.stories.map((s) => `${s.title}. ${s.whyRead} ${s.summary ?? ""}`).join("\n\n"), { type: "tldr", length: "medium" });
+    const out = await ai.run(stories.map((s) => `${s.title}. ${s.whyRead} ${s.summary ?? ""}`).join("\n\n"), { type: "tldr", length: "medium" });
     if (out) setText(out);
   }
   return (

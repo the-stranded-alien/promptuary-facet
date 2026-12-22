@@ -60,14 +60,14 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [x] A hidden page showing every component in every state, which the browser tests check.
 - **Done when:** no browser-default control is left, and every control works by keyboard, touch and screen reader.
 
-### 1.3 Only relevant stories, in order of importance
+### 1.3 Only relevant stories, in order of importance (done 2026-12-22)
 
-- [ ] **Relevance gate.** A story must pass clear questions: does it help our reader do or understand something, is it new, is it the original, is there real substance? The answer and its reason are saved with the run, so a bad pick can be traced.
-- [ ] **Importance** becomes its own score, separate from quality. A starting mix, to be tuned: reader impact 35%, how widely it's being discussed 30%, original source 20%, freshness 15%. It decides the order. Readers can still sort by the other scores.
-- [ ] **One story per event.** Several articles about the same thing become one story with "also covered by" links.
-- [ ] **A second check** before publishing: every number and name in a summary must appear in the article, and a fresh pass looks for claims the article doesn't make.
+- [x] **Relevance gate.** A story must pass clear questions: does it help our reader do or understand something, is it new, is it the original, is there real substance? The answer and its reason are saved with the run, so a bad pick can be traced.
+- [x] **Importance** becomes its own score, separate from quality. A starting mix, to be tuned: reader impact 35%, how widely it's being discussed 30%, original source 20%, freshness 15%. It decides the order. Readers can still sort by the other scores.
+- [x] **One story per event.** Several articles about the same thing become one story with "also covered by" links.
+- [x] **A second check** before publishing: every number and name in a summary must appear in the article, and a fresh pass looks for claims the article doesn't make.
 - [x] **No limit on the number of stories** (done in 1.0.1). Relevance alone decides, so a big news day can have 20 or more and a quiet one 3. The front page has to stay readable at any length: importance decides how much room a story gets.
-- [ ] A test set of 100 past articles marked relevant or not, to measure each change to the rules.
+- [ ] A test set of 100 past articles marked relevant or not, to measure each change to the rules. (Started in 1.3: 89 articles in `tests/relevance.json`, marked by Claude and waiting for your review. `npm run judge` compares a set of choices with them. The rules haven't been measured yet.)
 - **Done when:** the rules agree with the test set at least 90% of the time, and the top three feel right for seven days in a row.
 
 #### Facets: read only what you care about (requested 2026-12-22, part of 1.3)
@@ -83,11 +83,11 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 | **Deep End** | Engineers with an hour | Papers, deep dives and case studies, by depth |
 | **On Call** | People who keep things running | Security, outages, postmortems and breaking changes |
 
-- [ ] A switcher at the top of every edition, a key for it, and a link for each facet, so it can be bookmarked and shared.
-- [ ] Settings → Your facet sets the default for this device, and lets you make your own from topics, types, sources and words to always show or always hide.
-- [ ] The lead, order, story count, archive, search, print and RSS follow the facet. Each has its own feed.
-- [ ] The scheduled run writes the plain-language version for stories that matter to everyone, and looks for news non-technical readers care about (1.4 adds sources for it).
-- [ ] An edition with nothing for a facet says so, and offers the last one that had something.
+- [x] A switcher at the top of every edition, a key for it, and a link for each facet, so it can be bookmarked and shared.
+- [x] Settings → Your facet sets the default for this device, and lets you make your own from topics, types, sources and words to always show or always hide.
+- [x] The lead, order, story count, archive, search, print and RSS follow the facet. Each has its own feed.
+- [x] The scheduled run writes the plain-language version for stories that matter to everyone, and looks for news non-technical readers care about (1.4 adds sources for it).
+- [x] An edition with nothing for a facet says so, and offers the last one that had something.
 
 ### 1.4 More sources, and a sense of the day
 

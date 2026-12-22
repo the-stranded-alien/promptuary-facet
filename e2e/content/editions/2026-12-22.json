@@ -41,7 +41,17 @@
         "depth": 9,
         "novelty": 7,
         "utility": 8
-      }
+      },
+      "also": [
+        {
+          "url": "https://example.com/sqlite",
+          "name": "example.com"
+        },
+        {
+          "url": "https://example.org/sqlite",
+          "name": "example.org"
+        }
+      ]
     },
     {
       "id": "ripgrep-is-faster",
@@ -137,7 +147,10 @@
         "depth": 7,
         "novelty": 6,
         "utility": 8
-      }
+      },
+      "tags": [
+        "reliability"
+      ]
     },
     {
       "id": "llm-command-line",
@@ -156,6 +169,11 @@
         "depth": 6,
         "novelty": 7,
         "utility": 9
+      },
+      "plain": {
+        "title": "Talk to an AI without opening a website",
+        "whyRead": "Read this if you'd like an AI helper that lives inside your own computer.",
+        "summary": "It answers questions you type, and keeps a list of what you asked."
       }
     }
   ]

@@ -49,7 +49,7 @@ for (const [theme, hc] of THEMES) {
     await expect(page.locator(".f-list li")).toHaveCount(1);
     expect(await axe(page), "list").toEqual([]);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    for (const tab of ["Appearance", "Features", "Storage", "About", "Versions"]) {
+    for (const tab of ["Appearance", "Your facet", "Features", "Storage", "About", "Versions"]) {
       await page.getByRole("tab", { name: tab }).click();
       expect(await axe(page), tab).toEqual([]);
     }
@@ -96,6 +96,83 @@ test("filter, sort and expand", async ({ page }) => {
   await page.getByRole("button", { name: "Clear", exact: true }).click();
   await page.keyboard.press("f");
   await expect(page.getByRole("group", { name: "Topic" })).toBeHidden();
+});
+
+test("facets: switch, share, count, and an empty one offers the last edition that had something", async ({ page }) => {
+  await ready(page);
+  const cards = page.locator(".f-story");
+  const h1 = page.getByRole("heading", { level: 1 });
+  await page.getByRole("button", { name: "Toolbox 3" }).click();
+  await expect(cards).toHaveCount(3);
+  await expect(cards.first()).toHaveAttribute("data-look", "lead");
+  await expect(h1).toHaveText("Toolbox");
+  await expect(page).toHaveURL("/?facet=toolbox");
+  await page.keyboard.press("3");
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText("Talk to an AI without opening a website");
+  await page.keyboard.press("6");
+  await page.getByRole("link", { name: "Older edition" }).first().click();
+  await expect(page.getByRole("heading", { name: "Nothing for On Call in this edition" })).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await page.getByRole("link", { name: "Open Sun 20 December" }).click();
+  await expect(cards).toHaveCount(1);
+  await page.getByRole("link", { name: "Archive", exact: true }).click();
+  await expect(page.locator(".f-cover")).toHaveCount(2);
+  // A link to a story outside the facet still shows it.
+  await page.goto(`/${DAY}/#parse-dont-validate`);
+  await expect(page.locator("#parse-dont-validate")).toBeInViewport();
+  await expect(cards).toHaveCount(8);
+  expect((await page.request.get("/rss/frontier.xml")).status()).toBe(200);
+});
+
+test("the default facet opens every time without showing the others first", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("facet-prefs", JSON.stringify({ facet: "deep-end" }));
+    const seen: string[] = ((window as unknown as { seen: string[] }).seen = []);
+    const look = () => { const s = document.querySelector(".f-stories"); if (s && getComputedStyle(s).visibility === "visible") seen.push(document.querySelector("h1")?.textContent ?? ""); requestAnimationFrame(look); };
+    look();
+  });
+  await ready(page);
+  await expect(page.locator(".f-story")).toHaveCount(3);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => [...new Set((window as unknown as { seen: string[] }).seen)])).toEqual(["Deep End"]);
+});
+
+test("make a facet, mute a word, and get both back from a backup", async ({ page }) => {
+  await ready(page);
+  await page.keyboard.press(",");
+  await page.getByRole("tab", { name: "Your facet" }).click();
+  await page.getByRole("button", { name: "Make your own" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Name").fill("Data");
+  await dialog.getByRole("button", { name: "Databases", exact: true }).click();
+  await expect(dialog.getByText("Matches 3 of 8 stories in the latest edition")).toBeVisible();
+  await dialog.getByLabel("Never show stories with").fill("duckdb");
+  await page.keyboard.press("Enter");
+  await expect(dialog.getByText("Matches 2 of 8 stories in the latest edition")).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await dialog.getByRole("button", { name: "Add facet" }).click();
+  await dialog.getByRole("radio", { name: /^Data/ }).check();
+  await dialog.getByLabel("Muted words").fill("sqlite,");
+  await page.getByRole("tab", { name: "Storage" }).click();
+  const dl = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export" }).click();
+  const path = await (await dl).path();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".f-story")).toHaveCount(1);
+  await page.getByText("1 story hidden by your muted words.").getByRole("button", { name: "Show" }).click();
+  await expect(page.locator(".f-story")).toHaveCount(2);
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Data");
+  await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+  await ready(page);
+  await expect(page.locator(".f-story")).toHaveCount(8);
+  await page.keyboard.press(",");
+  await page.getByRole("tab", { name: "Storage" }).click();
+  await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: fs.readFileSync(path) });
+  await expect(page.getByText("and 1 facet you made")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: /^Data/ })).toBeVisible();
 });
 
 for (const [width, height] of [[390, 844], [1440, 900]]) {

@@ -4,7 +4,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { ReactNode } from "react";
 import { IconStyleContext } from "@/icons";
 import { createLibrary, type Library, type LoadState, type SavedStatus, type StoryRef } from "@/lib/library";
-import { prefsStore, type Prefs } from "@/lib/prefs";
+import { ALL, FACETS, type Facet } from "@/lib/facets";
+import { prefsStore, viewStore, type Prefs } from "@/lib/prefs";
 import type { EditionMeta } from "@/lib/schema";
 import { useMedia } from "./ui";
 
@@ -13,7 +14,7 @@ export const libraryStore = createLibrary();
 export interface ToastInput { message: string; action?: { label: string; run: () => void }; tone?: "default" | "error" }
 interface Toast extends ToastInput { id: number }
 export interface ConfirmInput { title: string; body: string; confirmLabel: string; danger?: boolean }
-export type SettingsTab = "appearance" | "features" | "storage" | "about" | "versions";
+export type SettingsTab = "appearance" | "facet" | "features" | "storage" | "about" | "versions";
 
 interface FacetContextValue {
   editions: EditionMeta[];
@@ -22,6 +23,10 @@ interface FacetContextValue {
   prefs: Prefs;
   resolvedTheme: "light" | "dark";
   setPrefs: (patch: Partial<Prefs>) => void;
+  /** The facet being read now, the ones to choose from, and how to change it for this tab. */
+  facet: Facet;
+  facets: Facet[];
+  setFacet: (id: string) => void;
   toggleSaved: (ref: StoryRef) => void;
   setStatus: (id: string, status: SavedStatus) => void;
   markRead: (id: string, read?: boolean) => void;
@@ -52,6 +57,10 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
   const systemDark = useMedia("(prefers-color-scheme: dark)");
   const resolvedTheme = prefs.theme === "system" ? (systemDark ? "dark" : "light") : prefs.theme;
 
+  const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, viewStore.server);
+  const facets = useMemo(() => [...FACETS, ...prefs.own], [prefs.own]);
+  const facet = facets.find((f) => f.id === view) ?? facets.find((f) => f.id === prefs.facet) ?? ALL;
+
   const [palette, setPalette] = useState(false);
   const [settings, setSettings] = useState<SettingsTab | null>(null);
   const [shortcuts, setShortcuts] = useState(false);
@@ -80,6 +89,9 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
   }, [resolvedTheme, prefs.highContrast]);
 
   useEffect(() => { document.documentElement.dataset.font = prefs.font; }, [prefs.font]);
+
+  // The page was built showing every story. The layout hides it until the reader's own facet is in place.
+  useEffect(() => { if (prefs === prefsStore.get() && facet.id === viewStore.wanted()) delete document.documentElement.dataset.wait; }, [facet, prefs]);
 
   const dismissToast = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
   const toast = useCallback((t: ToastInput) => {
@@ -131,7 +143,7 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
   }, [toast]);
 
   const value: FacetContextValue = {
-    editions, library, libraryState, prefs, resolvedTheme, setPrefs: prefsStore.set, ...actions,
+    editions, library, libraryState, prefs, resolvedTheme, setPrefs: prefsStore.set, facet, facets, setFacet: viewStore.set, ...actions,
     toast, confirm, toasts, dismissToast, pendingConfirm,
     ui: { palette, setPalette, settings, setSettings, shortcuts, setShortcuts, note, setNote },
   };

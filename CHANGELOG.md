@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 (2026-12-22)
+
+- Facets: All, Frontier (AI), Plain English (for people who don't write code), Toolbox, Deep End and On Call. Tabs with counts at the top of every edition and the archive, keys 1 to 9, a link and an RSS feed for each (`/rss/frontier.xml`).
+- Settings, Your facet: choose the default, make up to eight of your own from topics, kinds, sources and words, with a live count of what matches, and mute words everywhere. Backups include them.
+- The lead, order, counts, archive, search, print and on-device summary follow the facet. A link to one story always shows it. An empty facet offers the last edition that had something.
+- Importance decides the order: impact 35%, discussion 30%, original source 20%, freshness 15%. You can also sort by newest.
+- Stories can have a plain-language version, tags (security, reliability, breaking change) and "Also covered by" links.
+- Publishing: three relevance questions and a reason for each pick, a decision for every article read, a log of each run in `content/runs/`, and a check that refuses numbers and names the article doesn't have.
+- `npm run judge` measures the relevance rules against 89 marked articles.
+
 ## 1.2.0 (2026-12-22)
 
 - Own components for select, calendar, date field, segmented control, switch, search field, menu, side panel, bottom sheet, loading and empty states. No browser-default control is left.

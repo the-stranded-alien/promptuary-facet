@@ -1,11 +1,11 @@
 import { sourceLabel, topicLabel, typeLabel } from "./taxonomy";
 import type { Edition } from "./schema";
 
-export interface SearchDoc { id: string; day: string; title: string; why: string; authors: string; source: string; type: string; topic: string; url: string }
+export interface SearchDoc { id: string; day: string; title: string; why: string; authors: string; source: string; type: string; topic: string; url: string; tags?: string[]; plain?: true }
 
 export function toDocs(editions: Edition[]): SearchDoc[] {
   return editions.flatMap((e) => e.stories.map((s) => ({
-    id: s.id, day: e.date, title: s.title, why: s.whyRead, authors: s.authors.join(", "), source: s.source, type: s.type, topic: s.topic, url: s.url,
+    id: s.id, day: e.date, title: s.title, why: s.whyRead, authors: s.authors.join(", "), source: s.source, type: s.type, topic: s.topic, url: s.url, ...(s.tags?.length ? { tags: s.tags } : {}), ...(s.plain ? { plain: true as const } : {}),
   })));
 }
 

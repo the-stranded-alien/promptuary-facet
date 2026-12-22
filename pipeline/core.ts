@@ -1,13 +1,18 @@
 /** The rules of publishing, with no network, disk or clock, so they can be tested. */
 import { z } from "zod";
 import { ARTS, type ArtId } from "../lib/art";
-import { slugify } from "../lib/format";
+import { domainOf, slugify } from "../lib/format";
+import { importanceOf } from "../lib/rank";
 import { checkEdition, describeIssue, type EditionFile } from "../lib/schema";
-import type { SourceId } from "../lib/taxonomy";
+import { TAGS, type SourceId, type TagId } from "../lib/taxonomy";
 
 export interface Item { title: string; url: string; published: string | null; excerpt: string; authors: string[]; points?: number; discussionUrl?: string; publisher?: string }
 export interface Candidate extends Item { key: string; source: string; group: SourceId }
-export interface Collected { day: string; at: string; candidates: Candidate[] }
+export interface Collected {
+  day: string; at: string; candidates: Candidate[];
+  /** How many new articles each source offered, and the ones that couldn't be reached. */
+  offered?: Record<string, number>; failed?: string[];
+}
 
 /**
  * Which day's page a run writes to. A run just before midnight writes tomorrow's page, and a late start
@@ -60,7 +65,7 @@ export class Known {
 }
 export function knownFrom(editions: EditionFile[]): Known {
   const k = new Known();
-  for (const e of editions) for (const s of e.stories) k.add(s);
+  for (const e of editions) for (const s of e.stories) { k.add(s); for (const a of s.also ?? []) k.add({ url: a.url, title: "" }); }
   return k;
 }
 
@@ -125,8 +130,64 @@ export function copiedWords(text: string, article: string, limit = 12): string |
   return null;
 }
 
+/** Groups of articles whose titles share most of their telling words, so they may be about the same event. */
+export function sameEvent(items: { key: string; title: string }[]): string[][] {
+  const telling = items.map((i) => ({ key: i.key, all: words(i.title), words: new Set(words(i.title).filter((w) => w.length > 3 || /\d/.test(w))) }));
+  // “Pi Roam” is the same as “Acme releases Pi Roam, an open agent system”.
+  const inside = (a: string[], b: string[]) => a.length >= 2 && a.length <= 5 && ` ${b.join(" ")} `.includes(` ${a.join(" ")} `);
+  const groups: string[][] = [];
+  telling.forEach((a, n) => {
+    if (groups.some((g) => g.includes(a.key))) return;
+    const near = telling.slice(n + 1).filter((b) => { const shared = [...a.words].filter((w) => b.words.has(w)).length; return (shared >= 3 && shared / Math.min(a.words.size, b.words.size) >= 0.5) || inside(a.all, b.all) || inside(b.all, a.all); });
+    if (near.length) groups.push([a.key, ...near.map((b) => b.key)]);
+  });
+  return groups;
+}
+
+const NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred".split(" ");
+const wordValue = (w: string) => { const i = NUMBER_WORDS.indexOf(w); return i < 0 ? null : i <= 20 ? i : i === 28 ? 100 : (i - 18) * 10; };
+/** Names anyone may use without the article saying them. */
+const COMMON = new Set("ai api cpu gpu sql llm http https url os us uk eu pc app web internet english january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday".split(" "));
+const digits = (s: string) => s.replace(/(\d),(?=\d{3})/g, "$1");
+/**
+ * Numbers and names in the text that the article doesn't have. Rounding is fine (9,112 may become "about 9,100"),
+ * and so are "nine" for 9 and 1.3 million for 1,300,000. Working out a new number isn't.
+ */
+export function notInArticle(text: string, article: string): string[] {
+  const has = digits(article);
+  const bag = words(article);
+  const seen = new Set(bag);
+  const numbers = [...has.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0])).concat(bag.flatMap((w) => wordValue(w) ?? []));
+  const initials = bag.map((w) => w[0]).join("");
+  const out = new Set<string>();
+
+  for (const [raw] of digits(text).matchAll(/\d+(?:\.\d+)*/g)) {
+    if (new RegExp(`(^|[^\\d.])${raw.replace(/\./g, "\\.")}($|[^\\d])`).test(has)) continue;
+    const v = Number(raw);
+    if (Number.isNaN(v)) { out.add(raw); continue; }
+    const unit = raw.includes(".") ? 10 ** -raw.split(".")[1].length : 10 ** (/0*$/.exec(raw)![0].length);
+    const slack = Math.min(unit / 2, Math.max(v * 0.03, 0)) + 1e-9;
+    if (!numbers.some((n) => [1, 1e3, 1e6, 1e9, 1e-3, 1e-6, 1e-9].some((s) => Math.abs(n * s - v) <= slack))) out.add(raw);
+  }
+  // A capital at the start of a sentence says nothing, so those words only count when they have another capital or a digit inside.
+  for (const m of text.matchAll(/(^|[.!?:]["”’)]*\s+|\n+|[^\p{L}\p{N}])(\p{Lu}[\p{L}\p{N}]*)/gu)) {
+    const name = m[2];
+    const starts = m[1] === "" || /[.!?:\n]/.test(m[1]);
+    if (name.length < 2 || (starts && !/.[\p{Lu}\p{N}]/u.test(name))) continue;
+    const w = words(name)[0];
+    if (!w || COMMON.has(w) || COMMON.has(w.replace(/s$/, "")) || seen.has(w)) continue;
+    const stem = w.replace(/(es|s)$/, "");
+    if (stem.length >= 3 && bag.some((x) => x.startsWith(stem) || (x.length >= 4 && stem.startsWith(x)))) continue;
+    if (/^\p{Lu}{2,5}s?$/u.test(name) && initials.includes(stem)) continue;
+    out.add(name);
+  }
+  return [...out];
+}
+
 /* ── What Claude writes ────────────────────────────────────────────── */
 const score = z.number().min(1).max(10);
+const yes = z.literal(true, "Every answer has to be yes. If it isn't, list the article under “passed” instead");
+const reason = z.string().trim().min(15).max(400);
 const pickSchema = z.strictObject({
   key: z.string(),
   /** Only for Google News, whose links don't lead to the publisher. */
@@ -134,25 +195,45 @@ const pickSchema = z.strictObject({
   title: z.string().trim().min(3).max(140),
   authors: z.array(z.string().trim().min(1)).max(12).default([]),
   type: z.string(), topic: z.string(),
+  tags: z.array(z.enum(TAGS.map((t) => t.id) as [TagId, ...TagId[]])).default([]),
   art: z.enum(ARTS.map((a) => a.id) as [ArtId, ...ArtId[]]).optional(),
   whyRead: z.string().trim().min(40).max(320),
   summary: z.string().trim().min(80).max(1200).optional(),
   scores: z.strictObject({ interest: score, depth: score, novelty: score, utility: score }),
+  /** Why it's relevant. Kept with the run, not shown on the site. */
+  relevant: z.strictObject({ useful: yes, new: yes, substance: yes, because: reason }),
+  /** How much it changes for readers. */
+  impact: score,
+  /** True when the people who did the work wrote it. */
+  original: z.boolean(),
+  /** Keys of other articles about the same event. */
+  also: z.array(z.string()).max(8).default([]),
+  /** The story for people who don't write code. Leave it out when it doesn't matter to them. */
+  plain: z.strictObject({ title: z.string().trim().min(3).max(140), whyRead: z.string().trim().min(40).max(320), summary: z.string().trim().min(80).max(900).optional() }).optional(),
 });
 export const picksSchema = z.strictObject({
   /** Needed when the page is new. On an existing page, leave it out to keep the title. */
   edition: z.strictObject({ title: z.string().trim().min(3).max(60), intro: z.string().trim().min(40).max(500) }).optional(),
   stories: z.array(pickSchema),
+  /** Every article that was read and not picked, with the reason. */
+  passed: z.array(z.strictObject({ key: z.string(), reason })).default([]),
 });
 export type Picks = z.infer<typeof picksSchema>;
 /** What was read for a story: the whole article, or only the feed's description. */
 export interface Reading { full: boolean; url: string; text: string }
+/** What a run decided and why, kept in content/runs/ so a bad pick can be traced. */
+export interface RunLog {
+  day: string; at: string; offered: Record<string, number>; failed: string[];
+  picked: { id: string; source: string; url: string; because: string; impact: number; importance: number; also: string[] }[];
+  passed: { source: string; title: string; url: string; reason: string }[];
+}
+type Result = { edition: EditionFile; log: RunLog; problems: [] } | { edition: null; problems: string[] };
 
 /**
  * Adds the picks to the day's edition, or lists everything wrong with them. Never changes stories already there.
  * There's no limit on how many: being relevant is the only test, and that's decided before this.
  */
-export function applyPicks(args: { collected: Collected; picks: Picks; readings: Map<string, Reading>; editions: EditionFile[] }): { edition: EditionFile; problems: [] } | { edition: null; problems: string[] } {
+export function applyPicks(args: { collected: Collected; picks: Picks; readings: Map<string, Reading>; editions: EditionFile[] }): Result {
   const { collected, picks, readings, editions } = args;
   const problems: string[] = [];
   const byKey = new Map(collected.candidates.map((c) => [c.key, c]));
@@ -163,6 +244,8 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
   if (!existing && !picks.edition) problems.push(`${collected.day} is a new page, so it needs an edition title and intro.`);
 
   const stories: unknown[] = [];
+  const picked: RunLog["picked"] = [];
+  const used = new Set(picks.stories.map((p) => p.key));
   for (const p of picks.stories) {
     const bad = (why: string) => problems.push(`“${p.title}”: ${why}`);
     const c = byKey.get(p.key);
@@ -174,17 +257,48 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     if (c.publisher && canonicalUrl(url).split(/[/?]/)[0] !== c.publisher) bad(`the link must be on ${c.publisher}.`);
     if (known.has({ url, title: p.title }) || known.has({ url, title: c.title })) { bad("already published, or picked twice."); continue; }
     known.add({ url, title: p.title });
-    if (!reading.full && p.summary) bad("only the feed's description could be read, so leave out the summary.");
-    const copied = copiedWords(`${p.whyRead}\n${p.summary ?? ""}`, reading.text);
+    if (!reading.full && (p.summary || p.plain?.summary)) bad("only the feed's description could be read, so leave out the summary.");
+
+    const plain = p.plain ? [p.plain.title, p.plain.whyRead, p.plain.summary ?? ""] : [];
+    const copied = copiedWords([p.whyRead, p.summary ?? "", ...plain].join("\n"), reading.text);
     if (copied) bad(`this is copied from the article, use your own words: “${copied}”`);
+    const invented = notInArticle([p.whyRead, p.summary ?? "", ...plain].join("\n"), [c.title, c.excerpt, c.authors.join(" "), p.authors.join(" "), url, reading.text].join("\n"));
+    if (invented.length) bad(`the article doesn't have ${invented.map((x) => `“${x}”`).join(", ")}. Check each one, then use the article's own numbers and names or leave it out.`);
+
+    const also: Candidate[] = [];
+    for (const key of p.also) {
+      const a = byKey.get(key);
+      if (!a) bad(`“${key}” under “also” isn't one of the collected articles.`);
+      else if (used.has(key)) bad(`“${key}” is picked or listed under “also” twice.`);
+      else if (a.publisher) bad(`“${key}” is from Google News, whose links don't lead to the publisher.`);
+      else { used.add(key); also.push(a); known.add({ url: a.url, title: a.title }); }
+    }
+    // Votes on Hugging Face are far rarer than points on Hacker News.
+    const points = Math.max(0, ...[c, ...also].map((x) => (x.points ?? 0) * (x.source === "hf-papers" ? 4 : 1))) || undefined;
+    const importance = importanceOf({ impact: p.impact, points, also: also.length, original: p.original, age: c.published ? Math.max(0, (Date.parse(collected.at) - Date.parse(c.published)) / 3_600_000) : undefined });
+    const discussionUrl = c.discussionUrl ?? also.find((a) => a.discussionUrl)?.discussionUrl;
+
     let id = slugify(p.title) || p.key;
     for (let i = 2; ids.has(id); i++) id = `${slugify(p.title) || p.key}-${i}`;
     ids.add(id);
     stories.push({
-      id, title: p.title, url, authors: p.authors, source: c.group, type: p.type, topic: p.topic, ...(p.art ? { art: p.art } : {}),
-      whyRead: p.whyRead, ...(p.summary ? { summary: p.summary } : {}), scores: p.scores, ...(c.discussionUrl ? { discussionUrl: c.discussionUrl } : {}),
+      id, title: p.title, url, authors: p.authors, source: c.group, type: p.type, topic: p.topic, ...(p.tags.length ? { tags: p.tags } : {}), ...(p.art ? { art: p.art } : {}),
+      whyRead: p.whyRead, ...(p.summary ? { summary: p.summary } : {}), ...(p.plain ? { plain: p.plain } : {}), scores: p.scores, importance,
+      ...(c.published ? { published: c.published } : {}), ...(also.length ? { also: also.map((a) => ({ url: a.url, name: domainOf(a.url) })) } : {}), ...(discussionUrl ? { discussionUrl } : {}),
     });
+    picked.push({ id, source: c.source, url, because: p.relevant.because, impact: p.impact, importance, also: also.map((a) => a.url) });
   }
+
+  const passed: RunLog["passed"] = [];
+  for (const x of picks.passed) {
+    const c = byKey.get(x.key);
+    if (!c) problems.push(`“${x.key}” under “passed” isn't one of the collected articles.`);
+    else if (used.has(x.key)) problems.push(`“${x.key}” is both picked and passed.`);
+    else { used.add(x.key); passed.push({ source: c.source, title: c.title, url: c.url, reason: x.reason }); }
+  }
+  const open = [...readings.keys()].filter((k) => byKey.has(k) && !used.has(k));
+  if (open.length) problems.push(`You read ${open.join(", ")} but didn't decide. Pick each one, list it under a story's “also”, or list it under “passed” with the reason.`);
+
   if (problems.length) return { edition: null, problems };
   const { edition, issues } = checkEdition({
     date: collected.day,
@@ -192,5 +306,6 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     ...(picks.edition?.intro ?? existing?.intro ? { intro: picks.edition?.intro ?? existing?.intro } : {}),
     stories: [...(existing?.stories ?? []), ...stories],
   });
-  return edition ? { edition, problems: [] } : { edition: null, problems: issues.map(describeIssue) };
+  if (!edition) return { edition: null, problems: issues.map(describeIssue) };
+  return { edition, log: { day: collected.day, at: collected.at, offered: collected.offered ?? {}, failed: collected.failed ?? [], picked, passed }, problems: [] };
 }

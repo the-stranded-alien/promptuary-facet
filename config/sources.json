@@ -10,16 +10,19 @@
       "outage postmortem or incident report",
       "security vulnerability disclosure that affects developers",
       "programming language, framework or developer tool release",
-      "open source project launch"
+      "open source project launch",
+      "AI news that affects everyday people: apps they use, privacy, scams, school, work or the law"
     ]
   },
   "blockedSites": ["lobste.rs", "arstechnica.com", "theverge.com", "theregister.com", "news.google.com", "figma.com", "pragmaticengineer.com", "lwn.net"],
-  "audience": "Software engineers and AI builders who want to understand how things work, not just what launched.",
+  "audience": "Software engineers and AI builders who want to understand how things work, not just what launched. Also people who follow AI and technology but don't write code: they read the Plain English facet.",
   "lookFor": [
     "New models, research and engineering write-ups from AI labs",
     "AI agents, coding tools, evals, inference and training in practice",
     "Databases, distributed systems, reliability and incident reports",
-    "Developer tools and open source projects worth trying"
+    "Developer tools and open source projects worth trying",
+    "Security holes, outages and breaking changes that people running software need to act on",
+    "AI and technology changes that affect people who don't write code: what they use, their privacy, safety and work"
   ],
   "skip": [
     "Funding rounds, share prices, hiring and executive news",

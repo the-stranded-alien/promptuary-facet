@@ -33,6 +33,14 @@ export const TOPICS = [
   { id: "tools", label: "Dev tools", facet: "teal" },
 ] as const;
 
+/** What a story means for people who run software. The On Call facet uses these. */
+export const TAGS = [
+  { id: "security", label: "Security" },
+  { id: "reliability", label: "Reliability" },
+  { id: "breaking", label: "Breaking change" },
+] as const;
+
+export type TagId = (typeof TAGS)[number]["id"];
 export type SourceId = (typeof SOURCES)[number]["id"];
 export type TypeId = (typeof TYPES)[number]["id"];
 export type TopicId = (typeof TOPICS)[number]["id"];

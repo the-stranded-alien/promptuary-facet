@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyPicks, canonicalUrl, copiedWords, fresh, justOut, knownFrom, onSite, picksSchema, robotsAllow, sameTitle, targetDay, tidyUrl, wanted, type Collected, type Item, type Picks, type Reading } from "@/pipeline/core";
+import { applyPicks, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, targetDay, tidyUrl, wanted, type Collected, type Item, type Picks, type Reading } from "@/pipeline/core";
 import { parseArticle, parseFeed } from "@/pipeline/web";
 import { parseConfig } from "@/lib/sources";
 import type { EditionFile } from "@/lib/schema";
@@ -104,17 +104,33 @@ describe("reading feeds and pages", () => {
   it("gives paper authors in reading order", () => expect(parseArticle('<html><head><meta name="citation_author" content="Zhang, Hengbin"></head><body>x</body></html>').authors).toEqual(["Hengbin Zhang"]));
 });
 
+describe("checking facts against the article", () => {
+  const article = "JFrog counted 9,112 malicious skills in nine days. Speed rose 4.47x on the Galaxy S26, and 1,300,000 people use macOS. A large language model wrote Git 2.98.1. In 2024 it cost $12.50.";
+  it("accepts the same facts said another way", () => {
+    expect(notInArticle("JFrog found about 9,100 in 9 days, up to 4.5 times faster. Some 1.3 million people use Macs. The LLM wrote Git 2.98.1, and it cost 12.5 dollars in 2024. Wonderful things follow.", article)).toEqual([]);
+  });
+  it("finds numbers and names that aren't there", () => {
+    expect(notInArticle("JFrog found 9,200 of them in 11 days, says Google. GitHub paid $15, in 2025, for Git 2.99.1.", article)).toEqual(["9200", "11", "15", "2025", "2.99.1", "Google", "GitHub"]);
+  });
+});
+
+it("groups titles about one event", () => {
+  expect(sameEvent([{ key: "a", title: "Acme releases Titan 4, its largest open model" }, { key: "b", title: "How to tune Postgres" }, { key: "c", title: "Titan 4: Acme's largest open model yet" }, { key: "d", title: "Titan 4" }])).toEqual([["a", "c", "d"]]);
+  expect(sameEvent([{ key: "a", title: "Acme raises prices for teams" }, { key: "b", title: "Acme hires a new chief for Europe" }, { key: "c", title: "Rust" }, { key: "d", title: "A year of Rust" }])).toEqual([]);
+});
+
 describe("adding picks to an edition", () => {
   const article = "The engine keeps every page in memory and writes a small log so that a crash never loses more than the last few milliseconds of work.";
-  const collected: Collected = { day: "2026-12-22", at: "", candidates: [
+  const collected: Collected = { day: "2026-12-22", at: "2026-12-22T06:29:00.000Z", candidates: [
     { ...item({ discussionUrl: "https://news.ycombinator.com/item?id=1" }), key: "hn-1", source: "hn", group: "hn" },
     { ...item({ title: "Another thing entirely here", url: "https://example.com/b" }), key: "hn-2", source: "hn", group: "hn" },
   ] };
-  const pick = (over = {}) => ({ key: "hn-1", title: "A database that lives in memory", type: "deep_dive", topic: "databases", whyRead: "Read this to see how little a database has to write to stay safe.", scores: { interest: 8, depth: 8, novelty: 8, utility: 8 }, ...over });
+  const pick = (over = {}) => ({ key: "hn-1", title: "A database that lives in memory", type: "deep_dive", topic: "databases", whyRead: "Read this to see how little a database has to write to stay safe.", scores: { interest: 8, depth: 8, novelty: 8, utility: 8 }, relevant: { useful: true, new: true, substance: true, because: "Explains how to stay safe with less writing." }, impact: 7, original: true, ...over });
   const readings = new Map<string, Reading>([["hn-1", { full: true, url: "https://example.com/a", text: article }], ["hn-2", { full: false, url: "https://example.com/b", text: article }]]);
+  const pass = (key: string) => ({ key, reason: "Nothing new for our readers." });
   const edition = { title: "Small logs", intro: "Two looks at how storage engines keep your data safe when things go wrong." };
-  const go = (stories: unknown[], over: { editions?: EditionFile[]; edition?: Picks["edition"] } = {}) =>
-    applyPicks({ collected, readings, editions: over.editions ?? [], picks: picksSchema.parse({ stories, ...("edition" in over ? { edition: over.edition } : { edition }) }) });
+  const go = (stories: unknown[], over: { editions?: EditionFile[]; edition?: Picks["edition"]; passed?: unknown[] } = {}) =>
+    applyPicks({ collected, readings, editions: over.editions ?? [], picks: picksSchema.parse({ stories, passed: over.passed ?? ["hn-1", "hn-2"].filter((k) => !stories.some((s) => (s as { key: string; also?: string[] }).key === k || (s as { also?: string[] }).also?.includes(k))).map(pass), ...("edition" in over ? { edition: over.edition } : { edition }) }) });
 
   it("makes a new page, with the link and discussion from the collected list", () => {
     const r = go([pick()]);
@@ -126,6 +142,18 @@ describe("adding picks to an edition", () => {
     const r = applyPicks({ collected: { ...collected, candidates }, editions: [], readings: new Map(candidates.map((c) => [c.key, { full: true, url: c.url, text: article }])), picks: picksSchema.parse({ edition, stories: candidates.map((c) => pick({ key: c.key, title: c.title })) }) });
     expect(r.problems).toEqual([]);
     expect(r.edition!.stories).toHaveLength(30);
+  });
+  it("merges articles about one event, and keeps why each was picked or passed", () => {
+    const r = go([pick({ also: ["hn-2"], tags: ["reliability"] })]);
+    expect(r.edition!.stories[0]).toMatchObject({ also: [{ url: "https://example.com/b", name: "example.com" }], tags: ["reliability"], published: "2026-12-22T04:00:00.000Z" });
+    expect(r.edition!.stories[0].importance).toBeGreaterThan(go([pick()]).edition!.stories[0].importance!);
+    // Neither article can come back as a story of its own.
+    expect(go([pick({ key: "hn-2", title: "Something else altogether" })], { editions: [r.edition!] }).problems.join()).toMatch(/already published/);
+    const { log } = go([pick()]) as { log: { picked: unknown[]; passed: unknown[] } };
+    expect(log).toMatchObject({ picked: [{ because: "Explains how to stay safe with less writing." }], passed: [{ url: "https://example.com/b", reason: "Nothing new for our readers." }] });
+  });
+  it("needs a yes to every relevance question", () => {
+    expect(() => go([pick({ relevant: { useful: true, new: false, substance: true, because: "It's a nice article." } })])).toThrow(/has to be yes/);
   });
   it("adds to an existing page without changing it", () => {
     const first = go([pick()]).edition!;
@@ -143,6 +171,11 @@ describe("adding picks to an edition", () => {
     ["a new page without a title", [pick()], { edition: undefined }, /needs an edition title/],
     ["an unknown topic", [pick({ topic: "sport" })], {}, /topic/i],
     ["nothing", [], {}, /No stories/],
+    ["an article that was read and forgotten", [pick()], { passed: [] }, /You read hn-2 but didn't decide/],
+    ["one that is both picked and passed", [pick()], { passed: [pass("hn-1"), pass("hn-2")] }, /both picked and passed/],
+    ["the same article under two stories", [pick({ also: ["hn-1"] })], {}, /listed under “also” twice/],
+    ["a number the article doesn't have", [pick({ whyRead: "Read this to see how writes became 40 times faster in one year." })], {}, /doesn't have “40”/],
+    ["a name the plain version made up", [pick({ plain: { title: "Safer files", whyRead: "Read this if you store photos and worry, as the team at Oracle does." } })], {}, /doesn't have “Oracle”/],
   ])("refuses %s", (_, stories, over, why) => {
     const r = go(stories, over);
     expect(r.edition).toBeNull();

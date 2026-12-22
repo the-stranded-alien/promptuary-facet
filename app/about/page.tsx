@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ALL, FACETS } from "@/lib/facets";
 import { HUB_URL } from "@/lib/taxonomy";
 
 export const metadata: Metadata = { title: "About", description: "What Facet is and how stories are chosen.", alternates: { canonical: "/about/" } };
@@ -11,15 +12,18 @@ export default function Page() {
         <p>Facet is Promptuary&apos;s newsletter. Each edition is a short list of engineering and AI reading, with one plain reason to read each piece.</p>
         <p>The name comes from the Promptuary logo, a cube with coloured faces. Each edition shows one more side of the field.</p>
         <p>The pictures are built from the same cube. The amber block is the part the story is about. Each topic has a coloured dot, and Filter shows only the topics, sources or types you want.</p>
+        <h2>Facets</h2>
+        <p>A facet is a way to read the same newsletter. It decides which stories you see, which one leads and in what order. Switch at the top of any edition, or press 1 to 9. Settings, Your facet sets the one Facet opens in, and lets you make your own from topics, sources and words. Your choices stay on your device.</p>
+        <ul>{FACETS.map((f) => <li key={f.id}><a href={f.id === ALL.id ? "/?facet=all" : `/?facet=${f.id}`}>{f.name}</a>: {f.about[0].toLowerCase() + f.about.slice(1)}{f.id !== ALL.id && <> <a href={`/rss/${f.id}.xml`}>Its feed</a></>}</li>)}</ul>
         <h2>How stories are chosen</h2>
-        <p>We choose the sources: engineering blogs, AI labs, research papers, Hacker News and a few news sites. Twice a day an AI model, Claude, goes through what&apos;s new there, opens the articles that look useful, and writes the reason to read and the summary in its own words.</p>
-        <p>Nobody checks a story before it&apos;s published, so a summary can be wrong. Every story links to the original. Trust that over our notes.</p>
-        <h2>How stories are scored</h2>
-        <p>Every story gets a score from 1 to 10 for interest, and usually for depth, usefulness and novelty as well. The overall score is a weighted average: interest counts for 40%, depth 25%, usefulness 20% and novelty 15%. The scores are the AI&apos;s opinion, there to help you pick what to read first.</p>
+        <p>We choose the sources: engineering blogs, AI labs, research papers, Hacker News and a few news sites. Twice a day an AI model, Claude, goes through what&apos;s new there, opens the articles that look useful, and writes the reason to read and the summary in its own words. A story has to be useful, new and backed by real detail. There&apos;s no minimum or maximum per day. Several articles about one event become one story.</p>
+        <p>A script refuses numbers and names that aren&apos;t in the article. No person checks a story before it&apos;s published, so a summary can still be wrong. Every story links to the original. Trust that over our notes.</p>
+        <h2>How stories are ordered</h2>
+        <p>The most important story comes first. Importance is worked out from how much it changes for readers (35%), how much it&apos;s being discussed (30%), whether it comes from the people who did the work (20%) and how new it is (15%). Filter lets you sort by date, depth, usefulness or novelty instead. The scores behind those are the AI&apos;s opinion, from 1 to 10.</p>
         <h2>Ways to read</h2>
         <ul>
           <li>On this site, which also works offline once you&apos;ve visited.</li>
-          <li>In a feed reader, with the <a href="/rss.xml">RSS feed</a>.</li>
+          <li>In a feed reader, with the <a href="/rss.xml">RSS feed</a> of every story, or one facet&apos;s feed from the list above.</li>
           <li>On paper or as a PDF: use the print button on any edition.</li>
           <li>As data: the latest edition as <a href="/latest.json">JSON</a>, and every edition as Markdown, listed in <a href="/llms.txt">llms.txt</a>.</li>
         </ul>

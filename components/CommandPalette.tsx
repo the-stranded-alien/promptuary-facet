@@ -2,9 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Contrast, Help, Moon, Newspaper, Search, Settings, Sun, TypeIcon } from "@/icons";
+import { Contrast, Cube, Help, Moon, Newspaper, Search, Settings, Sun, TypeIcon } from "@/icons";
 import { shortDate } from "@/lib/format";
-import { searchDocs } from "@/lib/search";
+import { ALL, fromDoc, inFacet } from "@/lib/facets";
+import { searchDocs, type SearchDoc } from "@/lib/search";
 import { NAV } from "./AppShell";
 import { useFacet } from "./FacetProvider";
 import { Dialog, Kbd } from "./ui";
@@ -23,7 +24,7 @@ export function CommandPalette() {
 }
 
 function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> }) {
-  const { ui, editions, resolvedTheme, prefs, setPrefs } = useFacet();
+  const { ui, editions, resolvedTheme, prefs, setPrefs, facet, facets, setFacet } = useFacet();
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -36,10 +37,16 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
     const has = (s: string) => !q || s.toLowerCase().includes(q);
     const go = (href: string) => () => router.push(href);
     const next = resolvedTheme === "dark" ? "light" : "dark";
+    // The facet being read comes first, then everything else, so nothing is ever unfindable.
+    const hits = q && Array.isArray(docs) ? searchDocs(docs, q, 200) : [];
+    const [inside, outside] = facet.id === ALL.id ? [hits, []] : [hits.filter((d) => inFacet(fromDoc(d), facet)), hits.filter((d) => !inFacet(fromDoc(d), facet))];
+    const story = (group: string, before?: () => void) => (d: SearchDoc): Option => ({ id: `s:${d.id}`, group, title: d.title, detail: d.why, end: shortDate(d.day), icon: <TypeIcon type={d.type} size={16} />, run: () => { before?.(); router.push(`/${d.day}/#${d.id}`); } });
     return [
-      ...(q && Array.isArray(docs) ? searchDocs(docs, q, 20) : []).map((d) => ({ id: `s:${d.id}`, group: "Stories", title: d.title, detail: d.why, end: shortDate(d.day), icon: <TypeIcon type={d.type} size={16} />, run: go(`/${d.day}/#${d.id}`) })),
+      ...inside.slice(0, 20).map(story(facet.id === ALL.id ? "Stories" : `Stories in ${facet.name}`)),
+      ...outside.slice(0, 20).map(story("Other stories", () => setFacet(ALL.id))),
       ...editions.filter((e) => has(`${e.title} edition ${e.number} ${e.date} ${shortDate(e.date)}`)).slice(0, 5).map((e) => ({ id: `e:${e.date}`, group: "Editions", title: e.title, end: shortDate(e.date), icon: <Newspaper size={16} />, run: go(`/${e.date}/`) })),
       ...NAV.filter((n) => has(n.label)).map((n) => ({ id: n.href, group: "Pages", title: n.label, icon: <n.icon size={16} />, run: go(n.href) })),
+      ...facets.filter((f) => f.id !== facet.id && has(`Read ${f.name} facet`)).map((f) => ({ id: `f:${f.id}`, group: "Facets", title: `Read ${f.name}`, detail: f.about, end: String(facets.indexOf(f) + 1), icon: <Cube size={16} />, run: () => { setFacet(f.id); if (!document.querySelector(".f-facets")) router.push("/"); } })),
       ...[
         { id: "theme", title: `Switch to ${next} theme`, icon: next === "light" ? <Sun size={16} /> : <Moon size={16} />, run: () => setPrefs({ theme: next }) },
         { id: "hc", title: prefs.highContrast ? "Turn off high contrast" : "Turn on high contrast", icon: <Contrast size={16} />, run: () => setPrefs({ highContrast: !prefs.highContrast }) },
@@ -47,7 +54,7 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
         { id: "keys", title: "Keyboard shortcuts", end: "?", icon: <Help size={16} />, run: () => ui.setShortcuts(true) },
       ].filter((a) => has(a.title)).map((a) => ({ ...a, group: "Actions" })),
     ];
-  }, [query, docs, editions, resolvedTheme, prefs.highContrast, setPrefs, ui, router]);
+  }, [query, docs, editions, resolvedTheme, prefs.highContrast, setPrefs, ui, router, facet, facets, setFacet]);
 
   const current = Math.min(active, Math.max(0, options.length - 1));
   useEffect(() => { list.current?.querySelector(`[data-index="${current}"]`)?.scrollIntoView({ block: "nearest" }); }, [current]);

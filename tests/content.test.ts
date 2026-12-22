@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseEditions, parseStats } from "@/lib/load";
-import { overall, rank } from "@/lib/rank";
+import { FACETS, hasWord, inFacet, fromStory, storiesIn, type Facet } from "@/lib/facets";
+import { importanceOf, overall, rank } from "@/lib/rank";
 import { searchDocs, toDocs } from "@/lib/search";
 import { checkEdition, isDay } from "@/lib/schema";
 import { editionJsonLd, editionMarkdown, llmsTxt, rss } from "@/lib/feeds";
@@ -57,6 +58,69 @@ describe("ranking", () => {
   });
 });
 
+describe("importance", () => {
+  const usual = { impact: 6, also: 0, original: true, age: 3 };
+  it("rises with impact, discussion, other reports, the original and freshness, within 0 to 10", () => {
+    const base = importanceOf(usual);
+    for (const more of [{ impact: 8 }, { points: 300 }, { also: 2 }]) expect(importanceOf({ ...usual, ...more })).toBeGreaterThan(base);
+    for (const less of [{ original: false }, { age: 30 }]) expect(importanceOf({ ...usual, ...less })).toBeLessThan(base);
+    expect(importanceOf({ impact: 10, points: 9000, also: 9, original: true, age: 0 })).toBe(10);
+  });
+  it("puts a big event above a well-written small one", () => {
+    expect(importanceOf({ impact: 9, points: 600, also: 2, original: true, age: 5 })).toBeGreaterThan(importanceOf({ impact: 5, points: 30, also: 0, original: true, age: 5 }) + 2);
+  });
+  it("can be read without, for older editions", () => {
+    const [e] = parseEditions([file("2026-01-01", [story("old", { scores: { interest: 9 } }), story("new", { importance: 7 })])]);
+    expect(rank(e.stories).map((s) => s.id)).toEqual(["new", "old"]);
+  });
+  it("sorts by date too, with undated stories last", () => {
+    const [e] = parseEditions([file("2026-01-01", [story("a"), story("b", { published: "2026-01-01T03:00:00Z" }), story("c", { published: "2026-01-01T09:00:00Z" })])]);
+    expect(rank(e.stories, "newest").map((s) => s.id)).toEqual(["c", "b", "a"]);
+  });
+});
+
+describe("facets", () => {
+  const [e] = parseEditions([file("2026-01-01", [
+    story("model", { type: "release", title: "A model from Acme" }), story("paper", { type: "research", topic: "databases", scores: { interest: 5, depth: 6 } }), story("deep", { type: "deep_dive", topic: "systems", scores: { interest: 1, depth: 9 } }),
+    story("hole", { type: "news", topic: "tools", tags: ["security"], plain: { title: "Update your browser", whyRead: "It's quick." } }),
+  ])]);
+  const ids = (f: Partial<Facet>) => storiesIn(e.stories, { id: "my-x", name: "X", about: "", sort: "importance", ...f }).map((s) => s.id).sort();
+  const built = (id: string) => storiesIn(e.stories, FACETS.find((f) => f.id === id)!);
+  it("sort stories into the built-in ones", () => {
+    expect(built("all")).toHaveLength(4);
+    expect(built("frontier").map((s) => s.id)).toEqual(["model"]);
+    expect(built("toolbox").map((s) => s.id)).toEqual(["model"]);
+    expect(built("deep-end").map((s) => s.id)).toEqual(["deep", "paper"]);
+    expect(built("on-call").map((s) => s.id)).toEqual(["hole"]);
+  });
+  it("show the plain words in Plain English, and leave the story alone", () => {
+    expect(built("plain-english")).toMatchObject([{ id: "hole", title: "Update your browser", summary: undefined }]);
+    expect(e.stories[3].title).toBe("Title hole");
+  });
+  it("need a match in every group, and any one within a group", () => {
+    expect(ids({ topics: ["ai", "databases"] })).toEqual(["model", "paper"]);
+    expect(ids({ topics: ["ai", "databases"], kinds: ["research", "security"] })).toEqual(["paper"]);
+    expect(ids({ topics: ["systems"], always: ["acme"] })).toEqual(["deep", "model"]);
+    expect(ids({ always: ["acme"] })).toEqual(["model"]);
+    expect(ids({ always: ["acme"], never: ["Acme"] })).toEqual([]);
+    expect(inFacet(fromStory(e.stories[0]), { ...FACETS[0], never: ["cme"] })).toBe(true);
+  });
+  it("match whole words, plurals and accents", () => {
+    expect(hasWord("He said it", ["ai"])).toBe(false);
+    expect(hasWord("Coding agents, at last", ["agent"])).toBe(true);
+    expect(hasWord("A résumé of C++ news", ["resume"])).toBe(true);
+    expect(hasWord("A résumé of C++ news", ["c++"])).toBe(true);
+    expect(hasWord("anything", [])).toBe(false);
+  });
+  it("have their own feeds, with only their stories and links back to the facet", () => {
+    const x = rss([e], FACETS[2]);
+    expect(x).toContain("Update your browser");
+    expect(x).toContain("https://facet.promptuary.in/2026-01-01/?facet=plain-english");
+    expect(x).not.toContain("Acme");
+    expect(rss([e], { ...FACETS[1], topics: ["engineering"] })).not.toContain("<item>");
+  });
+});
+
 describe("search", () => {
   const docs = toDocs(parseEditions([file("2026-01-01", [story("a", { title: "Raft paper" }), story("b", { whyRead: "Mentions raft too" })])]));
   it("needs every word and puts titles first", () => {
@@ -92,7 +156,10 @@ describe("feeds and email escape what they're given", () => {
 });
 
 it("cleans preferences and slugs", () => {
-  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", highContrast: false, ai: true, font: "newsreader" });
+  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", highContrast: false, ai: true, font: "newsreader", facet: "all", own: [], mute: [] });
+  const own = [{ id: "my-a", name: "Mine", topics: ["ai", "sport"], always: [" Rust ", "Rust", ""], sort: "loudest" }, { id: "frontier", name: "Not mine" }, 3];
+  expect(cleanPrefs({ facet: "my-a", own, mute: ["crypto", 4] })).toMatchObject({ facet: "my-a", own: [{ id: "my-a", topics: ["ai"], always: ["Rust"], sort: "importance" }], mute: ["crypto"] });
+  expect(cleanPrefs({ facet: "my-a" }).facet).toBe("all");
   expect(slugify("Parse, don't Validaté!")).toBe("parse-dont-validate");
 });
 

@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Search } from "@/icons";
+import { ALL, fromDoc, inFacet } from "@/lib/facets";
 import { longDate, monthName, monthWeeks, plural, shortDate, WEEKDAYS } from "@/lib/format";
 import { searchDocs } from "@/lib/search";
 import { typeLabel } from "@/lib/taxonomy";
 import type { EditionMeta } from "@/lib/schema";
 import { useFacet } from "./FacetProvider";
+import { FacetTabs } from "./FacetTabs";
 import { StoryArt } from "./StoryArt";
 import { TopicBar } from "./TopicBar";
 import { SearchField } from "./controls";
@@ -15,18 +17,30 @@ import { EmptyState } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
 
 export function ArchiveView() {
-  const { editions } = useFacet();
+  const { editions: every, facet, facets } = useFacet();
   const [query, setQuery] = useState("");
   const [wanted, setWanted] = useState(false);
-  const docs = useSearchDocs(wanted);
+  const mine = facets.some((f) => f.id.startsWith("my-"));
+  const docs = useSearchDocs(wanted || mine);
+  // Built-in facets are counted when the site is built. Ones the reader made are counted here, from the search index.
+  const own = useMemo(() => {
+    const out: Record<string, Record<string, number>> = {};
+    if (Array.isArray(docs)) for (const f of facets.filter((x) => x.id.startsWith("my-"))) { const by: Record<string, number> = (out[f.id] = {}); for (const d of docs) if (inFacet(fromDoc(d), f)) by[d.day] = (by[d.day] ?? 0) + 1; }
+    return out;
+  }, [docs, facets]);
+  const countIn = (e: EditionMeta, id: string) => (id.startsWith("my-") ? own[id]?.[e.date] ?? 0 : e.facets[id] ?? 0);
+  const counting = facet.id.startsWith("my-") && !own[facet.id];
+  const editions = every.filter((e) => countIn(e, facet.id)).map((e) => ({ ...e, count: countIn(e, facet.id) }));
+  const counts = Object.fromEntries(facets.map((f) => [f.id, f.id.startsWith("my-") && !own[f.id] ? undefined : every.reduce((n, e) => n + countIn(e, f.id), 0)]));
   const q = query.trim();
-  const hits = q && Array.isArray(docs) ? searchDocs(docs, q) : [];
+  const hits = q && Array.isArray(docs) ? searchDocs(docs.filter((d) => inFacet(fromDoc(d), facet)), q) : [];
   const months = [...new Set(editions.map((e) => e.date.slice(0, 7)))];
   const years = [...new Set(months.map((m) => m.slice(0, 4)))];
 
   return (
     <div className="f-page">
-      <header className="f-page-head"><h1>Archive</h1><p className="f-lede">Every edition so far: {plural(editions.length, "edition")}, {plural(editions.reduce((n, e) => n + e.count, 0), "story", "stories")}.</p></header>
+      <header className="f-page-head"><h1>Archive</h1><p className="f-lede">{facet.id === ALL.id ? "Every edition so far" : `Every edition with something for ${facet.name}`}: {plural(editions.length, "edition")}, {plural(editions.reduce((n, e) => n + e.count, 0), "story", "stories")}.</p></header>
+      <FacetTabs counts={counts} />
       <SearchField label="Search stories" placeholder="Search titles, authors and topics" value={query} onFocus={() => setWanted(true)} onChange={(v) => { setWanted(true); setQuery(v); }} />
       {q ? (
         <section aria-label="Search results">
@@ -38,8 +52,10 @@ export function ArchiveView() {
               ))}
             </ul>
           )}
-          {Array.isArray(docs) && !hits.length && <EmptyState icon={Search} title={`Nothing matches “${q}”`}>Try fewer words, or part of a title.</EmptyState>}
+          {Array.isArray(docs) && !hits.length && <EmptyState icon={Search} title={`Nothing matches “${q}”`}>{facet.id === ALL.id ? "Try fewer words, or part of a title." : `This searched ${facet.name} only. Choose All above to search everything.`}</EmptyState>}
         </section>
+      ) : !editions.length ? (
+        <EmptyState icon={Search} title={counting ? (docs === "failed" ? "This facet can't be counted offline" : "Counting stories…") : `No edition has a story for ${facet.name} yet`}>{counting ? "Facets you made are matched on your device." : "It fills up as new editions come out."}</EmptyState>
       ) : years.map((y) => (
         <section key={y} className="f-year" aria-labelledby={`y${y}`}>
           <h2 id={`y${y}`}>{y}</h2>

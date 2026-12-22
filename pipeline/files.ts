@@ -6,6 +6,8 @@ import type { Collected } from "./core";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 export const WORK = path.join(ROOT, ".facet");
+/** What each run decided and why. */
+export const RUNS = path.join(ROOT, "content/runs");
 export const EDITIONS = path.join(ROOT, "content/editions");
 export const loadConfig = () => parseConfig(fs.readFileSync(path.join(ROOT, "config/sources.json"), "utf8"));
 /** The published editions as their files say, without the computed number. */

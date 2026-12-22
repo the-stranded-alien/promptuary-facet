@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { Bookmark, CheckCircle, ChevronDown, Link as LinkIcon, Message, More, Notes, Share } from "@/icons";
 import { artFor } from "@/lib/art";
 import { byline, domainOf } from "@/lib/format";
@@ -54,6 +54,7 @@ export function StoryCard({ story, day, look, note, preview, active }: { story: 
       </h2>
       <p className="f-story-by"><span className="f-mono">{domainOf(story.url)}</span>{story.authors.length > 0 && <span>{byline(story.authors)}</span>}</p>
       <p className="f-story-why">{story.whyRead}</p>
+      {story.also && story.also.length > 0 && <p className="f-story-also">Also covered by {story.also.map((a, i) => <Fragment key={a.url}>{i > 0 && (i === story.also!.length - 1 ? " and " : ", ")}<a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a></Fragment>)}</p>}
       {!preview && (
         <div className="f-story-actions">
           <button type="button" className="f-act" data-on={saved || undefined} disabled={busy} onClick={() => toggleSaved(ref)}>

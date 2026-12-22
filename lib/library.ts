@@ -24,6 +24,8 @@ export const draftStorySchema = z.object({
   key: z.string(), title: z.string(), url: z.string(), authors: z.string(), source: z.string(), type: z.string(), topic: z.string(),
   whyRead: z.string(), summary: z.string(), interest: z.string(), depth: z.string(), novelty: z.string(), utility: z.string(), discussionUrl: z.string(),
   id: z.string(), art: z.string().optional(),
+  /** What Compose doesn't edit, such as importance and the plain-language version, kept so exporting an edition doesn't lose it. */
+  extra: z.record(z.string(), z.unknown()).optional(),
 });
 export const draftSchema = z.object({ id, date: z.string(), title: z.string(), intro: z.string(), stories: z.array(draftStorySchema), updatedAt: z.number() });
 

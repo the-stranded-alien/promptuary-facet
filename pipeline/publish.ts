@@ -1,12 +1,12 @@
 /**
  * npm run publish-edition            checks .facet/picks.json, writes the edition and builds the site
- * npm run publish-edition -- --push  and then commits that one file and pushes it to main
+ * npm run publish-edition -- --push  and then commits the edition and the run's log, and pushes them to main
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { applyPicks, picksSchema, type Reading } from "./core";
-import { EDITIONS, loadCollected, loadEditions, readingFile, ROOT, run, save, WORK } from "./files";
+import { EDITIONS, loadCollected, loadEditions, ROOT, run, RUNS, save, WORK } from "./files";
 
 const git = (...a: string[]) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
 const npm = (script: string) => execFileSync("npm", ["run", "--silent", script], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -29,22 +29,27 @@ run(async () => {
   const parsed = picksSchema.safeParse(JSON.parse(fs.readFileSync(picksFile, "utf8")));
   if (!parsed.success) throw new Error(`.facet/picks.json:\n${parsed.error.issues.map((i) => `  ${i.path.join(".")}: ${i.message}`).join("\n")}`);
   const readings = new Map<string, Reading>();
-  for (const { key } of parsed.data.stories) if (/^[a-z0-9-]+$/.test(key) && fs.existsSync(readingFile(key))) readings.set(key, JSON.parse(fs.readFileSync(readingFile(key), "utf8")) as Reading);
+  const texts = path.join(WORK, "text");
+  for (const f of fs.existsSync(texts) ? fs.readdirSync(texts) : []) if (f.endsWith(".json")) readings.set(f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(texts, f), "utf8")) as Reading);
 
   const before = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-  const { edition, problems } = applyPicks({ collected, picks: parsed.data, readings, editions: loadEditions() });
-  if (!edition) throw new Error(`Nothing was published. Fix these and run it again:\n${problems.map((p) => `  ${p}`).join("\n")}`);
+  const result = applyPicks({ collected, picks: parsed.data, readings, editions: loadEditions() });
+  if (!result.edition) throw new Error(`Nothing was published. Fix these and run it again:\n${result.problems.map((p) => `  ${p}`).join("\n")}`);
+  const { edition, log } = result;
+  const logFile = path.join(RUNS, `${collected.at.slice(0, 16).replace(":", "")}.json`);
   save(file, edition);
+  save(logFile, log);
   try { npm("check"); npm("build"); } catch (e) {
+    fs.rmSync(logFile, { force: true });
     if (before === null) fs.rmSync(file); else fs.writeFileSync(file, before);
     const x = e as { stdout?: string; stderr?: string };
     throw new Error(`The site didn't build, so the edition was put back as it was.\n${`${x.stdout ?? ""}${x.stderr ?? ""}`.slice(-3000)}`);
   }
   const n = parsed.data.stories.length;
-  console.log(`${rel}: ${n} added, ${edition.stories.length} in all.`);
+  console.log(`${rel}: ${n} added, ${edition.stories.length} in all. Most important first:\n${[...log.picked].sort((a, b) => b.importance - a.importance).map((p) => `  ${p.importance.toFixed(1)}  ${p.id}`).join("\n")}`);
   if (!push) return;
 
-  git("add", "--", rel);
+  git("add", "--", rel, path.relative(ROOT, logFile));
   git("commit", "-m", `Edition ${collected.day}: add ${n} ${n === 1 ? "story" : "stories"}\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>`);
   for (let tries = 1; ; tries++) {
     try { git("push", "origin", "HEAD:main"); break; } catch (e) {

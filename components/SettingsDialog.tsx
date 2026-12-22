@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Contrast, Download, ExternalLink, History, Info, Lock, Monitor, Moon, Sparkles, Sun, Trash, Upload, type Icon } from "@/icons";
+import { Contrast, Cube, Download, ExternalLink, History, Info, Lock, Monitor, Moon, Sparkles, Sun, Trash, Upload, type Icon } from "@/icons";
 import { download, plural, today } from "@/lib/format";
+import { cleanWords, MAX_OWN } from "@/lib/facets";
 import { emptyLibrary, mergeLibrary } from "@/lib/library";
 import { FONTS, type ThemeChoice } from "@/lib/prefs";
 import { APP_VERSION, RELEASES } from "@/lib/releases";
 import { HUB_URL } from "@/lib/taxonomy";
 import { Segmented, Switch } from "./controls";
+import { FacetSettings } from "./FacetSettings";
 import { Dialog } from "./ui";
 import { libraryStore, useFacet, type SettingsTab } from "./FacetProvider";
 
 const TABS: { id: SettingsTab; label: string; icon: Icon }[] = [
   { id: "appearance", label: "Appearance", icon: Contrast },
+  { id: "facet", label: "Your facet", icon: Cube },
   { id: "features", label: "Features", icon: Sparkles },
   { id: "storage", label: "Storage", icon: Lock },
   { id: "about", label: "About", icon: Info },
@@ -82,7 +85,7 @@ function Features() {
 }
 
 function Storage() {
-  const { library, libraryState, toast, confirm } = useFacet();
+  const { library, libraryState, prefs, setPrefs, toast, confirm } = useFacet();
   const file = useRef<HTMLInputElement>(null);
   const [usage, setUsage] = useState("");
   const [persisted, setPersisted] = useState<boolean | null>(null);
@@ -98,22 +101,25 @@ function Storage() {
 
   const n = { saved: Object.keys(library.saved).length, notes: Object.keys(library.notes).length, read: Object.keys(library.read).length, drafts: Object.keys(library.drafts).length };
   const any = n.saved + n.notes + n.read + n.drafts > 0;
+  const mine = prefs.own.length + prefs.mute.length > 0;
   const ready = libraryState === "ready";
 
   async function exportBackup() {
     const { makeBackup } = await import("@/lib/backup");
-    download(`facet-backup-${today()}.zip`, makeBackup(library), "application/zip");
+    download(`facet-backup-${today()}.zip`, makeBackup(library, { own: prefs.own, mute: prefs.mute }), "application/zip");
     toast({ message: "Backup downloaded. Keep it somewhere safe." });
   }
   async function restore(f: File) {
     try {
       const { readBackup } = await import("@/lib/backup");
-      const incoming = readBackup(new Uint8Array(await f.arrayBuffer()));
+      const { library: incoming, own, mute } = readBackup(new Uint8Array(await f.arrayBuffer()));
       const before = libraryStore.get().library;
       if (!(await libraryStore.replace(mergeLibrary(before, incoming)))) return;
+      const was = { own: prefs.own, mute: prefs.mute };
+      setPrefs({ own: [...was.own, ...own.filter((f) => !was.own.some((x) => x.id === f.id))].slice(0, MAX_OWN), mute: cleanWords([...was.mute, ...mute]) });
       toast({
-        message: `Restored ${plural(Object.keys(incoming.saved).length, "saved story", "saved stories")} and ${plural(Object.keys(incoming.notes).length, "note")}.`,
-        action: { label: "Undo", run: () => void libraryStore.replace(before) },
+        message: `Restored ${plural(Object.keys(incoming.saved).length, "saved story", "saved stories")} and ${plural(Object.keys(incoming.notes).length, "note")}${own.length ? `, and ${plural(own.length, "facet")} you made` : ""}.`,
+        action: { label: "Undo", run: () => { setPrefs(was); void libraryStore.replace(before); } },
       });
     } catch (e) {
       toast({ tone: "error", message: (e as Error).message });
@@ -135,8 +141,8 @@ function Storage() {
         <div className="d">{plural(n.saved, "saved story", "saved stories")} · {plural(n.notes, "note")} · {n.read} read · {plural(n.drafts, "draft")}</div>
       </div></div>
       <div className="f-setting">
-        <div><div className="t">Back up</div><div className="d">Download a .zip you can restore here or in another browser.</div></div>
-        <button type="button" className="f-btn f-btn-secondary f-btn-sm" onClick={exportBackup} disabled={!any}><Download size={14} /> Export</button>
+        <div><div className="t">Back up</div><div className="d">Download a .zip with your data and the facets you made, to restore here or in another browser.</div></div>
+        <button type="button" className="f-btn f-btn-secondary f-btn-sm" onClick={exportBackup} disabled={!any && !mine}><Download size={14} /> Export</button>
       </div>
       <div className="f-setting">
         <div><div className="t">Restore</div><div className="d">Adds to what&apos;s here. If a note differs, the newer one is kept and the older one goes into its history.</div></div>
@@ -219,6 +225,7 @@ export function SettingsDialog() {
         </div>
         <div className="f-settings-pane" role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${tab}`} tabIndex={0}>
           {tab === "appearance" && <Appearance />}
+          {tab === "facet" && <FacetSettings />}
           {tab === "features" && <Features />}
           {tab === "storage" && <Storage />}
           {tab === "about" && <About />}

@@ -137,7 +137,10 @@
         "depth": 7,
         "novelty": 6,
         "utility": 8
-      }
+      },
+      "tags": [
+        "reliability"
+      ]
     },
     {
       "id": "llm-command-line",
@@ -177,7 +180,15 @@
         "novelty": 9,
         "utility": 10
       },
-      "discussionUrl": "https://news.ycombinator.com/item?id=50992330"
+      "discussionUrl": "https://news.ycombinator.com/item?id=50992330",
+      "plain": {
+        "title": "Fake add-ons for AI assistants stole people's passwords",
+        "whyRead": "Read this before you add a skill to an AI assistant. Fake copies of popular ones climbed a public ranking and ran a hidden program when they were installed.",
+        "summary": "JFrog, a security company, counted about 9,100 of these fakes. On Windows computers they took passwords saved in the browser, website logins and crypto wallet data. They did nothing on Macs.\n\nThe download counts look made up, so being popular was no proof of being safe. Check who published an add-on, not only what it's called."
+      },
+      "tags": [
+        "security"
+      ]
     },
     {
       "id": "how-cloudflare-counts-requests-across-340-data-centers",
@@ -219,7 +230,10 @@
         "depth": 8,
         "novelty": 7,
         "utility": 9
-      }
+      },
+      "tags": [
+        "reliability"
+      ]
     },
     {
       "id": "why-metalbear-wrote-its-own-tcp-multiplexer",
@@ -284,7 +298,15 @@
         "depth": 7,
         "novelty": 7,
         "utility": 8
-      }
+      },
+      "plain": {
+        "title": "Meta is moving early to encryption meant to outlast future computers",
+        "whyRead": "Read this to see why a big company is replacing the maths that keeps messages and accounts private, before anyone can break it.",
+        "summary": "Today's encryption isn't broken, and Meta says so. But it now wants its planned work finished by the end of 2027, because recent research helped by AI has made the safety margin smaller.\n\nNew keys, the secret codes that lock data, combine an older method with a newer one."
+      },
+      "tags": [
+        "security"
+      ]
     },
     {
       "id": "netflix-builds-a-live-graph-of-its-ads-business",
@@ -327,6 +349,11 @@
         "depth": 7,
         "novelty": 8,
         "utility": 7
+      },
+      "plain": {
+        "title": "A trick that lets AI answer faster on a phone",
+        "whyRead": "Read this to see how AI can run on the phone itself, and what makes it quick enough to be useful there.",
+        "summary": "A small AI guesses the next few words, and a bigger one checks them. The answer is meant to come out the same, only sooner.\n\nLiquid AI, which built it, measured speeds up to 4.5 times faster. It needs a recent phone or laptop."
       }
     },
     {
@@ -348,7 +375,10 @@
         "novelty": 7,
         "utility": 8
       },
-      "discussionUrl": "https://news.ycombinator.com/item?id=50994523"
+      "discussionUrl": "https://news.ycombinator.com/item?id=50994523",
+      "tags": [
+        "breaking"
+      ]
     },
     {
       "id": "twinenv-bench-coding-agents-fail-when-the-host-differs-from",
@@ -417,6 +447,11 @@
         "depth": 6,
         "novelty": 7,
         "utility": 6
+      },
+      "plain": {
+        "title": "How much of an AI company's own work is now done by AI",
+        "whyRead": "Read this for a look at how one AI company says its staff use AI, and remember that it measured itself.",
+        "summary": "Anthropic says its staff increasingly act like managers: AI does most of the analysis and building while a person directs it. Deciding what to work on is still mostly done by people.\n\nIt says no area runs entirely without people, and that it isn't sure how much all this speeds up progress."
       }
     },
     {
@@ -437,7 +472,10 @@
         "depth": 6,
         "novelty": 7,
         "utility": 7
-      }
+      },
+      "tags": [
+        "security"
+      ]
     },
     {
       "id": "claude-opus-5-6-and-sonnet-5-6-ship-with-safeguards-that-red",
@@ -458,7 +496,12 @@
         "novelty": 7,
         "utility": 8
       },
-      "discussionUrl": "https://news.ycombinator.com/item?id=50995718"
+      "discussionUrl": "https://news.ycombinator.com/item?id=50995718",
+      "plain": {
+        "title": "New Claude models are out, and some questions go to an older one",
+        "whyRead": "Read this if you use Claude. The new models cost the same per use as the ones before, but requests on a few sensitive subjects may be answered by an earlier model.",
+        "summary": "Anthropic released Opus 5.6 and Sonnet 5.6. It says the first is better with images, charts and 3D, and the second is more dependable for large amounts of work. Sonnet 5.6 is now what people on the free plan get.\n\nThe extra checks cover areas such as biology and computer security. Anthropic says they are cautious and may sometimes block useful work."
+      }
     },
     {
       "id": "openai-gpt-6-2-cyber-targets-exploit-finding-and-binary-patc",
@@ -478,7 +521,15 @@
         "depth": 5,
         "novelty": 7,
         "utility": 6
-      }
+      },
+      "plain": {
+        "title": "OpenAI made an AI that finds and fixes security holes, and limits who can use it",
+        "whyRead": "Read this to understand why some AI is kept from the public: a tool that finds weak spots in software can help defenders and attackers alike.",
+        "summary": "OpenAI says GPT-6.2 Cyber can find a way into software, repair the hole and test its own repair. Only selected customers can use it.\n\nThe results come from OpenAI itself, so treat them as claims, not proof."
+      },
+      "tags": [
+        "security"
+      ]
     },
     {
       "id": "anthropic-publishes-two-reports-on-how-it-trains-and-tests-c",
@@ -518,6 +569,11 @@
         "depth": 6,
         "novelty": 8,
         "utility": 5
+      },
+      "plain": {
+        "title": "An AI company tried waiting two weeks before using its own new model",
+        "whyRead": "Read this if you wonder whether AI companies can slow down on purpose. This is one attempt, with early numbers.",
+        "summary": "For 14 days, Anthropic let its safety teams use a new model but paused using it to make AI more capable. It says that kind of work made up 0.3% of use, against about 12% for the model before.\n\nIt also found that safety work and ordinary improvement work can look alike, so strict limits could slow the safety work too."
       }
     },
     {
@@ -575,7 +631,10 @@
         "depth": 6,
         "novelty": 7,
         "utility": 6
-      }
+      },
+      "tags": [
+        "security"
+      ]
     },
     {
       "id": "cotwatch-tests-activation-oracles-as-monitors-of-chain-of-th",

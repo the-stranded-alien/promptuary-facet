@@ -1,3 +1,5 @@
+import { ALL, cleanWords, FACETS, ownFacets, type Facet } from "./facets";
+
 export const PREFS_KEY = "facet-prefs";
 export type ThemeChoice = "system" | "light" | "dark";
 /** The font stories are set in. The first is the default. Each has a rule in app/globals.css and a file in app/fonts.ts. */
@@ -9,12 +11,24 @@ export const FONTS = [
   { id: "atkinson", label: "Atkinson Hyperlegible", note: "Letters that are hard to mix up, for low vision." },
 ] as const;
 export type FontChoice = (typeof FONTS)[number]["id"];
-export interface Prefs { theme: ThemeChoice; highContrast: boolean; ai: boolean; font: FontChoice }
-export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", highContrast: false, ai: true, font: "newsreader" }) as Prefs;
+export interface Prefs {
+  theme: ThemeChoice; highContrast: boolean; ai: boolean; font: FontChoice;
+  /** The facet every edition opens in. */
+  facet: string;
+  /** Facets the reader made. */
+  own: Facet[];
+  /** Stories with these words are hidden in every facet. */
+  mute: string[];
+}
+export const DEFAULT_PREFS: Prefs = Object.freeze({ theme: "system", highContrast: false, ai: true, font: "newsreader", facet: ALL.id, own: [], mute: [] }) as Prefs;
 
 export function cleanPrefs(raw: unknown): Prefs {
   const r = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
-  return { theme: r.theme === "light" || r.theme === "dark" ? r.theme : "system", highContrast: r.highContrast === true, ai: r.ai !== false, font: FONTS.find((f) => f.id === r.font)?.id ?? DEFAULT_PREFS.font };
+  const own = ownFacets(r.own);
+  return {
+    theme: r.theme === "light" || r.theme === "dark" ? r.theme : "system", highContrast: r.highContrast === true, ai: r.ai !== false, font: FONTS.find((f) => f.id === r.font)?.id ?? DEFAULT_PREFS.font,
+    facet: [...FACETS, ...own].find((f) => f.id === r.facet)?.id ?? ALL.id, own, mute: cleanWords(Array.isArray(r.mute) ? r.mute.filter((w) => typeof w === "string") : []),
+  };
 }
 
 const listeners = new Set<() => void>();
@@ -41,4 +55,36 @@ export const prefsStore = {
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(value)); } catch { /* applies until the tab closes */ }
   },
   subscribe(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; },
+};
+
+/**
+ * The facet being read right now. It starts as the one in the link, then the one last used in this tab, then the
+ * default. null until the browser has looked, so the first render matches the page as it was built.
+ */
+export const VIEW_KEY = "facet-view";
+let view: string | null = null;
+let looked = false;
+const viewers = new Set<() => void>();
+const exists = (id: string | null) => id !== null && [...FACETS, ...prefsStore.get().own].some((f) => f.id === id);
+const linked = () => { const id = new URLSearchParams(location.search).get("facet"); return exists(id) ? id : null; };
+export const viewStore = {
+  get(): string | null {
+    if (!looked && typeof window !== "undefined") {
+      looked = true;
+      try { view = linked() ?? sessionStorage.getItem(VIEW_KEY); } catch { view = linked(); }
+    }
+    return view;
+  },
+  server: () => null,
+  set(id: string | null) {
+    looked = true;
+    view = id;
+    viewers.forEach((l) => l());
+    try { if (id === null) sessionStorage.removeItem(VIEW_KEY); else sessionStorage.setItem(VIEW_KEY, id); } catch { /* lasts until the page is left */ }
+  },
+  /** What should be showing, once a facet that no longer exists is ruled out. */
+  wanted: () => { const id = viewStore.get(); return exists(id) ? id : prefsStore.get().facet; },
+  /** A link to a facet that was followed without reloading. */
+  follow() { const id = linked(); if (id && id !== viewStore.get()) viewStore.set(id); },
+  subscribe(l: () => void) { viewers.add(l); return () => { viewers.delete(l); }; },
 };

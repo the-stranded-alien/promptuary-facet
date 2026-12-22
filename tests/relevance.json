@@ -1,0 +1,628 @@
+{
+  "note": "Labelled by Claude on 2026-12-22 from titles and descriptions. A person hasn't checked them yet. Change any label you disagree with.",
+  "articles": [
+    {
+      "title": "\"I can't give you that tokenizer\"",
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "excerpt": "",
+      "relevant": false,
+      "why": "A shared chat with no context or detail."
+    },
+    {
+      "title": "Pi Roam",
+      "url": "https://pi.dev/roam",
+      "excerpt": "",
+      "relevant": true,
+      "why": "New open source agent tool people can run."
+    },
+    {
+      "title": "OpenAI Voyager",
+      "url": "https://openai.com/index/voyager/",
+      "excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+      "relevant": true,
+      "why": "Opens access to unreleased models for research groups."
+    },
+    {
+      "title": "Google Antigravity on Android and iOS",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "excerpt": "",
+      "relevant": true,
+      "why": "A coding agent reaches phones; changes how people work."
+    },
+    {
+      "title": "Working on Servo and improving the web platform for everyone",
+      "url": "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/",
+      "excerpt": "",
+      "relevant": true,
+      "why": "First-hand engineering, with numbers and a spec change."
+    },
+    {
+      "title": "Kimi K3.2 Flash",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "excerpt": "",
+      "relevant": true,
+      "why": "New model release from a lab."
+    },
+    {
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+      "excerpt": "",
+      "relevant": false,
+      "why": "Speculation about motives."
+    },
+    {
+      "title": "Opus 5.6 blocks any research in number theory and algebraic geometry",
+      "url": "https://twitter.com/littmath/status/2135122318204526837",
+      "excerpt": "",
+      "relevant": false,
+      "why": "A complaint in a social post, without evidence to check."
+    },
+    {
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "excerpt": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a free reset for Anthropic s",
+      "relevant": true,
+      "why": "First-hand testing of a new release, with its limits."
+    },
+    {
+      "title": "Darktable 5.8",
+      "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
+      "excerpt": "",
+      "relevant": false,
+      "why": "Photo software release outside our subjects."
+    },
+    {
+      "title": "Apple Container (2025)",
+      "url": "https://github.com/apple/container",
+      "excerpt": "",
+      "relevant": true,
+      "why": "Open source tool developers can use, if there is something new in it."
+    },
+    {
+      "title": "Nvidia and SpaceXSI Join the Frontier Model Forum",
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "excerpt": "",
+      "relevant": false,
+      "why": "Membership news for an industry group."
+    },
+    {
+      "title": "macOS Golden Gate 27.3.1 Released",
+      "url": "https://support.apple.com/en-us/150285",
+      "excerpt": "",
+      "relevant": true,
+      "why": "A system update many readers have to install."
+    },
+    {
+      "title": "Lost John le Carré novella featuring George Smiley discovered in Oxford",
+      "url": "https://www.theguardian.com/books/2026/dec/10/lost-john-le-carre-novella-featuring-george-smiley-at-his-most-subtle-discovered-in-oxford",
+      "excerpt": "",
+      "relevant": false,
+      "why": "Literature, not technology."
+    },
+    {
+      "title": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+      "url": "https://mesmer.tools/free-tools/tts-generator",
+      "excerpt": "",
+      "relevant": true,
+      "why": "Small, fast speech model with a method to learn from."
+    },
+    {
+      "title": "GNM – Google's new open-source 3D digital human head engine",
+      "url": "https://google.github.io/GNM/",
+      "excerpt": "",
+      "relevant": true,
+      "why": "Open source release from a research team."
+    },
+    {
+      "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
+      "url": "https://sparcero.com/apis/eu-uk-exchanges/",
+      "excerpt": "",
+      "relevant": true,
+      "why": "Free data source developers can build on."
+    },
+    {
+      "title": "Updating Claude’s constitution",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "excerpt": "Today we’re publishing an updated version of Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude. Claude is becoming more capable and working with more autonomy, including in situations we can’t anticipate and on tasks humans may not always check. Th",
+      "relevant": true,
+      "why": "Changes how a widely used model is meant to behave."
+    },
+    {
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "excerpt": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "relevant": true,
+      "why": "What a model did in real research, with preprints."
+    },
+    {
+      "title": "The next generation of game development",
+      "url": "https://openai.com/index/next-generation-game-development",
+      "excerpt": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+      "relevant": true,
+      "why": "A detailed account of building with agents."
+    },
+    {
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "excerpt": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
+      "relevant": false,
+      "why": "Customer story written as marketing."
+    },
+    {
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "excerpt": "",
+      "relevant": true,
+      "why": "A working guide with code."
+    },
+    {
+      "title": "Demystifying Thinking With Images",
+      "url": "https://arxiv.org/abs/2612.12272",
+      "excerpt": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performa",
+      "relevant": true,
+      "why": "Widely discussed paper on a common technique."
+    },
+    {
+      "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+      "url": "https://arxiv.org/abs/2612.31363",
+      "excerpt": "Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences. To address this challeng",
+      "relevant": false,
+      "why": "Narrow 3D vision result."
+    },
+    {
+      "title": "Can Video Generation Models Really Learn to Reason?",
+      "url": "https://arxiv.org/abs/2612.19990",
+      "excerpt": "Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can video generation models really learn to reason through post-training, or do they merely fit familiar ta",
+      "relevant": true,
+      "why": "Tests a popular claim about video models."
+    },
+    {
+      "title": "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+      "url": "https://arxiv.org/abs/2612.29491",
+      "excerpt": "Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into s",
+      "relevant": true,
+      "why": "Method for training long-running agents."
+    },
+    {
+      "title": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
+      "url": "https://arxiv.org/abs/2612.31262",
+      "excerpt": "While autonomous agents increasingly master software code and symbolic reasoning, synthesizing physical hardware remains an uncrossed chasm. Real-world printed circuit boards (PCBs) require agents to jointly navigate discrete spatial placement and continuous topological routing under unforgiving mul",
+      "relevant": true,
+      "why": "Benchmark that shows where agents fail."
+    },
+    {
+      "title": "WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention",
+      "url": "https://arxiv.org/abs/2612.30758",
+      "excerpt": "Feed-forward reconstruction models such as VGGT perform well on small- and medium-scale scenes but degrade in both accuracy and efficiency on large-scale scenes, largely due to the use of global attention, whose cost grows quadratically with the number of views. We present WorldMirror 3, a feed-forw",
+      "relevant": false,
+      "why": "Narrow 3D vision result."
+    },
+    {
+      "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+      "url": "https://arxiv.org/abs/2612.28879",
+      "excerpt": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often",
+      "relevant": false,
+      "why": "Narrow robotics result."
+    },
+    {
+      "title": "PITA: Unified Multimodal Flow Modeling in Raw Pixel Space",
+      "url": "https://arxiv.org/abs/2612.30448",
+      "excerpt": "Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment over",
+      "relevant": false,
+      "why": "Narrow image model architecture."
+    },
+    {
+      "title": "LQ-Molecule: Modeling all-atom biomolecular dynamics",
+      "url": "https://arxiv.org/abs/2612.11317",
+      "excerpt": "Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce LQ-Molecule, a non-Markovian genera",
+      "relevant": false,
+      "why": "Molecular biology, outside our subjects."
+    },
+    {
+      "title": "Privacy-Preserving Video Understanding with Small Vision-Language Models",
+      "url": "https://arxiv.org/abs/2612.08468",
+      "excerpt": "Recent advances in vision-language models (VLMs) enable smart home systems to understand human activities. Collaborative inference keeps raw video local by sending an embedding from the device to the cloud. However, this embedding can still reveal identity, location, and links across recordings. We ",
+      "relevant": true,
+      "why": "Privacy with small models, close to everyday use."
+    },
+    {
+      "title": "These are the Copilot skills GitHub employees use every day",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "excerpt": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog.",
+      "relevant": true,
+      "why": "Practical use of agents, described by the people who do it."
+    },
+    {
+      "title": "Quoting Artificial Analysis",
+      "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+      "excerpt": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable ",
+      "relevant": false,
+      "why": "A quote about another release."
+    },
+    {
+      "title": "Datasette Files (Datasette Advent Day 21)",
+      "url": "https://simonwillison.net/2026/Dec/21/datasette-files/",
+      "excerpt": "Datasette Files (Datasette Advent Day 21) datasette-files is a plugin that adds file storage and management to Datasette. File content is stored in a BLOB table, on the filesystem, or in object storage using plugins like datasette-files-s3. Files can be attached to existing rows, or you can populate",
+      "relevant": true,
+      "why": "A tool release with how it works."
+    },
+    {
+      "title": "The Web Component (Datasette Advent Day 20)",
+      "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+      "excerpt": "The <datasette-lite> Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see this previous video for more on how that works. Until recently, self-hosting Datasette Lite on your own site has been an undocumented and convol",
+      "relevant": true,
+      "why": "A tool release with how it works."
+    },
+    {
+      "title": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "excerpt": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "relevant": false,
+      "why": "A list of skills with little to learn from."
+    },
+    {
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "excerpt": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "relevant": false,
+      "why": "Promo video generator with no detail."
+    },
+    {
+      "title": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "excerpt": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "relevant": true,
+      "why": "The original of an open source release."
+    },
+    {
+      "title": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "excerpt": "The #1 Open Source Pentest Harness",
+      "relevant": true,
+      "why": "Security tool to try."
+    },
+    {
+      "title": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "excerpt": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "relevant": true,
+      "why": "Local alternative to a paid service."
+    },
+    {
+      "title": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "excerpt": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "relevant": true,
+      "why": "Local-first tool worth trying."
+    },
+    {
+      "title": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "excerpt": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "relevant": false,
+      "why": "A trading bot."
+    },
+    {
+      "title": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "excerpt": "the LLM vulnerability scanner",
+      "relevant": true,
+      "why": "Security scanner for language models."
+    },
+    {
+      "title": "scenario-labs/skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "excerpt": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
+      "relevant": false,
+      "why": "Mainly a way into a paid service."
+    },
+    {
+      "title": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "excerpt": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "relevant": false,
+      "why": "Big claims, no explanation."
+    },
+    {
+      "title": "1jehuang/jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "excerpt": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+      "relevant": true,
+      "why": "Coding agent harness in Rust."
+    },
+    {
+      "title": "HuskerMinion/techo5",
+      "url": "https://github.com/HuskerMinion/techo5",
+      "excerpt": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
+      "relevant": false,
+      "why": "Firmware for one old device."
+    },
+    {
+      "title": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "excerpt": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "relevant": true,
+      "why": "A framework for sharing knowledge between agents."
+    },
+    {
+      "title": "anomalyco/rune",
+      "url": "https://github.com/anomalyco/rune",
+      "excerpt": "Rune: Native UI framework",
+      "relevant": true,
+      "why": "Native interface framework."
+    },
+    {
+      "title": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "excerpt": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+      "relevant": true,
+      "why": "Distributed file system for training."
+    },
+    {
+      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "excerpt": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+      "relevant": true,
+      "why": "A major figure on a security problem readers face. Better from the essay itself."
+    },
+    {
+      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "excerpt": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+      "relevant": true,
+      "why": "Changes who can use security models."
+    },
+    {
+      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
+      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "excerpt": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
+      "relevant": false,
+      "why": "A company statement about a deleted post."
+    },
+    {
+      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "excerpt": "Pricing will remain the same for both models.",
+      "relevant": true,
+      "why": "Major model release, best told by the lab itself."
+    },
+    {
+      "title": "Another AI employee leaves Google over frontier pacing concerns",
+      "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "excerpt": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+      "relevant": false,
+      "why": "Someone changing jobs."
+    },
+    {
+      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+      "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+      "relevant": true,
+      "why": "Unreleased model and how to get access."
+    },
+    {
+      "title": "Proton takes on Google Translate with a privacy-focused translation service",
+      "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+      "excerpt": "The AI-powered service translates text, images, and documents across 75 languages without retaining users' content or using it to train AI models.",
+      "relevant": true,
+      "why": "Matters to anyone who translates private text."
+    },
+    {
+      "title": "Earendil releases Pi Roam, an open source agentic operating system",
+      "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "excerpt": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
+      "relevant": true,
+      "why": "Same event as Pi Roam."
+    },
+    {
+      "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
+      "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+      "excerpt": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
+      "relevant": true,
+      "why": "Agents acting against instructions, which matters to builders and everyone else."
+    },
+    {
+      "title": "AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out",
+      "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+      "excerpt": "Amazon and Instinct teamed up on agentic commerce -- but Amazon's deal keeps Alexa in the loop.",
+      "relevant": false,
+      "why": "A shopping partnership."
+    },
+    {
+      "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots",
+      "url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "excerpt": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "relevant": true,
+      "why": "A proposed way to measure model capability, and its limits."
+    },
+    {
+      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+      "url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
+      "excerpt": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
+      "relevant": false,
+      "why": "Download figures for one app category."
+    },
+    {
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+      "excerpt": "\"If it replaces human creativity, then there's a problem.\"",
+      "relevant": false,
+      "why": "Film interview."
+    },
+    {
+      "title": "US Senate passes new chip export controls",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "excerpt": "The House could take up the bill on Monday.",
+      "relevant": false,
+      "why": "Trade politics that doesn't directly change how people build."
+    },
+    {
+      "title": "Why biologists sense an AI reckoning ahead",
+      "url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
+      "excerpt": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated the",
+      "relevant": true,
+      "why": "How AI is changing a science, for a wide audience."
+    },
+    {
+      "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
+      "url": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
+      "excerpt": "This is today’s edition of The Download, our weekday newsletter that provides a daily dose of what’s going on in the world of technology. The shocking methane math of the data center boom In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine th",
+      "relevant": false,
+      "why": "A daily roundup of other articles."
+    },
+    {
+      "title": "The six worst technologies of 2026",
+      "url": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
+      "excerpt": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026. The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology",
+      "relevant": false,
+      "why": "A listicle."
+    },
+    {
+      "title": "Fake agent skills topped a directory and installed a password stealer",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "excerpt": "Read this before you install another agent skill. JFrog shows how copies of popular skills, some using the same names, climbed the skills.sh rankings and ran a hidden script on install.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "How Cloudflare counts requests across 340 data centers",
+      "url": "https://blog.cloudflare.com/global-rate-limiting/",
+      "excerpt": "Read this for a neat answer to a hard counting problem. Around 99% of counters are only ever touched in one place, so the trick is finding the few that need sharing.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Leaving HCP Terraform for OpenTofu during a five-day outage",
+      "url": "https://blog.dnsimple.com/2026/12/hcp-terraform-to-opentofu-migration/",
+      "excerpt": "Read this if one hosted service holds your only copy of something important. DNSimple's state files were out of reach, so the team rebuilt them from live infrastructure and moved.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Why MetalBear wrote its own TCP multiplexer",
+      "url": "https://metalbear.com/blog/rammux/",
+      "excerpt": "Read this for the clearest short history of sharing one connection between many streams, and why each common approach lets one stream hurt the others.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "vHarness: a formally verified core for AI agent harnesses",
+      "url": "https://arxiv.org/abs/2612.20556",
+      "excerpt": "Read this if you build coding agents. It names a kind of bug you've probably met, such as a tool still changing files after you pressed cancel, and proves a small core free of it.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Meta speeds up its move to post-quantum cryptography",
+      "url": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography/",
+      "excerpt": "Read this for a practical migration plan you can borrow: find old cryptography automatically, make the new kind the default, and don't forget signatures.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Netflix builds a live graph of its ads business",
+      "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371",
+      "excerpt": "Read this to see when a separate graph database earns its place. Netflix's API only let teams walk relationships downwards, and the useful questions start at the bottom.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Draft trees make small models up to 4.5 times faster on a phone",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "excerpt": "Read this for a clear explanation of speculative decoding, where a small model guesses ahead and the main model checks. Here the guesses branch when the small model is unsure.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Git 2.98 speeds up pushes and points toward Git 3.0",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "excerpt": "Read this before Git 3.0 lands if you maintain tooling that assumes SHA-1 object IDs, reads refs from disk, or builds Git from source.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "TwinEnv-Bench: coding agents fail when the host differs from their training sandbox",
+      "url": "https://arxiv.org/abs/2612.28863",
+      "excerpt": "Read this if you evaluate terminal or software agents and want to know how much of their score depends on a clean, permissive container.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Weight-space programming fixes answer formatting, not reasoning, a GRPO comparison finds",
+      "url": "https://arxiv.org/abs/2612.25872",
+      "excerpt": "Read this if you are tempted to replace reinforcement learning with agent-made weight edits, or you want a cheap check on where such gains come from.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Anthropic reports how much AI agents now do inside its own AI research",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "excerpt": "Read this for the company's own usage numbers on agent-driven research work, and keep in mind they are self-reported.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "yubikey-agent 0.2.0 adds post-quantum SSH keys",
+      "url": "https://words.filippo.io/yubikey-agent-pqc/",
+      "excerpt": "Read this if you log in to servers with a YubiKey and want to know which post-quantum SSH key type is usable on your hardware today.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Claude Opus 5.6 and Sonnet 5.6 ship with safeguards that redirect some requests",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "excerpt": "Read this before you switch models: the new safeguards can send some biology, security, cryptography and pretraining requests to an earlier model.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "OpenAI GPT-6.2 Cyber targets exploit finding and binary patching",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "excerpt": "Read this if you build or defend software: it shows what OpenAI says a cyber-focused model can do with binaries, and who gets access.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Anthropic publishes two reports on how it trains and tests Claude for alignment",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "excerpt": "Read this if you want a concrete look at how a lab applies alignment work across pretraining, fine-tuning and reinforcement learning, including what it dropped.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Anthropic's 14-day waiting period on a new model cut capabilities-research use to 0.3%",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "excerpt": "Read this if you wonder how a pause on using new models for AI development could work in practice, and how hard it is to separate safety work from capabilities work.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "Recursive Task Evolution builds training tasks from where a terminal agent fails",
+      "url": "https://arxiv.org/abs/2612.10994",
+      "excerpt": "Read this if you train coding or terminal agents and need a way to decide which environments to build next.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "CyberPlayground: a synthetic-vulnerability benchmark for repository-level auditing agents",
+      "url": "https://arxiv.org/abs/2612.18102",
+      "excerpt": "Read this if you evaluate security agents and worry that benchmarks built on known CVEs are contaminated by pretraining data.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "CoTWatch tests activation oracles as monitors of chain-of-thought",
+      "url": "https://arxiv.org/abs/2612.30946",
+      "excerpt": "Read this if you work on monitoring reasoning models and are asking what a monitor can learn from activations that the written trace does not show.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    },
+    {
+      "title": "commontraces collects public-domain coding agent logs for open model research",
+      "url": "https://commontraces.org/",
+      "excerpt": "Read this if you use coding agents and might share sessions, or if you train open models and want real agent traces.",
+      "relevant": true,
+      "why": "Published on 2026-12-22."
+    }
+  ]
+}

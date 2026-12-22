@@ -78,7 +78,11 @@ describe("backups", () => {
   const full = lib({ saved: { a: saved("a") }, notes: { a: note("a", "my note") }, read: { a: { id: "a", at: 3 } }, drafts: { d: { ...blankDraft("2026-01-01"), id: "d" } } });
   const zip = (m: unknown, l: unknown) => zipSync({ "manifest.json": strToU8(JSON.stringify(m)), "library.json": strToU8(JSON.stringify(l)) });
   const manifest = { app: "promptuary-facet", version: 1, exportedAt: "x" };
-  it("round-trips", () => expect(readBackup(makeBackup(full))).toEqual(full));
+  it("round-trips, with facets the reader made", () => {
+    const own = [{ id: "my-db", name: "Databases", about: "A facet you made.", topics: ["databases"], sort: "depth" as const }];
+    expect(readBackup(makeBackup(full, { own, mute: ["crypto"] }))).toEqual({ library: full, own, mute: ["crypto"] });
+  });
+  it("opens one from before facets existed", () => expect(readBackup(zip(manifest, { saved: [saved("a")], notes: [], read: [], drafts: [] }))).toMatchObject({ library: { saved: { a: saved("a") } }, own: [], mute: [] }));
   it("explains what's wrong", () => {
     expect(() => readBackup(strToU8("nope"))).toThrow(/isn't a Facet backup/);
     expect(() => readBackup(zip({ app: "other" }, {}))).toThrow(/isn't a Facet backup/);
@@ -95,7 +99,7 @@ describe("backups", () => {
 
 describe("drafts", () => {
   it("round-trip an edition", () => {
-    const { edition } = checkEdition({ date: "2026-01-01", title: "T", intro: "I", stories: [{ id: "a", title: "A", url: "https://a.com", authors: ["X", "Y"], source: "hn", type: "news", topic: "ai", whyRead: "W", summary: "S", scores: { interest: 7, depth: 3 }, discussionUrl: "https://b.com" }] });
+    const { edition } = checkEdition({ date: "2026-01-01", title: "T", intro: "I", stories: [{ id: "a", title: "A", url: "https://a.com", authors: ["X", "Y"], source: "hn", type: "news", topic: "ai", whyRead: "W", summary: "S", scores: { interest: 7, depth: 3 }, discussionUrl: "https://b.com", importance: 7.5, tags: ["security"], plain: { title: "P", whyRead: "Q" } }] });
     expect(checkEdition(draftToEdition(editionToDraft(edition!))).edition).toEqual(edition);
   });
   it("reports what a blank draft still needs", () => expect(checkEdition(draftToEdition(blankDraft("2026-01-01"))).issues.length).toBeGreaterThan(2));

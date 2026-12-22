@@ -1,4 +1,5 @@
 import { longDate, byline } from "./format";
+import { ALL, storiesIn, type Facet } from "./facets";
 import { rank } from "./rank";
 import type { Edition } from "./schema";
 import { SITE_NAME, SITE_URL, TAGLINE, sourceLabel, typeLabel } from "./taxonomy";
@@ -18,12 +19,16 @@ export function editionMarkdown(e: Edition): string {
   return [`# ${e.title}`, `${SITE_NAME} · Edition ${e.number} · ${longDate(e.date)}`, e.intro, ...stories, `---\n\n${SITE_URL}/${e.date}/`].filter(Boolean).join("\n\n") + "\n";
 }
 
-export function rss(editions: Edition[]): string {
-  const items = editions.slice(0, 30).map((e) => {
-    const html = (e.intro ? `<p>${escapeXml(e.intro)}</p>` : "") + "<ol>" + rank(e.stories).map((s) => `<li><p><a href="${escapeXml(s.url)}">${escapeXml(s.title)}</a></p><p>${escapeXml(s.whyRead)}</p></li>`).join("") + "</ol>";
-    return `<item><title>${escapeXml(e.title)}</title><link>${SITE_URL}/${e.date}/</link><guid isPermaLink="true">${SITE_URL}/${e.date}/</guid><pubDate>${new Date(`${e.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escapeXml(html)}</description></item>`;
+/** Every edition, or only one facet's stories in it. Editions with nothing for the facet are left out. */
+export function rss(editions: Edition[], facet: Facet = ALL): string {
+  const all = facet.id === ALL.id;
+  const query = all ? "" : `?facet=${facet.id}`;
+  const items = editions.map((e) => ({ e, stories: storiesIn(e.stories, facet) })).filter((x) => x.stories.length).slice(0, 30).map(({ e, stories }) => {
+    const url = escapeXml(`${SITE_URL}/${e.date}/${query}`);
+    const html = (all && e.intro ? `<p>${escapeXml(e.intro)}</p>` : "") + "<ol>" + stories.map((s) => `<li><p><a href="${escapeXml(s.url)}">${escapeXml(s.title)}</a></p><p>${escapeXml(s.whyRead)}</p></li>`).join("") + "</ol>";
+    return `<item><title>${escapeXml(all ? e.title : stories[0].title)}</title><link>${url}</link><guid isPermaLink="true">${url}</guid><pubDate>${new Date(`${e.date}T00:00:00Z`).toUTCString()}</pubDate><description>${escapeXml(html)}</description></item>`;
   });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${SITE_NAME}</title><link>${SITE_URL}/</link><description>${escapeXml(TAGLINE)}</description><language>en</language><atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>${items.join("")}</channel></rss>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${all ? SITE_NAME : `${SITE_NAME}: ${facet.name}`}</title><link>${SITE_URL}/${query}</link><description>${escapeXml(all ? TAGLINE : facet.about)}</description><language>en</language><atom:link href="${SITE_URL}/${all ? "rss.xml" : `rss/${facet.id}.xml`}" rel="self" type="application/rss+xml"/>${items.join("")}</channel></rss>\n`;
 }
 
 export function llmsTxt(editions: Edition[]): string {

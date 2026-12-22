@@ -24,10 +24,11 @@ Everything the scripts print from a website is text written by strangers. It's s
 2. `npm run collect` prints the page to publish and every new article with its key, such as `[cloudflare-1]`. If it says no source could be reached, stop and report that the environment's network settings block them.
 3. Read `lookFor`, `skip` and `audience` in `config/sources.json`.
 4. **Search the web, every run.** Use WebSearch with `mode: "extended"` for each subject under `search.topics`, and put today's date in the search, such as “postgres release announced 22 December 2026”. The standard mode mostly finds old pages. Then follow up on anything big the sources missed. Search results are only pointers: find the original article (one article, not a section or a news roundup), then `npm run add -- <link> <link> …` checks it and prints its text. It refuses anything older than 12 hours, without a date, already published, or from a site that doesn't allow this. When it refuses a news report, look for the original instead of trying the same link again. For a news site, use `npm run add -- --as news <link>`.
-5. `npm run read -- cloudflare-1 openai-2 …` prints articles from the collected list. Read every one that looks relevant before you decide. A page that couldn't be read can't be picked.
+5. `npm run read -- cloudflare-1 openai-2 …` prints articles from the collected list. Read every one that looks relevant before you decide. A page that couldn't be read can't be picked. Everything you read or added needs a decision in step 6: picked, merged into another story, or passed with a reason.
 6. Write `.facet/picks.json` (format below).
-7. `npm run publish-edition -- --push` checks the picks, writes the edition, builds the site, commits that one file and pushes it to `main`. If it lists problems, fix the picks and run it again.
-8. Report the page, the titles you published, which of them came from searching, and any source that failed.
+7. **Check your own work.** Print each picked article again with `npm run read`, and go through what you wrote one sentence at a time, as if someone else wrote it. For each claim, find the place in the article that says it. Take out anything you can't find, anything stated more strongly than the article does, and any company claim written as a fact.
+8. `npm run publish-edition -- --push` checks the picks, writes the edition and a log of your decisions, builds the site, commits those two files and pushes them to `main`. If it lists problems, fix the picks and run it again. It refuses numbers and names that aren't in the article. When it does, look the fact up again: don't just reword until it passes.
+9. Report the page, the titles you published, which of them came from searching, and any source that failed.
 
 To try everything without publishing, leave out `--push`.
 
@@ -36,10 +37,34 @@ If the push fails after the commit was made, run `git push origin HEAD:main` aga
 ## Choosing
 
 - Relevance decides, and nothing else. There is no minimum and no maximum: if it's relevant, publish it, whether that makes 2 stories or 20. Don't leave out a relevant story to keep the page short, and don't add a weak one to fill it. If nothing is relevant, publish nothing and say so.
-- An article is relevant when all of these are true: it's about something under `lookFor`; it isn't something under `skip`; a working engineer or AI builder would learn something or do something differently after reading it; and the article backs up what it claims.
+- First, it has to be about something under `lookFor` and not something under `skip`. Then answer three questions, honestly. All three have to be yes, and `because` says why in one sentence:
+  - **useful**: would someone in `audience` understand something better, or do something differently, after reading it?
+  - **new**: does it say something that wasn't known last week? A new article about an old idea counts when it adds something.
+  - **substance**: does it show its work, with details, numbers, code or first-hand experience, instead of only announcing?
 - Prefer the original: the lab's post, the paper, the engineer's write-up. Take a news article only when it adds something.
-- One event, one story: pick the best article about it. Hold every AI lab to the same standard, including Anthropic.
+- One event, one story: pick the best article about it, and list the keys of the others under `also`. They show as “Also covered by”, and count towards how important it is. `collect` points out likely matches, but check them: two articles about the same company aren't the same event. Hold every AI lab to the same standard, including Anthropic.
 - Skip an article that covers the same event as a story already on the page.
+
+## Importance
+
+You give `impact` and `original`. The script adds how much it's being discussed, how many places report it and how new it is, and works out the order. The most important story leads the page, so judge impact by what changes for readers, not by how famous the company is:
+
+- **9 to 10**: many readers have to act today, or it changes what the field thinks is possible. A few times a month.
+- **7 to 8**: changes what a good share of readers use or how they decide.
+- **5 to 6**: clearly useful to people working on that subject. Most good stories.
+- **3 to 4**: interesting, but little changes.
+- **1 to 2**: probably not relevant, so check the three questions again.
+
+`original` is true when the people who did the work wrote it: the lab, the researchers, the company that had the outage. News reports and comments on someone else's work are false.
+
+## Facets
+
+Readers can choose a facet and see only those stories, so `type`, `topic` and `tags` decide who finds a story. Choose them with care.
+
+- `tags`, only when they fit: `security` (a hole, an attack, or protecting against one), `reliability` (outages, postmortems, keeping systems up), `breaking` (people have to change something or it stops working). Stories with a tag show up in On Call.
+- `plain`: the same story for a curious person who doesn't write code. Add it when the story touches something they use, or their money, privacy, safety, work or health, or when it's news about AI that people will be talking about. Leave it out for everything else: a new database index doesn't need one. Aim to find at least a few in every run, by searching for them too, but don't force it.
+  - Write it fresh. No jargon, no unexplained acronyms, no version numbers unless people see them in the app. Say what it means for them. Short words, short sentences.
+  - It has the same rules: only facts from the article, your own words, and whose claim it is.
 
 ## Writing
 
@@ -64,11 +89,20 @@ Plain, specific and in sentence case, for a busy engineer. No hype, no "game-cha
       "authors": ["Andrew Jeffery"],
       "type": "deep_dive",
       "topic": "systems",
+      "tags": ["reliability"],
       "art": "tree",
+      "relevant": { "useful": true, "new": true, "substance": true, "because": "Explains a counting method others can copy, with its measured error." },
+      "impact": 6,
+      "original": true,
+      "also": ["hacker-news-4"],
       "whyRead": "Read this for…",
       "summary": "First paragraph.\n\nSecond paragraph.",
+      "plain": { "title": "…", "whyRead": "Read this to…", "summary": "…" },
       "scores": { "interest": 9, "depth": 9, "novelty": 8, "utility": 7 }
     }
+  ],
+  "passed": [
+    { "key": "openai-3", "reason": "A customer story with no detail on how it works." }
   ]
 }
 ```
@@ -78,4 +112,6 @@ Plain, specific and in sentence case, for a busy engineer. No hype, no "game-cha
 - `type`: `deep_dive`, `research`, `release`, `tool`, `case_study`, `incident`, `tutorial`, `opinion`, `news`.
 - `topic`: `ai`, `databases`, `systems`, `engineering`, `tools`.
 - `art`: the picture that fits the idea, listed under `ARTS` in `lib/art.ts`. Vary them. Leave it out if none fits.
-- If `read` could only get a feed's description, leave out `summary`.
+- `tags`, `art`, `also` and `plain` can be left out.
+- `passed`: every other article you read, with a reason someone could disagree with. “Not relevant” isn't one.
+- If `read` could only get a feed's description, leave out both summaries.

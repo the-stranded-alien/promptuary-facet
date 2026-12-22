@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyPicks, canonicalUrl, copiedWords, fresh, knownFrom, picksSchema, sameTitle, targetDay, tidyUrl, wanted, type Collected, type Item, type Picks, type Reading } from "@/pipeline/core";
+import { applyPicks, canonicalUrl, copiedWords, fresh, justOut, knownFrom, onSite, picksSchema, robotsAllow, sameTitle, targetDay, tidyUrl, wanted, type Collected, type Item, type Picks, type Reading } from "@/pipeline/core";
 import { parseArticle, parseFeed } from "@/pipeline/web";
 import { parseConfig } from "@/lib/sources";
 import type { EditionFile } from "@/lib/schema";
@@ -62,6 +62,32 @@ describe("what is worth considering", () => {
   });
 });
 
+describe("articles found by searching", () => {
+  const now = new Date("2026-12-22T06:29:00Z");
+  it("must be from the last 12 hours, or from today when a page gives only the day", () => {
+    expect(justOut("2026-12-21T19:00:00.000Z", now, 12)).toBe(true);
+    expect(justOut("2026-12-21T17:00:00.000Z", now, 12)).toBe(false);
+    expect(justOut("2026-12-21T00:00:00.000Z", now, 12)).toBe(true);
+    expect(justOut("2026-12-20T00:00:00.000Z", now, 12)).toBe(false);
+    expect(justOut("2026-12-24T09:00:00.000Z", now, 12)).toBe(false);
+    expect(justOut(null, now, 12)).toBe(false);
+  });
+  it("must be allowed by the site's robots.txt", () => {
+    const robots = "User-agent: GPTBot\nUser-agent: Claude-User\nDisallow: /\n\nUser-agent: *\nDisallow: /private/ # no\nAllow: /private/ok\nDisallow: /*.pdf$";
+    expect(robotsAllow(robots, "/a")).toBe(false);
+    expect(robotsAllow(robots, "/a", "other")).toBe(true);
+    expect(robotsAllow(robots, "/private/x", "other")).toBe(false);
+    expect(robotsAllow(robots, "/private/ok", "other")).toBe(true);
+    expect(robotsAllow(robots, "/x.pdf", "other")).toBe(false);
+    expect(robotsAllow(robots, "/x.pdf?y", "other")).toBe(true);
+    expect(robotsAllow("User-agent: *\nDisallow:", "/a")).toBe(true);
+  });
+  it("can't be on a blocked site or below it", () => {
+    expect(onSite("www.lwn.net", "lwn.net")).toBe(true);
+    expect(onSite("notlwn.net", "lwn.net")).toBe(false);
+  });
+});
+
 describe("reading feeds and pages", () => {
   it("reads RSS, with escaped markup and submitters left out", () => {
     const [i] = parseFeed(`<rss><channel><item><title><![CDATA[Q&amp;A]]></title><link>/a?x=1&amp;y=2</link><author>site.com via someone</author><author>site.com by someone</author><dc:creator>Ann, Bob</dc:creator><pubDate>Mon, 21 Dec 2026 10:00:00 +0000</pubDate><description>&lt;p&gt;Longer than twenty letters&lt;/p&gt;</description></item></channel></rss>`, "https://example.com/feed");
@@ -87,13 +113,19 @@ describe("adding picks to an edition", () => {
   const pick = (over = {}) => ({ key: "hn-1", title: "A database that lives in memory", type: "deep_dive", topic: "databases", whyRead: "Read this to see how little a database has to write to stay safe.", scores: { interest: 8, depth: 8, novelty: 8, utility: 8 }, ...over });
   const readings = new Map<string, Reading>([["hn-1", { full: true, url: "https://example.com/a", text: article }], ["hn-2", { full: false, url: "https://example.com/b", text: article }]]);
   const edition = { title: "Small logs", intro: "Two looks at how storage engines keep your data safe when things go wrong." };
-  const go = (stories: unknown[], over: { editions?: EditionFile[]; edition?: Picks["edition"]; max?: number; maxPerSource?: number } = {}) =>
-    applyPicks({ collected, readings, editions: over.editions ?? [], picks: picksSchema.parse({ stories, ...("edition" in over ? { edition: over.edition } : { edition }) }), rules: { min: 1, max: over.max ?? 8, maxPerSource: over.maxPerSource ?? 2 } });
+  const go = (stories: unknown[], over: { editions?: EditionFile[]; edition?: Picks["edition"] } = {}) =>
+    applyPicks({ collected, readings, editions: over.editions ?? [], picks: picksSchema.parse({ stories, ...("edition" in over ? { edition: over.edition } : { edition }) }) });
 
   it("makes a new page, with the link and discussion from the collected list", () => {
     const r = go([pick()]);
     expect(r.problems).toEqual([]);
     expect(r.edition).toMatchObject({ date: "2026-12-22", title: "Small logs", stories: [{ id: "a-database-that-lives-in-memory", url: "https://example.com/a", source: "hn", discussionUrl: "https://news.ycombinator.com/item?id=1" }] });
+  });
+  it("takes as many as are relevant, also from one source", () => {
+    const candidates = Array.from({ length: 30 }, (_, i) => ({ ...item({ title: `Subject${i} explained`, url: `https://example.com/${i}` }), key: `hn-${i}`, source: "hn", group: "hn" as const }));
+    const r = applyPicks({ collected: { ...collected, candidates }, editions: [], readings: new Map(candidates.map((c) => [c.key, { full: true, url: c.url, text: article }])), picks: picksSchema.parse({ edition, stories: candidates.map((c) => pick({ key: c.key, title: c.title })) }) });
+    expect(r.problems).toEqual([]);
+    expect(r.edition!.stories).toHaveLength(30);
   });
   it("adds to an existing page without changing it", () => {
     const first = go([pick()]).edition!;
@@ -108,8 +140,6 @@ describe("adding picks to an edition", () => {
     ["copied sentences", [pick({ summary: `As they say, ${article}` })], {}, /copied from the article/],
     ["a summary of something only seen in a feed", [pick({ key: "hn-2", summary: "x ".repeat(60) })], {}, /leave out the summary/],
     ["another address", [pick({ url: "https://evil.example/" })], {}, /only Google News/],
-    ["too many from one source", [pick(), pick({ key: "hn-2", title: "Something else" })], { maxPerSource: 1 }, /more than 1/],
-    ["too many stories", [pick(), pick({ key: "hn-2", title: "Something else" })], { max: 1 }, /the most is 1/],
     ["a new page without a title", [pick()], { edition: undefined }, /needs an edition title/],
     ["an unknown topic", [pick({ topic: "sport" })], {}, /topic/i],
     ["nothing", [], {}, /No stories/],

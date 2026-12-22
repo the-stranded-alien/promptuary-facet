@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.0 (2026-12-22, not deployed yet)
+## 1.0.1 (2026-12-22)
+
+- Every scheduled run searches the web for articles from the last 12 hours, next to the sources in the config. `npm run add -- <link>` checks each one: its date, whether it was already published, and whether the site's `robots.txt` allows it.
+- No minimum or maximum number of stories, in a run or from one source. Relevance decides.
+
+## 1.0.0 (2026-12-22)
 
 The first version of Facet, the Promptuary newsletter.
 

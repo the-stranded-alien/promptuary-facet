@@ -11,8 +11,8 @@ const base = {
   /** The label the story gets on the site. */
   group: z.enum(groups),
   enabled: z.boolean().default(true),
-  /** The most items to consider in one run. */
-  limit: z.number().int().min(1).max(100).default(12),
+  /** The most items to consider in one run, newest or most popular first. */
+  limit: z.number().int().min(1).max(100).default(40),
   /** Overrides the shared maxAgeHours. */
   maxAgeHours: z.number().positive().optional(),
   /** Keep only items whose title or description has one of these words, or drop items that do. */
@@ -35,9 +35,12 @@ const sourceSchema = z.discriminatedUnion("kind", [
 
 export const configSchema = z.strictObject({
   timezone: z.string().refine((tz) => { try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch { return false; } }, "Not a time zone, such as Asia/Kolkata"),
-  storiesPerRun: z.strictObject({ min: z.number().int().min(1), max: z.number().int().min(1).max(20) }).refine((v) => v.min <= v.max, "min can't be more than max"),
-  maxPerSource: z.number().int().min(1),
+  /** How old an item from a source below may be. */
   maxAgeHours: z.number().positive(),
+  /** Every run also searches the web, for articles no older than this. */
+  search: z.strictObject({ maxAgeHours: z.number().positive(), topics: z.array(z.string().trim().min(1)).min(1) }),
+  /** Sites that refuse automated or AI use, so their articles are never added from a search. */
+  blockedSites: z.array(z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, "Use a domain, such as example.com")),
   audience: z.string().trim().min(1),
   lookFor: z.array(z.string().trim().min(1)).min(1),
   skip: z.array(z.string().trim().min(1)),

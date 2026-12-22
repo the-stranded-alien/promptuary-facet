@@ -1,8 +1,19 @@
 {
   "timezone": "Asia/Kolkata",
-  "storiesPerRun": { "min": 3, "max": 8 },
-  "maxPerSource": 2,
   "maxAgeHours": 36,
+  "search": {
+    "maxAgeHours": 12,
+    "topics": [
+      "new AI model release or research paper",
+      "AI agents, coding agents, evals, inference and training engineering",
+      "database, distributed systems and infrastructure engineering blog post",
+      "outage postmortem or incident report",
+      "security vulnerability disclosure that affects developers",
+      "programming language, framework or developer tool release",
+      "open source project launch"
+    ]
+  },
+  "blockedSites": ["lobste.rs", "arstechnica.com", "theverge.com", "theregister.com", "news.google.com", "figma.com", "pragmaticengineer.com", "lwn.net"],
   "audience": "Software engineers and AI builders who want to understand how things work, not just what launched.",
   "lookFor": [
     "New models, research and engineering write-ups from AI labs",

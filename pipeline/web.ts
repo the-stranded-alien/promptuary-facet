@@ -3,7 +3,7 @@ import { Readability } from "@mozilla/readability";
 import { XMLParser } from "fast-xml-parser";
 import { parseHTML } from "linkedom";
 import type { SourceConfig } from "../lib/sources";
-import type { Item } from "./core";
+import { robotsAllow, type Item } from "./core";
 
 const AGENT = "Mozilla/5.0 (compatible; FeedReader/1.0)";
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -25,6 +25,15 @@ export async function get(url: string): Promise<{ text: string; url: string; typ
   }
   const e = last as Error & { cause?: { code?: string } };
   throw new Error(e.cause?.code ? `${e.message} (${e.cause.code})` : e.message);
+}
+
+/** Whether the site lets an assistant open this page. No robots.txt means yes; a site that can't answer means no. */
+export async function mayOpen(url: string): Promise<boolean> {
+  const u = new URL(url);
+  try {
+    const { text, type } = await get(`${u.origin}/robots.txt`);
+    return /html/.test(type) || robotsAllow(text, u.pathname + u.search);
+  } catch (e) { return /^HTTP 4(?!29)/.test((e as Error).message); }
 }
 
 const clean = (s: string) => s.replace(/\s+/g, " ").trim();

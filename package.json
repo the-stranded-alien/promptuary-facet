@@ -1,6 +1,6 @@
 {
   "name": "promptuary-facet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "test:browser": "FACET_CONTENT=e2e/content next build && playwright test",
     "collect": "tsx pipeline/collect.ts",
+    "add": "tsx pipeline/add.ts",
     "read": "tsx pipeline/read.ts",
     "publish-edition": "tsx pipeline/publish.ts",
     "check": "npm run lint && next typegen && tsc --noEmit && npm test"

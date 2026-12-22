@@ -6,14 +6,13 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { applyPicks, picksSchema, type Reading } from "./core";
-import { EDITIONS, loadCollected, loadConfig, loadEditions, readingFile, ROOT, run, save, WORK } from "./files";
+import { EDITIONS, loadCollected, loadEditions, readingFile, ROOT, run, save, WORK } from "./files";
 
 const git = (...a: string[]) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
 const npm = (script: string) => execFileSync("npm", ["run", "--silent", script], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 
 run(async () => {
   const push = process.argv.includes("--push");
-  const config = loadConfig();
   const collected = loadCollected();
   const file = path.join(EDITIONS, `${collected.day}.json`);
   const rel = path.relative(ROOT, file);
@@ -33,7 +32,7 @@ run(async () => {
   for (const { key } of parsed.data.stories) if (/^[a-z0-9-]+$/.test(key) && fs.existsSync(readingFile(key))) readings.set(key, JSON.parse(fs.readFileSync(readingFile(key), "utf8")) as Reading);
 
   const before = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-  const { edition, problems } = applyPicks({ collected, picks: parsed.data, readings, editions: loadEditions(), rules: { ...config.storiesPerRun, maxPerSource: config.maxPerSource } });
+  const { edition, problems } = applyPicks({ collected, picks: parsed.data, readings, editions: loadEditions() });
   if (!edition) throw new Error(`Nothing was published. Fix these and run it again:\n${problems.map((p) => `  ${p}`).join("\n")}`);
   save(file, edition);
   try { npm("check"); npm("build"); } catch (e) {

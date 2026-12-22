@@ -25,7 +25,8 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
   - `page`: a page that lists articles and has no feed. `links` is a pattern for the article paths, such as `^/news/[^/]+$`. Articles without a findable date are skipped.
   - `hackernews`, `hf-papers`, `github-trending`: built in. `minPoints` sets how popular an item must be, for the first two.
 - **Per source:** `limit`, `maxAgeHours`, and `include` or `exclude` words. `"enabled": false` switches one off.
-- **For all:** `lookFor`, `skip` and `audience` describe what's relevant, in plain words. `storiesPerRun`, `maxPerSource` and `maxAgeHours` set the limits.
+- **For all:** `lookFor`, `skip` and `audience` describe what's relevant, in plain words. There's no minimum or maximum number of stories: whatever is relevant is published. `maxAgeHours` is how old an item from a source may be.
+- **Searching the web:** every run also searches for the subjects in `search.topics`, for articles from the last `search.maxAgeHours` hours. Sites in `blockedSites`, and pages their `robots.txt` closes to Claude, are refused.
 
 `group` is the label shown on the site: `blogs`, `labs`, `papers`, `github`, `hn` or `news`.
 
@@ -33,12 +34,13 @@ A Claude scheduled task runs at 11:59 and 23:59 India time and follows `.claude/
 
 ```bash
 npm run collect                     # what's new, and which page it's for
+npm run add -- https://example.com  # add an article found by searching
 npm run read -- cloudflare-1        # open articles by key
 npm run publish-edition             # check .facet/picks.json, write the edition, build
 npm run publish-edition -- --push   # the same, then commit and push
 ```
 
-The scripts refuse stories that weren't collected and read, were published before (by link, paper number or title), copy the article's sentences, or go over the limits. They never change stories that are already published.
+The scripts refuse stories that weren't collected and read, were published before (by link, paper number or title), or copy the article's sentences. Articles found by searching must also be from the last 12 hours. They never change stories that are already published.
 
 Before you add a source, check that its `robots.txt` and terms allow this use. Google News (licensed for personal feed readers only), Lobsters, The Verge, The Register and Ars Technica are in the file but switched off, each with the reason in `note`.
 

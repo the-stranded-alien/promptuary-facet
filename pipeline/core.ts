@@ -75,6 +75,44 @@ export function fresh(i: Item, now: Date, maxAgeHours: number, needsDate = false
   const age = now.getTime() - Date.parse(i.published);
   return age <= maxAgeHours * 3_600_000 && age > -24 * 3_600_000;
 }
+/**
+ * For articles found by searching. Many pages give a day without a time, which reads as midnight,
+ * so those count from the end of that day.
+ */
+export function justOut(published: string | null, now: Date, maxAgeHours: number): boolean {
+  if (!published) return false;
+  const dayOnly = published.endsWith("T00:00:00.000Z") ? 24 * 3_600_000 : 0;
+  const age = now.getTime() - Date.parse(published);
+  return age - dayOnly <= maxAgeHours * 3_600_000 && age > -24 * 3_600_000;
+}
+
+/** True when `site` is the host itself or a parent of it. */
+export const onSite = (host: string, site: string) => host === site || host.endsWith(`.${site}`);
+
+/** Whether a robots.txt lets an assistant acting for a person open this path. The group for Claude-User wins over the one for everyone. */
+export function robotsAllow(robots: string, path: string, agent = "claude-user"): boolean {
+  const groups: { agents: string[]; rules: { allow: boolean; path: string }[] }[] = [];
+  let open = false;
+  for (const line of robots.split(/\r?\n/)) {
+    const m = /^\s*(user-agent|allow|disallow)\s*:\s*([^#]*)/i.exec(line);
+    if (!m) continue;
+    const [key, value] = [m[1].toLowerCase(), m[2].trim()];
+    if (key === "user-agent") {
+      if (!open) groups.push({ agents: [], rules: [] });
+      open = true;
+      groups.at(-1)!.agents.push(value.toLowerCase());
+    } else {
+      open = false;
+      if (value) groups.at(-1)?.rules.push({ allow: key === "allow", path: value });
+    }
+  }
+  const own = groups.filter((g) => g.agents.includes(agent));
+  const rules = (own.length ? own : groups.filter((g) => g.agents.includes("*"))).flatMap((g) => g.rules);
+  const hit = rules
+    .filter((r) => new RegExp(`^${r.path.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\$(?!$)/g, "\\$")}`).test(path))
+    .sort((a, b) => b.path.length - a.path.length || Number(b.allow) - Number(a.allow))[0];
+  return hit?.allow ?? true;
+}
 
 /** The longest run of words the text shares with the article, when it's long enough to be copying. */
 export function copiedWords(text: string, article: string, limit = 12): string | null {
@@ -110,19 +148,18 @@ export type Picks = z.infer<typeof picksSchema>;
 /** What was read for a story: the whole article, or only the feed's description. */
 export interface Reading { full: boolean; url: string; text: string }
 
-export interface Rules { min: number; max: number; maxPerSource: number }
-
-/** Adds the picks to the day's edition, or lists everything wrong with them. Never changes stories already there. */
-export function applyPicks(args: { collected: Collected; picks: Picks; readings: Map<string, Reading>; editions: EditionFile[]; rules: Rules }): { edition: EditionFile; problems: [] } | { edition: null; problems: string[] } {
-  const { collected, picks, readings, editions, rules } = args;
+/**
+ * Adds the picks to the day's edition, or lists everything wrong with them. Never changes stories already there.
+ * There's no limit on how many: being relevant is the only test, and that's decided before this.
+ */
+export function applyPicks(args: { collected: Collected; picks: Picks; readings: Map<string, Reading>; editions: EditionFile[] }): { edition: EditionFile; problems: [] } | { edition: null; problems: string[] } {
+  const { collected, picks, readings, editions } = args;
   const problems: string[] = [];
   const byKey = new Map(collected.candidates.map((c) => [c.key, c]));
   const known = knownFrom(editions);
   const ids = new Set(editions.flatMap((e) => e.stories.map((s) => s.id)));
-  const perSource = new Map<string, number>();
   const existing = editions.find((e) => e.date === collected.day);
   if (!picks.stories.length) problems.push("No stories were picked.");
-  if (picks.stories.length > rules.max) problems.push(`${picks.stories.length} stories were picked; the most is ${rules.max}.`);
   if (!existing && !picks.edition) problems.push(`${collected.day} is a new page, so it needs an edition title and intro.`);
 
   const stories: unknown[] = [];
@@ -137,9 +174,6 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     if (c.publisher && canonicalUrl(url).split(/[/?]/)[0] !== c.publisher) bad(`the link must be on ${c.publisher}.`);
     if (known.has({ url, title: p.title }) || known.has({ url, title: c.title })) { bad("already published, or picked twice."); continue; }
     known.add({ url, title: p.title });
-    const n = (perSource.get(c.source) ?? 0) + 1;
-    perSource.set(c.source, n);
-    if (n === rules.maxPerSource + 1) bad(`more than ${rules.maxPerSource} stories come from ${c.source}.`);
     if (!reading.full && p.summary) bad("only the feed's description could be read, so leave out the summary.");
     const copied = copiedWords(`${p.whyRead}\n${p.summary ?? ""}`, reading.text);
     if (copied) bad(`this is copied from the article, use your own words: “${copied}”`);

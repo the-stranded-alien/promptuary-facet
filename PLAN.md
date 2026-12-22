@@ -49,6 +49,7 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [ ] Cut the masthead to one slim line: name, date, edition, story count. Move the filters behind one button.
 - [ ] One accent colour per page. Topic colours shrink to a small dot and label. Icons become a single neutral colour.
 - [ ] A proper type scale and spacing grid, with lighter weights and more contrast between sizes.
+- [ ] A serif for headlines and reading text by default, with more fonts in Settings.
 - [ ] Fix the topic strip on phones and make the header solid.
 - **Done when:** the lead headline and its reason to read fit on the first screen at 390 × 844 and 1440 × 900.
 
@@ -65,7 +66,7 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [ ] **Importance** becomes its own score, separate from quality. A starting mix, to be tuned: reader impact 35%, how widely it's being discussed 30%, original source 20%, freshness 15%. It decides the order. Readers can still sort by the other scores.
 - [ ] **One story per event.** Several articles about the same thing become one story with "also covered by" links.
 - [ ] **A second check** before publishing: every number and name in a summary must appear in the article, and a fresh pass looks for claims the article doesn't make.
-- [ ] **A daily limit** of 12 stories instead of up to 16, so the page stays readable. The night run leaves room for the midday one.
+- [x] **No limit on the number of stories** (done in 1.0.1). Relevance alone decides, so a big news day can have 20 or more and a quiet one 3. The front page has to stay readable at any length: importance decides how much room a story gets.
 - [ ] A test set of 100 past articles marked relevant or not, to measure each change to the rules.
 - **Done when:** the rules agree with the test set at least 90% of the time, and the top three feel right for seven days in a row.
 
@@ -74,7 +75,7 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [ ] **Reference pages** tell a run what matters today. They are used only as hints: Facet looks for the original article, reads it and writes from that. Nothing is copied or credited from the reference page itself.
   - Start with Hacker News, Techmeme (its robots file allows Claude; read its terms first), GDELT (open for any use with credit, but noisy) and what the best newsletters link to.
   - **Not Google News.** Its feed forbids any use beyond a personal feed reader, and its robots file blocks bots, so even taking hints from it isn't allowed. The references above do the same job.
-- [ ] **Finding originals:** the run may search the web for a story it learned about, then `npm run add -- <link>` puts the original through the same checks as everything else.
+- [x] **Searching the web** (done in 1.0.1): every run searches for articles from the last 12 hours, then `npm run add -- <link>` puts the original through the same checks as everything else.
 - [ ] **26 new sources.** On 2026-12-22 their feeds worked and no robots file blocked us: Stripe, Discord, Spotify, Fly.io, Tailscale, Vercel, PlanetScale, Neon, ClickHouse, DuckDB, Rust, Go, WebKit, Chrome, Dan Luu, Lilian Weng, Latent Space, Interconnects, Import AI, Sebastian Raschka, Quanta, Project Zero, Trail of Bits, Krebs on Security, Berkeley AI Research, Murat Demirbas.
 - [ ] `collect` checks each site's `robots.txt` itself and skips a source that starts refusing.
 - [ ] A small source report: what each source offered, what was picked, and which ones are failing or never useful.
@@ -104,13 +105,13 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [ ] All controls at least 44px. Filters, notes and settings open as bottom sheets.
 - [ ] Safe areas, landscape, foldables and tablets. Add to the home screen with a proper icon and splash screen.
 - [ ] Test on a real iPhone and a real Android phone, not only in a resized browser.
-- **Done when:** everything can be done with one hand, and a 12-story page is no more than six screens long.
+- **Done when:** everything can be done with one hand, and a 20-story page can be skimmed in ten screens or fewer.
 
 ### 1.8 Themes and type
 
 - [ ] **Paper** (warm), **Midnight** (true black for OLED), **Ink** (black and white only) and **Dusk** (soft, low contrast glare), next to today's light, dark and high contrast.
 - [ ] A theme picker with live previews, and automatic switching by time of day.
-- [ ] A serif for long text, if you agree (see decisions).
+- [ ] Finish the font choices from 1.1 across print, share images and email.
 - [ ] Charts, pictures, share images and the email follow the theme's rules.
 - **Done when:** every theme passes contrast checks on every page.
 
@@ -120,7 +121,7 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [ ] A preview that lets you pick the stories and style first.
 - [ ] Small QR codes instead of long links. No split stories, no half-empty pages, A4 and US Letter.
 - [ ] A ready-made PDF of every edition to download.
-- **Done when:** a 12-story edition prints on three pages or fewer in Magazine style.
+- **Done when:** a 20-story edition prints on five pages or fewer in Magazine style.
 
 ### 2.0 The finish
 
@@ -132,11 +133,11 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - [ ] A `/facet/` page on the hub to launch it.
 - **Done when:** five people who didn't build it use it on their own phones, and nothing they trip over is left.
 
-### Decisions for you
+### Decided on 2026-12-22
 
-1. **A serif for reading text.** The brand allows only Inter and JetBrains Mono. A serif such as Newsreader or Source Serif for story text would help Facet feel like a magazine. It needs a small exception in `brand/BRAND.md`. Recommended: yes, for Facet only.
-2. **Web search for the scheduled run** (1.4). It's needed to find originals, but it lets the run open pages outside your list. Recommended: yes, with the same checks on everything it finds.
-3. **12 stories a day** (1.3) instead of up to 16. Recommended: yes.
+1. **Fonts:** a serif suited to reading is the default, with more fonts in Settings. This is an exception to the brand's font rule, for Facet only.
+2. **Searching the web:** every scheduled run searches for articles from the last 12 hours, and leaves out what's already published.
+3. **Number of stories:** no minimum and no maximum. If it's relevant, it's published.
 
 ## Later
 

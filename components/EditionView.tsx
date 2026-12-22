@@ -121,6 +121,10 @@ export function EditionView({ edition }: { edition: Edition }) {
       <Choices label="Sort by" value={sort} onChange={(v) => setSort(v === facet.sort ? null : (v as SortKey))} options={SORTS} />
     </>
   );
+  const front = !changed && stories.length > 0;
+  const words = facet.id === ALL.id ? edition.intro : facet.id.startsWith("my-") ? describeFacet(facet) : facet.about;
+  const head = <h1>{facet.id === ALL.id ? edition.title : facet.name}</h1>;
+  const about = <>{words && <p className="f-lede">{words}</p>}<EditionSummary key={facet.id} stories={all} /></>;
   return (
     <div className="f-page f-edition">
       <header className="f-edition-head">
@@ -152,17 +156,11 @@ export function EditionView({ edition }: { edition: Edition }) {
             {stories.length > 0 && <button type="button" className="f-link f-linkbtn" onClick={clear}>Clear</button>}
           </p>
         )}
-        <div className="f-opening">
-          <h1>{facet.id === ALL.id ? edition.title : facet.name}</h1>
-          <div>
-            {(facet.id !== ALL.id || edition.intro) && <p className="f-lede">{facet.id === ALL.id ? edition.intro : facet.id.startsWith("my-") ? describeFacet(facet) : facet.about}</p>}
-            {all.length > 0 && <EditionSummary key={facet.id} stories={all} />}
-          </div>
-        </div>
+        {!front && head}
       </header>
 
       {stories.length ? (
-        <StoryGrid stories={stories} day={edition.date} front={!changed} sort={chosen ?? undefined} active={active} />
+        <StoryGrid stories={stories} day={edition.date} front={front} head={head} about={about} sort={chosen ?? undefined} active={active} />
       ) : all.length ? (
         <EmptyState icon={Search} art="search" title="No stories match these filters" action={<button type="button" className="f-btn f-btn-primary" onClick={clear}>Clear filters</button>}>
           {facet.id === ALL.id ? "This edition" : facet.name} has {plural(all.length, "story", "stories")} in all.

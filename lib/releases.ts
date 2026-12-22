@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.4.0";
+export const APP_VERSION = "1.5.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.5.0",
+    date: "2026-12-22",
+    notes: [
+      "A new front page: one clear lead, the day in 30 seconds, then Need to know, Worth your time and In brief",
+      "The page fits the day: a huge story gets a huge lead, and a quiet day gets a quiet page",
+      "Pictures are now fine line drawings, and the archive shows a cover for every edition",
+      "Every topic has its own page, with what mattered most and every day before it",
+    ],
+  },
   {
     version: "1.4.0",
     date: "2026-12-22",

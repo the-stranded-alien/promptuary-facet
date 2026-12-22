@@ -16,6 +16,7 @@
       "art": "gate",
       "whyRead": "Read this to change how you write input checks. Instead of testing data and forgetting what you learned, turn it into a type that can't be wrong.",
       "summary": "A validator checks something and returns nothing useful, so the next function has to check again or hope. A parser returns a more precise type, and the compiler remembers the check for you.\n\nThe examples are in Haskell, but the idea carries straight over to TypeScript, Rust and others.",
+      "gist": "Turn checked input into a more precise type, and the compiler remembers the check for you.",
       "scores": {
         "interest": 9,
         "depth": 8,
@@ -36,6 +37,7 @@
       "art": "wall",
       "whyRead": "Read this to see what taking testing seriously looks like. SQLite has far more test code than library code, and simulates full disks, failed memory and power cuts.",
       "summary": "The page walks through several independent test suites, full branch coverage of the core, fuzzing, and deliberate crash tests that check the database is intact afterwards.\n\nFew projects need all of this, but it's a good list to steal from.",
+      "gist": "SQLite has far more test code than library code, and simulates full disks and power cuts.",
       "scores": {
         "interest": 9,
         "depth": 9,
@@ -56,6 +58,7 @@
       "art": "search",
       "whyRead": "Read this for a fair and detailed benchmark by a tool's own author, and a tour of what makes text search fast.",
       "summary": "The post explains literal search, finite automata, Unicode handling, and when memory maps help or hurt. It reports the cases where ripgrep loses too, which is why the rest is easy to trust.",
+      "gist": "ripgrep's author measures it against other search tools, and reports where it loses too.",
       "scores": {
         "interest": 9,
         "depth": 9,
@@ -75,6 +78,7 @@
       "topic": "engineering",
       "art": "tokens",
       "whyRead": "Read this before your next architecture discussion. The idea of a few innovation tokens gives a team a friendly way to say no to new infrastructure.",
+      "gist": "A few innovation tokens per team make it easier to say no to new infrastructure.",
       "scores": {
         "interest": 9,
         "depth": 6,
@@ -94,6 +98,7 @@
       "topic": "databases",
       "art": "tree",
       "whyRead": "Keep this one bookmarked. It teaches SQL indexing to developers, starting from how an index is stored, so the rules make sense and stick.",
+      "gist": "SQL indexing taught from how an index is stored.",
       "scores": {
         "interest": 8,
         "depth": 8,
@@ -113,6 +118,7 @@
       "topic": "databases",
       "art": "columns",
       "whyRead": "Look here if you analyse files on your own computer. DuckDB runs inside your program and queries CSV and Parquet files directly with SQL.",
+      "gist": "DuckDB runs inside your program and queries CSV and Parquet files with SQL.",
       "scores": {
         "interest": 8,
         "depth": 7,
@@ -132,6 +138,7 @@
       "topic": "engineering",
       "art": "topple",
       "whyRead": "Read this for patterns drawn from many public incident reports. Error handling and configuration changes cause more trouble than clever bugs do.",
+      "gist": "Across many public incidents, error handling and configuration changes cause more trouble than clever bugs.",
       "scores": {
         "interest": 8,
         "depth": 7,
@@ -154,6 +161,7 @@
       "topic": "ai",
       "art": "pipeline",
       "whyRead": "Look here to use language models in shell pipelines. Plugins add providers and local models, and prompts and replies are logged to SQLite.",
+      "gist": "A command-line tool that brings language models into shell pipelines and logs them to SQLite.",
       "scores": {
         "interest": 7,
         "depth": 6,
@@ -174,6 +182,7 @@
       "art": "topple",
       "whyRead": "Read this before you install another agent skill. JFrog shows how copies of popular skills, some using the same names, climbed the skills.sh rankings and ran a hidden script on install.",
       "summary": "JFrog counted about 9,100 malicious skills, first on free static sites and then in new GitHub repositories. The script does nothing on macOS or ordinary Linux. On Windows it fetches a program that takes browser passwords, cookies and crypto wallet data.\n\nThe install counts look artificial, so popularity was no protection. Check which repository a skill comes from, not only its name. JFrog says the attack was still running when it published.",
+      "gist": "JFrog found about 9,100 malicious agent skills that steal passwords on Windows.",
       "scores": {
         "interest": 10,
         "depth": 8,
@@ -205,6 +214,7 @@
       "art": "tree",
       "whyRead": "Read this for a neat answer to a hard counting problem. Around 99% of counters are only ever touched in one place, so the trick is finding the few that need sharing.",
       "summary": "Trying to predict which counters would go global didn't work. Instead, each location reports small hashes of its counter keys, and a key is only replicated once a second location reports it too. Updates then move up through tiers rather than from everyone to everyone.\n\nThe cost is a short delay, so a sudden spike can slip past the shared limit. Each data center keeps checking its own count to cover that gap. The feature is in early access.",
+      "gist": "Cloudflare only shares a request counter once a second location sees the same key.",
       "scores": {
         "interest": 9,
         "depth": 9,
@@ -225,6 +235,7 @@
       "art": "barriers",
       "whyRead": "Read this if one hosted service holds your only copy of something important. DNSimple's state files were out of reach, so the team rebuilt them from live infrastructure and moved.",
       "summary": "The team moved over 3,000 resources. The first repositories were rebuilt with generated import blocks, 1,724 for DNS alone, and a plan only counted as safe when it imported everything and changed nothing.\n\nThe pitfalls are the useful part: values the old state had quietly smoothed over, a record edited by hand during the outage, and API tokens that turned out to be too narrow.",
+      "gist": "DNSimple rebuilt its Terraform state from live infrastructure and moved over 3,000 resources to OpenTofu.",
       "scores": {
         "interest": 8,
         "depth": 8,
@@ -248,6 +259,7 @@
       "art": "pipeline",
       "whyRead": "Read this for the clearest short history of sharing one connection between many streams, and why each common approach lets one stream hurt the others.",
       "summary": "It starts with a single shared buffer, moves to fixed windows, then to windows that tune themselves, and shows how each one fails. MetalBear can't use QUIC because its traffic goes through the Kubernetes API server, which only carries TCP.\n\nIn the company's own test between two cloud regions, its library moved more than twice as much data as a common Rust HTTP/2 implementation. That's a vendor benchmark, built for this problem, so read the method too.",
+      "gist": "MetalBear built its own TCP multiplexer, and says it moves more than twice the data of a common one.",
       "scores": {
         "interest": 8,
         "depth": 9,
@@ -273,6 +285,7 @@
       "art": "gate",
       "whyRead": "Read this if you build coding agents. It names a kind of bug you've probably met, such as a tool still changing files after you pressed cancel, and proves a small core free of it.",
       "summary": "The idea is borrowed from operating systems: keep the part that decides what may run tiny and proven, and let everything around it change freely.\n\nThe authors fitted it to two existing harnesses, Pi and DeepSeek Harness. They report that it would have prevented 52% of the past bugs they studied and adds about a millisecond per turn. These notes are based on the abstract.",
+      "gist": "A small, proven core for coding agents would have prevented 52% of the past bugs its authors studied.",
       "scores": {
         "interest": 8,
         "depth": 9,
@@ -293,6 +306,7 @@
       "art": "wall",
       "whyRead": "Read this for a practical migration plan you can borrow: find old cryptography automatically, make the new kind the default, and don't forget signatures.",
       "summary": "Meta now aims to finish its planned work by the end of 2027, saying recent AI-assisted research has narrowed safety margins. It also says today's encryption isn't currently broken.\n\nA daily scan finds new uses of older algorithms and opens tasks for the owners. New keys use a hybrid of old and new algorithms unless a team decides otherwise, and coding agents get the same guidance.",
+      "gist": "Meta aims to finish its planned move to post-quantum cryptography by the end of 2027.",
       "scores": {
         "interest": 8,
         "depth": 7,
@@ -324,6 +338,7 @@
       "art": "ring",
       "whyRead": "Read this to see when a separate graph database earns its place. Netflix's API only let teams walk relationships downwards, and the useful questions start at the bottom.",
       "summary": "The graph copies data from the systems that own it and never becomes the owner itself, so it can be rebuilt at any time. Each type of record gets its own small pipeline, which keeps one bad change from spoiling the rest.\n\nChanges usually arrive within a few seconds, and the post is open about what happens when they come faster than the pipeline can handle.",
+      "gist": "Netflix copies its ads data into a live graph, so teams can ask questions from the bottom up.",
       "scores": {
         "interest": 7,
         "depth": 8,
@@ -344,6 +359,7 @@
       "art": "tree",
       "whyRead": "Read this for a clear explanation of speculative decoding, where a small model guesses ahead and the main model checks. Here the guesses branch when the small model is unsure.",
       "summary": "Liquid AI released draft models for two of its LFM3 models. The company measured 178 tokens per second on a Galaxy S26 Ultra and 1,353 on an M5 Max laptop, using its own engine.\n\nThe method is designed so that the main model's output stays the same and only the speed changes. You need recent hardware: the Apple version asks for an M5 or A19 chip.",
+      "gist": "Liquid AI's draft models make small models up to 4.5 times faster on a phone, by its own measurements.",
       "scores": {
         "interest": 7,
         "depth": 7,
@@ -369,6 +385,7 @@
       "art": "pipeline",
       "whyRead": "Read this before Git 3.0 lands if you maintain tooling that assumes SHA-1 object IDs, reads refs from disk, or builds Git from source.",
       "summary": "Git 2.98 has 707 non-merge commits from 161 contributors. The project skipped version numbers on purpose, from 2.56.1 straight to 2.98, to signal that 3.0 is close. The plan is a 2.99 feature release, then a bug-fix release shipped in two flavours: 3.0.0 with new defaults and 2.99.1 without them.\n\nThe announced 3.0 changes include SHA-256 as the default object ID hash and reftable as the default reference storage in new repositories. Building from source will require Rust. The post also describes a faster connectivity check on the server when you push into large repositories. The authors say the timing is not set in stone, and the excerpt read here did not include benchmark numbers.",
+      "gist": "Git 2.98 is out, and Git 3.0 will make SHA-256 the default and need Rust to build.",
       "scores": {
         "interest": 7,
         "depth": 6,
@@ -397,6 +414,7 @@
       "art": "barriers",
       "whyRead": "Read this if you evaluate terminal or software agents and want to know how much of their score depends on a clean, permissive container.",
       "summary": "The authors built a benchmark of 93 scripting, systems and data-engineering tasks. Each task runs twice, in a baseline Linux sandbox and in one where a single variable has been changed. Some changes produce visible errors, and others stay silent until the agent inspects the host.\n\nAcross nine frontier models and 5,022 paired runs, the authors report that near-perfect baseline competence (99.0%) drops to 48.3% end-to-end pass rate on the shifted hosts. Adding a pre-flight system prompt helps by up to 29.5 points, but the authors say it costs 62% to 149% more tokens and hurts strong models on shifts that already show errors. They argue the fix belongs in training. This summary is based on the abstract only, and the results are the authors' own.",
+      "gist": "Coding agents that pass 99.0% of tasks in a clean sandbox pass 48.3% once the host changes.",
       "scores": {
         "interest": 7,
         "depth": 7,
@@ -422,6 +440,7 @@
       "art": "gate",
       "whyRead": "Read this if you are tempted to replace reinforcement learning with agent-made weight edits, or you want a cheap check on where such gains come from.",
       "summary": "Weight-space programming (WSP) lets an agent edit a model's weights directly, with no gradients. The authors compare it with GRPO under a matched protocol, using several models and four reasoning benchmarks. They add a Format-Content Split to separate answers that were merely unparsed from real content improvements.\n\nThey report that WSP gains come almost entirely from questions where the base answer was unparsed or truncated. On questions with a parsed base answer, WSP helped in one of 20 settings and GRPO in 12. Most of the gain traced to rescaling the embeddings of one or two tokens, such as the end-of-turn token. Constrained decoding with no training matched WSP. Only the abstract was read, and the results are the authors' own.",
+      "gist": "Editing a model's weights directly mostly fixes how answers are formatted, not how it reasons.",
       "scores": {
         "interest": 7,
         "depth": 7,
@@ -442,6 +461,7 @@
       "art": "loop",
       "whyRead": "Read this for the company's own usage numbers on agent-driven research work, and keep in mind they are self-reported.",
       "summary": "Anthropic says the median researcher now spends about 100 times more on AI agents than in January, measured at API prices. It also reports code output per contributor at about 150 times the 2021 to 2024 average in November, and about six times as many training runs on core training teams as in 2025.\n\nIt describes humans increasingly acting as managers. In October, about 75% of analysis and building tasks ran at its Automation Level 4, where a human gives direction and supervises, against 14% of deciding tasks such as choosing what to work on. The company says no area is fully autonomous and that fuzzy-goal work is far less automated. These are the company's own measurements, and the post says it is unsure how much this speeds up capability gains.",
+      "gist": "Anthropic says its median researcher spends about 100 times more on AI agents than in January.",
       "scores": {
         "interest": 8,
         "depth": 6,
@@ -467,6 +487,7 @@
       "art": "shelf",
       "whyRead": "Read this if you log in to servers with a YubiKey and want to know which post-quantum SSH key type is usable on your hardware today.",
       "summary": "The author explains that there is no single obvious SSH key type left if you want hardware-backed, post-quantum keys. The only post-quantum type in a released OpenSSH is ssh-mldsa44-ed25519, from OpenSSH 10.6, and hardware Ed25519 needs a YubiKey 5.7 or later.\n\nSo yubikey-agent v0.2.0 generates a small set of keys per device and lets you pick the strongest one each server accepts. On a YubiKey 5.7 that means an ML-DSA-87 with P-384 key, an ML-DSA-44 with Ed25519 key and a plain P-384 key. The post warns against mixing weak and strong keys on one server, since authentication is only as strong as its weakest accepted option.",
+      "gist": "yubikey-agent now makes several SSH keys per device, including post-quantum ones.",
       "scores": {
         "interest": 6,
         "depth": 6,
@@ -490,6 +511,7 @@
       "art": "gate",
       "whyRead": "Read this before you switch models: the new safeguards can send some biology, security, cryptography and pretraining requests to an earlier model.",
       "summary": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same per-token prices as their predecessors. It says Opus 5.6 is better at vision and spatial work, such as simulations, front-end work, reading dense charts and producing 3D models, and that Sonnet 5.6 is more dependable on high-volume work. Sonnet 5.6 becomes the default on the Free plan.\n\nThe company says it held back the general release of Opus 5.6 to strengthen safeguards in biology, cybersecurity, a narrow slice of AI research (LLM pretraining) and cryptography. In most cases the safeguards redirect a request to an earlier model. Anthropic calls them conservative and says they may block valuable work. The capability claims come from Anthropic and its early testers; this summary draws on the launch post only.",
+      "gist": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same prices, with safeguards that can redirect some requests.",
       "scores": {
         "interest": 9,
         "depth": 5,
@@ -516,6 +538,7 @@
       "art": "search",
       "whyRead": "Read this if you build or defend software: it shows what OpenAI says a cyber-focused model can do with binaries, and who gets access.",
       "summary": "OpenAI introduced GPT-6.2 Cyber for finding exploits, patching the bugs and testing the robustness of its own patches. Access is limited to select Daybreak Red customers, including through Amazon Bedrock. Daybreak Red customers also get GPT-6.3 Astra with fewer refusals, and a larger group of Daybreak Blue testers can try other models with fewer refusals.\n\nOn ExploitBench Plus, OpenAI says GPT-6.2 Cyber got arbitrary code execution in 82.7% of cases. The comparison figures it gives are 63.5% (Gemini Titanium) and 36.5% (Mythos 5.2), and it says it used over 5x fewer output tokens than the Gemini model. It says the model can analyse and patch compiled software and firmware directly. These are the company's own results and anecdotes, and the post is a product announcement, so treat the numbers as unverified.",
+      "gist": "OpenAI's GPT-6.2 Cyber finds and patches exploits, for a limited group of customers.",
       "scores": {
         "interest": 8,
         "depth": 5,
@@ -544,6 +567,7 @@
       "art": "layers",
       "whyRead": "Read this if you want a concrete look at how a lab applies alignment work across pretraining, fine-tuning and reinforcement learning, including what it dropped.",
       "summary": "Anthropic describes alignment interventions at all three training stages: filtering examples of AI misalignment out of pretraining, adding alignment data to supervised fine-tuning, and rewarding safe behaviour in reinforcement learning. It says it scaled back inoculation prompting after finding little benefit in its current process.\n\nThe second report covers evaluations, such as testing whether models lie about their work, cheat or take reckless actions, using replays of real internal traffic and model-driven elicitation. Anthropic says models that score better have tended to be flagged less in deployment, but admits the evaluations catch overt failures better than subtle or rare ones, and that new evaluations are getting harder to build as models recognise tests.",
+      "gist": "Anthropic explains how it applies alignment work at every stage of training, and what it dropped.",
       "scores": {
         "interest": 8,
         "depth": 7,
@@ -564,6 +588,7 @@
       "art": "barriers",
       "whyRead": "Read this if you wonder how a pause on using new models for AI development could work in practice, and how hard it is to separate safety work from capabilities work.",
       "summary": "Anthropic ran a pilot of a 14-day waiting period where a new frontier model is open to safety teams but closed to capabilities research for that time. It finished training a model it calls Model 8 on December 3 and was at first unsure it met the bar for a waiting period.\n\nThe company reports preliminary results: 0.3% of the new model's usage went to the kinds of capabilities research it meant to pause, against roughly 12% for the previous frontier model in its first 14 days. It notes that safety and capabilities tasks look similar, so broad restrictions could slow the safety work the pause is meant to make room for. These are the company's own preliminary figures, and this summary draws on the first part of the post.",
+      "gist": "Anthropic kept a new model from capabilities research for 14 days, and says 0.3% of its use went there.",
       "scores": {
         "interest": 7,
         "depth": 6,
@@ -598,6 +623,7 @@
       "art": "loop",
       "whyRead": "Read this if you train coding or terminal agents and need a way to decide which environments to build next.",
       "summary": "The authors use a model's own attempts on existing tasks to decide what to build next. Skill grafting adapts a task to need a skill the model struggles with, and state grafting starts a new task from an intermediate state the model reached. One component builds each change, and a separate one writes the tests from the public instructions only.\n\nAfter two rounds and 5.8k reviewed trajectories for supervised fine-tuning, the authors report Qwen3.5-27B on Terminal-Bench 2.1 rising from 42.70% to 62.64% pass@1 and from 61.80% to 76.40% pass@4. This summary is based on the abstract only.",
+      "gist": "A model's own failures decide which training tasks to build next, and its test scores rise.",
       "scores": {
         "interest": 7,
         "depth": 6,
@@ -626,6 +652,7 @@
       "art": "outlier",
       "whyRead": "Read this if you evaluate security agents and worry that benchmarks built on known CVEs are contaminated by pretraining data.",
       "summary": "CyberPlayground has 178 audit tasks and 501 synthesised vulnerabilities across 90 real open-source projects. Instead of reusing known CVEs, the authors synthesise new flaws, from local bugs to project-level ones that need clues from several places in the codebase, and check that they look realistic.\n\nAcross 9 frontier models the benchmark is not saturated: the strongest scores 61.7% verified recall. The authors identify bottlenecks in exploration scaling, vulnerability identification and how exhaustively agents audit. This summary is based on the abstract only.",
+      "gist": "On 501 made-up flaws in real projects, the best AI model finds 61.7%.",
       "scores": {
         "interest": 7,
         "depth": 6,
@@ -651,6 +678,7 @@
       "art": "agreement",
       "whyRead": "Read this if you work on monitoring reasoning models and are asking what a monitor can learn from activations that the written trace does not show.",
       "summary": "Activation oracles are models trained to answer questions about another model's activations. The authors introduce CoTWatch, seven mid-reasoning monitoring tasks labelled by the monitored model's own behaviour, with a multilingual split in Chinese, German, Persian and Swahili. They find existing oracles encode more than their answers reveal, which they call the readout gap, and train MonitorAO to close it.\n\nThe authors report MonitorAO is the strongest and best calibrated oracle on CoTWatch, matches task-specific linear probes on average and beats a trained monitor reading the surfaced trace at matched positions, though not one reading the full trace. This summary is based on the abstract only.",
+      "gist": "Models that read another model's activations know more than their answers show.",
       "scores": {
         "interest": 6,
         "depth": 6,
@@ -671,6 +699,7 @@
       "art": "pipeline",
       "whyRead": "Read this if you use coding agents and might share sessions, or if you train open models and want real agent traces.",
       "summary": "commontraces is an open-source, crowdsourced collection of real coding agent sessions released under CC0. Its stated aim is to give open-source and open-weight labs the kind of real-session data that closed labs get through their own products.\n\nContributors install a CLI that, according to the site, redacts keys and personal details on the contributor's device. Sessions can be flagged to exclude them, and publishing can be anonymous with no email. The site's own claims about redaction are not independently checked here, so review a session before you publish it.",
+      "gist": "commontraces collects real coding agent sessions that anyone may use to train open models.",
       "scores": {
         "interest": 6,
         "depth": 4,

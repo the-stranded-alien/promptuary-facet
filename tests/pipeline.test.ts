@@ -157,7 +157,7 @@ describe("adding picks to an edition", () => {
     { ...item({ discussionUrl: "https://news.ycombinator.com/item?id=1" }), key: "hn-1", source: "hn", group: "hn" },
     { ...item({ title: "Another thing entirely here", url: "https://example.com/b" }), key: "hn-2", source: "hn", group: "hn" },
   ] };
-  const pick = (over = {}) => ({ key: "hn-1", title: "A database that lives in memory", type: "deep_dive", topic: "databases", whyRead: "Read this to see how little a database has to write to stay safe.", scores: { interest: 8, depth: 8, novelty: 8, utility: 8 }, relevant: { useful: true, new: true, substance: true, because: "Explains how to stay safe with less writing." }, impact: 7, original: true, ...over });
+  const pick = (over = {}) => ({ key: "hn-1", title: "A database that lives in memory", type: "deep_dive", topic: "databases", whyRead: "Read this to see how little a database has to write to stay safe.", gist: "A database that lives in memory stays safe with a small log.", scores: { interest: 8, depth: 8, novelty: 8, utility: 8 }, relevant: { useful: true, new: true, substance: true, because: "Explains how to stay safe with less writing." }, impact: 7, original: true, ...over });
   const readings = new Map<string, Reading>([["hn-1", { full: true, url: "https://example.com/a", text: article }], ["hn-2", { full: false, url: "https://example.com/b", text: article }]]);
   const pass = (key: string) => ({ key, reason: "Nothing new for our readers." });
   const edition = { title: "Small logs", intro: "Two looks at how storage engines keep your data safe when things go wrong." };

@@ -16,6 +16,7 @@
       "art": "gate",
       "whyRead": "Read this to change how you write input checks. Instead of testing data and forgetting what you learned, turn it into a type that can't be wrong.",
       "summary": "A validator checks something and returns nothing useful, so the next function has to check again or hope. A parser returns a more precise type, and the compiler remembers the check for you.\n\nThe examples are in Haskell, but the idea carries straight over to TypeScript, Rust and others.",
+      "gist": "Turn checked input into a more precise type, and the compiler remembers the check for you.",
       "scores": {
         "interest": 9,
         "depth": 8,
@@ -36,6 +37,7 @@
       "art": "wall",
       "whyRead": "Read this to see what taking testing seriously looks like. SQLite has far more test code than library code, and simulates full disks, failed memory and power cuts.",
       "summary": "The page walks through several independent test suites, full branch coverage of the core, fuzzing, and deliberate crash tests that check the database is intact afterwards.\n\nFew projects need all of this, but it's a good list to steal from.",
+      "gist": "SQLite has far more test code than library code, and simulates full disks and power cuts.",
       "scores": {
         "interest": 9,
         "depth": 9,
@@ -66,6 +68,7 @@
       "art": "search",
       "whyRead": "Read this for a fair and detailed benchmark by a tool's own author, and a tour of what makes text search fast.",
       "summary": "The post explains literal search, finite automata, Unicode handling, and when memory maps help or hurt. It reports the cases where ripgrep loses too, which is why the rest is easy to trust.",
+      "gist": "ripgrep's author measures it against other search tools, and reports where it loses too.",
       "scores": {
         "interest": 9,
         "depth": 9,
@@ -85,6 +88,7 @@
       "topic": "engineering",
       "art": "tokens",
       "whyRead": "Read this before your next architecture discussion. The idea of a few innovation tokens gives a team a friendly way to say no to new infrastructure.",
+      "gist": "A few innovation tokens per team make it easier to say no to new infrastructure.",
       "scores": {
         "interest": 9,
         "depth": 6,
@@ -104,6 +108,7 @@
       "topic": "databases",
       "art": "tree",
       "whyRead": "Keep this one bookmarked. It teaches SQL indexing to developers, starting from how an index is stored, so the rules make sense and stick.",
+      "gist": "SQL indexing taught from how an index is stored.",
       "scores": {
         "interest": 8,
         "depth": 8,
@@ -123,6 +128,7 @@
       "topic": "databases",
       "art": "columns",
       "whyRead": "Look here if you analyse files on your own computer. DuckDB runs inside your program and queries CSV and Parquet files directly with SQL.",
+      "gist": "DuckDB runs inside your program and queries CSV and Parquet files with SQL.",
       "scores": {
         "interest": 8,
         "depth": 7,
@@ -142,6 +148,7 @@
       "topic": "engineering",
       "art": "topple",
       "whyRead": "Read this for patterns drawn from many public incident reports. Error handling and configuration changes cause more trouble than clever bugs do.",
+      "gist": "Across many public incidents, error handling and configuration changes cause more trouble than clever bugs.",
       "scores": {
         "interest": 8,
         "depth": 7,
@@ -164,6 +171,7 @@
       "topic": "ai",
       "art": "pipeline",
       "whyRead": "Look here to use language models in shell pipelines. Plugins add providers and local models, and prompts and replies are logged to SQLite.",
+      "gist": "A command-line tool that brings language models into shell pipelines and logs them to SQLite.",
       "scores": {
         "interest": 7,
         "depth": 6,

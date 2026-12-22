@@ -79,7 +79,7 @@ export function inFacet(m: Matchable, f: Facet): boolean {
 /** A facet's stories in its own order. Plain facets get the plain-language words. */
 export function storiesIn(stories: Story[], f: Facet): Story[] {
   const mine = rank(stories, f.sort).filter((s) => inFacet(fromStory(s), f));
-  return f.plain ? mine.map((s) => (s.plain ? { ...s, title: s.plain.title, whyRead: s.plain.whyRead, summary: s.plain.summary } : s)) : mine;
+  return f.plain ? mine.map((s) => (s.plain ? { ...s, title: s.plain.title, whyRead: s.plain.whyRead, summary: s.plain.summary, gist: undefined } : s)) : mine;
 }
 
 /** What a facet the reader made shows, such as "About AI, Databases. Never: crypto." */

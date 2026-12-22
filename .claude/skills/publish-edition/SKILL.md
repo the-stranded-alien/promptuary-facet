@@ -72,6 +72,7 @@ Plain, specific and in sentence case, for a busy engineer. No hype, no "game-cha
 
 - **title**: say what it is in your own words. Keep the names people would search for.
 - **whyRead**: one to three sentences, 40 to 320 characters. Usually starts "Read this to…", "Read this if…" or "Read this before…".
+- **gist**: one sentence, 30 to 130 characters, that says what happened or what they found, for someone who reads nothing else. “The day in 30 seconds” is made of the top three. Not a teaser, and not the title again: “JFrog found about 9,100 malicious agent skills that steal passwords on Windows.”
 - **summary**: one or two short paragraphs, split by a blank line (`\n\n`), 80 to 1200 characters. Say what they did, what they found and where it falls short.
 - Use only facts from the text you read. Say whose claim it is: "the company measured", "the authors report". If you saw only an abstract, say so.
 - Never copy sentences. Twelve words in a row from the article are refused.
@@ -96,6 +97,7 @@ Plain, specific and in sentence case, for a busy engineer. No hype, no "game-cha
       "original": true,
       "also": ["hacker-news-4"],
       "whyRead": "Read this for…",
+      "gist": "Cloudflare only shares a request counter once a second location sees the same key.",
       "summary": "First paragraph.\n\nSecond paragraph.",
       "plain": { "title": "…", "whyRead": "Read this to…", "summary": "…" },
       "scores": { "interest": 9, "depth": 9, "novelty": 8, "utility": 7 }

@@ -6,6 +6,7 @@ import { Contrast, Cube, Help, Moon, Newspaper, Search, Settings, Sun, TypeIcon 
 import { shortDate } from "@/lib/format";
 import { ALL, fromDoc, inFacet } from "@/lib/facets";
 import { searchDocs, type SearchDoc } from "@/lib/search";
+import { TOPICS } from "@/lib/taxonomy";
 import { NAV } from "./AppShell";
 import { useFacet } from "./FacetProvider";
 import { Dialog, Kbd } from "./ui";
@@ -46,6 +47,7 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
       ...outside.slice(0, 20).map(story("Other stories", () => setFacet(ALL.id))),
       ...editions.filter((e) => has(`${e.title} edition ${e.number} ${e.date} ${shortDate(e.date)}`)).slice(0, 5).map((e) => ({ id: `e:${e.date}`, group: "Editions", title: e.title, end: shortDate(e.date), icon: <Newspaper size={16} />, run: go(`/${e.date}/`) })),
       ...NAV.filter((n) => has(n.label)).map((n) => ({ id: n.href, group: "Pages", title: n.label, icon: <n.icon size={16} />, run: go(n.href) })),
+      ...TOPICS.filter((t) => has(`${t.label} topic`)).map((t) => ({ id: `t:${t.id}`, group: "Topics", title: t.label, icon: <i className="f-dot" data-facet={t.facet} />, run: go(`/topic/${t.id}/`) })),
       ...facets.filter((f) => f.id !== facet.id && has(`Read ${f.name} facet`)).map((f) => ({ id: `f:${f.id}`, group: "Facets", title: `Read ${f.name}`, detail: f.about, end: String(facets.indexOf(f) + 1), icon: <Cube size={16} />, run: () => { setFacet(f.id); if (!document.querySelector(".f-facets")) router.push("/"); } })),
       ...[
         { id: "theme", title: `Switch to ${next} theme`, icon: next === "light" ? <Sun size={16} /> : <Moon size={16} />, run: () => setPrefs({ theme: next }) },

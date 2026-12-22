@@ -35,6 +35,8 @@ export const storySchema = z.strictObject({
   art: z.enum(ids<ArtId>(ARTS)).optional(),
   whyRead: z.string().trim().min(1, "Say why it's worth reading"),
   summary: z.string().trim().optional(),
+  /** What happened, in one sentence. The day in 30 seconds and shared links use it. */
+  gist: z.string().trim().min(1).optional(),
   scores: z.strictObject({ interest: score, depth: score.optional(), novelty: score.optional(), utility: score.optional() }),
   discussionUrl: urlSchema.optional(),
   /** How much it matters today, worked out when it's published. It decides the order. */
@@ -68,7 +70,7 @@ export type EditionFile = z.infer<typeof editionSchema>;
 /** An edition with its number, counted from the first one published. */
 export type Edition = EditionFile & { number: number };
 /** What every page knows about each edition. `facets` counts the stories in each built-in facet that has any. */
-export interface EditionMeta { date: string; number: number; title: string; count: number; art: ArtId; topics: TopicId[]; facets: Record<string, number> }
+export interface EditionMeta { date: string; number: number; title: string; /** The top story's title. */ lead: string; count: number; art: ArtId; topics: TopicId[]; facets: Record<string, number> }
 
 export interface Issue { path: (string | number)[]; message: string }
 

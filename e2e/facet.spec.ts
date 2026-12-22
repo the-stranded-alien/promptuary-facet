@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 const DAY = "2026-12-22";
 const THEMES = [["light", false], ["dark", false], ["light", true], ["dark", true]] as const;
-const PAGES = ["/", "/2026-12-21/", "/archive/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/nope/"];
+const PAGES = ["/", "/2026-12-21/", "/archive/", "/topic/databases/", "/reading-list/", "/stats/", "/compose/", "/about/", "/privacy/", "/components/", "/nope/"];
 
 async function axe(page: Page) {
   await page.waitForTimeout(450); // let entrance animations settle
@@ -96,6 +96,29 @@ test("filter, sort and expand", async ({ page }) => {
   await page.getByRole("button", { name: "Clear", exact: true }).click();
   await page.keyboard.press("f");
   await expect(page.getByRole("group", { name: "Topic" })).toBeHidden();
+});
+
+test("the front page has a lead, the day in short and three tiers", async ({ page }) => {
+  await ready(page);
+  const tier = (name: string) => page.getByRole("region", { name, exact: true });
+  await expect(page.getByRole("region", { name: "The day in 30 seconds" }).getByRole("listitem")).toHaveCount(3);
+  await expect(tier("Need to know").locator(".f-story")).toHaveCount(3);
+  await expect(tier("Worth your time").locator(".f-story")).toHaveCount(4);
+  await page.getByRole("link", { name: /^SQLite has far more test code/ }).click();
+  await expect(page.locator("#how-sqlite-is-tested")).toBeInViewport();
+});
+
+test("a topic has its own page, with stories that open in place", async ({ page }) => {
+  await ready(page);
+  await page.getByRole("link", { name: "Databases", exact: true }).first().click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Databases");
+  await expect(page.locator(".f-story")).toHaveCount(4);
+  const why = page.getByText("Read this to see what taking testing seriously looks like.");
+  await expect(why).toBeHidden();
+  await page.getByRole("button", { name: "Why read How SQLite is tested" }).click();
+  await expect(why).toBeVisible();
+  await page.getByRole("link", { name: "Tuesday, 22 December 2026" }).click();
+  await expect(page).toHaveURL(`/${DAY}/`);
 });
 
 test("facets: switch, share, count, and an empty one offers the last edition that had something", async ({ page }) => {

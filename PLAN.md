@@ -100,13 +100,13 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [x] A small source report: what each source offered, what was picked, and which ones are failing or never useful.
 - **Done when:** a week of runs misses no story that most of the references led with, unless the relevance gate rejected it.
 
-### 1.5 A real front page
+### 1.5 A real front page (done 2026-12-22)
 
-- [ ] Sections by importance: **the lead**, **need to know** (3), **worth your time** (4 to 6), **in brief** (one line each).
-- [ ] Several page layouts, chosen by the day's stories. A huge story gets a huge lead, a quiet day gets a quiet page.
-- [ ] Redrawn pictures: finer, fewer and only for the top stories. The rest are text, set well.
-- [ ] "The day in 30 seconds" at the top: three lines you can read and leave.
-- [ ] An archive that shows covers instead of a list, and topic pages with their own history.
+- [x] Sections by importance: **the lead**, **need to know** (3), **worth your time** (4 to 6), **in brief** (one line each).
+- [x] Several page layouts, chosen by the day's stories. A huge story gets a huge lead, a quiet day gets a quiet page.
+- [x] Redrawn pictures: finer, fewer and only for the top stories. The rest are text, set well.
+- [x] "The day in 30 seconds" at the top: three lines you can read and leave.
+- [x] An archive that shows covers instead of a list, and topic pages with their own history.
 - **Done when:** a new reader can say what the day's biggest story was after five seconds.
 
 ### 1.6 A page for every story

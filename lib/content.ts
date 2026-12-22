@@ -22,7 +22,7 @@ export function getEditions(): Edition[] {
 export const getEdition = (day: string) => getEditions().find((e) => e.date === day);
 export const getMetas = (): EditionMeta[] => getEditions().map((e) => {
   const stories = rank(e.stories);
-  return { date: e.date, number: e.number, title: e.title, count: stories.length, art: artFor(stories[0]), topics: stories.map((s) => s.topic), facets: Object.fromEntries(FACETS.map((f) => [f.id, storiesIn(e.stories, f).length]).filter(([, n]) => n)) };
+  return { date: e.date, number: e.number, title: e.title, lead: stories[0].title, count: stories.length, art: artFor(stories[0]), topics: stories.map((s) => s.topic), facets: Object.fromEntries(FACETS.map((f) => [f.id, storiesIn(e.stories, f).length]).filter(([, n]) => n)) };
 });
 export function getStats() {
   const file = path.join(content, "stats.jsonl");

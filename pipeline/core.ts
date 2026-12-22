@@ -222,6 +222,8 @@ const pickSchema = z.strictObject({
   tags: z.array(z.enum(TAGS.map((t) => t.id) as [TagId, ...TagId[]])).default([]),
   art: z.enum(ARTS.map((a) => a.id) as [ArtId, ...ArtId[]]).optional(),
   whyRead: z.string().trim().min(40).max(320),
+  /** What happened, in one sentence. */
+  gist: z.string().trim().min(30).max(130),
   summary: z.string().trim().min(80).max(1200).optional(),
   scores: z.strictObject({ interest: score, depth: score, novelty: score, utility: score }),
   /** Why it's relevant. Kept with the run, not shown on the site. */
@@ -288,9 +290,9 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     if (!reading.full && (p.summary || p.plain?.summary)) bad("only the feed's description could be read, so leave out the summary.");
 
     const plain = p.plain ? [p.plain.title, p.plain.whyRead, p.plain.summary ?? ""] : [];
-    const copied = copiedWords([p.whyRead, p.summary ?? "", ...plain].join("\n"), reading.text);
+    const copied = copiedWords([p.whyRead, p.gist, p.summary ?? "", ...plain].join("\n"), reading.text);
     if (copied) bad(`this is copied from the article, use your own words: “${copied}”`);
-    const invented = notInArticle([p.whyRead, p.summary ?? "", ...plain].join("\n"), [c.title, c.excerpt, c.authors.join(" "), p.authors.join(" "), url, reading.text].join("\n"));
+    const invented = notInArticle([p.whyRead, p.gist, p.summary ?? "", ...plain].join("\n"), [c.title, c.excerpt, c.authors.join(" "), p.authors.join(" "), url, reading.text].join("\n"));
     if (invented.length) bad(`the article doesn't have ${invented.map((x) => `“${x}”`).join(", ")}. Check each one, then use the article's own numbers and names or leave it out.`);
 
     const also: Candidate[] = [];
@@ -311,7 +313,7 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     ids.add(id);
     stories.push({
       id, title: p.title, url, authors: p.authors, source: c.group, type: p.type, topic: p.topic, ...(p.tags.length ? { tags: p.tags } : {}), ...(p.art ? { art: p.art } : {}),
-      whyRead: p.whyRead, ...(p.summary ? { summary: p.summary } : {}), ...(p.plain ? { plain: p.plain } : {}), scores: p.scores, importance,
+      whyRead: p.whyRead, ...(p.summary ? { summary: p.summary } : {}), gist: p.gist, ...(p.plain ? { plain: p.plain } : {}), scores: p.scores, importance,
       ...(c.published ? { published: c.published } : {}), ...(also.length ? { also: also.map((a) => ({ url: a.url, name: domainOf(a.url) })) } : {}), ...(discussionUrl ? { discussionUrl } : {}),
     });
     picked.push({ id, source: c.source, url, because: p.relevant.because, impact: p.impact, importance, also: also.map((a) => ({ source: a.source, url: a.url })) });

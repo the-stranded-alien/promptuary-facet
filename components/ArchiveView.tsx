@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "@/icons";
 import { ALL, fromDoc, inFacet } from "@/lib/facets";
-import { longDate, monthName, monthWeeks, plural, shortDate, WEEKDAYS } from "@/lib/format";
+import { longDate, monthName, monthWeeks, plural, shortDate, weekDate, WEEKDAYS } from "@/lib/format";
 import { searchDocs } from "@/lib/search";
-import { typeLabel } from "@/lib/taxonomy";
+import { TOPICS, topicFacet, typeLabel } from "@/lib/taxonomy";
 import type { EditionMeta } from "@/lib/schema";
 import { useFacet } from "./FacetProvider";
 import { FacetTabs } from "./FacetTabs";
 import { StoryArt } from "./StoryArt";
-import { TopicBar } from "./TopicBar";
+import { TopicLinks } from "./TopicLinks";
 import { SearchField } from "./controls";
 import { EmptyState } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
@@ -39,7 +39,7 @@ export function ArchiveView() {
 
   return (
     <div className="f-page">
-      <header className="f-page-head"><h1>Archive</h1><p className="f-lede">{facet.id === ALL.id ? "Every edition so far" : `Every edition with something for ${facet.name}`}: {plural(editions.length, "edition")}, {plural(editions.reduce((n, e) => n + e.count, 0), "story", "stories")}.</p></header>
+      <header className="f-page-head"><h1>Archive</h1><p className="f-lede">{facet.id === ALL.id ? "Every edition so far" : `Every edition with something for ${facet.name}`}: {plural(editions.length, "edition")}, {plural(editions.reduce((n, e) => n + e.count, 0), "story", "stories")}.</p><TopicLinks /></header>
       <FacetTabs counts={counts} />
       <SearchField label="Search stories" placeholder="Search titles, authors and topics" value={query} onFocus={() => setWanted(true)} onChange={(v) => { setWanted(true); setQuery(v); }} />
       {q ? (
@@ -66,6 +66,9 @@ export function ArchiveView() {
   );
 }
 
+/** The colour of the topic an edition covers most tints its cover. */
+const mainTopic = (topics: string[]) => topicFacet(TOPICS.map((t) => ({ id: t.id, n: topics.filter((x) => x === t.id).length })).sort((a, b) => b.n - a.n)[0].id);
+
 function Month({ month, editions }: { month: string; editions: EditionMeta[] }) {
   const byDay = new Map(editions.map((e) => [e.date, e]));
   return (
@@ -88,10 +91,13 @@ function Month({ month, editions }: { month: string; editions: EditionMeta[] }) 
         {editions.map((e) => (
           <li key={e.date}>
             <Link href={`/${e.date}/`} className="f-cover">
-              <span className="f-cover-art"><StoryArt art={e.art} /></span>
-              <TopicBar topics={e.topics} />
-              <b>{e.title}</b>
-              <span className="f-muted">Edition {e.number}, {shortDate(e.date)}, {plural(e.count, "story", "stories")}</span>
+              <span className="f-cover-page" data-facet={mainTopic(e.topics)}>
+                <span className="f-cover-head"><span>Facet</span><span>No. {e.number}</span></span>
+                <b>{e.title}</b>
+                <span className="f-cover-art"><StoryArt art={e.art} /></span>
+                <span className="f-cover-lead">{e.lead}</span>
+              </span>
+              <span className="f-cover-foot"><span>{weekDate(e.date)}</span> <span>{plural(e.count, "story", "stories")}</span></span>
             </Link>
           </li>
         ))}

@@ -58,7 +58,7 @@ export function editionToDraft(e: EditionFile): Draft {
       key: newKey(), id: s.id, title: s.title, url: s.url, authors: s.authors.join(", "), source: s.source, type: s.type, topic: s.topic,
       art: s.art ?? "", whyRead: s.whyRead, summary: s.summary ?? "", discussionUrl: s.discussionUrl ?? "",
       interest: str(s.scores.interest), depth: str(s.scores.depth), novelty: str(s.scores.novelty), utility: str(s.scores.utility),
-      extra: Object.fromEntries((["importance", "published", "also", "tags", "plain"] as const).filter((k) => s[k] !== undefined).map((k) => [k, s[k]])),
+      extra: Object.fromEntries((["gist", "importance", "published", "also", "tags", "plain"] as const).filter((k) => s[k] !== undefined).map((k) => [k, s[k]])),
     })),
   };
 }

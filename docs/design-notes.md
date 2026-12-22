@@ -23,5 +23,7 @@ Looked at on 2026-12-22, at 1440 × 900 and 390 × 844: Quanta, Noema, Works in 
 3. Stories are set in the reading font (a serif by default), controls in Inter.
 4. Icons are plain outlines in the text colour.
 5. Importance shows in size and space, never in a new colour or a box.
+6. Three tiers, each quieter than the one before. Only the top four stories have a picture.
+7. Pictures are line drawings with one solid amber block. Covers in the archive are the only place a topic tints a surface.
 
-Sizes: 13 labels, 14 controls, 17 reading, 20 and 24 titles, 32 page titles, up to 52 for the lead. Reading fonts are matched by the height of their lowercase letters, so changing the font doesn't change the size.
+Sizes: 13 labels, 14 controls, 17 reading, 20 and 24 titles, 32 page titles, up to 62 for the lead, and 76 when one story towers over the day. Reading fonts are matched by the height of their lowercase letters, so changing the font doesn't change the size.

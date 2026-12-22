@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 (2026-12-22)
+
+- The front page has a lead, “The day in 30 seconds” and three tiers. `lib/front.ts` divides the stories and picks one of three layouts.
+- Stories have a new optional `gist`: what happened, in one sentence. Every run writes one, checked against the article like the rest. Stories already published got one too; nothing else in them changed.
+- Pictures are drawn as thin outlines with line shading and one amber block. Only the top four stories have one.
+- Archive covers, tinted by the edition's main topic. Topic pages at `/topic/<topic>/`, linked from every story, the archive and search.
+- Fixed: some pictures were drawn in a different order in the browser than in the built page.
+
 ## 1.4.0 (2026-12-22)
 
 - 33 new sources: company engineering blogs, languages and browsers, researchers, security, and news for people who don't write code. Each feed was tested on 2026-12-22.

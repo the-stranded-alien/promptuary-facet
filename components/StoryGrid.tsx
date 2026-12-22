@@ -1,33 +1,52 @@
+import type { ReactNode } from "react";
+import { frontPage } from "@/lib/front";
 import { shortDate } from "@/lib/format";
 import { scoreOf, SORTS, type SortKey } from "@/lib/rank";
 import type { Story } from "@/lib/schema";
 import { StoryCard, type StoryLook } from "./StoryCard";
 
-/**
- * The front page: a lead, three stories beside it, then features and briefs.
- * Filtered or re-sorted lists have no lead, so every story gets the same look.
- */
-export function StoryGrid({ stories, day, front, preview, active, sort }: { stories: Story[]; day: string; front?: boolean; preview?: boolean; active?: string | null; /** The order the reader chose, shown on each story. */ sort?: SortKey }) {
+interface Props {
+  stories: Story[]; day: string; preview?: boolean; active?: string | null;
+  /** Lay it out as a front page. Filtered or re-sorted lists have no lead, so every story gets the same look. */
+  front?: boolean;
+  /** The order the reader chose, shown on each story. */
+  sort?: SortKey;
+  /** The page's title, and a few words about it. They sit beside the lead. */
+  head?: ReactNode; about?: ReactNode;
+}
+
+/** The front page: the lead with the day in short, then three tiers that get quieter. lib/front.ts decides who goes where. */
+export function StoryGrid({ stories, day, front, preview, active, sort, head, about }: Props) {
   const noteFor = (s: Story) => !sort ? undefined : sort === "newest" ? (s.published ? shortDate(s.published.slice(0, 10)) : undefined) : `${SORTS.find((x) => x.id === sort)!.label} ${scoreOf(s, sort)} of 10`;
-  const card = (s: Story, look: StoryLook) => (
-    <StoryCard key={s.id} story={s} day={day} look={look} preview={preview} active={active === s.id}
-      note={noteFor(s)} />
-  );
+  const card = (s: Story, look: StoryLook, under = false) => <StoryCard key={s.id} under={under} story={s} day={day} look={look} preview={preview} active={active === s.id} note={noteFor(s)} />;
   if (!front) return <div className="f-stories"><div className="f-briefs">{stories.map((s) => card(s, "brief"))}</div></div>;
-  const wire = stories.slice(1, 4);
-  const rest = stories.slice(4);
-  // An odd number starts with a row of three and an even one with a row of two, so pairs always fill the rows after it.
-  const across = rest.length < 2 ? 0 : rest.length % 2 ? 3 : 2;
+  const { layout, lead, short, need, worth, brief } = frontPage(stories);
   return (
     <div className="f-stories">
       <div className="f-front">
-        <div className="f-top" data-alone={!wire.length || undefined}>
-          {card(stories[0], "lead")}
-          {wire.length > 0 && <div className="f-wire">{wire.map((s) => card(s, "wire"))}</div>}
+        <div className="f-top" data-layout={layout}>
+          {head && <div className="f-top-head">{head}</div>}
+          {card(lead, "lead")}
+          {(about || short.length > 0) && (
+            <div className="f-side">
+              {about}
+              {short.length > 0 && (
+                <section className="f-short" aria-label="The day in 30 seconds">
+                  <p className="h">The day in 30 seconds</p>
+                  <ol>{short.map((s) => <li key={s.id}>{preview ? s.gist ?? s.title : <a href={`#${s.id}`}>{s.gist ?? s.title}</a>}</li>)}</ol>
+                </section>
+              )}
+            </div>
+          )}
         </div>
-        {across > 0 && <div className="f-features" data-across={across}>{rest.slice(0, across).map((s) => card(s, "feature"))}</div>}
-        {rest.length > across && <div className="f-briefs">{rest.slice(across).map((s) => card(s, "brief"))}</div>}
+        {need.length > 0 && <Tier title="Need to know" className="f-need">{need.map((s) => card(s, "need", true))}</Tier>}
+        {worth.length > 0 && <Tier title={layout === "quiet" ? "Also today" : "Worth your time"} className="f-briefs">{worth.map((s) => card(s, "brief", true))}</Tier>}
+        {brief.length > 0 && <Tier title="In brief" className="f-lines">{brief.map((s) => card(s, "line", true))}</Tier>}
       </div>
     </div>
   );
+}
+
+function Tier({ title, className, children }: { title: string; className: string; children: ReactNode }) {
+  return <section className="f-tier" aria-label={title}><h2>{title}</h2><div className={className}>{children}</div></section>;
 }

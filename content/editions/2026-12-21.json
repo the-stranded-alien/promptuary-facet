@@ -18,6 +18,7 @@
       "art": "layers",
       "whyRead": "Read this to meet the transformer at its source. The paper is shorter and plainer than its reputation, and most language models still follow its outline.",
       "summary": "The paper drops recurrence and builds a translation model from attention alone, so a whole sequence can be processed in parallel. It introduces multi-head attention and the stacked blocks that later models kept.\n\nIt was written about translation, which makes its later reach more interesting.",
+      "gist": "The transformer drops recurrence, so a model can process a whole sequence in parallel.",
       "scores": {
         "interest": 9,
         "depth": 9,
@@ -39,6 +40,7 @@
       "art": "pipeline",
       "whyRead": "Read this before you add an agent framework. It separates fixed workflows from true agents and argues for the simplest one that does the job.",
       "summary": "The post describes a handful of patterns, including prompt chaining, routing, running steps in parallel and having one model check another. Each comes with a note on when it fits.\n\nIts advice on tool design is the part most teams skip: describe tools for a model as carefully as you'd design an interface for a person.",
+      "gist": "Most teams need a simple workflow before they need an agent, and tools described with care.",
       "scores": {
         "interest": 9,
         "depth": 7,
@@ -61,6 +63,7 @@
       "art": "loop",
       "whyRead": "Read this to see where the think, act, observe loop comes from. Many of today's agents are a version of this idea.",
       "summary": "The model alternates between writing a thought and taking an action, such as a search, then reads the result before continuing. Grounding each step in something observed helped it recover from mistakes and made its path easier to inspect.",
+      "gist": "A model that thinks, acts and reads the result recovers from its mistakes more easily.",
       "scores": {
         "interest": 8,
         "depth": 8,
@@ -82,6 +85,7 @@
       "topic": "ai",
       "art": "shelf",
       "whyRead": "Read this to learn what RAG meant before it became a product category: a retriever and a generator trained together, with knowledge you can swap out.",
+      "gist": "A retriever and a generator trained together, with knowledge you can swap out.",
       "scores": {
         "interest": 8,
         "depth": 8,
@@ -101,6 +105,7 @@
       "topic": "ai",
       "art": "tree",
       "whyRead": "Read this alongside the transformer paper. The step-by-step drawings make queries, keys and values click in a way that the equations often don't.",
+      "gist": "The transformer explained step by step, in drawings.",
       "scores": {
         "interest": 8,
         "depth": 7,
@@ -120,6 +125,7 @@
       "topic": "ai",
       "art": "smaller",
       "whyRead": "Read the code to see a GPT defined and trained in two short files. It's small enough to finish in an evening and real enough to run.",
+      "gist": "A GPT defined and trained in two short files you can read in an evening.",
       "scores": {
         "interest": 8,
         "depth": 8,
@@ -139,6 +145,7 @@
       "topic": "tools",
       "art": "wall",
       "whyRead": "Look here to run language models on your own machine. The project shows how far plain C and C++, careful memory use and quantisation can go.",
+      "gist": "Language models running on your own machine, in plain C and C++.",
       "scores": {
         "interest": 8,
         "depth": 8,

@@ -1,5 +1,6 @@
 /**
  * Story pictures, built from the shape in the Promptuary logo: an isometric box.
+ * They are drawn like a fine engraving: thin outlines, shading made of lines, and one solid block.
  * Each scene is a list of boxes, so the pictures are original, tiny, themeable and sharp at any size.
  * Tones: a = the story's colour, b = the one part that matters, c = quiet.
  */
@@ -51,7 +52,9 @@ const SCENES = {
   ring: () => range(12).map((i): Box => {
     const t = (i / 12) * Math.PI * 2;
     const key = i >= 1 && i <= 3;
-    return [3.4 + Math.cos(t) * 3.4, 3.4 + Math.sin(t) * 3.4, 0, 1.1, 1.1, key ? 1.7 : 0.9, key ? "b" : i % 2 ? "a" : "c"];
+    // Rounded, because browsers and Node disagree about the last digit, which changed the drawing order.
+    const at = (v: number) => Math.round((3.4 + v * 3.4) * 1000) / 1000;
+    return [at(Math.cos(t)), at(Math.sin(t)), 0, 1.1, 1.1, key ? 1.7 : 0.9, key ? "b" : i % 2 ? "a" : "c"];
   }),
   agreement: () => ([[0, 0, 4], [3.4, 0, 4], [1.7, 1.7, 6], [0, 3.4, 4], [3.4, 3.4, 3]] as const).flatMap(([x, y, n]) => range(n).map((k): Box => [x, y, k * 0.6, 1.4, 1.4, 0.48, n === 6 ? "b" : k === 3 ? "c" : "a"])),
   outlier: () => range(28).map((n): Box => {
@@ -104,6 +107,8 @@ export const artFor = (s: { art?: ArtId; type: TypeId }): ArtId => s.art ?? BY_T
 
 /* ── Drawing ───────────────────────────────────────────────────────── */
 const U = 20;
+/** The space between shading lines, in box units. */
+const GAP = 0.17;
 const px = (x: number, y: number, z: number): [number, number] => [(x - y) * 0.866 * U, ((x + y) / 2 - z) * U];
 
 /** True when `a` is behind `b`, false when it's in front, null when the order can't matter. */
@@ -113,7 +118,7 @@ function behind(a: Box, b: Box): boolean | null {
   const front = b[0] + b[3] <= a[0] + E || b[1] + b[4] <= a[1] + E || b[2] + b[5] <= a[2] + E;
   return back === front ? null : back;
 }
-const nearness = (b: Box) => b[0] + b[1] + b[2] + (b[3] + b[4] + b[5]) / 2;
+const nearness = (b: Box) => Math.round((b[0] + b[1] + b[2] + (b[3] + b[4] + b[5]) / 2) * 1000);
 
 /** Back to front, so nearer boxes cover farther ones. */
 export function paintOrder(boxes: Box[]): Box[] {
@@ -126,8 +131,10 @@ export function paintOrder(boxes: Box[]): Box[] {
   return out;
 }
 
-export interface Drawn { tone: Tone; top: string; left: string; right: string }
-export interface Drawing { viewBox: string; boxes: Drawn[] }
+/** `hatch` shades the right side with lines that follow its perspective. */
+export interface Drawn { tone: Tone; top: string; left: string; right: string; hatch: string }
+/** `ground` is a field of dots the boxes stand on. */
+export interface Drawing { viewBox: string; ground: string; boxes: Drawn[] }
 const cache = new Map<ArtId, Drawing>();
 
 export function draw(id: ArtId): Drawing {
@@ -139,14 +146,22 @@ export function draw(id: ArtId): Drawing {
     x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   }).join(" ");
-  const boxes = paintOrder(SCENES[id]() as Box[]).map(([x, y, z, w, d, h, tone]): Drawn => ({
+  const at = (x: number, y: number, z: number) => px(x, y, z).map((n) => n.toFixed(1)).join(" ");
+  const scene = SCENES[id]() as Box[];
+  const boxes = paintOrder(scene).map(([x, y, z, w, d, h, tone]): Drawn => ({
     tone,
     top: face([x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]),
     left: face([x, y + d, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x, y + d, z]),
     right: face([x + w, y, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x + w, y, z]),
+    hatch: range(Math.max(0, Math.ceil(h / GAP) - 1)).map((i) => `M${at(x + w, y, z + (i + 1) * GAP)}L${at(x + w, y + d, z + (i + 1) * GAP)}`).join(""),
   }));
+  // Dots on a grid around the footprint, in the shape of an ellipse so the field has no corners.
+  const [gx0, gy0, gx1, gy1] = [Math.min(...scene.map((b) => b[0])), Math.min(...scene.map((b) => b[1])), Math.max(...scene.map((b) => b[0] + b[3])), Math.max(...scene.map((b) => b[1] + b[4]))];
+  const [cx, cy, rx, ry] = [(gx0 + gx1) / 2, (gy0 + gy1) / 2, (gx1 - gx0) / 2 + 2, (gy1 - gy0) / 2 + 2];
+  const ground = range(Math.ceil(rx * 2) + 1).flatMap((i) => range(Math.ceil(ry * 2) + 1).map((j): [number, number] => [Math.floor(cx - rx) + i, Math.floor(cy - ry) + j]))
+    .filter(([x, y]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1).map(([x, y]) => `M${at(x, y, 0)}h.01`).join("");
   const pad = 6;
-  const drawing = { viewBox: [x0 - pad, y0 - pad, x1 - x0 + pad * 2, y1 - y0 + pad * 2].map((n) => n.toFixed(1)).join(" "), boxes };
+  const drawing = { ground, viewBox: [x0 - pad, y0 - pad, x1 - x0 + pad * 2, y1 - y0 + pad * 2].map((n) => n.toFixed(1)).join(" "), boxes };
   cache.set(id, drawing);
   return drawing;
 }

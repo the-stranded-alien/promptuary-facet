@@ -9,6 +9,7 @@ import { HUB_URL } from "@/lib/taxonomy";
 import { CommandPalette } from "./CommandPalette";
 import { NoteDialog } from "./NoteDialog";
 import { Overlays } from "./Overlays";
+import { PhoneBar } from "./PhoneBar";
 import { SettingsDialog } from "./SettingsDialog";
 import { ShortcutsDialog } from "./ShortcutsDialog";
 import { Menu, isTyping } from "./ui";
@@ -42,7 +43,7 @@ function Header() {
         ))}
       </nav>
       <div className="f-header-end">
-        <button type="button" className="pr-icon-btn" aria-label="Search" data-tooltip="Search" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setPalette(true)}><Search size={18} /></button>
+        <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Search" data-tooltip="Search" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setPalette(true)}><Search size={18} /></button>
         <button type="button" className="pr-icon-btn" aria-label={themeLabel} data-tooltip={themeLabel} data-tooltip-align="end" onClick={() => setPrefs({ theme: next })}>
           {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
@@ -97,6 +98,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Header />
       <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
+      <PhoneBar />
       <GlobalKeys />
       <CommandPalette />
       <SettingsDialog />

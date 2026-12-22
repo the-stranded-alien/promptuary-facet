@@ -118,13 +118,13 @@ One newsletter, several ways to look at it. A facet changes which stories you se
 - [ ] Check the preview by sending yourself a link in WhatsApp, Slack, LinkedIn and X. The tests check the picture's size and tags, not the apps.
 - **Done when:** a shared link shows a proper preview in WhatsApp, Slack, LinkedIn and X.
 
-### 1.7 Built for the phone
+### 1.7 Built for the phone (done 2026-12-22)
 
-- [ ] A bottom bar within thumb reach: Today, Archive, Saved, Search.
-- [ ] Swipe between stories and between days. Swipe to save, with a button that does the same.
-- [ ] All controls at least 44px. Filters, notes and settings open as bottom sheets.
-- [ ] Safe areas, landscape, foldables and tablets. Add to the home screen with a proper icon and splash screen.
-- [ ] Test on a real iPhone and a real Android phone, not only in a resized browser.
+- [x] A bottom bar within thumb reach: Today, Archive, Saved, Search.
+- [x] Swipe between stories and between days. Swipe to save, with a button that does the same.
+- [x] All controls at least 44px. Filters, notes and settings open as bottom sheets.
+- [x] Safe areas, landscape, foldables and tablets. Add to the home screen with a proper icon and splash screen.
+- [ ] Test on a real iPhone and a real Android phone. So far it was tested in Chrome with real touch input at phone sizes, not on a phone.
 - **Done when:** everything can be done with one hand, and a 20-story page can be skimmed in ten screens or fewer.
 
 ### 1.8 Themes and type

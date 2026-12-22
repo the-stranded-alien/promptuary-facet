@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, type MouseEvent } from "react";
+import { Fragment, useEffect, useRef, type MouseEvent } from "react";
 import { Bookmark, ExternalLink } from "@/icons";
 import { byline, domainOf, shortDate } from "@/lib/format";
 import type { Story } from "@/lib/schema";
@@ -11,6 +11,7 @@ import { useFacet } from "./FacetProvider";
 import { ReadingButton } from "./ReadingOptions";
 import { StoryMenu } from "./StoryMenu";
 import { isTyping } from "./ui";
+import { useDrag } from "./useDrag";
 
 const Paragraphs = ({ text }: { text: string }) => text.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>);
 
@@ -26,7 +27,6 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
   const Title = panel ? "h3" : "h1";
   const Sub = panel ? "h4" : "h2";
   const ref = { id: story.id, day, title: story.title, url: story.url };
-  const saved = Boolean(library.saved[story.id]);
   const busy = libraryState !== "ready";
   const site = domainOf(story.url);
   const go = (href: string) => ({ href, onClick: onLeave ? (e: MouseEvent<HTMLAnchorElement>) => onLeave(e, href) : undefined });
@@ -50,8 +50,11 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
     return () => removeEventListener("keydown", onKey);
   });
 
+  const body = useRef<HTMLDivElement>(null);
+  useDrag(body, { axis: "x", can: (d) => Boolean(d < 0 ? onNext : onPrevious), onDrag: (d) => (d < 0 ? onNext : onPrevious)?.() });
+
   return (
-    <div className="f-read">
+    <div ref={body} className="f-read">
       <p className="f-story-meta">
         <Link className="f-story-topic" {...go(`/topic/${story.topic}/`)}><i className="f-dot" data-facet={topicFacet(story.topic)} aria-hidden="true" />{topicLabel(story.topic)}</Link>
         <span>{typeLabel(story.type)}</span>
@@ -61,8 +64,8 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
       {story.gist && <p className="f-read-gist">{story.gist}</p>}
       <p className="f-story-by"><span className="f-mono">{site}</span>{story.authors.length > 0 && <span>{byline(story.authors)}</span>}</p>
       <div className="f-read-actions">
-        <a className="f-btn f-btn-primary" href={story.url} target="_blank" rel="noopener noreferrer" data-print-url onClick={opened} onAuxClick={(e) => { if (e.button === 1) opened(); }}><span>Read it on {site}</span> <ExternalLink size={16} /></a>
-        <button type="button" className="f-btn f-btn-secondary" disabled={busy} aria-pressed={saved} onClick={() => toggleSaved(ref)}><Bookmark size={16} variant={saved ? "filled" : undefined} /> {saved ? "Saved" : "Save"}</button>
+        <ReadButton story={story} />
+        <SaveButton story={story} day={day} />
         <span className="end"><ReadingButton /><StoryMenu story={story} day={day} /></span>
       </div>
 
@@ -86,4 +89,16 @@ export function StoryBody({ story, day, related, panel, onLeave, onPrevious, onN
       )}
     </div>
   );
+}
+
+export function ReadButton({ story }: { story: Story }) {
+  const { libraryState, markRead } = useFacet();
+  const opened = () => { if (libraryState === "ready") markRead(story.id); };
+  return <a className="f-btn f-btn-primary" href={story.url} target="_blank" rel="noopener noreferrer" data-print-url onClick={opened} onAuxClick={(e) => { if (e.button === 1) opened(); }}><span>Read it on {domainOf(story.url)}</span> <ExternalLink size={16} /></a>;
+}
+
+export function SaveButton({ story, day }: { story: Story; day: string }) {
+  const { library, libraryState, toggleSaved } = useFacet();
+  const saved = Boolean(library.saved[story.id]);
+  return <button type="button" className="f-btn f-btn-secondary" disabled={libraryState !== "ready"} aria-pressed={saved} onClick={() => toggleSaved({ id: story.id, day, title: story.title, url: story.url })}><Bookmark size={16} variant={saved ? "filled" : undefined} /> <span className="t">{saved ? "Saved" : "Save"}</span></button>;
 }

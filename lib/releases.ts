@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.6.0";
+export const APP_VERSION = "1.7.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.7.0",
+    date: "2026-12-22",
+    notes: [
+      "On phones, a bar at the bottom holds Today, Archive, Saved and Search",
+      "Swipe a story left to save it, swipe an open story to move to the next one, and swipe the date to change day",
+      "Sheets follow your finger and close when you pull them down. Every control is big enough for a thumb",
+      "Add Facet to your home screen, with its own icon and opening screen",
+    ],
+  },
   {
     version: "1.6.0",
     date: "2026-12-22",

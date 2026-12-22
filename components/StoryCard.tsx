@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useId, useState } from "react";
+import { Fragment, useId, useRef, useState } from "react";
 import { Bookmark, ChevronDown, ChevronRight } from "@/icons";
 import { artFor } from "@/lib/art";
 import { byline, domainOf } from "@/lib/format";
@@ -9,6 +9,7 @@ import type { Story } from "@/lib/schema";
 import { topicFacet, topicLabel, typeLabel } from "@/lib/taxonomy";
 import { useFacet } from "./FacetProvider";
 import { StoryArt } from "./StoryArt";
+import { useDrag } from "./useDrag";
 import { StoryMenu } from "./StoryMenu";
 import { StoryLink } from "./StoryPanel";
 
@@ -30,9 +31,13 @@ export function StoryCard({ story, day, look, note, preview, active, under }: { 
   const topic = <><i className="f-dot" data-facet={topicFacet(story.topic)} aria-hidden="true" />{topicLabel(story.topic)}</>;
   const opened = () => { if (!preview && !busy) markRead(story.id); };
 
+  const card = useRef<HTMLElement>(null);
+  useDrag(card, { axis: "x", off: preview || busy, can: (d) => d < 0, onDrag: () => toggleSaved(ref) });
+
   // The summary stays in the page when it is closed, because print shows it.
   return (
-    <article id={preview ? undefined : story.id} className="f-story" data-look={look} data-read={(read && !preview) || undefined} data-active={active || undefined} data-story={preview ? undefined : story.id} tabIndex={preview ? undefined : -1}>
+    <article ref={card} id={preview ? undefined : story.id} className="f-story" data-look={look} data-read={(read && !preview) || undefined} data-active={active || undefined} data-story={preview ? undefined : story.id} tabIndex={preview ? undefined : -1}>
+      {!preview && <span className="f-swipe" aria-hidden="true"><Bookmark size={20} variant={saved ? undefined : "filled"} />{saved ? "Remove" : "Save"}</span>}
       {(look === "lead" || look === "need") && <div className="f-story-art"><StoryArt art={artFor(story)} /></div>}
       <div className="f-story-body">
       <div className="f-story-meta">

@@ -75,7 +75,8 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
             else if (e.key === "ArrowUp") { e.preventDefault(); setActive((current - 1 + n) % n); }
             else if (e.key === "Enter") { e.preventDefault(); choose(current); }
           }} />
-        <Kbd>Esc</Kbd>
+        <span className="f-hide-sm"><Kbd>Esc</Kbd></span>
+        <button type="button" className="f-btn f-btn-ghost f-only-sm" onClick={() => ui.setPalette(false)}>Cancel</button>
       </div>
       {options.length ? (
         <ul ref={list} id={listId} role="listbox" aria-label="Results" className="f-palette-list">

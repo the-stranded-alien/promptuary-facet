@@ -7,7 +7,7 @@ import { createLibrary, type Library, type LoadState, type SavedStatus, type Sto
 import { ALL, FACETS, type Facet } from "@/lib/facets";
 import { prefsStore, viewStore, type Prefs } from "@/lib/prefs";
 import type { EditionMeta } from "@/lib/schema";
-import { useMedia } from "./ui";
+import { PHONE, useMedia } from "./ui";
 
 export const libraryStore = createLibrary();
 
@@ -116,8 +116,9 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
           void libraryStore.remove("saved", ref.id);
           toast({ message: `“${ref.title}” removed from your reading list.`, action: { label: "Undo", run: () => void libraryStore.put("saved", was) } });
         } else {
+          const first = !Object.keys(lib().saved).length && matchMedia(PHONE).matches;
           void libraryStore.put("saved", { id: ref.id, day: ref.day, title: ref.title, url: ref.url, status: "unread", savedAt: Date.now() });
-          toast({ message: "Saved to your reading list." });
+          toast({ message: first ? "Saved to your reading list. Swiping a story to the left does the same." : "Saved to your reading list." });
         }
       },
       setStatus(id: string, status: SavedStatus) {

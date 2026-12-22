@@ -9,6 +9,7 @@ import { FONTS, type ThemeChoice } from "@/lib/prefs";
 import { APP_VERSION, RELEASES } from "@/lib/releases";
 import { HUB_URL } from "@/lib/taxonomy";
 import { Segmented, Switch } from "./controls";
+import { Install } from "./Install";
 import { ReadingOptions } from "./ReadingOptions";
 import { FacetSettings } from "./FacetSettings";
 import { Dialog } from "./ui";
@@ -82,6 +83,7 @@ function Features() {
         </div>
         <Switch checked={prefs.ai} onChange={(v) => setPrefs({ ai: v })} labelledBy={id} describedBy={desc} />
       </div>
+      <Install />
     </>
   );
 }

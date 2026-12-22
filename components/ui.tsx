@@ -6,6 +6,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalSto
 import type { ReactNode, RefObject } from "react";
 import { createPortal } from "react-dom";
 import { X, type Icon } from "@/icons";
+import { useDrag } from "./useDrag";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -63,7 +64,7 @@ export function Dialog({ open, onClose, title, bare, actions, className, center,
 
   if (!open) return null;
   return createPortal(
-    <div className={`f-overlay${center ? " center" : ""}${side ? " side" : ""}${bare ? " top" : ""}`} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div data-sheet={(!center && !bare) || undefined} className={`f-overlay${center ? " center" : ""}${side ? " side" : ""}${bare ? " top" : ""}`} onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div
         ref={ref}
         role={role}
@@ -74,6 +75,7 @@ export function Dialog({ open, onClose, title, bare, actions, className, center,
         tabIndex={-1}
         className={`f-dialog${className ? ` ${className}` : ""}`}
       >
+        {!bare && <SheetDrag sheet={ref} head=".f-dialog-head" off={center} onClose={onClose} />}
         {!bare && (
           <div className="f-dialog-head">
             <h2 id={titleId}>{title}</h2>
@@ -88,6 +90,13 @@ export function Dialog({ open, onClose, title, bare, actions, className, center,
     </div>,
     document.body,
   );
+}
+
+/** On a phone, a sheet can be pulled down by its title to close it. */
+function SheetDrag({ sheet, head, off, onClose }: { sheet: RefObject<HTMLElement | null>; head: string; off?: boolean; onClose: () => void }) {
+  const phone = useMedia(PHONE);
+  useDrag(sheet, { axis: "y", from: head, off: off || !phone, can: (d) => d > 0, onDrag: onClose });
+  return null;
 }
 
 /* ── Popover ───────────────────────────────────────────────────────── */
@@ -131,6 +140,7 @@ export function Popover({ open, anchor, onClose, align = "end", matchWidth, titl
       <div ref={panel} className="f-popover" style={HIDDEN} {...(dialog ? { role: "dialog", "aria-label": title } : {})}
         onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); onClose(); } }}
         onBlur={dialog ? (e) => { const to = e.relatedTarget as Node | null; if (to && !e.currentTarget.contains(to) && !anchor.current?.contains(to)) onClose(); } : undefined}>
+        <SheetDrag sheet={panel} head=".f-popover-title" onClose={onClose} />
         <div className="f-popover-title" aria-hidden="true">{title}</div>
         {children}
       </div>

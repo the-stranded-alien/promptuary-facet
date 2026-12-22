@@ -274,7 +274,7 @@ a.f-tag:hover { background: var(--accent-soft); color: var(--accent-ink); }
 
 /* ── Shell ─────────────────────────────────────────────────────────── */
 body { min-height: 100dvh; display: flex; flex-direction: column; }
-main { flex: 1; width: 100%; min-width: 0; }
+main { flex: 1; width: 100%; min-width: 0; overflow-x: clip; }
 main:focus { outline: none; }
 .f-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-3); }
 .f-skip { position: fixed; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-weight: 600; }
@@ -737,3 +737,89 @@ details[open] > summary::after { rotate: 225deg; margin-top: 3px; }
 }
 .f-linkbtn { padding: 0; border: 0; background: none; font: inherit; }
 .f-ai-draft > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-ink); }
+
+/* ── Phones and other touch screens ────────────────────────────────── */
+.f-phonebar, .f-swipe { display: none; }
+/* Notches and rounded corners, mostly when the phone is held sideways. */
+.f-header { padding-left: max(var(--space-5), env(safe-area-inset-left), calc((100% - var(--page-w)) / 2)); padding-right: max(var(--space-5), env(safe-area-inset-right), calc((100% - var(--page-w)) / 2)); }
+.f-page { padding-left: max(var(--space-5), env(safe-area-inset-left)); padding-right: max(var(--space-5), env(safe-area-inset-right)); }
+
+/* Dragging: the part that moves follows the finger, then settles. */
+.f-bar, .f-read, .f-story:has(> .f-swipe) { touch-action: pan-y pinch-zoom; }
+[data-drag].f-bar, [data-drag].f-read, .f-story[data-drag] > :not(.f-swipe) { transform: translateX(var(--drag, 0)); }
+[data-drag="back"], .f-story[data-drag="back"] > * { transition: transform var(--dur-base) var(--ease-out); }
+.f-bar[data-armed] .f-bar-date time { color: var(--accent-ink); }
+.f-story[data-drag] { position: relative; overflow-x: clip; }
+.f-story[data-drag] > .f-swipe { display: flex; position: absolute; inset: 0 0 0 auto; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-3); }
+.f-story[data-armed] > .f-swipe { color: var(--accent-ink); }
+.f-story[data-armed] > .f-swipe .ip { scale: 1.2; }
+.f-swipe .ip { transition: scale var(--dur-fast) var(--ease-out); }
+
+/* A finger needs 44px. Text inside a sentence keeps its size. */
+@media (pointer: coarse) {
+  .pr-icon-btn { width: 44px; height: 44px; }
+  .f-btn, .f-btn-sm, .f-chip, .f-act, .f-settings-nav button { min-height: 44px; }
+  .f-btn-sm { padding: 0 14px; font-size: 14px; }
+  .f-segmented button { min-height: 44px; }
+  .f-act, .f-story[data-look="line"] .f-act { min-width: 44px; justify-content: center; }
+  .f-day { min-height: 44px; margin-block: -10px; }
+  .f-input { height: 44px; font-size: 16px; }
+  .f-textarea { font-size: 16px; }
+  .f-input-wrap > .ip { top: 13px; } .f-input-wrap > .end { top: 0; right: 0; }
+  .f-facets .row button { min-width: 44px; }
+  .f-lockup, .f-topics a, .f-footer a { min-height: 44px; }
+  .f-lockup { min-width: 44px; }
+  .f-topics a { min-width: 44px; }
+  .f-story-meta .f-story-topic { padding: 12px 8px 12px 0; margin: -12px -8px -12px 0; }
+  .f-story-title a, .f-tier > h2 a { padding-block: 6px; }
+  .f-toast button, .f-toast button.x { height: 44px; min-width: 44px; }
+  .f-list .actions { gap: 0; }
+  .f-story-actions { margin-top: 2px; }
+  .f-calendar .f-cal :is(a, button) { height: 44px; }
+  .f-cal td { height: 46px; } .f-cal :is(a, button) { height: 44px; }
+  .f-month { grid-template-columns: 340px minmax(0, 1fr); } .f-cal { max-width: none; }
+  .f-switch { margin: 10px 2px; } .f-switch::before { content: ""; position: absolute; inset: -11px -4px; }
+  .f-fonts label { min-height: 52px; }
+}
+@media (pointer: coarse) and (max-width: 760px) { .f-month { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 640px) {
+  :root { --bar-h: 58px; }
+  .f-header { position: static; padding-right: calc(var(--space-3) - 6px); }
+  html { scroll-padding-top: 16px; }
+  body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }
+  .f-phonebar { position: fixed; inset: auto 0 0 0; z-index: 40; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 max(var(--space-2), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--space-2), env(safe-area-inset-left)); border-top: 1px solid var(--border); background: var(--page); }
+  .f-phonebar > * { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: var(--bar-h); padding: 0; border: 0; border-radius: var(--radius-sm); background: none; font-size: 11px; font-weight: 600; color: var(--text-3); -webkit-tap-highlight-color: transparent; }
+  .f-phonebar > *:active { background: var(--surface-3); }
+  .f-phonebar > :is([aria-current], [data-in]) { color: var(--text-1); }
+  .f-phonebar > [aria-current]::before { content: ""; position: absolute; top: -1px; width: 32px; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+  .f-phonebar .n { position: absolute; top: 5px; left: calc(50% + 8px); min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: 11px; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+  .f-toasts { bottom: calc(var(--bar-h) + env(safe-area-inset-bottom) + var(--space-3)); }
+  /* The panel's own row of buttons is there instead. */
+  body:has(.f-panel-foot) .f-toasts { bottom: calc(76px + env(safe-area-inset-bottom)); }
+
+  /* Sheets have a handle, and follow the finger down. */
+  [data-sheet] .f-dialog-head, .f-popover-title { position: relative; touch-action: none; }
+  [data-sheet] .f-dialog-head { padding-top: var(--space-5); }
+  [data-sheet] .f-dialog-head::before, .f-popover-title::before { content: ""; position: absolute; top: 7px; left: 50%; width: 36px; height: 4px; translate: -50% 0; border-radius: 2px; background: var(--border-strong); }
+  .f-popover-title { padding-top: var(--space-6); }
+  :is(.f-dialog, .f-popover)[data-drag] { transform: translateY(max(0px, var(--drag, 0px))); animation: none; }
+  .f-overlay.side .f-story-panel .f-dialog-head { padding-block: var(--space-3) 2px; }
+
+  .f-panel-foot { display: flex; align-items: center; gap: var(--space-2); padding: 10px var(--space-3) 10px var(--space-5); border-top: 1px solid var(--border); background: var(--surface); }
+  .f-panel-foot .f-btn { height: 46px; min-width: 0; }
+  .f-panel-foot .f-btn-primary { flex: 1; padding: 0 12px; }
+  .f-panel-foot .f-btn-primary span { overflow: hidden; text-overflow: ellipsis; }
+  .f-panel-foot .f-btn-secondary { flex: none; width: 46px; padding: 0; }
+  .f-panel-foot .f-btn-secondary .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .f-story-panel .f-read-actions > .f-btn { display: none; }
+  .f-story-panel .f-read { position: relative; }
+  .f-story-panel .f-read-actions { position: absolute; top: -11px; right: -10px; margin: 0; }
+  .f-story-panel .f-read > .f-story-meta { min-height: 22px; padding-right: 88px; }
+
+  .f-toolbar .f-chips { flex-wrap: nowrap; width: calc(100% + 2 * var(--space-5)); margin-inline: calc(-1 * var(--space-5)); padding-inline: var(--space-5); overflow-x: auto; scrollbar-width: none; }
+  /* One line each: saving and opening. The rest is in the story's sheet. */
+  .f-story[data-look="line"] .f-story-actions > .pr-icon-btn { display: none; }
+}
+.f-steps { display: inline-flex; }
+@media print { .f-phonebar { display: none !important; } body { padding: 0; } }

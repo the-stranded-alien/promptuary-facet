@@ -16,6 +16,7 @@ import { FacetTabs } from "./FacetTabs";
 import { StoryGrid } from "./StoryGrid";
 import { StoryPanel } from "./StoryPanel";
 import { DateButton } from "./controls";
+import { useDrag } from "./useDrag";
 import { Dialog, EmptyState, isTyping, PHONE, useMedia } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
 
@@ -122,6 +123,9 @@ export function EditionView({ edition }: { edition: Edition }) {
       <Choices label="Sort by" value={sort} onChange={(v) => setSort(v === facet.sort ? null : (v as SortKey))} options={SORTS} />
     </>
   );
+  const bar = useRef<HTMLDivElement>(null);
+  // Like turning a page: pulling to the left brings the newer day.
+  useDrag(bar, { axis: "x", can: (d) => Boolean(d < 0 ? newer : older), onDrag: (d) => router.push(`/${(d < 0 ? newer : older).date}/`) });
   const items = useMemo(() => stories.map((story) => ({ day: edition.date, story })), [stories, edition.date]);
   const front = !changed && stories.length > 0;
   const words = facet.id === ALL.id ? edition.intro : facet.id.startsWith("my-") ? describeFacet(facet) : facet.about;
@@ -130,7 +134,7 @@ export function EditionView({ edition }: { edition: Edition }) {
   return (
     <div className="f-page f-edition">
       <header className="f-edition-head">
-        <div className="f-bar">
+        <div ref={bar} className="f-bar">
           <p className="f-bar-date">
             <DateButton title="Go to another day" className="f-day" value={edition.date} about={(d) => editions.find((e) => e.date === d)?.title} onPick={(d) => router.push(`/${d}/`)}>
               <time dateTime={edition.date}><span className="f-hide-sm">{longDate(edition.date)}</span><span className="f-only-sm">{weekDate(edition.date)}</span></time><span className="sr-only">. Go to another day</span> <ChevronDown size={14} />

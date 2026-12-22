@@ -9,7 +9,7 @@ import { related } from "@/lib/related";
 import type { Story } from "@/lib/schema";
 import { useFacet } from "./FacetProvider";
 import { StoryArt } from "./StoryArt";
-import { StoryBody } from "./StoryBody";
+import { ReadButton, SaveButton, StoryBody } from "./StoryBody";
 import { Dialog, isTyping } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
 
@@ -78,16 +78,13 @@ export function StoryPanel({ items, children }: { items: PanelItem[]; children: 
 
   const more = useMemo(() => (open && Array.isArray(docs) ? related(open, docs) : []), [open, docs]);
   const [previous, next] = [at > 0 ? () => step(-1) : undefined, at < items.length - 1 ? () => step(1) : undefined];
+  // aria-disabled, not disabled: a disabled button would drop the focus at the last story.
+  const arrow = (label: string, to: (() => void) | undefined, icon: ReactNode) => <button key={label} type="button" className="pr-icon-btn" aria-label={label} data-tooltip={label} data-tooltip-align="end" aria-disabled={!to || undefined} onClick={to}>{icon}</button>;
+  const steps = [arrow("Previous story", previous, <ChevronLeft size={18} />), arrow("Next story", next, <ChevronRight size={18} />)];
   return (
     <Ctx.Provider value={show}>
       {children}
-      <Dialog open={Boolean(item) && ui.note === null} onClose={() => history.back()} title={`Story ${at + 1} of ${items.length}`} side className="f-story-panel" actions={(
-        <>
-          {/* aria-disabled, not disabled: a disabled button would drop the focus at the last story. */}
-          <button type="button" className="pr-icon-btn" aria-label="Previous story" data-tooltip="Previous story" data-tooltip-align="end" aria-disabled={!previous || undefined} onClick={previous}><ChevronLeft size={18} /></button>
-          <button type="button" className="pr-icon-btn" aria-label="Next story" data-tooltip="Next story" data-tooltip-align="end" aria-disabled={!next || undefined} onClick={next}><ChevronRight size={18} /></button>
-        </>
-      )}>
+      <Dialog open={Boolean(item) && ui.note === null} onClose={() => history.back()} title={`Story ${at + 1} of ${items.length}`} side className="f-story-panel" actions={<span className="f-hide-sm f-steps">{steps}</span>}>
         <p className="sr-only" aria-live="polite">{item?.story.title}</p>
         {item && (
           <div key={item.story.id} className="f-dialog-body">
@@ -95,6 +92,8 @@ export function StoryPanel({ items, children }: { items: PanelItem[]; children: 
             <StoryBody story={item.story} day={item.day} related={more} panel onLeave={leave} onPrevious={previous} onNext={next} />
           </div>
         )}
+        {/* On a phone, what you do most sits under your thumb. */}
+        {item && <div className="f-panel-foot f-only-sm"><ReadButton story={item.story} /><SaveButton story={item.story} day={item.day} /><span className="f-steps">{steps}</span></div>}
       </Dialog>
     </Ctx.Provider>
   );

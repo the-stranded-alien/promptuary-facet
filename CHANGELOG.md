@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7.0 (2026-12-22)
+
+- Bottom bar on phones (`components/PhoneBar.tsx`) with a count of saved stories still to read. The header scrolls away with the page.
+- Swipes follow the finger (`components/useDrag.ts`): left on a story saves it, sideways on an open story moves to the next or previous one, and sideways on the date row changes day. Each has a button that does the same. The edges of the screen are left to the phone's back gesture.
+- An open story on a phone has Read, Save, previous and next at the bottom of the sheet.
+- Buttons, chips, tabs and fields are at least 44 by 44 pixels on touch screens, and a browser test checks them.
+- Safe areas for notches in portrait and landscape. An iPhone icon, opening screens for iPhone and iPad, and Settings, Features says how to install.
+
 ## 1.6.0 (2026-12-22)
 
 - Story pages at `/<day>/<story>/`, with the reason to read, the summary, the plain-language version when there is one, related stories, and next and previous. Archive search, ⌘K, Copy link and Share lead there. Old `/<day>/#<story>` links still work.

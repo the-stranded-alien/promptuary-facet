@@ -392,6 +392,80 @@ test("on a phone, menus and dialogs are sheets at the bottom", async ({ page }) 
   await expect(page.locator(".f-story")).toHaveCount(2);
 });
 
+test.describe("on a phone with a touch screen", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const swipe = async (page: Page, from: { x: number; y: number }, dx: number, dy = 0) => {
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", i = 0) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: from.x + (dx * i) / 8, y: from.y + (dy * i) / 8 }] });
+    await touch("touchStart");
+    for (let i = 1; i <= 8; i++) { await touch("touchMove", i); await page.waitForTimeout(12); }
+    await touch("touchEnd");
+  };
+
+  test("the bar at the bottom reaches everything, and counts what's saved", async ({ page }) => {
+    await ready(page);
+    const bar = page.getByRole("navigation", { name: "Main places" });
+    const box = (await bar.boundingBox())!;
+    expect(box.y + box.height).toBe(844);
+    await expect(bar.getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
+    await page.getByRole("button", { name: /^Save to reading list/ }).first().click();
+    await bar.getByRole("link", { name: /^Saved 1 to read/ }).click();
+    await expect(page.locator(".f-list li")).toHaveCount(1);
+    await bar.getByRole("button", { name: "Search" }).click();
+    await page.getByRole("combobox").fill("raft");
+    await page.getByRole("option").first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("consensus");
+    expect(await axe(page)).toEqual([]);
+  });
+
+  test("swipe to save, between stories and between days, and pull a sheet down to close it", async ({ page }) => {
+    await ready(page);
+    const card = page.locator('[data-look="need"]').first();
+    await card.scrollIntoViewIfNeeded();
+    const at = (await card.boundingBox())!;
+    await swipe(page, { x: 300, y: at.y + 40 }, -130);
+    await expect(card.getByRole("button", { name: /^Saved/ })).toBeVisible();
+    // A short or a vertical move does nothing.
+    await swipe(page, { x: 300, y: at.y + 40 }, -30);
+    await swipe(page, { x: 200, y: 600 }, 6, -160);
+    await expect(page.getByRole("button", { name: /^Saved/ })).toHaveCount(1);
+    await page.getByRole("link", { name: /^Summary of/ }).nth(1).click();
+    const place = page.getByRole("dialog").getByRole("heading", { level: 2 });
+    await expect(place).toHaveText("Story 2 of 8");
+    await page.waitForTimeout(400);
+    await swipe(page, { x: 300, y: 600 }, -140);
+    await expect(place).toHaveText("Story 3 of 8");
+    await swipe(page, { x: 90, y: 600 }, 140);
+    await expect(place).toHaveText("Story 2 of 8");
+    expect(await axe(page)).toEqual([]);
+    await swipe(page, { x: 150, y: 56 }, 0, 200);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.evaluate(() => scrollTo(0, 0));
+    await swipe(page, { x: 200, y: 84 }, 140);
+    await expect(page).toHaveURL("/2026-12-21/");
+  });
+
+  test("every control is at least 44 pixels high and wide", async ({ page }) => {
+    const small = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>("button, .f-btn, .f-act, .f-chip, input, [role=tab], [role=combobox], .f-phonebar a, .f-topics a")]
+      .filter((e) => e.offsetParent && !e.matches(".f-linkbtn, [role=switch], input[type=radio]")).map((e) => ({ e, r: e.getBoundingClientRect() })).filter(({ r }) => r.width > 0 && (r.height < 43.5 || r.width < 43.5))
+      .map(({ e, r }) => `${e.className || e.tagName} ${e.textContent?.slice(0, 20)} ${Math.round(r.width)}x${Math.round(r.height)}`));
+    for (const path of PAGES) { await page.goto(path); await page.waitForTimeout(100); expect(await small(), path).toEqual([]); }
+    await ready(page);
+    await page.getByRole("button", { name: "Settings", exact: true }).click();
+    await page.waitForTimeout(400);
+    for (const tab of ["Appearance", "Your facet", "Features", "Storage"]) { await page.getByRole("tab", { name: tab }).click(); expect(await small(), tab).toEqual([]); }
+  });
+
+  test("can be installed, with its own icon and opening picture", async ({ page }) => {
+    await page.goto("/");
+    expect((await page.request.get((await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"))!)).status()).toBe(200);
+    const splash = page.locator('link[rel="apple-touch-startup-image"]');
+    expect(await splash.count()).toBeGreaterThan(10);
+    const bytes = await (await page.request.get("/splash/1170x2532.png")).body();
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1170, 2532]);
+  });
+});
+
 test("back up, clear, restore", async ({ page }) => {
   await ready(page);
   await page.getByRole("button", { name: /^Save to reading list/ }).first().click();

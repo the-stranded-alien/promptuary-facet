@@ -1,0 +1,109 @@
+{
+  "day": "2026-12-06",
+  "at": "2026-12-06T18:30:00.000Z",
+  "offered": {
+    "techcrunch-ai": 3,
+    "hacker-news": 29
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "local-models-are-good-enough-for-daily-work-says-one-user",
+      "source": "hacker-news",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "because": "Months of real use, with clear advice on which hardware is worth buying.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "how-to-spot-an-interface-made-by-ai-and-how-to-avoid-it",
+      "source": "hacker-news",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "because": "A useful checklist that names each habit, why models have it, and what to do instead.",
+      "impact": 6,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "cracking-the-secret-text-in-a-zurich-office-window",
+      "source": "hacker-news",
+      "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+      "because": "A lovely puzzle, solved in the open, with every wrong turn left in.",
+      "impact": 5,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "claude-flies-a-cheap-drone-and-looks-for-a-picture-on-the-wa",
+      "source": "hacker-news",
+      "url": "https://oleksgorpynich.com/blog/claude-drone",
+      "because": "A small experiment with exact timings and a sensible safety layer.",
+      "impact": 5,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "gaias-new-map-of-the-galaxy-has-more-than-two-billion-stars",
+      "source": "hacker-news",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "because": "One of the largest scientific data sets ever, open for anyone to search, with discoveries already in it.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "youtube-wont-pay-for-music-made-entirely-by-ai",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "because": "Changes who gets paid on one of the biggest music services, with a clear limit to what it covers.",
+      "impact": 6,
+      "importance": 4.9,
+      "also": []
+    },
+    {
+      "id": "the-maker-of-an-ai-detector-asks-people-to-trust-it-less",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+      "because": "A useful warning about a tool that's used to judge people's work, from the person who sells it.",
+      "impact": 5,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "a-free-design-system-for-ships-and-control-rooms",
+      "source": "hacker-news",
+      "url": "https://www.openbridge.no/",
+      "because": "Design for places where a misread screen is dangerous, and open for everyone to learn from.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Mt. Gox still hasn't finished paying creditors, 12 years on",
+      "url": "https://blog.everstrike.io/mt-gox-repayment-timeline/",
+      "reason": "About a bitcoin exchange, and not about technology you can use."
+    },
+    {
+      "source": "hacker-news",
+      "title": "How fast can you break an elliptic curve?",
+      "url": "https://ecdlp.live/",
+      "reason": "A page of numbers with almost no explanation."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Making open-source models reliable research assistants for mathematicians",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "reason": "The page couldn't be read."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Intel confirms hyper-threading flaw across multiple CPU generations",
+      "url": "https://www.techpowerup.com/355512/intel-confirms-hyper-threading-flaw-across-multiple-cpu-generations-no-fix-planned",
+      "reason": "Its robots.txt doesn't allow reading."
+    }
+  ]
+}

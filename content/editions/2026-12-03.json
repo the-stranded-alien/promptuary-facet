@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-03",
+  "title": "What the NSA didn't say",
+  "intro": "Experts read between the lines of the American warning, and Chrome, Cloudflare, WireGuard and Tailscale act on it. Open models are about three months behind.",
+  "stories": [
+    {
+      "id": "reading-the-nsas-warning-256-bit-curves-are-probably-in-trou",
+      "title": "Reading the NSA's warning: 256-bit curves are probably in trouble",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "authors": [
+        "Filippo Valsorda"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you use SSH keys or certificates. The NSA never says what's broken, but it says what to list.",
+      "summary": "AI companies told the US government about discoveries that affect cryptography in use. The NSA doesn't name them. But its checklist asks for all elliptic curves except P-384 and P-521, and that leaves out the ones most of the internet relies on. Since quantum computers aren't mentioned as the cause, this looks like an attack with normal ones.\n\nThe advice: turn on post-quantum key exchange (ML-KEM) first, because recorded traffic could be opened later. Signatures come next. RSA and P-384 may do for the time being. Another well-known security expert reads the NSA's list the same way. All of it is inference, as nothing has been published.",
+      "gist": "P-256 and Ed25519 are likely much weaker than we thought. The post-quantum standards look fine, so move there.",
+      "scores": {
+        "interest": 10,
+        "depth": 9,
+        "novelty": 10,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50734452",
+      "importance": 9.6,
+      "published": "2026-12-02T19:03:44.975Z",
+      "also": [
+        {
+          "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html",
+          "name": "schneier.com"
+        }
+      ],
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "chrome-will-stop-trusting-p-256-certificate-authorities-in-m",
+      "title": "Chrome will stop trusting P-256 certificate authorities in March",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you run a website. Check your certificate's chain today; the date is 15 March 2027.",
+      "summary": "This is about the keys of the authorities, not only your own. If a P-256 key sits higher up in your chain, you need a new certificate from an authority with a stronger one. Ask your provider. Private authorities that a company sets up for itself aren't affected.\n\nGoogle also advises moving your own server's key away from P-256 and switching on hybrid post-quantum key exchange. The next step is a new kind of certificate built for post-quantum signatures, expected early next year.",
+      "gist": "If the authority that signed your certificate uses a P-256 key, Chrome will warn visitors away from your site.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 9,
+        "utility": 10
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50756729",
+      "importance": 8.9,
+      "published": "2026-12-03T00:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "cloudflare-moves-its-post-quantum-deadline-forward-by-two-ye",
+      "title": "Cloudflare moves its post-quantum deadline forward by two years",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "authors": [
+        "JP Aumasson",
+        "Mari Galicer",
+        "Sharon Goldberg",
+        "John Graham-Cumming"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you're planning your own move. The order is useful: first what you send, then who you are.",
+      "summary": "Quantum computers were the reason to start. AI that speeds up research is the reason to hurry. Cloudflare points to its own analysis and to the joint statement of three US agencies, which also says there's no immediate and widespread threat.\n\nEncryption came first, since someone can record traffic today and open it later. 73% of people's connections to Cloudflare already have it. Still to do are the certificates that prove who's on the other end.",
+      "gist": "Everything that uses RSA or elliptic curves is to be replaced in 2027, not 2029.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50744609",
+      "importance": 8.7,
+      "published": "2026-12-03T12:13:29.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "wireguard-plans-a-version-2-and-has-a-fix-you-can-use-today",
+      "title": "WireGuard plans a version 2, and has a fix you can use today",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "authors": [
+        "Jason A. Donenfeld"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you use WireGuard. There's an optional setting that protects you whatever happens to elliptic curves.",
+      "summary": "WireGuard has always had a place for an extra secret key. If you can pass it on safely, your traffic no longer depends on the maths that's in doubt. Or let a post-quantum exchange fill it in, as some VPN providers do.\n\nVersion 2 is being worked on. Its author admits that it will be hard to keep it as simple as the first. Tailscale, which builds on WireGuard, has its first step ready: two updated devices add a post-quantum key to their handshake by themselves.",
+      "gist": "Add a pre-shared key. Then an attacker has to break a 256-bit cipher, and that isn't going to happen.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50736464",
+      "importance": 9,
+      "published": "2026-12-02T21:26:00.000Z",
+      "also": [
+        {
+          "url": "https://tailscale.com/blog/pqc-key-exchange",
+          "name": "tailscale.com"
+        }
+      ],
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "open-models-are-about-three-months-behind-the-best-closed-on",
+      "title": "Open models are about three months behind the best closed ones",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "authors": [
+        "Sebastian Raschka"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you're choosing between an open model and a subscription. The gap is measured in months, not years.",
+      "summary": "For each open model, the author looks for the first closed one that had reached the same score. The difference in days is the lag. Several big open releases came out two to six months behind. DeepSeek-R1 was 130 days late, Llama 3.1 405B 71.\n\nOn this scale the best Chinese open model is about three months ahead of the best one from the US. It's one index, and labs may have stronger models that nobody outside has seen.",
+      "gist": "Kimi K3.1 Pro scores what the best closed model did 93 days ago. For Amazon's Ergo it's 177 days.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50748168",
+      "importance": 8.6,
+      "published": "2026-12-03T15:23:02.000Z"
+    },
+    {
+      "id": "perplexity-watched-an-ai-attack-from-the-attackers-own-serve",
+      "title": "Perplexity watched an AI attack from the attacker's own server",
+      "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+      "authors": [
+        "Russell Brandom"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if your company pays for access to AI models. That access was the loot.",
+      "summary": "For the first week of November an AI-driven attack ran against Perplexity. It collected passwords for a few days, then tried again and again to gain more rights. The goal was the company's Amazon Bedrock account, which gives access to strong models.\n\nThe attack failed. It used Cairn, an open-source tool for running agents. At least two other companies were hit in a similar way, and the report doesn't name them.",
+      "gist": "The attackers had left a control server open, so Perplexity could follow the whole campaign.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 5.3,
+      "published": "2026-12-02T19:29:16.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "can-an-agent-beat-the-authors-of-a-paper-28-times-out-of-48",
+      "title": "Can an agent beat the authors of a paper? 28 times out of 48",
+      "url": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/",
+      "authors": [
+        "C.K. Wolfe",
+        "Hanchen Li"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you want a benchmark that means something. The bar is the original authors' own code.",
+      "summary": "FrontierCS 2 has 48 tasks from 13 areas, from databases to robotics. To pass, an agent has to beat the authors on every measure, on tests it hasn't seen. Think of the weekly work of a PhD student: take over a system, swap one part, check whether it's faster.\n\nClaude Opus 5.5 passed 58%, and two Gemini 4 models 26 tasks each. The top three are less than a point apart on the overall index, so don't read too much into the order.",
+      "gist": "The key part of a paper's code is deleted, and an agent has five hours to write something better.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 6.9,
+      "published": "2026-12-03T09:00:00.000Z"
+    },
+    {
+      "id": "prelude-a-european-language-model-with-nothing-held-back",
+      "title": "Prelude: a European language model with nothing held back",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you work with European languages or want to know exactly what a model has learned from.",
+      "summary": "“Open” often means that you can download the finished model. Here you also get the training data, the settings, the code, the logs and the stages in between. About 20% of the text is in languages other than English.\n\nThe team says it's among the strongest open models in multilingual tests, and in English on a par with others that are just as open. It's a base to build on and not a chatbot: it has no safety training. A version that follows instructions is due within weeks.",
+      "gist": "9 billion parameters, trained on the Leonardo supercomputer in Europe, everything under Apache 2.0.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50749376",
+      "importance": 8.3,
+      "published": "2026-12-03T17:32:51.000Z"
+    },
+    {
+      "id": "medgemma-2-can-look-things-up-before-it-answers-a-medical-qu",
+      "title": "MedGemma 2 can look things up before it answers a medical question",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if you build software for clinics. It's made to be adapted, and it's meant to work with your systems.",
+      "summary": "A useful medical assistant has to know the patient's history and current guidelines, and those aren't in a model's memory. MedGemma 2 notices when something's missing, picks a tool and carries on with the result.\n\nCompared with the general model it's built on, it did 6% to 9% better on one test with patient records and much better on another. The first version was downloaded over 10 million times. It's for developers, who remain responsible for testing and approval.",
+      "gist": "The model can query patient records, check databases and write small programs to work out clinical scores.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 6
+      },
+      "importance": 6.5,
+      "published": "2026-12-03T17:11:00.000Z"
+    },
+    {
+      "id": "a-748-billion-parameter-model-on-one-gaming-card",
+      "title": "A 748-billion-parameter model on one gaming card",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you follow what can run at home. The card is an ordinary one. The 468 GiB of memory next to it isn't.",
+      "summary": "Most of the model sits in normal memory, and a single RTX 4090 does the fast part. The filmed run drew an animated pelican on a bicycle in 91.61 seconds. In 18 shorter tasks the average was lower, 42.81 tokens a second, which is the more useful number.\n\nIt's a demo of the company's own engine, and the machine has a server processor. For one user at a time, though, that's a very large model at a comfortable speed.",
+      "gist": "DeepSeek-V4.1-Flash wrote almost 79 tokens a second, with its weights exactly as released.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50751970",
+      "importance": 7.7,
+      "published": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "an-operating-system-without-threads",
+      "title": "An operating system without threads",
+      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+      "authors": [
+        "Tim Misiak"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you've lost days to a bug that only shows up sometimes. Here nothing is shared, so there's nothing to lock.",
+      "summary": "The author is writing an operating system in Rust to try out strange choices. A key press goes from the keyboard to the window manager to the terminal, each a separate actor with its own data. You can think about and test one at a time.\n\nA nice side effect is that any part can be replaced while the system runs, without losing its state, because the system knows the shape of every type and can convert it. The idea of actors goes back to a paper from 1973.",
+      "gist": "In DbgOS everything is an actor with its own mailbox. Actors only talk by sending messages.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50758542",
+      "importance": 7.5,
+      "published": "2026-12-03T16:30:00.000Z"
+    },
+    {
+      "id": "how-openai-checks-whether-a-model-does-what-it-should",
+      "title": "How OpenAI checks whether a model does what it should",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "authors": [],
+      "source": "labs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you have to decide whether to trust an agent. It lists what each kind of test will miss.",
+      "summary": "Fixed tests let you compare models over time, but a model may notice that it's being tested. Watching real use finds surprises, yet rare failures take a lot of watching. Agents that search for trouble do find it, without telling you how often it happens in practice.\n\nThe tests cover things such as getting round restrictions, hiding problems from the user, destroying data and doing what another agent asks without permission. Together they say more than any one alone.",
+      "gist": "Three methods: fixed tests, watching real use, and agents that try to provoke bad behaviour.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-12-03T12:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "what-ai-could-learn-from-the-people-who-keep-planes-safe",
+      "title": "What AI could learn from the people who keep planes safe",
+      "url": "https://spectrum.ieee.org/ai-safety-aviation-lessons",
+      "authors": [
+        "David Berreby"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this for one good trick: ask your AI to answer in the English of aircraft manuals.",
+      "summary": "Andrej Karpathy suggested it as a way to get clearer answers from AI, and others have built it into their tools. The article then asks aviation experts what else could carry over.\n\nThe main lesson is about people. In aviation it's part of the job to understand the machine you work with. In AI that isn't so yet, and research suggests that experienced workers can lose skills.",
+      "gist": "Simplified Technical English has 900 words and strict rules, so that a mechanic can't misread a manual.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 6
+      },
+      "importance": 5,
+      "published": "2026-12-03T16:00:02.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "debt-of-the-mind-when-it-works-and-nobody-knows-why",
+      "title": "Debt of the mind: when it works and nobody knows why",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "authors": [
+        "James O'Sullivan"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this at the weekend if you write with AI. It's about what you skip when you skip the writing.",
+      "summary": "Ward Cunningham came up with technical debt in 1992: shipping early is fine if you come back and work the lessons in. In 2019 Jonathan Zittrain spoke of intellectual debt, for answers that work without anyone knowing why. That used to be a deliberate choice in a few places. With AI it has become routine.\n\nThe author's point is that writing shows you what you don't know. If a machine does it, you may have the text without the understanding.",
+      "gist": "Technical debt is code you haven't understood yet. The essay asks what happens when that's true of our texts too.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50757517",
+      "importance": 7.1,
+      "published": "2026-12-02T18:30:00.000Z"
+    },
+    {
+      "id": "step-by-step-through-an-ai-assisted-air-strike",
+      "title": "Step by step through an AI-assisted air strike",
+      "url": "https://ai-killchain.airwars.org/",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if “AI in war” is an abstract idea to you. It's fiction, built from the kinds of systems in use.",
+      "summary": "The interactive story by Airwars follows an invented case: software flags a building, a phone enters the area, messages are translated by machine, and a score comes out. At each step it explains which kind of AI is involved and how it fails.\n\nPosts are mistranslated, and civilians can be classed as fighters. With little time, people tend to accept what the machine says. It's a simplified account by an organisation with a view, and it says so.",
+      "gist": "An analyst has three minutes to check why the software calls a man a threat.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50742477",
+      "importance": 7.7,
+      "published": "2026-12-03T08:18:38.000Z"
+    }
+  ]
+}

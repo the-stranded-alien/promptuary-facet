@@ -270,6 +270,31 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50667062",
       "importance": 6.2,
       "published": "2026-11-25T00:00:00.000Z"
+    },
+    {
+      "id": "the-download-that-was-slow-for-five-hours-for-no-visible-rea",
+      "title": "The download that was slow for five hours, for no visible reason",
+      "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you run nginx under systemd. The kernel may be slowing your connections while every counter you know says zero.",
+      "summary": "Some downloads from CDN77's servers collapsed for hours and then recovered alone. Settings, versions, processor and memory all looked healthy. Only nginx was affected, and only when a file wasn't in the cache.\n\nTracing the kernel gave the answer. systemd puts each service in its own memory group. If the kernel frees too little while cleaning up a small batch of pages, it treats the whole group as short of memory and shrinks all its network buffers. How much memory is actually free doesn't count. Since Linux 6.19 there's a counter for it, sock_throttled, which the team contributed.",
+      "gist": "One flag for a whole group of processes throttled every connection nginx had, on servers with plenty of free memory.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50699391",
+      "importance": 8.1,
+      "published": "2026-11-25T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
     }
   ]
 }

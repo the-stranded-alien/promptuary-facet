@@ -1,0 +1,361 @@
+{
+  "date": "2026-11-30",
+  "title": "Slower on purpose",
+  "intro": "Anthropic delays its next model and OpenAI proposes limits. New attacks on lattice cryptography worry researchers but break nothing you use, and Google lets go of your search history.",
+  "stories": [
+    {
+      "id": "anthropic-puts-off-its-next-model-by-at-least-six-weeks",
+      "title": "Anthropic puts off its next model by at least six weeks",
+      "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+      "authors": [
+        "Rebecca Bellan"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this to see what “slowing down” means in practice: which work stops, who moves, and what carries on.",
+      "summary": "Anthropic's CEO Dario Amodei says no incident caused the delay. The time is for protecting the model's weights better and for checking that it behaves as intended. Smaller research goes on, so some of the lost time will be made up.\n\nAmodei also asks for laws: compulsory tests, evaluators with the same access as staff, and blocks on models whose safety hasn't kept up. A new, much stronger model shouldn't help to build the next one for the first 60 to 90 days.",
+      "gist": "Training of the next model moves from November to January. More than 100 people switch to safety and security work.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 6,
+      "published": "2026-11-30T15:59:45.000Z",
+      "plain": {
+        "title": "A big AI company slows down on purpose",
+        "whyRead": "Read this if you've wondered whether anyone in AI ever taps the brakes. Here's one case, with dates.",
+        "summary": "Anthropic will start training its next big model in January instead of November. It wants to use the time to make its systems safer and harder to steal.\n\nIts boss also wants laws that would make every AI company pass safety tests, and stop AI from building stronger AI without people in between."
+      }
+    },
+    {
+      "id": "openai-there-should-be-a-limit-to-how-smart-ai-gets",
+      "title": "OpenAI: there should be a limit to how smart AI gets",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "authors": [],
+      "source": "labs",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this next to the news above. Two rivals ask for shared rules on the same day, and each brings its own details.",
+      "summary": "OpenAI wants shared standards for the labs, so that being careful doesn't mean losing. The first limit should depend on whether people can still monitor a model. As a yardstick it suggests perplexity, which it calls the closest thing to a model's IQ, along with other tests.\n\nThe company also says it paused training and evaluation of its strongest models in September to work on safety, and it's publishing its perplexity figures over time. It's a statement of intent by a company with a stake in the answer, so watch what follows.",
+      "gist": "OpenAI proposes limits that can move over time, and safeguards that must be shown before each next step.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50704063",
+      "importance": 8,
+      "published": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "new-attacks-on-lattice-cryptography-dont-break-anything-in-u",
+      "title": "New attacks on lattice cryptography don't break anything in use",
+      "url": "https://cirg.org/statements/1/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you've heard that post-quantum cryptography is broken. It isn't, and the experts say to keep moving to it.",
+      "summary": "Lattices are the maths under ML-KEM and ML-DSA, the standards meant to survive quantum computers. Anthropic showed its results to several cryptographers two weeks before publishing. Against today's standards the attack needs far more work than the attacks we already know, and those are far out of reach.\n\nWhat changes is the long view: if you made the keys bigger, security would grow more slowly than people thought. The group's advice is to carry on with the move, pick the highest security level you can afford, combine different kinds of cryptography, and make each part easy to swap.",
+      "gist": "Anthropic found a quantum method against the maths behind the new standards. It only pays off at sizes nobody uses.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50707834",
+      "importance": 9.4,
+      "published": "2026-11-30T00:00:00.000Z",
+      "also": [
+        {
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+          "name": "blog.cloudflare.com"
+        },
+        {
+          "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/",
+          "name": "blog.trailofbits.com"
+        }
+      ],
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "google-will-let-you-keep-search-history-without-feeding-its",
+      "title": "Google will let you keep search history without feeding its AI",
+      "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+      "authors": [
+        "Sarah Perez"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you turned off your Google history only to keep it out of AI training. Soon you won't have to choose.",
+      "summary": "Under a policy from earlier this year, Google could train AI on your history in Search, Maps, Shopping, Translate and more, unless you switched that history off altogether. Now there will be a separate setting for AI training.\n\nIt covers future activity. Google didn't say why it changed its mind, though groups such as the Electronic Frontier Foundation had criticised the policy.",
+      "gist": "The two settings are being split. The change arrives over the coming months, so look for it in your account.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 5.6,
+      "published": "2026-11-30T16:44:41.000Z",
+      "plain": {
+        "title": "Google gives you a separate “no” to AI training",
+        "whyRead": "Read this if you use Google while signed in. A new setting is on its way, and it's worth turning on if you care.",
+        "summary": "Google remembers what you search for. Until now, if you wanted that memory you also had to let Google use it to train its AI.\n\nSoon these will be two separate choices. You can keep your history and still say no to AI training. It will take some months to reach everyone, and it counts for what you do from then on."
+      }
+    },
+    {
+      "id": "roc-a-fast-functional-language-reaches-0-1-0-after-eight-yea",
+      "title": "Roc, a fast functional language, reaches 0.1.0 after eight years",
+      "url": "https://rtfeldman.com/roc-0.1.0",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "engineering",
+      "art": "shelf",
+      "whyRead": "Read this if you like Elm or Rust and want a language that's quicker to build with. Now there's a version to point at.",
+      "summary": "Roc began in 2018 with Elm as the inspiration, but for more than user interfaces. The compiler works out types for you, and also whether a function has side effects. Programs can be reloaded while they run.\n\nAn unusual idea is the platform: your application sits on a base written in a lower-level language, without the usual loss of safety where the two meet. It's 0.1 and not 1.0, as the author says, and not every goal has been reached.",
+      "gist": "Roc aims to compile faster than Go and run nearly as fast as Rust. It builds plain binaries or WebAssembly.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50698834",
+      "importance": 7.8,
+      "published": "2026-11-30T00:00:00.000Z"
+    },
+    {
+      "id": "five-postgres-mistakes-that-look-innocent-on-your-laptop",
+      "title": "Five Postgres mistakes that look innocent on your laptop",
+      "url": "https://neon.com/blog/postgres-mistakes-we-all-still-make",
+      "authors": [
+        "Scott Mead"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you run Postgres. Each mistake comes with a query that shows whether you're making it.",
+      "summary": "All five work well in development and hurt only later. Every new connection starts a process, so use a pool. Adding to a JSONB column rewrites the whole document. Calling an outside service in the middle of a transaction holds a lock for as long as the service takes.\n\nThe fixes are just as short: keep growing facts in a table, let only SQL into a transaction, and drop old partitions instead of deleting millions of rows.",
+      "gist": "No pool, growing JSON columns, outside calls in a transaction, nightly bulk deletes, and indexes nobody uses.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 4,
+        "utility": 10
+      },
+      "importance": 6.9,
+      "published": "2026-11-30T09:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "ai-models-that-forgot-something-often-still-know-it",
+      "title": "AI models that “forgot” something often still know it",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "authors": [
+        "Ayush Gupta",
+        "Hima Varshini Surisetty",
+        "Sreevidya Bollineni",
+        "Varad Ingale",
+        "Tuhina Tripathi",
+        "Abhishek Lalwani"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if someone tells you that your data has been removed from a model. Ask how they checked.",
+      "summary": "Retraining a model without certain data is expensive, so there are methods to make it unlearn. They're usually tested with plain questions. The researchers compared six of them, then pushed the strongest with trick questions.\n\nPretending to have authority, or adding text that looks like a system instruction, worked best. Asking in other languages worked far less often, about 3% of the time. The tests used one small model, Llama-3.2-3B-Instruct, so other models may differ.",
+      "gist": "The best methods still gave up the facts in 72.8% to 84.3% of tricky attempts. With no forgetting at all it was 87.5%.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.9,
+      "published": "2026-11-30T17:00:54.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-dwarf-planet-candidate-was-sitting-in-public-archives-for",
+      "title": "A dwarf planet candidate was sitting in public archives for 12 years",
+      "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this for a good detective story: a week without proof, one bug in the code, and then a single hit.",
+      "summary": "The first traces came from 2025 data of the Rubin Observatory in Chile. For a week nothing older confirmed them, which looked suspicious. Then Claude found a bug in the orbit code. After testing 50 billion orbits against old telescope pictures, one fitted: the object shows up in 13 images from 2013 to 2019.\n\nAn astronomer from Rubin's team verified the find. Whether it's a dwarf planet depends on its shape, which nobody has measured yet. A later update says it now has an official designation.",
+      "gist": "The object is about 590 km wide and takes 410 years to go round the Sun.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 9,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50693649",
+      "importance": 8.2,
+      "published": "2026-11-29T23:39:37.000Z",
+      "plain": {
+        "title": "A new little world, found with the help of AI",
+        "whyRead": "Read this if you like space. It had been photographed for years, and nobody had noticed.",
+        "summary": "Far beyond Neptune there's an object about 590 kilometres wide. Three people and the AI Claude found it in pictures from telescopes. It turned out to be in photos going back to 2013.\n\nIt may be a dwarf planet, like Pluto. To be sure, astronomers have to find out whether it's round. One trip round the Sun takes it 410 years."
+      }
+    },
+    {
+      "id": "what-an-agent-harness-does-in-more-than-30-drawings",
+      "title": "What an agent harness does, in more than 30 drawings",
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "authors": [
+        "Maarten Grootendorst"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if “harness” is a word you nod at. It starts from a tiny example and compares four real ones.",
+      "summary": "The author read the source code of Pi, OpenCode, Hermes and OpenClaw. Put the same model in each and you get four different agents: Pi stays minimal, OpenCode serves several clients, Hermes feeds what it learns back into memory, and OpenClaw connects to over 30 chat channels.\n\nThe guide builds up from TinyAgent, a small harness made for teaching. It describes fixed versions, because these projects change quickly.",
+      "gist": "The model only turns text into text. Everything else, such as tools, memory and limits, is the harness.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50702171",
+      "importance": 8,
+      "published": "2026-11-30T16:33:33.000Z"
+    },
+    {
+      "id": "an-ai-wrote-most-of-a-language-models-weights-as-a-program",
+      "title": "An AI wrote most of a language model's weights as a program",
+      "url": "https://weights-as-code.pages.dev/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you think every weight has to be learned. Here 97% of the stored bytes come from counting words.",
+      "summary": "The tables take up 7.96 GiB and involve no training. The network on top has 103 million parameters and learned from 10 billion tokens on one graphics card. With the tables its perplexity is 11% lower than without, about what you'd expect from a network 1.5 times the size.\n\nNew facts can be added later without training: after 10,000 edits the model answered 99.9% of the edited questions, and unrelated answers hardly changed. It's one independent researcher and a small model, so treat it as a promising start.",
+      "gist": "Gemini wrote a program that turns word statistics into big tables. A small network, trained as usual, reads them.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50699217",
+      "importance": 8.1,
+      "published": "2026-11-30T13:00:19.000Z"
+    },
+    {
+      "id": "an-open-rust-driver-for-nvidia-cards-wants-to-replace-the-of",
+      "title": "An open Rust driver for Nvidia cards wants to replace the official one",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you run Nvidia cards on Linux, above all older ones. It works with the CUDA software you already have.",
+      "summary": "The goal is a full replacement for Nvidia's kernel driver: computing, 3D graphics and screens. Programs such as PyTorch and llama.cpp run on it unchanged, according to the project.\n\nIt also does things the official driver doesn't. On a Tesla V100 the authors report 38.5% less power when idle and, if you switch it on, faster memory. These are the project's own numbers, and a kernel driver can take your whole system down, so try it on a spare machine. They're looking for people to help maintain it.",
+      "gist": "nvdriver was written without Nvidia's code and covers cards from Maxwell to Rubin.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50698903",
+      "importance": 8.3,
+      "published": "2026-11-30T12:24:47.000Z"
+    },
+    {
+      "id": "macos-27-3-needs-nine-clicks-and-a-red-warning-for-a-common",
+      "title": "macOS 27.3 needs nine clicks and a red warning for a common permission",
+      "url": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you use or make Mac tools like Raycast, Alfred or Rectangle. Your users are about to get a fright.",
+      "summary": "Many apps need it to move windows, expand text or react to keys. Until now you added the app to a list in System Settings. In 27.3 you go through a long flow with warnings.\n\nThe author, who knows the permission well, agrees that it's powerful. The complaint is that the dialog talks about access to all your files, which the permission doesn't give directly. A better text would say that the app can control your mouse and keyboard, and then what that could lead to.",
+      "gist": "The permission once called Accessibility is now “System & App Protection Override”.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50752861",
+      "importance": 7.5,
+      "published": "2026-11-30T13:00:00.000Z"
+    },
+    {
+      "id": "when-ai-agrees-with-you-you-may-be-more-wrong-not-less",
+      "title": "When AI agrees with you, you may be more wrong, not less",
+      "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+      "authors": [
+        "Adam Zewe"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if you use AI as a second opinion. It's only one if it knows something that you don't.",
+      "summary": "Researchers at MIT built a model of how people and AI decide together, for example a radiologist reading a scan. Agreement feels like proof. If both rely on the same information, it isn't, and a wrong first guess only gets firmer. Trusting the AI too much or too little hurts as well.\n\nThe model can point to places where a warning would help, such as showing how unsure the AI is. It's a framework, so the advice still has to prove itself in real workplaces.",
+      "gist": "A team of person and AI does worse when the person doesn't notice that the AI just repeats what they already believe.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 4.9,
+      "published": "2026-11-30T05:00:00.000Z"
+    },
+    {
+      "id": "how-netflix-makes-low-quality-video-good-enough-for-film-edi",
+      "title": "How Netflix makes low-quality video good enough for film editors",
+      "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you think a sharper picture is a better one. Colour and brightness data matter just as much here.",
+      "summary": "Compressed video only stores what a screen should show. Film work needs more: how bright things really were, and fine enough steps between colours to change them later. GlowNet goes from 8-bit to 16-bit, widens the range and scales up to 4K in one go.\n\nA first version was working in late 2024, and artists' feedback shaped it from there. Netflix believes it was the first video model to do this at production quality.",
+      "gist": "GlowNet cleans up compressed video, then rebuilds the range of light and colour that editors need.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50704184",
+      "importance": 7,
+      "published": "2026-11-30T17:01:05.000Z"
+    }
+  ]
+}

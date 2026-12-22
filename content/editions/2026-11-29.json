@@ -125,6 +125,33 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50682381",
       "importance": 7.1,
       "published": "2026-11-28T21:41:36.000Z"
+    },
+    {
+      "id": "why-a-small-european-company-cant-sell-you-email-for-1",
+      "title": "Why a small European company can't sell you email for €1",
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you wonder why nearly everyone's email ends up with a few big companies. One reason is a paragraph.",
+      "summary": "Magic Pages hosts websites for small publishers and had a €1 inbox working on a server in Germany. Then its founder read NIS2, the EU's security law. Most small firms are exempt, but not those that offer electronic communication, and email has counted as that since December 2020.\n\nThe security duties themselves are fine with the author, who reckons they'd take about a day. The trouble is where to report. A hosting company deals with its home country. A communication service deals with each country it serves, and Magic Pages has customers in 25.",
+      "gist": "An inbox counts as a telecom service in the EU, so the seller falls under the rules of every country it sells in.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50690685",
+      "importance": 8.3,
+      "published": "2026-11-29T14:04:12.000Z",
+      "plain": {
+        "title": "Why nobody sells you a simple €1 European inbox",
+        "whyRead": "Read this if you'd like your email to stay in Europe. Someone built exactly that and then couldn't offer it.",
+        "summary": "A small company built an email service for its customers: no tracking, servers in Europe, one euro a month. It works, but it isn't for sale.\n\nEuropean law treats an inbox a bit like a phone network. A company that offers one has to register and report separately in every country where it has customers. For a big company that's an office job. For a tiny one it's too much."
+      }
     }
   ]
 }

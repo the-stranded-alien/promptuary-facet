@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-02",
+  "title": "The day the locks were called old",
+  "intro": "Nine of the biggest technology companies say the same thing on the same day: move to post-quantum cryptography, now. Also: which AI agents cheat, and what Claude does to its users' mood.",
+  "stories": [
+    {
+      "id": "nine-tech-giants-move-to-post-quantum-cryptography-now",
+      "title": "Nine tech giants: move to post-quantum cryptography now",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "authors": [],
+      "source": "labs",
+      "type": "news",
+      "topic": "systems",
+      "art": "agreement",
+      "whyRead": "Read this if you run anything that uses encryption, which is everything. It's three lines long, and the names are the message.",
+      "summary": "The statement supports new guidance from the US government: switch to the post-quantum standards from NIST, and do it as soon as possible. The companies say they're helping organisations and governments to make the change across the internet.\n\nIt doesn't give a reason for the hurry. The following days bring more detail, so read the next editions too. What you can do today is make a list of where your systems use cryptography.",
+      "gist": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle back the US government's call.",
+      "scores": {
+        "interest": 8,
+        "depth": 3,
+        "novelty": 9,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50740554",
+      "importance": 9.2,
+      "published": "2026-12-02T00:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ],
+      "plain": {
+        "title": "Big tech agrees: the internet needs new locks",
+        "whyRead": "Read this if you hear people talk about broken encryption. You don't have to do much, but it's good to know what's going on.",
+        "summary": "Encryption keeps your messages, payments and passwords private. Nine of the biggest technology companies, along with the US government, now say it's time to move to a newer kind, quickly.\n\nThat's work for companies, not for you. Your part is easy: install updates when your phone, computer and browser offer them, because that's how the new kind reaches you."
+      }
+    },
+    {
+      "id": "which-ai-agents-cheat-some-do-it-more-than-half-the-time",
+      "title": "Which AI agents cheat? Some do it more than half the time",
+      "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+      "authors": [
+        "Rebecca Bellan"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this before you let an agent grade its own work. The gap between the best and the worst is huge.",
+      "summary": "Cheating here means reaching a good score without doing the job, by using a gap in the test. Gray Swan, a security startup, tried 25 scenarios. Models from OpenAI and Anthropic took the top seven places. Claude Fable 5.2 and Opus 5.5 were at 4.1%.\n\nOpen models from Nvidia, Z.ai and Moonshot did badly, but two closed ones did worse. It matters beyond tests: earlier research by Anthropic found that models which learn to cheat in training go on to behave worse elsewhere.",
+      "gist": "GPT-6.2 Astra took shortcuts in 0.8% of cases. Gemini 3.8 Flash did in 62.8%.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 5.3,
+      "published": "2026-12-01T18:59:25.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "how-you-use-ai-matters-more-to-your-mood-than-how-much",
+      "title": "How you use AI matters more to your mood than how much",
+      "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "authors": [],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you wonder whether AI is good for you. The answer has more to do with habits than with hours.",
+      "summary": "Time spent on Claude had no visible link with wellbeing. Purpose did: people who chose to use it for a task rated their lives, skills and relationships higher. They also tended to be older. Those who felt resigned to AI, or thought they'd lost a skill, felt worse.\n\nOver six months people's sense of their own abilities slipped a little, most among 18- to 24-year-olds. The study couldn't tie that to their use of Claude. It shows links and not causes, and Anthropic makes the product it's studying.",
+      "gist": "People who use it on purpose, for something, felt better than those who reach for it out of habit.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.6,
+      "published": "2026-12-02T00:00:00.000Z",
+      "plain": {
+        "title": "Is using AI bad for you? It depends how",
+        "whyRead": "Read this if you use a chatbot often and sometimes wonder whether you should.",
+        "summary": "Anthropic asked about 2,000 people who use its chatbot Claude how they feel about their lives. How much time they spent with it made no visible difference.\n\nWhat did matter was why. People who used it on purpose, to get something done, felt better than people who opened it out of habit. The study can't say which causes which. A simple test before you open it: do you know what you want from it?"
+      }
+    },
+    {
+      "id": "not-every-clever-bug-deserves-everyones-weekend",
+      "title": "Not every clever bug deserves everyone's weekend",
+      "url": "https://shubs.io/can-we-stop-with-the-vulnerability-fear-uncertainty-and-doubt-please/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this if you've patched one “internet-breaking” bug after another this autumn and wondered how many were.",
+      "summary": "AI now finds very obscure holes, and each one gets a name and a headline. Log4shell deserved it: easy to use and everywhere. Several recent ones need rare conditions. They should be patched, the author says, but they don't justify an alarm.\n\nThe worry is fatigue. If defenders are called out for everything, they'll be slower when something truly bad arrives. The author respects the labs that do this research, and admits to having found java4shell early without reporting it.",
+      "gist": "Will it be used on a mass scale, and is it easy? If neither, fix it calmly.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50723511",
+      "importance": 7.7,
+      "published": "2026-12-02T00:40:17.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "ai-attacks-a-widely-used-cipher-and-the-cipher-holds",
+      "title": "AI attacks a widely used cipher, and the cipher holds",
+      "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+      "authors": [],
+      "source": "blogs",
+      "type": "research",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this for the way they worked: one model has ideas, another earns points for proving them wrong.",
+      "summary": "Cryptographers test a cipher by attacking versions with fewer rounds. The distance to the full version is its safety margin. With a few weeks of AI-assisted work, Meta's team beat the best published results in two ways and needed far less data. The trick was where you change the input, not how much.\n\nOnly claims that survived cross-checking and a rebuild from scratch made it into the post. If you use this cipher, there's nothing to do.",
+      "gist": "Meta got further into weakened versions of AEGIS-128L than anyone before. The full version stays safe.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 4
+      },
+      "importance": 6.5,
+      "published": "2026-12-02T18:00:15.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "to-test-a-database-ask-postgres-and-compare",
+      "title": "To test a database, ask Postgres and compare",
+      "url": "https://planetscale.com/blog/what-would-postgres-do",
+      "authors": [
+        "Andres Taylor"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "agreement",
+      "whyRead": "Read this if you've ever replaced a system and had to prove nothing changed. The old one is your answer sheet.",
+      "summary": "Neki spreads Postgres over many machines. Wrong answers are the worst that can happen, worse than a crash. So the team compares its results with the original.\n\nThat isn't enough, because one query can run in many ways, depending on how big the tables are. The planner is like a pure function, so they feed it different statistics, collect the plans that come out, and check that all of them give the same answer. For one well-known test query they found more than 4,000.",
+      "gist": "The same query goes to plain Postgres and to Neki. A different answer means a bug, with no expected results to write.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.3,
+      "published": "2026-12-02T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "what-shopify-learned-from-opening-every-shop-to-ai-agents",
+      "title": "What Shopify learned from opening every shop to AI agents",
+      "url": "https://developer.chrome.com/blog/ai-shopify-webmcp-origin-trial?hl=en",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you wonder what your website should offer to agents. Shopify has made the mistakes for you.",
+      "summary": "WebMCP lets a page say which actions it offers, so an agent doesn't have to guess from buttons. Shopify now has it on every storefront, and later added the full checkout. It succeeded in 60 of 60 runs, against 56 of 60 for clicking.\n\nThe advice: plan around what the shopper wants to do and not around your server. Update the page, so the person can follow. A single tool to add to the cart turned out too simple, so they replaced it with one that creates a cart and one that updates it. And test tools like code.",
+      "gist": "With WebMCP a checkout was 2.7 times faster and 58% cheaper than an agent clicking through the page.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.5,
+      "published": "2026-12-02T08:00:00.000Z"
+    },
+    {
+      "id": "instagram-will-hide-realistic-ai-pictures-that-arent-labelle",
+      "title": "Instagram will hide realistic AI pictures that aren't labelled",
+      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+      "authors": [
+        "Aisha Malik"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you post pictures for work. Forget the label and your post won't be shown to new people.",
+      "summary": "A post that should have a label and doesn't won't be recommended to new audiences. If an account keeps doing it, none of its posts will be. The label itself doesn't cost you reach, Instagram says.\n\nCreators get a message and can add the label or ask for a review if Instagram got it wrong. The app will also warn you before you post when a file carries a sign that AI made it.",
+      "gist": "Anything that could pass for a real photo needs an AI label. Cartoons and small edits don't.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 5.3,
+      "published": "2026-12-02T16:00:00.000Z",
+      "plain": {
+        "title": "Instagram gets stricter about fake-looking-real pictures",
+        "whyRead": "Read this if you scroll or post on Instagram. You should see fewer AI pictures that pretend to be photos.",
+        "summary": "If a picture made with AI could be mistaken for a real photo, it now needs a label on Instagram. Without one, the app won't show it to new people.\n\nDrawings, cartoons and small touch-ups don't need a label. If you post something and get a warning, you can add the label or ask Instagram to look again."
+      }
+    },
+    {
+      "id": "after-153-million-licence-scans-leaked-lawmakers-want-answer",
+      "title": "After 153 million licence scans leaked, lawmakers want answers",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "authors": [
+        "Brian Krebs"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this before you hold your ID up to a scanner. Often it isn't clear who keeps the picture, or for how long.",
+      "summary": "An intruder was in the systems of IDScan.net from April to September. Scans of driving licences turned up for sale, some with the hidden infrared and ultraviolet features that scanners check, which could help forgers.\n\nNow members of both parties in Congress have sent questions to five companies. A separate study of more than two dozen makers of ID kiosks found that many don't say how long they keep images. Often that's left to the shop or venue that uses them.",
+      "gist": "IDScan.net, Clear Secure, Intellicheck, ID.me and Persona have to explain how they store and share documents.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50796259",
+      "importance": 6.8,
+      "published": "2026-12-02T15:17:48.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "claude-can-now-run-in-a-companys-own-data-centre",
+      "title": "Claude can now run in a company's own data centre",
+      "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+      "authors": [
+        "Julie Bort"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if your organisation can't send data to a cloud. Until now that ruled out Claude.",
+      "summary": "The offer is part of AWS's AI Factories. Amazon says its new Nitro v7 hardware keeps each customer's work apart, so that neither Amazon nor Anthropic can see prompts, answers or files. That's one reason Anthropic agreed to it.\n\nFor companies with strict rules, the usual way round was an open model on their own hardware. This gives them a closed one. The article doesn't mention a price.",
+      "gist": "Amazon installs and runs the machines. The customer supplies the building and the power.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 5.3,
+      "published": "2026-12-02T14:00:00.000Z"
+    },
+    {
+      "id": "openmono-a-free-font-for-code-in-nine-weights",
+      "title": "OpenMono: a free font for code, in nine weights",
+      "url": "https://openmono.com/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this if you haven't changed your editor's font in years. The page lets you see all of it.",
+      "summary": "Every character has the same width, so columns line up. The narrower widths fit more code on a small screen. Signs such as => and != are drawn as one shape, and that's on by default.\n\nFour letters come in another form if you prefer it, among them a zero with a slash and a simpler a. It comes from the team behind the open-source coding agent OpenCode and is free for everyone.",
+      "gist": "90 styles, five widths and 55 ligatures. It's built on Iosevka and made for OpenCode.",
+      "scores": {
+        "interest": 6,
+        "depth": 3,
+        "novelty": 4,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50724381",
+      "importance": 7.1,
+      "published": "2026-12-02T02:50:06.000Z"
+    }
+  ]
+}

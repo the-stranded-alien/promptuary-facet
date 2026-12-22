@@ -3,7 +3,7 @@
   "at": "2026-11-29T18:30:00.000Z",
   "offered": {
     "techcrunch-ai": 2,
-    "hacker-news": 29
+    "hacker-news": 31
   },
   "failed": [],
   "picked": [
@@ -50,6 +50,15 @@
       "because": "A warm, personal text on teaching others, at a time when that's easily skipped.",
       "impact": 4,
       "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "why-a-small-european-company-cant-sell-you-email-for-1",
+      "source": "hacker-news",
+      "url": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "because": "A concrete example of a good law with a rule that keeps small companies out, by someone who likes the law.",
+      "impact": 6,
+      "importance": 8.3,
       "also": []
     }
   ],

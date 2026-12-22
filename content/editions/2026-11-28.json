@@ -78,6 +78,30 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50672521",
       "importance": 6.7,
       "published": "2026-11-27T23:00:30.000Z"
+    },
+    {
+      "id": "bob-fires-13-engineers-and-feels-like-hes-building-again",
+      "title": "Bob fires 13 engineers and feels like he's building again",
+      "url": "https://lucumr.pocoo.org/2026/11/28/bob/",
+      "authors": [
+        "Armin Ronacher"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if you run a small software company, or work for someone who has just discovered coding agents.",
+      "summary": "Bob is a type, not a news story. He owns a small company with 16 engineers that sells niche software to car enthusiasts and mechanics. After months of building things with AI, he keeps only three of them, and they spend their days reviewing what he and his agent send.\n\nHis market was safe because it was small and took special knowledge. Now the models know much of that too. The post doesn't say how it ends: Bob may have a leaner company, or none.",
+      "gist": "The tools that let Bob drop his team also let anyone else build what Bob sells.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50712373",
+      "importance": 7,
+      "published": "2026-11-27T18:30:00.000Z"
     }
   ]
 }

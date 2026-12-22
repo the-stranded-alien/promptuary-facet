@@ -5,7 +5,7 @@
     "hugging-face": 1,
     "techcrunch-ai": 2,
     "ieee-spectrum": 1,
-    "hacker-news": 25
+    "hacker-news": 26
   },
   "failed": [],
   "picked": [
@@ -34,6 +34,15 @@
       "because": "A playful project that also shows clearly how Kubernetes deals with machines that vanish.",
       "impact": 4,
       "importance": 6.7,
+      "also": []
+    },
+    {
+      "id": "bob-fires-13-engineers-and-feels-like-hes-building-again",
+      "source": "hacker-news",
+      "url": "https://lucumr.pocoo.org/2026/11/28/bob/",
+      "because": "A short, sharp story that says more about AI and small companies than most long essays.",
+      "impact": 4,
+      "importance": 7,
       "also": []
     }
   ],

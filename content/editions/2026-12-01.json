@@ -1,0 +1,320 @@
+{
+  "date": "2026-12-01",
+  "title": "A plug, an ad and a fast new model",
+  "intro": "Amazon gives away its strongest model, a USB stick can take over a Linux machine, and Apple sold its top ad spot to fake apps.",
+  "stories": [
+    {
+      "id": "amazon-releases-ergo-a-fast-model-that-anyone-can-download",
+      "title": "Amazon releases Ergo, a fast model that anyone can download",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you pick models for coding or office agents. This one is open, and Amazon sells it cheaply too.",
+      "summary": "Ergo is made for agents: long jobs in several steps, with checks along the way. Amazon says it's first among open US models on all seven coding tests it reports. On Amazon's private set of real tasks it beat every open model they tried, and older closed ones such as GPT-5.5.\n\nOn one coding test a task takes 14.3 minutes and costs $1.41 on average. All of these are Amazon's own figures. In an independent comparison two days later, Ergo came out about six months behind the best closed models.",
+      "gist": "$1 per million tokens in, $3 out, and over 400 tokens a second on Amazon's own chips.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50718402",
+      "importance": 9.3,
+      "published": "2026-12-01T17:45:05.191Z"
+    },
+    {
+      "id": "a-crafted-usb-device-can-take-over-a-linux-machine",
+      "title": "A crafted USB device can take over a Linux machine",
+      "url": "https://usb2shell.com/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you look after anything with Linux and a USB port that strangers can reach: kiosks, chargers, tills, cars.",
+      "summary": "When a new USB drive appears, the kernel asks it a few questions. The length in one reply wasn't checked, so a fake device can read a little kernel memory and change one byte. The researchers turned that into full control of a standard Debian system.\n\nFixes are in 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3, and the site has a script that checks your system. On Android the bug only leaks data in the versions they looked at. If you can't update, block unknown USB devices.",
+      "gist": "Linux 6.5 and later is affected until fixed. Nobody has to click or open anything; plugging in is enough.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50706614",
+      "importance": 8.7,
+      "published": "2026-11-30T21:26:04.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "fake-meta-apps-passed-apples-review-and-bought-the-top-ad",
+      "title": "Fake Meta apps passed Apple's review and bought the top ad",
+      "url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "authors": [],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this before you trust the first result in the App Store. The first one was an ad, and the ad was a trap.",
+      "summary": "Each app has two faces. Apple's reviewer sees a small working tool. After approval, a switch on the attacker's server turns on the real one, with no update to review. It opens the genuine Facebook login inside the app and reads the session, so two-factor login doesn't help.\n\nThe author reported the method in July 2025. Apple removed those apps one by one and closed the report. A day after this article, all 19 new ones were gone too. The method itself still works, the author says.",
+      "gist": "19 apps in 12 days looked harmless to reviewers, then turned into “Meta Ads Manager” and took over accounts.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50714812",
+      "importance": 8.7,
+      "published": "2026-12-01T11:45:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Fake apps got the top spot in the App Store",
+        "whyRead": "Read this if you manage a Facebook page or ads from your phone. Check which app you have.",
+        "summary": "Someone made copies of Meta's app for managing ads. Apple's checkers saw a harmless tool, but once the app was in the store it changed and stole people's Facebook logins. Two of them even paid to appear first in the search results.\n\nApple has removed the 19 apps. To stay safe, don't tap the result marked “Ad”. Check that the maker's name is really Meta, and be careful with apps that have no ratings."
+      }
+    },
+    {
+      "id": "ty-1-0-checks-python-types-many-times-faster",
+      "title": "ty 1.0 checks Python types many times faster",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "loop",
+      "whyRead": "Read this if waiting for mypy is part of your day. ty comes from the makers of uv and Ruff.",
+      "summary": "ty is a type checker and a language server for your editor, written in Rust. It only looks again at what changed, which is why it feels quick while you type. In Astral's own tests it was the fastest on 16 of 18 projects.\n\nSpeed isn't all. On Python's typing test suite it now reports 14 false alarms and misses 13 errors, down from 224 and 405 in the beta. In November 11.6% of popular packages with a type checker already used it.",
+      "gist": "At OpenAI the switch made checks a median 24 times faster and cut peak memory by 73%.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50717444",
+      "importance": 8.3,
+      "published": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "an-eight-minute-coffee-break-can-cost-a-dollar-in-claude",
+      "title": "An eight-minute coffee break can cost a dollar in Claude",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you pay for coding agents by the token. A quarter of your bill may be pauses.",
+      "summary": "An agent sends the whole conversation again on each turn. A cache makes that cheap, as long as it's warm. After an eight-minute break in a session of 210,000 tokens, the next message costs $1.05 instead of $0.04.\n\nFor breaks longer than half an hour the two are nearly equal. Claude also has a one-hour cache, which costs more to write and which most tools rarely use. The figures come from Requesty, a company that sits between tools and models, so the sample is its own customers.",
+      "gist": "Claude forgets its cache after 5 minutes by default, GPT after 30. Rebuilding made up 23.1% and 9.3% of the bills.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50717029",
+      "importance": 8.1,
+      "published": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "aws-turns-plain-english-rules-into-limits-an-agent-cant-brea",
+      "title": "AWS turns plain-English rules into limits an agent can't break",
+      "url": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents",
+      "authors": [
+        "Edd Gent"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you approve agent actions all day and have stopped reading them. This tries to take you out of that loop.",
+      "summary": "You write a rule in normal language, and an AI turns it into logic that can be checked by a machine. When an agent wants to call a service or write a file, the sandbox lets it through or stops it.\n\nThe logic understands time. “Don't spend more than $1,000 a month” needs a memory of what has been spent, and older rule languages struggled with that. The weak spot remains the first step: someone has to make sure the policy says what you meant.",
+      "gist": "Greenlight writes your rule as a formal policy. A sandbox then checks each action before it has an effect.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 5.6,
+      "published": "2026-12-01T16:30:02.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "cellgemma-predicts-how-a-cell-reacts-to-a-drug",
+      "title": "CellGemma predicts how a cell reacts to a drug",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if you want an example of AI in medicine that goes further than a promise. The lab agreed with the model.",
+      "summary": "A drug sets off many changes in a cell, and there are far too many combinations to test by hand. CellGemma learned from more than 564 million cell states. Researchers can use it to sort thousands of options and test only the best in the lab.\n\nIt works for medicines, immune signals and genetic changes, including several at a time, and runs on one graphics card. The confirmed result concerns cells in a lab. It isn't a treatment yet.",
+      "gist": "It helped find drugs that make resistant tumour cells respond to an immune therapy again.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50717614",
+      "importance": 8.2,
+      "published": "2026-12-01T17:01:46.000Z",
+      "plain": {
+        "title": "An AI that helps choose which cancer drugs to test",
+        "whyRead": "Read this if you'd like some good news about AI. It's early, but there's a real result.",
+        "summary": "Testing every possible medicine on cells takes far too long. Google's new AI predicts how a cell will react, so scientists can start with the best guesses.\n\nIn one project it pointed to drugs that made stubborn cancer cells respond to an immune treatment again, and a lab test confirmed it. That's a first step. Patients won't notice anything for a long time. Other researchers can download it."
+      }
+    },
+    {
+      "id": "blueskys-network-gets-private-spaces-for-groups",
+      "title": "Bluesky's network gets private spaces for groups",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you'd like to build a group app without building accounts. Millions of people can already sign in.",
+      "summary": "A space can be a private journal or a community of millions. It works like a small copy of the whole network, and people use the account they already have. Bluesky and other hosts such as Blacksky support it.\n\nWithin a day more than 1,300 servers had it switched on. There are kits for TypeScript and Go, plus guides and sample apps. The protocol is brand new, and the team expects to find rough edges.",
+      "gist": "Until now everything on the AT Protocol was public. Spaces, in public beta, let apps share with a chosen group.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50719485",
+      "importance": 8.1,
+      "published": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "the-person-behind-boost-beast-chose-rust-it-wasnt-about-safe",
+      "title": "The person behind Boost.Beast chose Rust. It wasn't about safety",
+      "url": "https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast",
+      "authors": [
+        "Vinnie Falco"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "shelf",
+      "whyRead": "Read this if you think Rust wins on memory safety alone. The author says it's the libraries.",
+      "summary": "The author leads The C++ Alliance and has written well-known C++ libraries. For a new AI tool they still picked Rust, because most of it could be put together from packages that fit each other. In C++ many don't exist, or take weeks to build on three systems.\n\nA telling example is the official list of kits for MCP, the protocol that connects AI to tools. It has ten languages, including PHP and Ruby, but not C++. The message to the C++ world: fix how libraries are shared, or lose the next generation.",
+      "gist": "In 50 days the project reached 210,000 lines of Rust. In C++ the missing parts would have taken far too long.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50712143",
+      "importance": 7.6,
+      "published": "2026-11-30T20:49:16.000Z"
+    },
+    {
+      "id": "let-agents-write-their-own-rules-but-check-them-first",
+      "title": "Let agents write their own rules, but check them first",
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+      "authors": [
+        "Ron Yifeng Wang",
+        "Aditya Akella"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you've seen an agent run out of memory in the middle of a job. This one can change how it works, within limits.",
+      "summary": "Tools like Claude Code decide in advance when to summarise, how much to think and so on. An agent often knows better for the task at hand, but letting it change the tool freely is risky. In Linux, eBPF solves a similar problem: small programs that are checked before they run.\n\nThe project, called ext, works on top of existing tools. In over 550 runs no rule was broken. In one long audit where plain Sonnet 4.6 gave up both times, ext got 199 and 204 of 204 answers right. The authors call the results early.",
+      "gist": "Agents write small policies, and a solver proves that each one follows your rules before it's loaded.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50740535",
+      "importance": 7.8,
+      "published": "2026-12-01T06:00:00.000Z"
+    },
+    {
+      "id": "hetzner-now-rents-out-ai-models-hosted-in-europe",
+      "title": "Hetzner now rents out AI models, hosted in Europe",
+      "url": "https://www.hetzner.com/ai/inference-api/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if your data has to stay in the EU, or if you just want open models with a clear price list.",
+      "summary": "The service speaks the same language as OpenAI's API, so for many apps you change the address and the key. The choice is short: open models for chat, code and images, plus one for search. You can set a spending limit.\n\nRepeated text is billed at a much lower rate. Prices are without VAT. As always with a new service, test the speed and limits with your own load before you move anything important.",
+      "gist": "Chats aren't stored or used for training. A model like GLM 5.3 costs €0.63 per million tokens in and €2.52 out.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50712416",
+      "importance": 8.1,
+      "published": "2026-12-01T08:51:47.000Z"
+    },
+    {
+      "id": "ai-finds-the-artist-behind-a-sketchbook-from-1808-in-20-minu",
+      "title": "AI finds the artist behind a sketchbook from 1808, in 20 minutes",
+      "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+      "authors": [
+        "Tim Fernholz"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you think AI in science is only for maths and code. This one was solved by a footnote.",
+      "summary": "Historian Mark Humphries had early access to ChatGPT 6.2 Astra and asked it about old sources from the Canadian fur trade. One was a sketchbook of the Great Lakes by an unknown artist. The model named a little-known French nobleman, the Vicomte de Chabot.\n\nHumphries looked up de Chabot's journals and found an entry describing one of the drawings. A historian of Canada would never have opened that thesis, Humphries says. For some other sources the model only offered careful guesses.",
+      "gist": "The clue was in a 2014 thesis on a different subject. A historian then checked the original journals.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 3
+      },
+      "importance": 5,
+      "published": "2026-11-30T20:09:28.000Z"
+    },
+    {
+      "id": "a-lawyer-let-ai-answer-the-judges-questions-live-in-court",
+      "title": "A lawyer let AI answer the judge's questions, live in court",
+      "url": "https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/",
+      "authors": [
+        "Amanda Silberling"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you use AI to prepare for important talks. There's a line between preparing and reading aloud.",
+      "summary": "The judge noticed, told the lawyer to argue the case without AI, and then saw it carry on. She had thought it “went without saying” that this isn't allowed, she wrote.\n\nThe lawyer told Reuters that the tool had been trained on ten years of case records and wasn't connected to the internet. They see AI as a way for employees to stand up to companies with bigger legal teams.",
+      "gist": "The judge asked a question, the lawyer typed, waited, and read out the answer. Again and again.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 5,
+        "utility": 4
+      },
+      "importance": 4.6,
+      "published": "2026-12-01T17:15:52.000Z"
+    }
+  ]
+}

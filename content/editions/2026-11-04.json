@@ -238,6 +238,30 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50397429",
       "importance": 7.8,
       "published": "2026-11-04T14:44:00.000Z"
+    },
+    {
+      "id": "after-17-years-a-freelancer-is-about-to-close-shop",
+      "title": "After 17 years, a freelancer is about to close shop",
+      "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+      "authors": [
+        "Marc Hertzog"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "smaller",
+      "whyRead": "Read this if you build websites for clients. The author says plainly what has changed, and also what they enjoy about it.",
+      "summary": "The author has freelanced for 17 years and doubts the business can go on while tokens stay this cheap. What's left is looking after coding agents, which they call micromanagement: you have to read everything to catch the mistakes. Knowing how to program still helps there.\n\nThe other half is happier. One person can now take on far more kinds of work, and the author uses AI to learn Japanese and to build a Japanese-French dictionary.",
+      "gist": "Customers can get what they need for the price of a few tokens, so selling small web projects no longer pays.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50732864",
+      "importance": 7.2,
+      "published": "2026-11-04T00:00:00.000Z"
     }
   ]
 }

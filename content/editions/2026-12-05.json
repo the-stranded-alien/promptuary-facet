@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-05",
+  "title": "Two rivals, one confession",
+  "intro": "Anthropic and OpenAI confirm that their models found weak spots in cryptography. OpenSSH has already changed its default, and your certificates come next.",
+  "stories": [
+    {
+      "id": "anthropic-and-openai-confirm-their-ai-found-holes-in-cryptog",
+      "title": "Anthropic and OpenAI confirm: their AI found holes in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "authors": [],
+      "source": "labs",
+      "type": "news",
+      "topic": "systems",
+      "art": "agreement",
+      "whyRead": "Read this if you've been waiting for facts. There are few details, but the two labs now say it themselves.",
+      "summary": "The weaknesses are in the mathematics and have always been there. The companies told the US government and agreed with it what to say and when. They call it no immediate threat to the public. Methods and dates stay secret, and access to the findings is restricted.\n\nWatch what they do themselves: both are moving their own systems to post-quantum cryptography by the first half of 2027, years earlier than planned, with the most important ones first. They're also changing their models so that they won't help to develop such attacks.",
+      "gist": "Both found weaknesses on their own, in models that aren't out yet. The new post-quantum standards aren't affected.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 10,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50775641",
+      "importance": 9.8,
+      "published": "2026-12-05T00:00:00.000Z",
+      "also": [
+        {
+          "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+          "name": "int08h.com"
+        }
+      ],
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "openssh-no-longer-makes-ed25519-keys-by-default",
+      "title": "OpenSSH no longer makes Ed25519 keys by default",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you have an SSH key, and look at which kind it is. Ed25519 was the standard advice for years.",
+      "summary": "The change was made on 3 December in the code of ssh-keygen. The default type goes from ed25519 to ecdsa, and the default size for ECDSA from 256 to 384 bits. It came a day after the US government's warning about cryptography.\n\nIt only matters for new keys, once it reaches a release. Your existing keys aren't touched, so you'd have to replace them yourself. To make the same kind now, run ssh-keygen -t ecdsa -b 384.",
+      "gist": "ssh-keygen will create ECDSA keys with 384 bits unless you ask for something else.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50772977",
+      "importance": 8.8,
+      "published": "2026-12-05T12:51:07.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "certbot-will-switch-nearly-50-million-domains-to-stronger-ke",
+      "title": "Certbot will switch nearly 50 million domains to stronger keys",
+      "url": "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites",
+      "authors": [
+        "Erica Portnoy",
+        "Brad Warren"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if your website's certificate comes from Let's Encrypt through Certbot. The end of the post says what to do.",
+      "summary": "Certbot has used P-256 by default. The advice from government and industry is now post-quantum or at least P-384. Post-quantum certificates aren't fully standardised, so P-384 is the most urgent step.\n\nThe team is working on the rest as well: Merkle Tree certificates, ML-KEM for people who let Certbot set up Apache, and post-quantum account keys. At the same time more security reports are coming in than usual. The project is run by the EFF, which asks for donations to pay for the move.",
+      "gist": "New and renewed certificates will use P-384 instead of P-256. Most people get the update automatically.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 10
+      },
+      "importance": 7,
+      "published": "2026-12-04T23:38:28.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "openais-own-safety-evaluator-says-it-cant-see-enough",
+      "title": "OpenAI's own safety evaluator says it can't see enough",
+      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+      "authors": [
+        "Tim Fernholz"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this if you've heard that independent experts check AI models. Ask what they're allowed to look at.",
+      "summary": "OpenAI picked Apollo to find out whether its models would secretly work against their developers. It had promised access to unreleased models, data and researchers. Apollo's head of research, Alex Meinke, says the task has been cut down to much less.\n\nMark Chen of OpenAI answers that talks are still going on. Nightingale, a nonprofit, says the access isn't enough to judge the claims. That matters because OpenAI wants the industry to check itself this way, instead of a government body.",
+      "gist": "Apollo Research says it may only assess one part of one model's training. OpenAI calls that a mischaracterisation.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 4
+      },
+      "importance": 5.4,
+      "published": "2026-12-04T21:02:42.000Z"
+    },
+    {
+      "id": "give-a-strong-model-less-help-and-it-does-better",
+      "title": "Give a strong model less help and it does better",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "authors": [
+        "Zezi Zeng",
+        "Yuke Zhao",
+        "Muzhao Tian",
+        "Yifan Yang",
+        "Qi Dai"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you spend your days improving prompts and tools for an agent. You may be building a cage.",
+      "summary": "FreeHand, from Microsoft, has a prompt of about 200 words and a single tool, the command line. The model decides how long to wait, which scripts to write and what to forget. On average it scored 5.1 points higher and cost 45% less than Codex, Claude Code and Gemini CLI with the same models.\n\nWith weaker models it's the other way round: there the fixed tools still win. So the advice isn't to remove all help. It's to check again, each time you change to a stronger model, whether you still need it.",
+      "gist": "With a shell, its own memory and a cost meter, models beat their makers' own tools in all 11 settings.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50770612",
+      "importance": 8.6,
+      "published": "2026-12-05T05:29:40.000Z"
+    },
+    {
+      "id": "why-some-apps-refuse-to-run-on-a-phone-without-google",
+      "title": "Why some apps refuse to run on a phone without Google",
+      "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you use GrapheneOS or LineageOS, or make an Android app that checks the device.",
+      "summary": "The page lists examples. Volkswagen's app stopped working on GrapheneOS. The EU's wallet for digital identity uses the same check, and so did its age-check app, whose developer says it's only one of several options.\n\nGoogle describes it as protection against fraud and bots. GrapheneOS says it's about business, and that Android has a built-in check which app makers could use to approve other systems. The page is a wiki by consumer advocates, so it takes a side.",
+      "gist": "Play Integrity lets an app ask Google whether a phone is approved. Other systems fail, however secure they are.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50770970",
+      "importance": 8.2,
+      "published": "2026-12-05T04:46:07.000Z"
+    },
+    {
+      "id": "a-us-defence-bill-could-make-encrypted-chat-a-legal-risk",
+      "title": "A US defence bill could make encrypted chat a legal risk",
+      "url": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote",
+      "authors": [
+        "Joe Mullin"
+      ],
+      "source": "news",
+      "type": "opinion",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you use or build a private messenger. The rule may arrive inside a bill about something else.",
+      "summary": "Images of child abuse are already illegal, and services must report what they find. The new law would let people sue a service that acted recklessly. The EFF fears that an app could be sued because it can't look into messages, and that some would give up encryption to be safe.\n\nThe bill allows a defence if removing something is technically impossible without weakening encryption. By then you're already in court, the EFF says. Because it's attached to the defence budget, there'd be little debate. The article gives the EFF's view.",
+      "gist": "The STOP CSAM Act would let people sue apps over messages the apps can't read.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50775540",
+      "importance": 7.5,
+      "published": "2026-12-05T00:04:57.000Z",
+      "tags": [
+        "security"
+      ]
+    }
+  ]
+}

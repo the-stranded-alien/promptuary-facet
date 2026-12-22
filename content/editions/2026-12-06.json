@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-06",
+  "title": "Good enough at home",
+  "intro": "A quiet Sunday: local models for daily work, a secret text in an office window, a drone flown by Claude, and a map of two billion stars.",
+  "stories": [
+    {
+      "id": "local-models-are-good-enough-for-daily-work-says-one-user",
+      "title": "Local models are good enough for daily work, says one user",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you pay for an AI subscription and own a gaming PC. The author stopped needing the first.",
+      "summary": "The author's test is simple: does it solve nearly everything I run into? Since Qwen3.8-27B the answer has been yes. There are many better models, but better isn't always needed.\n\nCompressing a model costs little quality down to about 4 bits. A 24GB card is the sweet spot because so many hobbyists have one and model makers aim for it. AMD and Intel cards come at around $1000. The author hasn't properly tested the newest model yet and says so.",
+      "gist": "The recipe: a graphics card with 24GB, and a model such as Qwen3.8-27B or Inkling 2 Mini, compressed to 4 bits.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50783316",
+      "importance": 7.9,
+      "published": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "id": "how-to-spot-an-interface-made-by-ai-and-how-to-avoid-it",
+      "title": "How to spot an interface made by AI, and how to avoid it",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this if you let AI build your pages. Better still, let your agent read it, because that's what it's for.",
+      "summary": "A camera should only move if there's a reason. The same goes for a page, says the guide: each effect should show a change or point to something important. Otherwise remove it.\n\nModels tend to the average of all the pages they've seen, and people who rated their answers in a hurry liked it flashy. They also put your instructions on the page, such as a banner saying that everything runs in the browser. The text was itself partly made for machines and reads that way.",
+      "gist": "Purple gradients, glowing orbs and tiny capital labels: decoration that tells the user nothing.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50783703",
+      "importance": 8.4,
+      "published": "2026-12-06T13:36:11.000Z"
+    },
+    {
+      "id": "cracking-the-secret-text-in-a-zurich-office-window",
+      "title": "Cracking the secret text in a Zürich office window",
+      "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this with a cup of coffee. You can try the six panels yourself before the solution starts.",
+      "summary": "The symbols come in groups like words, with punctuation. Everything is pushed to the right, which was the first clue: from inside the building it reads the other way round. Many long words and few short ones made English unlikely.\n\nFrom there the author works out the letters step by step, and finds out who made the piece and how it got there. We won't tell you what it says. The pictures come before the spoilers.",
+      "gist": "Strange symbols in a law firm's window repeat like letters. One passer-by decided to read them.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 2
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50785014",
+      "importance": 7.6,
+      "published": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "id": "claude-flies-a-cheap-drone-and-looks-for-a-picture-on-the-wa",
+      "title": "Claude flies a cheap drone and looks for a picture on the wall",
+      "url": "https://oleksgorpynich.com/blog/claude-drone",
+      "authors": [],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you want to see how far a general model gets with a body. It works, at one step every nine seconds.",
+      "summary": "The task: find a certain picture in a room, centre it and stay in the air. Claude only gets the camera image and a few tools. A second model estimates distances, and any move that ends closer than 0.35 metres to something is refused. Another check makes sure Claude can't claim to be done when it isn't.\n\nMost of the nine seconds go to thinking, about 5.6 of them. For real use that's far too slow, and the author says speed is the first thing to work on.",
+      "gist": "The drone costs about $100. Claude sees a photo, chooses a move, and a separate program decides if it's safe.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50778976",
+      "importance": 7.3,
+      "published": "2026-12-05T23:13:03.000Z"
+    },
+    {
+      "id": "gaias-new-map-of-the-galaxy-has-more-than-two-billion-stars",
+      "title": "Gaia's new map of the galaxy has more than two billion stars",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you like big data in the literal sense: more than 400 TB, collected over 66 months.",
+      "summary": "The European telescope made 1.5 trillion observations of 2.8 billion objects. Dormant black holes don't light up, so you find them by the wobble of the star next to them. One of the new ones is as heavy as 37 Suns, and another is the closest to Earth so far, at a safe 650 light-years.\n\nThe planets are giants, more massive than Jupiter, and hundreds of them are as good as confirmed. Even so, the release covers only half of what the mission recorded.",
+      "gist": "It adds 23 dormant black holes to the three known from Gaia, and several thousand possible planets.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 3
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50780204",
+      "importance": 8.1,
+      "published": "2026-12-06T02:14:12.000Z",
+      "plain": {
+        "title": "The biggest map of our galaxy yet",
+        "whyRead": "Read this if you like looking up at night. Someone has counted the stars, or at least two billion of them.",
+        "summary": "The space telescope Gaia measured the sky for 11 years. Its new map shows more than two billion stars and other objects, and scientists everywhere can use it.\n\nIt has already led to discoveries: 23 black holes that nobody knew about, because they sit quietly in the dark, and thousands of possible planets. The nearest of those black holes is about 650 light-years away, so there's no reason to worry."
+      }
+    },
+    {
+      "id": "youtube-wont-pay-for-music-made-entirely-by-ai",
+      "title": "YouTube won't pay for music made entirely by AI",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "authors": [
+        "Anthony Ha"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you make music or pay for YouTube. Your subscription money goes to people.",
+      "summary": "YouTube says subscription money should go to those who make the music. The line is drawn at songs made completely by AI. Tidal drew the same line last month, but banned such songs.\n\nNothing was said about money from ads. Artists also get a tool to search YouTube for songs that seem to imitate their voice and ask for their removal.",
+      "gist": "Fully AI-made songs stay on YouTube, but get nothing from music subscriptions. Songs with some AI still do.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 4.9,
+      "published": "2026-12-05T18:51:03.000Z",
+      "plain": {
+        "title": "YouTube stops paying for songs made only by AI",
+        "whyRead": "Read this if you listen to music on YouTube or make your own.",
+        "summary": "When you pay for music on YouTube, part of your money goes to the artists. From now on, songs that were made entirely by AI won't get a share. Songs where a person used some AI still will.\n\nThe AI songs aren't removed, so you may still come across them. Singers also get a tool to find songs that copy their voice and ask YouTube to take them down."
+      }
+    },
+    {
+      "id": "the-maker-of-an-ai-detector-asks-people-to-trust-it-less",
+      "title": "The maker of an AI detector asks people to trust it less",
+      "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+      "authors": [
+        "Anthony Ha"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this before you accuse someone of using AI, or if you've been accused yourself.",
+      "summary": "Max Spero is confident about text that's entirely human. Text written fully by AI may not always score 100%. And if a person edits what AI wrote, or the other way round, there's “a lot of room to improve”.\n\nThe programmer Eric S. Raymond had complained that a post of theirs was marked as partly AI. They'd talked to a chatbot while doing research and wrote the text themselves. Spero thinks the tool overestimated in this case. The lesson for schools and editors is to treat a score as a hint.",
+      "gist": "Pangram's CEO says text written without any AI scores as human. Mixed text is where it goes wrong.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 5,
+      "published": "2026-12-06T16:32:36.000Z"
+    },
+    {
+      "id": "a-free-design-system-for-ships-and-control-rooms",
+      "title": "A free design system for ships and control rooms",
+      "url": "https://www.openbridge.no/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this if you design dashboards. These people have thought about screens on a ship's bridge since 2017.",
+      "summary": "On a ship, equipment from many makers sits side by side, and each looks different. OpenBridge offers one common design, so people need less training and find things faster. It comes with a library for designers, code for developers and icons made for this use.\n\nIt grew out of research projects paid for by The Norwegian Research Council and the EU. The site also shows real design problems and how they were solved, which is worth a look even if you never go to sea.",
+      "gist": "OpenBridge has components, icons and code for industrial screens, all open source.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50778049",
+      "importance": 7.1,
+      "published": "2026-12-05T21:31:51.000Z"
+    }
+  ]
+}

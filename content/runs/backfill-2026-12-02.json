@@ -1,0 +1,163 @@
+{
+  "day": "2026-12-02",
+  "at": "2026-12-02T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "anthropic-research": 1,
+    "openai": 4,
+    "mistral": 3,
+    "hugging-face": 2,
+    "bair": 1,
+    "cloudflare": 1,
+    "meta-engineering": 1,
+    "nvidia-developer": 7,
+    "stripe": 1,
+    "vercel": 5,
+    "planetscale": 1,
+    "neon": 1,
+    "clickhouse": 2,
+    "chrome": 1,
+    "trail-of-bits": 1,
+    "krebs": 1,
+    "techcrunch-ai": 15,
+    "ieee-spectrum": 1,
+    "mit-news": 2,
+    "eff": 1,
+    "hf-papers": 4,
+    "hacker-news": 43
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "nine-tech-giants-move-to-post-quantum-cryptography-now",
+      "source": "anthropic-news",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "because": "Companies that agree on little back an urgent government call that concerns every system on the internet.",
+      "impact": 10,
+      "importance": 9.2,
+      "also": []
+    },
+    {
+      "id": "which-ai-agents-cheat-some-do-it-more-than-half-the-time",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/01/openai-and-anthropic-ai-agents-cheat-far-less-than-rivals-new-tests-find/",
+      "because": "A comparison by an outside company of a problem that ruins trust in agents, with a number for each model.",
+      "impact": 7,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "how-you-use-ai-matters-more-to-your-mood-than-how-much",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+      "because": "An early, careful look at a question everyone asks, with 2,000 people and a second round after six months.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "not-every-clever-bug-deserves-everyones-weekend",
+      "source": "hacker-news",
+      "url": "https://shubs.io/can-we-stop-with-the-vulnerability-fear-uncertainty-and-doubt-please/",
+      "because": "A security researcher asks colleagues for restraint and offers two simple questions to judge a bug by.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "ai-attacks-a-widely-used-cipher-and-the-cipher-holds",
+      "source": "meta-engineering",
+      "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/",
+      "because": "Good news about a cipher, and a method for getting trustworthy results out of several models.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "to-test-a-database-ask-postgres-and-compare",
+      "source": "planetscale",
+      "url": "https://planetscale.com/blog/what-would-postgres-do",
+      "because": "A testing idea you can use for any system that has to behave like another one.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "what-shopify-learned-from-opening-every-shop-to-ai-agents",
+      "source": "chrome",
+      "url": "https://developer.chrome.com/blog/ai-shopify-webmcp-origin-trial?hl=en",
+      "because": "First lessons from WebMCP on a very large scale, with a benchmark.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "instagram-will-hide-realistic-ai-pictures-that-arent-labelle",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/",
+      "because": "A rule with consequences on one of the largest platforms, which affects what people see and post.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "after-153-million-licence-scans-leaked-lawmakers-want-answer",
+      "source": "krebs",
+      "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+      "because": "Follows up on a huge breach and looks at what the rest of the industry does with your ID.",
+      "impact": 7,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "claude-can-now-run-in-a-companys-own-data-centre",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+      "because": "Closes a gap that pushed careful organisations towards open models.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "openmono-a-free-font-for-code-in-nine-weights",
+      "source": "hacker-news",
+      "url": "https://openmono.com/",
+      "because": "A complete free typeface for something developers look at all day.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "techcrunch-ai",
+      "title": "Once worth over $1B, bankrupt Character.AI is poised to sell user data for $10M to an anonymous bidder",
+      "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+      "reason": "The sale of these chats was covered on 25 November."
+    },
+    {
+      "source": "ieee-spectrum",
+      "title": "The Proof That Shook Mathematics",
+      "url": "https://spectrum.ieee.org/riemann-ai-proof",
+      "reason": "The proof and its checking were covered from 20 November on."
+    },
+    {
+      "source": "techcrunch-ai",
+      "title": "You can now use Claude by talking to your Apple Watch",
+      "url": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+      "reason": "A small product announcement."
+    },
+    {
+      "source": "hacker-news",
+      "title": "NSA advises immediate transition to post-quantum cryptography",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "reason": "The page couldn't be read."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Code-driven AI illustrations are more useful than images from image models",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "reason": "The page itself is from 28 November and by a source we had that week."
+    }
+  ]
+}

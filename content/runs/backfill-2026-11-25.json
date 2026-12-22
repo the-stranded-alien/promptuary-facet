@@ -15,7 +15,7 @@
     "mit-news": 1,
     "eff": 3,
     "hf-papers": 7,
-    "hacker-news": 36
+    "hacker-news": 37
   },
   "failed": [],
   "picked": [
@@ -107,6 +107,15 @@
       "because": "A designer shows the work behind a beautiful site, with ideas for anyone who makes things for screens.",
       "impact": 3,
       "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "the-download-that-was-slow-for-five-hours-for-no-visible-rea",
+      "source": "hacker-news",
+      "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
+      "because": "A hidden behaviour of the Linux kernel that can hit any busy server, found step by step and reported upstream.",
+      "impact": 7,
+      "importance": 8.1,
       "also": []
     }
   ],

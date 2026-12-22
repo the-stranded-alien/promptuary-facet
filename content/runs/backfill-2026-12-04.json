@@ -1,0 +1,119 @@
+{
+  "day": "2026-12-04",
+  "at": "2026-12-04T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 2,
+    "google-research": 1,
+    "hugging-face": 1,
+    "bair": 1,
+    "nvidia-developer": 2,
+    "vercel": 6,
+    "neon": 1,
+    "clickhouse": 4,
+    "techcrunch-ai": 6,
+    "ieee-spectrum": 1,
+    "mit-news": 2,
+    "eff": 3,
+    "hf-papers": 9,
+    "hacker-news": 42
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "qwen4-is-here-and-its-made-to-run-on-your-own-machine",
+      "source": "hugging-face",
+      "url": "https://huggingface.co/blog/qwen4",
+      "because": "A new generation of a very popular open model, with support in the usual tools from the first day.",
+      "impact": 8,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "this-weeks-cryptography-news-in-plain-words",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
+      "because": "Separates two stories that are being mixed up and says what ordinary people should do.",
+      "impact": 8,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "eight-us-banks-shared-what-you-typed-before-you-pressed-send",
+      "source": "hacker-news",
+      "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+      "because": "Shows with evidence that very private data reached social networks, and why the usual excuse doesn't hold.",
+      "impact": 8,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "the-private-key-was-the-number-4-and-a-tool-almost-found-it",
+      "source": "hacker-news",
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "because": "An honest look back by the maker of a security tool on how close they came, and why it wasn't enough.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "an-old-trick-still-gets-claude-to-say-what-it-shouldnt",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "because": "First-hand criticism of a lab that calls itself careful, by the researcher who reported the problem.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "how-do-you-measure-an-ai-if-you-want-to-slow-it-down",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "because": "A lab publishes data it usually keeps to itself and argues with a rival about it in public.",
+      "impact": 6,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "nixos-26-11-is-out-and-26-05-stops-at-the-end-of-the-month",
+      "source": "hacker-news",
+      "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+      "because": "A big release of a system many developers build on, with a short deadline for the old one.",
+      "impact": 5,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "weavon-converts-documents-like-pandoc-and-makes-pdfs-without",
+      "source": "hacker-news",
+      "url": "https://github.com/weavon/weavon",
+      "because": "A drop-in replacement for a tool that countless projects rely on, with its compatibility tested in detail.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "clickhouse-26-11-is-one-file-with-no-dependencies",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/clickhouse-release-26-11",
+      "because": "A large release with measured gains, explained with examples.",
+      "impact": 5,
+      "importance": 5.9,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+      "reason": "Its robots.txt doesn't allow reading."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Got PQC?",
+      "url": "https://www.gotpqc.com/",
+      "reason": "The page couldn't be read."
+    }
+  ]
+}

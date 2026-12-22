@@ -1,0 +1,192 @@
+{
+  "day": "2026-12-03",
+  "at": "2026-12-03T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 5,
+    "google-research": 1,
+    "bair": 1,
+    "cloudflare": 1,
+    "nvidia-developer": 3,
+    "stripe": 1,
+    "tailscale": 2,
+    "vercel": 7,
+    "neon": 1,
+    "clickhouse": 1,
+    "interconnects": 1,
+    "techcrunch-ai": 9,
+    "ieee-spectrum": 1,
+    "google-blog-ai": 1,
+    "mozilla": 2,
+    "hf-papers": 11,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "reading-the-nsas-warning-256-bit-curves-are-probably-in-trou",
+      "source": "hacker-news",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "because": "The clearest explanation of a vague and urgent warning, line by line, by a cryptography engineer.",
+      "impact": 10,
+      "importance": 9.6,
+      "also": [
+        {
+          "source": "hacker-news",
+          "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
+        }
+      ]
+    },
+    {
+      "id": "chrome-will-stop-trusting-p-256-certificate-authorities-in-m",
+      "source": "hacker-news",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "because": "A hard date, just over three months away, that can put a full-page warning in front of your visitors.",
+      "impact": 9,
+      "importance": 8.9,
+      "also": []
+    },
+    {
+      "id": "cloudflare-moves-its-post-quantum-deadline-forward-by-two-ye",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "because": "Shows how seriously a company at the centre of the web takes the warning, and in which order it's working.",
+      "impact": 7,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "wireguard-plans-a-version-2-and-has-a-fix-you-can-use-today",
+      "source": "hacker-news",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "because": "Direct advice from the maker of a VPN protocol used everywhere, and a first product that has already changed.",
+      "impact": 8,
+      "importance": 9,
+      "also": [
+        {
+          "source": "tailscale",
+          "url": "https://tailscale.com/blog/pqc-key-exchange"
+        }
+      ]
+    },
+    {
+      "id": "open-models-are-about-three-months-behind-the-best-closed-on",
+      "source": "hacker-news",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "because": "Puts a number on a question that's usually answered with a feeling, and explains how it was measured.",
+      "impact": 7,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "perplexity-watched-an-ai-attack-from-the-attackers-own-serve",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/",
+      "because": "A rare view from inside an automated attack, and a sign of what attackers now want.",
+      "impact": 7,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "can-an-agent-beat-the-authors-of-a-paper-28-times-out-of-48",
+      "source": "bair",
+      "url": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/",
+      "because": "A demanding test close to real research work, compared with code that people actually published.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "prelude-a-european-language-model-with-nothing-held-back",
+      "source": "hacker-news",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "because": "One of the few models where the training data and code are public too, with 35 languages.",
+      "impact": 6,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "medgemma-2-can-look-things-up-before-it-answers-a-medical-qu",
+      "source": "google-research",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "because": "A widely used open medical model learns to work with real records and databases.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "a-748-billion-parameter-model-on-one-gaming-card",
+      "source": "hacker-news",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "because": "A striking result with the exact setup and the less flattering number given as well.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "an-operating-system-without-threads",
+      "source": "hacker-news",
+      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+      "because": "A well-explained experiment with an old idea, taken further than usual.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "how-openai-checks-whether-a-model-does-what-it-should",
+      "source": "openai",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "because": "Open about the limits of each method, which makes it useful for anyone who tests agents.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "what-ai-could-learn-from-the-people-who-keep-planes-safe",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/ai-safety-aviation-lessons",
+      "because": "Looks for answers in a field that has worked on safety for decades, with a tip you can try today.",
+      "impact": 5,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "debt-of-the-mind-when-it-works-and-nobody-knows-why",
+      "source": "hacker-news",
+      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+      "because": "Takes a familiar idea from software and applies it, with care, to writing and thinking.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "step-by-step-through-an-ai-assisted-air-strike",
+      "source": "hacker-news",
+      "url": "https://ai-killchain.airwars.org/",
+      "because": "Explains a serious subject clearly and shows at which steps a system can go wrong.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "tailscale",
+      "title": "Who can write to your AWS database?",
+      "url": "https://tailscale.com/blog/tailscale-pam-aws-webinar",
+      "reason": "An invitation to a webinar."
+    },
+    {
+      "source": "openai",
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "reason": "A report on demand for the company's own models."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Adobe Acrobat Pro 2020 perpetual license no longer supported",
+      "url": "https://community.adobe.com/questions-9/adobe-acrobat-pro-2020-perpetual-license-won-t-active-since-today-1658778",
+      "reason": "A forum thread, and the problem was mostly solved a few days later."
+    }
+  ]
+}

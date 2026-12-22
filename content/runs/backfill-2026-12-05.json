@@ -1,0 +1,98 @@
+{
+  "day": "2026-12-05",
+  "at": "2026-12-05T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "bair": 1,
+    "meta-engineering": 1,
+    "vercel": 2,
+    "techcrunch-ai": 6,
+    "eff": 2,
+    "hacker-news": 32
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "anthropic-and-openai-confirm-their-ai-found-holes-in-cryptog",
+      "source": "anthropic-news",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "because": "The first confirmation from the source of what caused this week's alarm, with a date to plan by.",
+      "impact": 10,
+      "importance": 9.8,
+      "also": [
+        {
+          "source": "hacker-news",
+          "url": "https://www.int08h.com/post/how-cooked-are-your-keys/"
+        }
+      ]
+    },
+    {
+      "id": "openssh-no-longer-makes-ed25519-keys-by-default",
+      "source": "hacker-news",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "because": "A tiny change in a tool that nearly every developer uses, and a strong hint about which keys to replace.",
+      "impact": 8,
+      "importance": 8.8,
+      "also": []
+    },
+    {
+      "id": "certbot-will-switch-nearly-50-million-domains-to-stronger-ke",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites",
+      "because": "Tells everyone who uses a very common certificate tool what happens by itself and what doesn't.",
+      "impact": 8,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "openais-own-safety-evaluator-says-it-cant-see-enough",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+      "because": "A test case for the idea that labs can be checked by outsiders they choose, with both sides quoted.",
+      "impact": 7,
+      "importance": 5.4,
+      "also": []
+    },
+    {
+      "id": "give-a-strong-model-less-help-and-it-does-better",
+      "source": "hacker-news",
+      "url": "https://microsoft.github.io/FreeHand/",
+      "because": "Tests a popular belief about agents across five areas and finds that it depends on the model.",
+      "impact": 8,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "why-some-apps-refuse-to-run-on-a-phone-without-google",
+      "source": "hacker-news",
+      "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "because": "Collects cases of a quiet rule that decides which phones may run car apps and digital IDs.",
+      "impact": 6,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "a-us-defence-bill-could-make-encrypted-chat-a-legal-risk",
+      "source": "eff",
+      "url": "https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote",
+      "because": "Explains a complicated law just before a vote, from a group that opposes it.",
+      "impact": 6,
+      "importance": 7.5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Mistral Vibe: The coding agent for chonky codebases",
+      "url": "https://mistral.ai/products/vibe/",
+      "reason": "A product page."
+    },
+    {
+      "source": "hacker-news",
+      "title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
+      "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+      "reason": "The page gives a date in 2027, so the tool can't place it."
+    }
+  ]
+}

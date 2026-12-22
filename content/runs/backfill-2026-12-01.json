@@ -1,0 +1,162 @@
+{
+  "day": "2026-12-01",
+  "at": "2026-12-01T18:30:00.000Z",
+  "offered": {
+    "openai": 1,
+    "deepmind": 2,
+    "google-research": 1,
+    "mistral": 1,
+    "hugging-face": 1,
+    "cloudflare": 1,
+    "vercel": 6,
+    "neon": 2,
+    "duckdb": 2,
+    "techcrunch-ai": 9,
+    "ieee-spectrum": 1,
+    "mit-news": 1,
+    "eff": 2,
+    "mozilla": 1,
+    "hf-papers": 13,
+    "hacker-news": 43
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "amazon-releases-ergo-a-fast-model-that-anyone-can-download",
+      "source": "hacker-news",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "because": "A strong open model from a company that hadn't been known for one, with prices and speed stated.",
+      "impact": 8,
+      "importance": 9.3,
+      "also": []
+    },
+    {
+      "id": "a-crafted-usb-device-can-take-over-a-linux-machine",
+      "source": "hacker-news",
+      "url": "https://usb2shell.com/",
+      "because": "A serious, well-documented hole in many devices, with fixed versions, a checker and ways to reduce the risk.",
+      "impact": 9,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "fake-meta-apps-passed-apples-review-and-bought-the-top-ad",
+      "source": "hacker-news",
+      "url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "because": "Careful evidence of a trick that works on any brand, reported to Apple more than a year earlier.",
+      "impact": 8,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "ty-1-0-checks-python-types-many-times-faster",
+      "source": "hacker-news",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "because": "A widely used kind of tool gets a much faster option that its makers now call ready for production.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "an-eight-minute-coffee-break-can-cost-a-dollar-in-claude",
+      "source": "hacker-news",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "because": "Measured on a month of real traffic, with a cause and a setting you can change.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "aws-turns-plain-english-rules-into-limits-an-agent-cant-brea",
+      "source": "ieee-spectrum",
+      "url": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents",
+      "because": "A different way to keep agents in line: proof instead of hope.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "cellgemma-predicts-how-a-cell-reacts-to-a-drug",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "because": "An open model for biology with a prediction that was confirmed in the lab, small enough for one workstation.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "blueskys-network-gets-private-spaces-for-groups",
+      "source": "hacker-news",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+      "because": "A big addition to an open network: sharing with some people instead of everyone.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "the-person-behind-boost-beast-chose-rust-it-wasnt-about-safe",
+      "source": "hacker-news",
+      "url": "https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast",
+      "because": "A well-argued warning from inside the C++ community, with examples you can check.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "let-agents-write-their-own-rules-but-check-them-first",
+      "source": "hacker-news",
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+      "because": "A clear idea borrowed from operating systems, with tests against existing agents.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "hetzner-now-rents-out-ai-models-hosted-in-europe",
+      "source": "hacker-news",
+      "url": "https://www.hetzner.com/ai/inference-api/",
+      "because": "A known, cheap European host enters a market where most options are American.",
+      "impact": 6,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "ai-finds-the-artist-behind-a-sketchbook-from-1808-in-20-minu",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/30/openais-latest-model-cracked-a-historical-mystery-thats-a-warning-for-the-future/",
+      "because": "A verified find in the humanities that shows what models are good at: linking things nobody reads together.",
+      "impact": 6,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "a-lawyer-let-ai-answer-the-judges-questions-live-in-court",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/01/us-judge-admonishes-lawyer-who-almost-entirely-depended-on-real-time-ai-use-in-court/",
+      "because": "A new kind of AI mishap in court, with both sides of the story.",
+      "impact": 4,
+      "importance": 4.6,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Cryptopocalypse",
+      "url": "https://www.argmin.net/p/cryptopocalypse",
+      "reason": "An opinion on the lattice news that adds little to the expert statement from the day before."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Writing a paper is no longer a signal",
+      "url": "https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/",
+      "reason": "The page couldn't be read."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Backblaze sending the names of files on B2 to an ad tracker again",
+      "url": "https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b",
+      "reason": "The page couldn't be read."
+    }
+  ]
+}

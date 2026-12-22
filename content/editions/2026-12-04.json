@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-04",
+  "title": "A strong model for your own machine",
+  "intro": "Qwen4 is out and small enough to run at home, the EFF explains the cryptography news in plain words, and some banks shared what you typed before you pressed send.",
+  "stories": [
+    {
+      "id": "qwen4-is-here-and-its-made-to-run-on-your-own-machine",
+      "title": "Qwen4 is here, and it's made to run on your own machine",
+      "url": "https://huggingface.co/blog/qwen4",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you run models yourself. A lot is new inside, and the post explains each part.",
+      "summary": "Qwen4-35B-A3B takes in up to a million tokens. To manage that, most of its layers keep a small running memory. Every fourth layer looks back at the text itself, but only at the parts that seem relevant.\n\nAnother 20.5 billion parameters are a big lookup table for short runs of words, of which each token reads just 16 rows. It's under Apache 2.0 and works with llama.cpp, vLLM, MLX and others. The post also covers how to fine-tune it.",
+      "gist": "35 billion parameters, but only 3.8 billion at work for each word. It reads text, pictures and video.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 8
+      },
+      "importance": 7,
+      "published": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "this-weeks-cryptography-news-in-plain-words",
+      "title": "This week's cryptography news, in plain words",
+      "url": "https://www.eff.org/deeplinks/2026/12/what-weeks-cryptography-news-means-you",
+      "authors": [
+        "Jacob Hoffman-Andrews",
+        "Erica Portnoy"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "systems",
+      "art": "columns",
+      "whyRead": "Read this if you've lost track. There were two announcements, and only one of them is urgent.",
+      "summary": "The first result concerns the post-quantum algorithms, at key sizes that nobody could ever use. It's interesting for researchers and changes nothing for you. The second is the NSA's warning. The EFF infers that ordinary computers can attack some of today's algorithms, because quantum computers aren't big enough yet.\n\nIndustry has to act fast, and better algorithms exist. For everybody else the advice is to install updates, use a different password everywhere and turn on two-factor login.",
+      "gist": "One is theory about the new standards. The other is a real weakness in the old ones, with the details kept secret.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 6.9,
+      "published": "2026-12-03T20:38:31.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Is encryption broken? What to do now",
+        "whyRead": "Read this if the headlines worried you. The advice fits on a sticky note.",
+        "summary": "There was news this week that some of the codes protecting the internet are weaker than experts believed. Better ones already exist, and companies now have to switch to them quickly.\n\nYou can help yourself in three ways. Install updates as soon as they appear. Use a different password for each account. Turn on the second step when you log in. Then one weak website can't open the door to the others."
+      }
+    },
+    {
+      "id": "eight-us-banks-shared-what-you-typed-before-you-pressed-send",
+      "title": "Eight US banks shared what you typed before you pressed send",
+      "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you run a website with ads or tracking. Your forms may be doing the same without your knowledge.",
+      "summary": "The researchers filled in applications at banks and credit unions but never submitted them. The browser sent data to the platforms anyway. It was hashed, so it looks like a random string.\n\nThat protects less than it seems. The same email always gives the same string, so a platform that has your address can work out that it's you. Staff at the US consumer regulator, the FTC, have warned about this before. The company behind the study sells a tool that finds such leaks.",
+      "gist": "X or Reddit received scrambled names, emails and even Social Security numbers from unfinished applications.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50759957",
+      "importance": 8.6,
+      "published": "2026-12-03T21:17:52.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Some banks shared your details before you clicked “send”",
+        "whyRead": "Read this before you fill in a long form online. Typing can be enough.",
+        "summary": "Researchers started applications at US banks and never sent them. Even so, eight of the websites passed on what had been typed to X or Reddit. That included names, email addresses and in some cases Social Security numbers.\n\nThe data was scrambled, but a company that already knows your email can still recognise you. A blocker for trackers in your browser can help. If you only want to look around, don't type real details."
+      }
+    },
+    {
+      "id": "the-private-key-was-the-number-4-and-a-tool-almost-found-it",
+      "title": "The private key was the number 4, and a tool almost found it",
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "search",
+      "whyRead": "Read this if you've ever put off a simple fix because a nicer one was possible.",
+      "summary": "eMudhra can issue certificates that browsers trust. Several of its private keys, which should be huge random numbers, fitted into one byte. One was simply 4.\n\nThe author's tool, badkeys, looks for exactly such mistakes. In November 2025 someone suggested checking for small keys. The author even had a list with the right one on their laptop, and a regular scan of all authorities. But they wanted a more elegant method that catches many more, and it wasn't finished in time.",
+      "gist": "A certificate authority had keys so small that anyone could guess them. The idea to check for that was nearly a year old.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50758376",
+      "importance": 8.2,
+      "published": "2026-12-04T09:15:31.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "an-old-trick-still-gets-claude-to-say-what-it-shouldnt",
+      "title": "An old trick still gets Claude to say what it shouldn't",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "authors": [
+        "David Kuszmar"
+      ],
+      "source": "news",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this if you rely on a chatbot's safety rules. The author reported a way round them, and it still worked.",
+      "summary": "The author has found seven ways to get models to give dangerous instructions, and Claude fell for two. One of them, called Inception, was still open when they tried it again. A simple filter for the known text would have stopped it, they write.\n\nThey asked Anthropic's safety team and press office and heard nothing back. The article is an opinion piece by the person who found the holes. There's no reply from the company in it.",
+      "gist": "The hole was marked as resolved. The same words worked again a few days before Anthropic went public.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50764475",
+      "importance": 7.9,
+      "published": "2026-12-04T14:00:01.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-do-you-measure-an-ai-if-you-want-to-slow-it-down",
+      "title": "How do you measure an AI if you want to slow it down?",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "authors": [
+        "Jared Kaplan"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you want to know what a speed limit for AI could look like. First you need a speedometer.",
+      "summary": "Loss shows how well a model predicts text before it gets its second stage of training. It's better than counting computing power, the author says: most Claude models this year stayed under the 1e26 mark that rules often refer to.\n\nBut loss misses much of what makes models useful, because the second stage adds a lot and barely changes it. A lab could also make its number look worse without making the model weaker. And a limit on the first stage alone would push labs to do more of the second, which may be the riskier one.",
+      "gist": "OpenAI suggests a limit based on training loss. Anthropic shares its own curve and lists three problems.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50765700",
+      "importance": 7.4,
+      "published": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "nixos-26-11-is-out-and-26-05-stops-at-the-end-of-the-month",
+      "title": "NixOS 26.11 is out, and 26.05 stops at the end of the month",
+      "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you run NixOS. Security updates for 26.05 end on 31 December.",
+      "summary": "The release is called Zokor and gets fixes until the end of June 2027. It brings GNOME 51 and version 16 of the GCC compiler, while LLVM stays at 21. There are 135 new modules for setting up services.\n\nRead the list of incompatible changes before you upgrade. The package collection also works on other Linux systems and on macOS, so the new and removed packages matter there too.",
+      "gist": "8,486 new packages, 23,965 updated and 3,098 removed, by 3,348 contributors.",
+      "scores": {
+        "interest": 5,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50751083",
+      "importance": 7.3,
+      "published": "2026-12-03T19:24:34.000Z"
+    },
+    {
+      "id": "weavon-converts-documents-like-pandoc-and-makes-pdfs-without",
+      "title": "Weavon converts documents like Pandoc, and makes PDFs without TeX",
+      "url": "https://github.com/weavon/weavon",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "loop",
+      "whyRead": "Read this if you turn Markdown into PDF or Word and have ever installed gigabytes of TeX for it.",
+      "summary": "You can run it under the name pandoc, and it then behaves like version 3.14. The project compares its output with Pandoc's own tests, and says nearly all of it is identical down to the byte. Under its own name it adds more: PDF without TeX, comparing two versions of a document, and blacking out text.\n\nIt's written in Rust and free under MIT or Apache 2.0. The project is young, and its numbers have moved on since the day it was posted. Compare the results for your own documents first.",
+      "gist": "One file of about 11 MB. It reads 56 formats and writes 83.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50762625",
+      "importance": 7.9,
+      "published": "2026-12-04T16:03:19.000Z"
+    },
+    {
+      "id": "clickhouse-26-11-is-one-file-with-no-dependencies",
+      "title": "ClickHouse 26.11 is one file with no dependencies",
+      "url": "https://clickhouse.com/blog/clickhouse-release-26-11",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you run ClickHouse. Heavy GROUP BY queries get faster without a change on your side.",
+      "summary": "The program is now fully static, so it doesn't depend on the libraries of the system it runs on. Grouping by a column with very many values is 1.62 times faster on average in one benchmark, and 5.83 times when the data doesn't fit in memory.\n\nThere's also a new default for ordering joins, and support for reading and writing Vortex files. Tables in Iceberg need fewer requests. These are the makers' own measurements.",
+      "gist": "95 new features, 364 speed-ups and 932 fixes. INSERT can now return the rows it has just written.",
+      "scores": {
+        "interest": 5,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 5.9,
+      "published": "2026-12-04T00:00:00.000Z"
+    }
+  ]
+}

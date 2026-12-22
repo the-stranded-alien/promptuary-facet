@@ -1,0 +1,185 @@
+{
+  "day": "2026-11-30",
+  "at": "2026-11-30T18:30:00.000Z",
+  "offered": {
+    "openai": 3,
+    "mistral": 1,
+    "microsoft-research": 1,
+    "hugging-face": 2,
+    "netflix": 1,
+    "nvidia-developer": 1,
+    "neon": 1,
+    "clickhouse": 1,
+    "interconnects": 1,
+    "import-ai": 1,
+    "techcrunch-ai": 11,
+    "mit-news": 1,
+    "eff": 2,
+    "hf-papers": 6,
+    "hacker-news": 38
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "anthropic-puts-off-its-next-model-by-at-least-six-weeks",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+      "because": "A leading lab gives up time in the race and says what it will do with it, which others can now be measured by.",
+      "impact": 8,
+      "importance": 6,
+      "also": []
+    },
+    {
+      "id": "openai-there-should-be-a-limit-to-how-smart-ai-gets",
+      "source": "openai",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+      "because": "A rare case of a leading lab arguing for limits on its own product and naming a way to measure them.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "new-attacks-on-lattice-cryptography-dont-break-anything-in-u",
+      "source": "hacker-news",
+      "url": "https://cirg.org/statements/1/",
+      "because": "A calm expert reading of a result that sounds alarming, with advice on what to do now.",
+      "impact": 9,
+      "importance": 9.4,
+      "also": [
+        {
+          "source": "cloudflare",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/"
+        },
+        {
+          "source": "trail-of-bits",
+          "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+        }
+      ]
+    },
+    {
+      "id": "google-will-let-you-keep-search-history-without-feeding-its",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/",
+      "because": "A setting that affects almost everyone, and a reversal after criticism.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "roc-a-fast-functional-language-reaches-0-1-0-after-eight-yea",
+      "source": "hacker-news",
+      "url": "https://rtfeldman.com/roc-0.1.0",
+      "because": "The first numbered release of a language with ideas of its own.",
+      "impact": 6,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "five-postgres-mistakes-that-look-innocent-on-your-laptop",
+      "source": "neon",
+      "url": "https://neon.com/blog/postgres-mistakes-we-all-still-make",
+      "because": "Practical advice from 22 years with Postgres, with a query to find each problem.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "ai-models-that-forgot-something-often-still-know-it",
+      "source": "microsoft-research",
+      "url": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+      "because": "Shows with numbers that the usual test for removing data from a model gives false comfort.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "a-dwarf-planet-candidate-was-sitting-in-public-archives-for",
+      "source": "hacker-news",
+      "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+      "because": "A checked discovery that shows what AI adds to science, and where people were still needed.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "what-an-agent-harness-does-in-more-than-30-drawings",
+      "source": "hacker-news",
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "because": "The clearest picture so far of the part of an agent that isn't the model.",
+      "impact": 6,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "an-ai-wrote-most-of-a-language-models-weights-as-a-program",
+      "source": "hacker-news",
+      "url": "https://weights-as-code.pages.dev/",
+      "because": "An original idea, tested against a fair baseline, with code to check.",
+      "impact": 6,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "an-open-rust-driver-for-nvidia-cards-wants-to-replace-the-of",
+      "source": "hacker-news",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "because": "An ambitious project that would open up a closed part of most AI machines.",
+      "impact": 6,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "macos-27-3-needs-nine-clicks-and-a-red-warning-for-a-common",
+      "source": "hacker-news",
+      "url": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
+      "because": "Concrete, illustrated criticism of a change that will affect many popular Mac tools and the people who make them.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "when-ai-agrees-with-you-you-may-be-more-wrong-not-less",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+      "because": "Explains a common trap in working with AI, and what designers can do about it.",
+      "impact": 5,
+      "importance": 4.9,
+      "also": []
+    },
+    {
+      "id": "how-netflix-makes-low-quality-video-good-enough-for-film-edi",
+      "source": "netflix",
+      "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da",
+      "because": "Explains clearly what professionals need from a picture besides more pixels.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "techcrunch-ai",
+      "title": "Amazon launches AI-native Docs, Sheets, and Slides to challenge Microsoft and Google",
+      "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/",
+      "reason": "A product launch, told from the announcement."
+    },
+    {
+      "source": "techcrunch-ai",
+      "title": "New AI-driven chemistry discovery points the way to ‘alien science’",
+      "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+      "reason": "Interesting, but the article gives few details of the chemistry itself."
+    },
+    {
+      "source": "clickhouse",
+      "title": "How we built an AI agent you can trust with your production tables",
+      "url": "https://clickhouse.com/blog/how-we-built-an-ai-agent-you-can-trust-with-your-production-tables",
+      "reason": "An announcement of a private preview."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Self-hosted software development factory",
+      "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
+      "reason": "A personal home setup, similar to others we've had."
+    }
+  ]
+}

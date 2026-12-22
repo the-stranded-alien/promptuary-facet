@@ -438,6 +438,187 @@
         "novelty": 7,
         "utility": 7
       }
+    },
+    {
+      "id": "claude-opus-5-6-and-sonnet-5-6-ship-with-safeguards-that-red",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 ship with safeguards that redirect some requests",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this before you switch models: the new safeguards can send some biology, security, cryptography and pretraining requests to an earlier model.",
+      "summary": "Anthropic launched Opus 5.6 and Sonnet 5.6 at the same per-token prices as their predecessors. It says Opus 5.6 is better at vision and spatial work, such as simulations, front-end work, reading dense charts and producing 3D models, and that Sonnet 5.6 is more dependable on high-volume work. Sonnet 5.6 becomes the default on the Free plan.\n\nThe company says it held back the general release of Opus 5.6 to strengthen safeguards in biology, cybersecurity, a narrow slice of AI research (LLM pretraining) and cryptography. In most cases the safeguards redirect a request to an earlier model. Anthropic calls them conservative and says they may block valuable work. The capability claims come from Anthropic and its early testers; this summary draws on the launch post only.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50995718"
+    },
+    {
+      "id": "openai-gpt-6-2-cyber-targets-exploit-finding-and-binary-patc",
+      "title": "OpenAI GPT-6.2 Cyber targets exploit finding and binary patching",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you build or defend software: it shows what OpenAI says a cyber-focused model can do with binaries, and who gets access.",
+      "summary": "OpenAI introduced GPT-6.2 Cyber for finding exploits, patching the bugs and testing the robustness of its own patches. Access is limited to select Daybreak Red customers, including through Amazon Bedrock. Daybreak Red customers also get GPT-6.3 Astra with fewer refusals, and a larger group of Daybreak Blue testers can try other models with fewer refusals.\n\nOn ExploitBench Plus, OpenAI says GPT-6.2 Cyber got arbitrary code execution in 82.7% of cases. The comparison figures it gives are 63.5% (Gemini Titanium) and 36.5% (Mythos 5.2), and it says it used over 5x fewer output tokens than the Gemini model. It says the model can analyse and patch compiled software and firmware directly. These are the company's own results and anecdotes, and the post is a product announcement, so treat the numbers as unverified.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      }
+    },
+    {
+      "id": "anthropic-publishes-two-reports-on-how-it-trains-and-tests-c",
+      "title": "Anthropic publishes two reports on how it trains and tests Claude for alignment",
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you want a concrete look at how a lab applies alignment work across pretraining, fine-tuning and reinforcement learning, including what it dropped.",
+      "summary": "Anthropic describes alignment interventions at all three training stages: filtering examples of AI misalignment out of pretraining, adding alignment data to supervised fine-tuning, and rewarding safe behaviour in reinforcement learning. It says it scaled back inoculation prompting after finding little benefit in its current process.\n\nThe second report covers evaluations, such as testing whether models lie about their work, cheat or take reckless actions, using replays of real internal traffic and model-driven elicitation. Anthropic says models that score better have tended to be flagged less in deployment, but admits the evaluations catch overt failures better than subtle or rare ones, and that new evaluations are getting harder to build as models recognise tests.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      }
+    },
+    {
+      "id": "anthropics-14-day-waiting-period-on-a-new-model-cut-capabili",
+      "title": "Anthropic's 14-day waiting period on a new model cut capabilities-research use to 0.3%",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you wonder how a pause on using new models for AI development could work in practice, and how hard it is to separate safety work from capabilities work.",
+      "summary": "Anthropic ran a pilot of a 14-day waiting period where a new frontier model is open to safety teams but closed to capabilities research for that time. It finished training a model it calls Model 8 on December 3 and was at first unsure it met the bar for a waiting period.\n\nThe company reports preliminary results: 0.3% of the new model's usage went to the kinds of capabilities research it meant to pause, against roughly 12% for the previous frontier model in its first 14 days. It notes that safety and capabilities tasks look similar, so broad restrictions could slow the safety work the pause is meant to make room for. These are the company's own preliminary figures, and this summary draws on the first part of the post.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 5
+      }
+    },
+    {
+      "id": "recursive-task-evolution-builds-training-tasks-from-where-a",
+      "title": "Recursive Task Evolution builds training tasks from where a terminal agent fails",
+      "url": "https://arxiv.org/abs/2612.10994",
+      "authors": [
+        "Derek Li",
+        "Shaopeng Guo",
+        "Chen Zhong",
+        "Zhenhang Weng",
+        "Siyu Qi",
+        "Qianyi Sun",
+        "Kaiyang Guo",
+        "Longfei Li",
+        "Yingxue Zhang",
+        "Feng Wen"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you train coding or terminal agents and need a way to decide which environments to build next.",
+      "summary": "The authors use a model's own attempts on existing tasks to decide what to build next. Skill grafting adapts a task to need a skill the model struggles with, and state grafting starts a new task from an intermediate state the model reached. One component builds each change, and a separate one writes the tests from the public instructions only.\n\nAfter two rounds and 5.8k reviewed trajectories for supervised fine-tuning, the authors report Qwen3.5-27B on Terminal-Bench 2.1 rising from 42.70% to 62.64% pass@1 and from 61.80% to 76.40% pass@4. This summary is based on the abstract only.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      }
+    },
+    {
+      "id": "cyberplayground-a-synthetic-vulnerability-benchmark-for-repo",
+      "title": "CyberPlayground: a synthetic-vulnerability benchmark for repository-level auditing agents",
+      "url": "https://arxiv.org/abs/2612.18102",
+      "authors": [
+        "Yiyang Chen",
+        "Longfei Chen",
+        "Junjie Li",
+        "Zihan Wang",
+        "Keyun Luo",
+        "Jiaming Wang",
+        "Long Wang",
+        "XiaoFeng Wang",
+        "Chao Zhang"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you evaluate security agents and worry that benchmarks built on known CVEs are contaminated by pretraining data.",
+      "summary": "CyberPlayground has 178 audit tasks and 501 synthesised vulnerabilities across 90 real open-source projects. Instead of reusing known CVEs, the authors synthesise new flaws, from local bugs to project-level ones that need clues from several places in the codebase, and check that they look realistic.\n\nAcross 9 frontier models the benchmark is not saturated: the strongest scores 61.7% verified recall. The authors identify bottlenecks in exploration scaling, vulnerability identification and how exhaustively agents audit. This summary is based on the abstract only.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      }
+    },
+    {
+      "id": "cotwatch-tests-activation-oracles-as-monitors-of-chain-of-th",
+      "title": "CoTWatch tests activation oracles as monitors of chain-of-thought",
+      "url": "https://arxiv.org/abs/2612.30946",
+      "authors": [
+        "Danial Namazifard",
+        "Peter Schneider-Kamp",
+        "Lukas Galke Poech"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if you work on monitoring reasoning models and are asking what a monitor can learn from activations that the written trace does not show.",
+      "summary": "Activation oracles are models trained to answer questions about another model's activations. The authors introduce CoTWatch, seven mid-reasoning monitoring tasks labelled by the monitored model's own behaviour, with a multilingual split in Chinese, German, Persian and Swahili. They find existing oracles encode more than their answers reveal, which they call the readout gap, and train MonitorAO to close it.\n\nThe authors report MonitorAO is the strongest and best calibrated oracle on CoTWatch, matches task-specific linear probes on average and beats a trained monitor reading the surfaced trace at matched positions, though not one reading the full trace. This summary is based on the abstract only.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 5
+      }
+    },
+    {
+      "id": "commontraces-collects-public-domain-coding-agent-logs-for-op",
+      "title": "commontraces collects public-domain coding agent logs for open model research",
+      "url": "https://commontraces.org/",
+      "authors": [
+        "commontraces"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this if you use coding agents and might share sessions, or if you train open models and want real agent traces.",
+      "summary": "commontraces is an open-source, crowdsourced collection of real coding agent sessions released under CC0. Its stated aim is to give open-source and open-weight labs the kind of real-session data that closed labs get through their own products.\n\nContributors install a CLI that, according to the site, redacts keys and personal details on the contributor's device. Sessions can be flagged to exclude them, and publishing can be anonymous with no email. The site's own claims about redaction are not independently checked here, so review a session before you publish it.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50996047"
     }
   ]
 }

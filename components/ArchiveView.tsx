@@ -5,11 +5,11 @@ import { useId, useState } from "react";
 import { Search } from "@/icons";
 import { longDate, monthName, plural, shortDate } from "@/lib/format";
 import { searchDocs } from "@/lib/search";
-import { topicFacet, typeLabel } from "@/lib/taxonomy";
+import { typeLabel } from "@/lib/taxonomy";
 import type { EditionMeta } from "@/lib/schema";
 import { useFacet } from "./FacetProvider";
 import { StoryArt } from "./StoryArt";
-import { TopicBar } from "./TopicStrip";
+import { TopicBar } from "./TopicBar";
 import { EmptyState } from "./ui";
 import { useSearchDocs } from "./useSearchDocs";
 
@@ -81,7 +81,7 @@ function Month({ month, editions }: { month: string; editions: EditionMeta[] }) 
         {editions.map((e) => (
           <li key={e.date}>
             <Link href={`/${e.date}/`} className="f-cover">
-              <span className="f-cover-art" data-facet={topicFacet(e.topics[0])}><StoryArt art={e.art} /></span>
+              <span className="f-cover-art"><StoryArt art={e.art} /></span>
               <TopicBar topics={e.topics} />
               <b>{e.title}</b>
               <span className="f-muted">Edition {e.number}, {shortDate(e.date)}, {plural(e.count, "story", "stories")}</span>

@@ -10,7 +10,7 @@ export default function Page() {
       <div className="f-prose">
         <p>Facet is Promptuary&apos;s newsletter. Each edition is a short list of engineering and AI reading, with one plain reason to read each piece.</p>
         <p>The name comes from the Promptuary logo, a cube with coloured faces. Each edition shows one more side of the field.</p>
-        <p>The pictures are built from the same cube. Each topic has its own colour, and the strip at the top of an edition shows how much of it each topic takes up. Press a topic there to see only its stories.</p>
+        <p>The pictures are built from the same cube. The amber block is the part the story is about. Each topic has a coloured dot, and Filter shows only the topics, sources or types you want.</p>
         <h2>How stories are chosen</h2>
         <p>We choose the sources: engineering blogs, AI labs, research papers, Hacker News and a few news sites. Twice a day an AI model, Claude, goes through what&apos;s new there, opens the articles that look useful, and writes the reason to read and the summary in its own words.</p>
         <p>Nobody checks a story before it&apos;s published, so a summary can be wrong. Every story links to the original. Trust that over our notes.</p>

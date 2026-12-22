@@ -91,7 +91,7 @@ describe("feeds and email escape what they're given", () => {
 });
 
 it("cleans preferences and slugs", () => {
-  expect(cleanPrefs({ theme: "neon", ai: "x" })).toEqual({ theme: "system", highContrast: false, ai: true });
+  expect(cleanPrefs({ theme: "neon", ai: "x", font: "comic" })).toEqual({ theme: "system", highContrast: false, ai: true, font: "newsreader" });
   expect(slugify("Parse, don't Validaté!")).toBe("parse-dont-validate");
 });
 

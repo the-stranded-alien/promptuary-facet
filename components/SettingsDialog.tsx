@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Contrast, Download, ExternalLink, History, Info, Lock, Monitor, Moon, Sparkles, Sun, Trash, Upload, type Icon } from "@/icons";
 import { download, plural, today } from "@/lib/format";
 import { emptyLibrary, mergeLibrary } from "@/lib/library";
-import type { ThemeChoice } from "@/lib/prefs";
+import { FONTS, type ThemeChoice } from "@/lib/prefs";
 import { APP_VERSION, RELEASES } from "@/lib/releases";
 import { HUB_URL } from "@/lib/taxonomy";
 import { Dialog } from "./ui";
@@ -27,6 +27,7 @@ function Appearance() {
   const hcId = useId();
   const hcDesc = useId();
   const themeId = useId();
+  const fontId = useId();
   const choices: { id: ThemeChoice; label: string; icon: Icon }[] = [
     { id: "light", label: "Light", icon: Sun },
     { id: "dark", label: "Dark", icon: Moon },
@@ -65,6 +66,16 @@ function Appearance() {
         </div>
         <Switch checked={prefs.highContrast} onChange={(v) => setPrefs({ highContrast: v })} labelledBy={hcId} describedBy={hcDesc} />
       </div>
+      <fieldset className="f-fonts" aria-labelledby={fontId}>
+        <legend className="t" id={fontId}>Reading font</legend>
+        {FONTS.map((f) => (
+          <label key={f.id} data-font={f.id}>
+            <input type="radio" name="reading-font" value={f.id} checked={prefs.font === f.id} onChange={() => setPrefs({ font: f.id })} />
+            <span className="sample" aria-hidden="true">Ag</span>
+            <span><b>{f.label}</b><span className="d">{f.note}</span></span>
+          </label>
+        ))}
+      </fieldset>
     </>
   );
 }

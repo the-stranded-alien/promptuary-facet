@@ -130,7 +130,7 @@ function Editor({ initial, onClose, onDelete }: { initial: Draft; onClose: () =>
             {([["edit", "Edit"], ["preview", "Preview"], ["email", "Email"]] as const).map(([v, l]) => <button key={v} type="button" className="f-chip" aria-pressed={view === v} onClick={() => setView(v)}>{l}</button>)}
           </div>
         </div>
-        <h1 className="f-h1-sm">{draft.title || "Untitled edition"}</h1>
+        <h1>{draft.title || "Untitled edition"}</h1>
       </header>
       <div className="f-compose">
         <div className="f-stack">

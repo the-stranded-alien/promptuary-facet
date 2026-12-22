@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "1.0.1";
+export const APP_VERSION = "1.1.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "1.1.0",
+    date: "2026-12-22",
+    notes: [
+      "A calmer page: the day's main story now fits the first screen, on a phone and on a laptop.",
+      "Stories are set in Newsreader, a serif made for reading. Choose from five fonts in Settings → Appearance.",
+      "One accent colour. Topics are a small dot, icons are plain, and pictures show the part that matters in amber.",
+      "Filters and sorting are together behind one button, or press F.",
+    ],
+  },
   {
     version: "1.0.1",
     date: "2026-12-22",

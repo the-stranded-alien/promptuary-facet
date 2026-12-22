@@ -43,14 +43,14 @@ Measured on the live site on 2026-12-22, with 16 stories.
 - `npm run check`, the browser tests and axe in every theme pass. Before and after screenshots at 390, 820 and 1440px.
 - Saved stories, notes and old links keep working. Published stories don't change.
 
-### 1.1 A calm first screen
+### 1.1 A calm first screen (done 2026-12-22)
 
-- [ ] Study five of the best newsletter and magazine sites, and write down what to borrow and what to avoid.
-- [ ] Cut the masthead to one slim line: name, date, edition, story count. Move the filters behind one button.
-- [ ] One accent colour per page. Topic colours shrink to a small dot and label. Icons become a single neutral colour.
-- [ ] A proper type scale and spacing grid, with lighter weights and more contrast between sizes.
-- [ ] A serif for headlines and reading text by default, with more fonts in Settings.
-- [ ] Fix the topic strip on phones and make the header solid.
+- [x] Study five of the best newsletter and magazine sites, and write down what to borrow and what to avoid.
+- [x] Cut the masthead to one slim line: name, date, edition, story count. Move the filters behind one button.
+- [x] One accent colour per page. Topic colours shrink to a small dot and label. Icons become a single neutral colour.
+- [x] A proper type scale and spacing grid, with lighter weights and more contrast between sizes.
+- [x] A serif for headlines and reading text by default, with more fonts in Settings.
+- [x] Fix the topic strip on phones and make the header solid.
 - **Done when:** the lead headline and its reason to read fit on the first screen at 390 × 844 and 1440 × 900.
 
 ### 1.2 Better components

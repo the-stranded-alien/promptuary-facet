@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Printer, Search } from "@/icons";
-import { longDate, plural, shortDate } from "@/lib/format";
+import { useEffect, useId, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, Printer, Search, Sliders } from "@/icons";
+import { longDate, plural, weekDate } from "@/lib/format";
 import { rank, SORTS, type SortKey } from "@/lib/rank";
 import type { Edition } from "@/lib/schema";
-import { SOURCES, TYPES } from "@/lib/taxonomy";
+import { SOURCES, TOPICS, TYPES, topicFacet } from "@/lib/taxonomy";
 import { EditionSummary } from "./EditionSummary";
 import { useFacet } from "./FacetProvider";
 import { StoryGrid } from "./StoryGrid";
-import { TopicStrip } from "./TopicStrip";
 import { EmptyState, isTyping } from "./ui";
 
 export function EditionView({ edition }: { edition: Edition }) {
@@ -22,6 +21,8 @@ export function EditionView({ edition }: { edition: Edition }) {
   const [topic, setTopic] = useState("all");
   const [sort, setSort] = useState<SortKey>("overall");
   const [active, setActive] = useState<string | null>(null);
+  const [filtering, setFiltering] = useState(false);
+  const panelId = useId();
 
   const at = editions.findIndex((e) => e.date === edition.date);
   const newer = editions[at - 1];
@@ -29,6 +30,7 @@ export function EditionView({ edition }: { edition: Edition }) {
   const count = (key: "source" | "type" | "topic", id: string) => edition.stories.filter((s) => s[key] === id).length;
   const sources = SOURCES.filter((x) => count("source", x.id));
   const types = TYPES.filter((x) => count("type", x.id));
+  const topics = TOPICS.filter((x) => count("topic", x.id)).sort((a, b) => count("topic", b.id) - count("topic", a.id));
   const filtered = source !== "all" || type !== "all" || topic !== "all";
 
   const stories = useMemo(
@@ -36,7 +38,8 @@ export function EditionView({ edition }: { edition: Edition }) {
     [edition, sort, source, type, topic],
   );
   const read = edition.stories.filter((s) => library.read[s.id]).length;
-  const clear = () => { setSource("all"); setType("all"); setTopic("all"); };
+  const changed = filtered || sort !== "overall";
+  const clear = () => { setSource("all"); setType("all"); setTopic("all"); setSort("overall"); };
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -53,6 +56,7 @@ export function EditionView({ edition }: { edition: Edition }) {
       switch (e.key) {
         case "j": go(i + 1); break;
         case "k": go(i < 0 ? 0 : i - 1); break;
+        case "f": setFiltering((o) => !o); break;
         case "[": if (older) router.push(`/${older.date}/`); break;
         case "]": if (newer) router.push(`/${newer.date}/`); break;
         case "o": if (current) { window.open(current.url, "_blank", "noopener,noreferrer"); if (libraryState === "ready") markRead(current.id); } break;
@@ -68,21 +72,31 @@ export function EditionView({ edition }: { edition: Edition }) {
   return (
     <div className="f-page f-edition">
       <header className="f-edition-head">
-        <div className="f-masthead">
-          <p className="f-wordmark" aria-hidden="true">Facet</p>
-          <div className="f-masthead-side">
-          <p className="f-edition-date"><b>Edition {edition.number}</b><time dateTime={edition.date}>{longDate(edition.date).split(", ").map((x, i) => <Fragment key={x}>{i > 0 && ", "}<span>{x}</span></Fragment>)}</time></p>
-          <div className="f-edition-nav">
+        <div className="f-bar">
+          <p className="f-bar-date">
+            <time dateTime={edition.date}><span className="f-hide-sm">{longDate(edition.date)}</span><span className="f-only-sm" aria-hidden="true">{weekDate(edition.date)}</span></time>
+            <span>Edition {edition.number}</span>
+            <span aria-live="polite">{read ? `${read} of ${edition.stories.length} read` : plural(edition.stories.length, "story", "stories")}</span>
+          </p>
+          <div className="f-bar-end">
             <PagerLink to={older?.date} label="Older edition"><ChevronLeft size={18} /></PagerLink>
-            <select className="f-select" aria-label="Go to edition" value={edition.date} onChange={(e) => router.push(`/${e.target.value}/`)}>
-              {editions.map((e) => <option key={e.date} value={e.date}>{shortDate(e.date)}</option>)}
-            </select>
             <PagerLink to={newer?.date} label="Newer edition"><ChevronRight size={18} /></PagerLink>
-            <button type="button" className="pr-icon-btn" aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end" onClick={() => window.print()}><Printer size={18} /></button>
-          </div>
+            <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Print or save as PDF" data-tooltip="Print or save as PDF" data-tooltip-align="end" onClick={() => window.print()}><Printer size={18} /></button>
+            <button type="button" className="f-btn f-btn-ghost f-btn-sm" aria-expanded={filtering} aria-controls={panelId} data-on={changed || undefined} onClick={() => setFiltering(!filtering)}><Sliders size={16} /> Filter</button>
           </div>
         </div>
-        <TopicStrip topics={edition.stories.map((s) => s.topic)} selected={topic} onSelect={(t) => setTopic(t === topic ? "all" : t)} />
+        <section id={panelId} className="f-filters" aria-label="Filter and sort" hidden={!filtering}>
+          <Choices label="Topic" all="All topics" value={topic} onChange={setTopic} options={topics.map((t) => ({ ...t, n: count("topic", t.id), dot: true }))} />
+          <Choices label="Source" all="All sources" value={source} onChange={setSource} options={sources.map((s) => ({ ...s, n: count("source", s.id) }))} />
+          <Choices label="Type" all="All types" value={type} onChange={setType} options={types.map((t) => ({ ...t, n: count("type", t.id) }))} />
+          <Choices label="Sort by" value={sort} onChange={(v) => setSort(v as SortKey)} options={SORTS} />
+        </section>
+        {changed && (
+          <p className="f-showing" role="status">
+            <span>{filtered ? `Showing ${stories.length} of ${plural(edition.stories.length, "story", "stories")}` : `Sorted by ${SORTS.find((s) => s.id === sort)!.label.toLowerCase()}`}</span>
+            {stories.length > 0 && <button type="button" className="f-link f-linkbtn" onClick={clear}>Clear</button>}
+          </p>
+        )}
         <div className="f-opening">
           <h1>{edition.title}</h1>
           <div>
@@ -92,23 +106,8 @@ export function EditionView({ edition }: { edition: Edition }) {
         </div>
       </header>
 
-      <section className="f-filters" aria-label="Filter stories">
-        <div className="f-chips" role="group" aria-label="Source">
-          <Chip on={source === "all"} n={edition.stories.length} onClick={() => setSource("all")}>All</Chip>
-          {sources.map((s) => <Chip key={s.id} on={source === s.id} n={count("source", s.id)} onClick={() => setSource(s.id)}>{s.label}</Chip>)}
-        </div>
-        <div className="f-selects">
-          <label><span>Type</span><select className="f-select" value={type} onChange={(e) => setType(e.target.value)}><option value="all">All types</option>{types.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
-          <label><span>Sort by</span><select className="f-select" value={sort} onChange={(e) => setSort(e.target.value as SortKey)}>{SORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
-        </div>
-        <p className="f-progress-row" aria-live="polite">
-          <span>{filtered ? `Showing ${stories.length} of ${plural(edition.stories.length, "story", "stories")}` : `${read} of ${edition.stories.length} read`}</span>
-          {!filtered && <span className="f-progress" aria-hidden="true"><i style={{ width: `${(read / edition.stories.length) * 100}%` }} /></span>}
-        </p>
-      </section>
-
       {stories.length ? (
-        <StoryGrid stories={stories} day={edition.date} front={!filtered && sort === "overall"} active={active} />
+        <StoryGrid stories={stories} day={edition.date} front={!filtered && sort === "overall"} sort={sort} active={active} />
       ) : (
         <EmptyState icon={Search} art="search" title="No stories match these filters" action={<button type="button" className="f-btn f-btn-primary" onClick={clear}>Clear filters</button>}>
           This edition has {plural(edition.stories.length, "story", "stories")} in all.
@@ -125,8 +124,22 @@ export function EditionView({ edition }: { edition: Edition }) {
   );
 }
 
-function Chip({ on, n, onClick, children }: { on: boolean; n: number; onClick: () => void; children: React.ReactNode }) {
-  return <button type="button" className="f-chip" aria-pressed={on} onClick={onClick}>{children} <span className="n">{n}</span></button>;
+interface Choice { id: string; label: string; n?: number; dot?: boolean }
+/** One row of the filter panel. `all` adds a first choice that switches the filter off. */
+function Choices({ label, all, value, options, onChange }: { label: string; all?: string; value: string; options: Choice[]; onChange: (id: string) => void }) {
+  const id = useId();
+  return (
+    <div className="f-choices" role="group" aria-labelledby={id}>
+      <span className="l" id={id}>{label}</span>
+      <div className="f-chips">
+        {[...(all ? [{ id: "all", label: all } as Choice] : []), ...options].map((o) => (
+          <button key={o.id} type="button" className="f-chip" aria-pressed={value === o.id} onClick={() => onChange(all && value === o.id ? "all" : o.id)}>
+            {o.dot && <i className="f-dot" data-facet={topicFacet(o.id)} aria-hidden="true" />}{o.label}{o.n !== undefined && <> <span className="n">{o.n}</span></>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 function PagerLink({ to, label, children }: { to?: string; label: string; children: React.ReactNode }) {
   if (!to) return <button type="button" className="pr-icon-btn" aria-label={label} disabled>{children}</button>;

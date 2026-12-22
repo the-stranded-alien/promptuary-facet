@@ -34,6 +34,8 @@ for (const [theme, hc] of THEMES) {
     }
     // Views with content and open dialogs.
     await ready(page);
+    await page.getByRole("button", { name: "Filter" }).click();
+    expect(await axe(page), "filter").toEqual([]);
     await page.getByRole("button", { name: /^Save to reading list/ }).first().click();
     await page.getByRole("button", { name: "Show summary" }).first().click();
     await page.getByRole("button", { name: /^Add note/ }).first().click();
@@ -65,10 +67,12 @@ test("filter, sort and expand", async ({ page }) => {
   await ready(page);
   const cards = page.locator(".f-story");
   await expect(cards).toHaveCount(8);
-  await expect(cards.first()).toContainText("Top pick");
+  await expect(cards.first()).toHaveAttribute("data-look", "lead");
+  await page.getByRole("button", { name: "Filter" }).click();
   await page.getByRole("button", { name: /^GitHub/ }).click();
   await expect(cards).toHaveCount(2);
-  await page.getByLabel("Type").selectOption("opinion");
+  await expect(page.getByText("Showing 2 of 8 stories")).toBeVisible();
+  await page.getByRole("button", { name: /^Essay/ }).click();
   await expect(page.getByRole("heading", { name: "No stories match these filters" })).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(cards).toHaveCount(8);
@@ -78,8 +82,32 @@ test("filter, sort and expand", async ({ page }) => {
   await expect(cards).toHaveCount(3);
   await topic.click();
   await expect(cards).toHaveCount(8);
-  await page.getByLabel("Sort by").selectOption("utility");
+  await page.getByRole("button", { name: "Usefulness" }).click();
   await expect(cards.first()).toContainText("Use the index, Luke");
+  await expect(cards.first()).toContainText("Usefulness 10 of 10");
+  await page.getByRole("button", { name: "Clear", exact: true }).click();
+  await page.keyboard.press("f");
+  await expect(page.getByRole("group", { name: "Topic" })).toBeHidden();
+});
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`the lead story's headline and reason fit the first screen at ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await ready(page);
+    const why = (await page.locator('[data-look="lead"] .f-story-why').boundingBox())!;
+    expect(why.y + why.height).toBeLessThanOrEqual(height);
+  });
+}
+
+test("the reading font can be changed, and stays", async ({ page }) => {
+  const font = () => page.locator(".f-story-title").first().evaluate((e) => getComputedStyle(e).fontFamily);
+  await ready(page);
+  expect(await font()).toMatch(/^"?Newsreader/);
+  await page.keyboard.press(",");
+  await page.getByRole("radio", { name: /^Atkinson/ }).check();
+  expect(await font()).toMatch(/^"?Atkinson/);
+  await page.reload();
+  expect(await font()).toMatch(/^"?Atkinson/);
 });
 
 test("save, note, read and keep it after a reload, with undo and history", async ({ page, context }) => {

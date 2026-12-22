@@ -20,8 +20,9 @@ export function overall(scores: Story["scores"]): number {
   return weight ? Math.round((sum / weight) * 10) / 10 : 0;
 }
 
+export const scoreOf = (s: Story, by: SortKey): number => (by === "overall" ? overall(s.scores) : (s.scores[by] ?? 0));
+
 /** Highest first; ties keep the edition's own order. */
 export function rank(stories: Story[], by: SortKey = "overall"): Story[] {
-  const value = (s: Story) => (by === "overall" ? overall(s.scores) : (s.scores[by] ?? 0));
-  return [...stories].sort((a, b) => value(b) - value(a));
+  return [...stories].sort((a, b) => scoreOf(b, by) - scoreOf(a, by));
 }

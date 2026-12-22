@@ -1,19 +1,18 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Bookmark, Check, CheckCircle, ChevronDown, ChevronUp, ExternalLink, Link as LinkIcon, Notes, TypeIcon } from "@/icons";
+import { Bookmark, Check, CheckCircle, ChevronDown, ChevronUp, ExternalLink, Link as LinkIcon, Notes } from "@/icons";
 import { artFor } from "@/lib/art";
 import { byline, domainOf } from "@/lib/format";
-import { overall } from "@/lib/rank";
 import type { Story } from "@/lib/schema";
 import { SITE_URL, topicFacet, topicLabel, typeLabel } from "@/lib/taxonomy";
 import { useFacet } from "./FacetProvider";
 import { StoryArt } from "./StoryArt";
 
-/** lead: the top pick. wire: ranked text beside it. feature: picture above. brief: picture beside. */
+/** lead: the top story, big. wire: text beside it. feature: picture above. brief: text only. */
 export type StoryLook = "lead" | "wire" | "feature" | "brief";
 
-export function StoryCard({ story, day, look, place, preview, active }: { story: Story; day: string; look: StoryLook; place?: number; preview?: boolean; active?: boolean }) {
+export function StoryCard({ story, day, look, note, preview, active }: { story: Story; day: string; look: StoryLook; /** Extra detail, such as the score a list is sorted by. */ note?: string; preview?: boolean; active?: boolean }) {
   const { library, libraryState, toggleSaved, markRead, toast, ui } = useFacet();
   const [open, setOpen] = useState(false);
   const summaryId = useId();
@@ -21,7 +20,6 @@ export function StoryCard({ story, day, look, place, preview, active }: { story:
   const saved = Boolean(library.saved[story.id]);
   const read = Boolean(library.read[story.id]);
   const noted = Boolean(library.notes[story.id]?.body.trim());
-  const score = overall(story.scores);
   const busy = libraryState !== "ready";
 
   async function copyLink() {
@@ -35,17 +33,13 @@ export function StoryCard({ story, day, look, place, preview, active }: { story:
   const opened = () => { if (!preview && !busy) markRead(story.id); };
 
   return (
-    <article id={preview ? undefined : story.id} className="f-story" data-look={look} data-facet={topicFacet(story.topic)} data-read={(read && !preview) || undefined} data-active={active || undefined} data-story={preview ? undefined : story.id} tabIndex={preview ? undefined : -1}>
-      {look !== "wire" && <div className="f-story-art"><StoryArt art={artFor(story)} /></div>}
-      {place !== undefined && <span className="f-story-place" aria-hidden="true">{place}</span>}
+    <article id={preview ? undefined : story.id} className="f-story" data-look={look} data-read={(read && !preview) || undefined} data-active={active || undefined} data-story={preview ? undefined : story.id} tabIndex={preview ? undefined : -1}>
+      {(look === "lead" || look === "feature") && <div className="f-story-art"><StoryArt art={artFor(story)} /></div>}
       <div className="f-story-body">
       <div className="f-story-meta">
-        <span className="f-story-type"><TypeIcon type={story.type} size={16} /> {look === "lead" ? `Top pick: ${typeLabel(story.type).toLowerCase()}` : typeLabel(story.type)}</span>
-        <span className="f-story-topic">{topicLabel(story.topic)}</span>
-        <span className="f-score">
-          <span className="f-score-bar" aria-hidden="true"><i style={{ width: `${score * 10}%` }} /></span>
-          <span className="sr-only">Score </span>{score.toFixed(1)}<span className="sr-only"> out of 10</span>
-        </span>
+        <span className="f-story-topic"><i className="f-dot" data-facet={topicFacet(story.topic)} aria-hidden="true" />{topicLabel(story.topic)}</span>
+        <span>{typeLabel(story.type)}</span>
+        {note && <span className="note">{note}</span>}
       </div>
       <h2 className="f-story-title">
         <a href={story.url} target="_blank" rel="noopener noreferrer" data-print-url onClick={opened} onAuxClick={(e) => { if (e.button === 1) opened(); }}>{story.title}</a>

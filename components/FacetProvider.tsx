@@ -87,6 +87,8 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
     return () => { cancelAnimationFrame(id); removeEventListener("beforeprint", before); removeEventListener("afterprint", after); };
   }, [resolvedTheme, prefs.highContrast]);
 
+  useEffect(() => { document.documentElement.dataset.font = prefs.font; }, [prefs.font]);
+
   const dismissToast = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
   const toast = useCallback((t: ToastInput) => {
     const id = ++toastId.current;
@@ -143,7 +145,7 @@ export function FacetProvider({ editions, children }: { editions: EditionMeta[];
   };
   return (
     <Ctx.Provider value={value}>
-      <IconStyleContext.Provider value={resolvedTheme === "dark" ? "filled" : "two-tone"}>{children}</IconStyleContext.Provider>
+      <IconStyleContext.Provider value="outline">{children}</IconStyleContext.Provider>
     </Ctx.Provider>
   );
 }

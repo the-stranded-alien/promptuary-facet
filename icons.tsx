@@ -4,8 +4,8 @@
  * Source: https://iconpark.oceanengine.com/home. Components import icons from
  * "@/icons" only, never from the icon library.
  *
- * Size picks the style (brand rule): 16px and larger are multi-colour; smaller
- * icons are two-tone on light themes and filled on dark ones. The slot colours
+ * Facet's icons are plain outlines in the text colour, so the pictures and topic
+ * dots are the only colour on the page (see docs/design-notes.md). The slot colours
  * (#0a0b01–04) map to --ip-* tokens in styles/promptuary.css.
  */
 import { createContext, createElement, useContext } from "react";
@@ -80,31 +80,30 @@ import {
 } from "@icon-park/react";
 
 const SLOTS = ["#0a0b01", "#0a0b02", "#0a0b03", "#0a0b04"];
-export const LARGE_ICON = 16;
-/** "two-tone" on light themes, "filled" on dark ones. The app shell provides it from the theme. */
-export const IconStyleContext = createContext<"two-tone" | "filled">("two-tone");
+type IconStyle = "outline" | "two-tone" | "filled" | "multi-color";
+/** The style for icons that don't ask for one. */
+export const IconStyleContext = createContext<IconStyle>("outline");
 
 export type IconProps = {
   size?: number;
   strokeWidth?: number;
   className?: string;
   style?: CSSProperties;
-  /** Force a style; otherwise the size and theme pick it. */
-  variant?: "outline" | "two-tone" | "filled" | "multi-color";
+  variant?: IconStyle;
   "aria-label"?: string;
 };
 export type Icon = (props: IconProps) => ReactElement;
 
 function make(ParkIcon: ComponentType<Record<string, unknown>>, name: string): Icon {
   function IconComponent({ size = 16, strokeWidth, variant, className, style, ...rest }: IconProps) {
-    const small = useContext(IconStyleContext);
-    const theme = variant ?? (size >= LARGE_ICON ? "multi-color" : small);
+    const shared = useContext(IconStyleContext);
+    const theme = variant ?? shared;
     const label = rest["aria-label"];
     return createElement(ParkIcon, {
       theme,
       size,
       fill: SLOTS,
-      strokeWidth: strokeWidth ?? 4,
+      strokeWidth: strokeWidth ?? 3.5,
       className: ["ip", `ip-${theme}`, className].filter(Boolean).join(" "),
       style,
       "aria-hidden": label ? undefined : true,

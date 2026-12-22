@@ -26,6 +26,60 @@
       "impact": 5,
       "importance": 7.7,
       "also": []
+    },
+    {
+      "id": "ai-may-have-doubled-the-pace-of-ai-research-at-anthropic",
+      "source": "hacker-news",
+      "url": "https://www.planned-obsolescence.org/p/ai-is-dramatically-accelerating-ai",
+      "because": "Careful reading of an outside investigation into how much AI speeds up its own development, with its limits spelled out.",
+      "impact": 8,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "a-forgotten-test-page-could-unlock-any-car-of-one-brand",
+      "source": "hacker-news",
+      "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
+      "because": "First-hand report of a severe hole in connected cars, found through ordinary web security work.",
+      "impact": 7,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "linux-on-m3-macs-is-ready-for-everyone-to-try",
+      "source": "hacker-news",
+      "url": "https://asahilinux.org/2026/11/progress-report-7-3/",
+      "because": "Real progress on running Linux on recent Macs, with a good look at the work of getting drivers accepted.",
+      "impact": 5,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "agent-notes-need-one-shared-format",
+      "source": "hacker-news",
+      "url": "https://www.lorekit.io/blog/open-agent-memory-format",
+      "because": "A fair argument for a common format, using the history of observability tools as a guide.",
+      "impact": 4,
+      "importance": 6.7,
+      "also": []
+    },
+    {
+      "id": "a-fake-fridge-controller-that-catches-break-in-attempts",
+      "source": "hacker-news",
+      "url": "https://github.com/hedgerow-dev/coldframe",
+      "because": "A small, open tool that answers a current attack, with useful detail on what makes a decoy convincing.",
+      "impact": 4,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "predicting-how-a-molecule-behaves-from-very-little-data",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/2026/how-to-predict-molecule-behavior-with-scant-data-1106",
+      "because": "An open model for chemistry that already did well in an open contest, aimed at cases with little data.",
+      "impact": 4,
+      "importance": 4.2,
+      "also": []
     }
   ],
   "passed": [

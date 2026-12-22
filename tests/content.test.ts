@@ -200,7 +200,8 @@ describe("pictures", () => {
 });
 
 describe("story pages", () => {
-  const docs = toDocs(parseEditions(files));
+  const fixed = fs.readdirSync("e2e/content/editions").map((name) => ({ name, text: fs.readFileSync(`e2e/content/editions/${name}`, "utf8") }));
+  const docs = toDocs(parseEditions(fixed));
   it("relates stories about the same thing, never the story itself, and at most three", () => {
     const titles = (id: string) => related(id, docs).map((d) => d.id);
     expect(titles("attention-is-all-you-need")[0]).toBe("the-illustrated-transformer");

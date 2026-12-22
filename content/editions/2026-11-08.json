@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-08",
+  "title": "A quiet Sunday",
+  "intro": "Two short reads for a slow day: what really happens when a program asks for memory, and one way to work with many agents without burning out.",
+  "stories": [
+    {
+      "id": "what-malloc-does-when-you-ask-for-16-bytes",
+      "title": "What malloc does when you ask for 16 bytes",
+      "url": "https://benmandrew.com/articles/what-is-malloc-doing-anyway",
+      "authors": [
+        "Ben M. Andrew"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if memory allocation has always been a black box to you. Every step comes with a small program and what it printed.",
+      "summary": "Asking the kernel for memory is slow: an empty system call took 575 ns in the author's test. So malloc asks for a large piece once and hands out small parts of it from its own records.\n\nThe article shows this on GNU libc by watching the system calls a small program makes. It then prints addresses from each part of a running process, so you can see where code, global variables, the heap and the stack are. From there it goes into how the allocator keeps track of what's free.",
+      "gist": "A thousand calls to malloc made only two requests to the kernel. The first call fetched 132 KiB, and the rest used it up.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 4,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50424157",
+      "importance": 7.2,
+      "published": "2026-11-08T00:00:00.000Z"
+    },
+    {
+      "id": "a-queue-for-everything-your-agents-need-from-you",
+      "title": "A queue for everything your agents need from you",
+      "url": "https://sergeykuhne.com/blog/fighting-ai-brain-fry",
+      "authors": [
+        "Sergey Kuhne"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this if you end the day with 20 open agent sessions and no idea what you were doing. The fix is about order, not about working less.",
+      "summary": "Running several agents means each one comes back with a question while you're answering another. The author found the trouble was sequence and context, so they built a queue.\n\nEvery ticket is a file beside the code. An agent researches new ones, builds those marked as safe and runs the tests, but never puts anything into production. What needs a person goes to an “owner inbox”. The author takes one item, decides, and puts it back. Closing it is the important part, because then it no longer has to be remembered.",
+      "gist": "Tickets live in git, agents work through them, and every decision for a person lands in one list, handled one at a time.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50416363",
+      "importance": 7.3,
+      "published": "2026-11-08T00:00:00.000Z",
+      "plain": {
+        "title": "How to work with several AI helpers without wearing yourself out",
+        "whyRead": "Read this if switching between AI chats leaves you tired. The idea works for any kind of work.",
+        "summary": "AI helpers take a while to answer, so people start several at once. Then the answers all arrive together, each with a new question, and you lose track.\n\nThis author keeps one list of things that need a decision. They take one, decide, write it down and let go of it before looking at the next. The helpers do the rest in the meantime. Nothing important stays only in a chat or in the author's head."
+      }
+    }
+  ]
+}

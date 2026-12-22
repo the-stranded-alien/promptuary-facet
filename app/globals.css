@@ -318,8 +318,10 @@ main:focus { outline: none; }
 .f-header {
   position: sticky; top: 0; z-index: 30; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-6);
   height: var(--header-h); padding: 0 max(var(--space-5), calc((100% - var(--page-w)) / 2)); background: var(--page);
+  border-bottom: 1px solid var(--border);
 }
-/* The prism appears once per screen, along the top. */
+/* The prism appears once per screen: along the top, or as the pattern of an edition. */
+body:has(.f-mast) .f-header::before { display: none; }
 .f-header::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--pr-prism); }
 .f-header-end { grid-column: 3; display: flex; align-items: center; gap: var(--space-1); }
 .f-lockup { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; font-family: var(--font-display); font-size: 21px; letter-spacing: -0.035em; border-radius: var(--radius-sm); }
@@ -329,7 +331,6 @@ main:focus { outline: none; }
 .f-nav { display: flex; gap: 2px; }
 .f-nav a { padding: 7px 14px; border-radius: var(--radius-pill); color: var(--text-2); font-weight: 600; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out); }
 .f-nav a:hover { background: var(--surface-3); color: var(--text-1); }
-.f-lockup-product { color: var(--lift); }
 .f-nav a[aria-current="page"] { background: var(--text-1); color: var(--page); }
 .f-footer { margin-top: var(--space-10); }
 .f-footer .in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); max-width: calc(var(--page-w) + 2 * var(--space-5)); margin: 0 auto; padding: 0 var(--space-5) var(--space-8); font-size: 14px; }
@@ -439,53 +440,98 @@ main:focus { outline: none; }
 }
 .f-front .f-story[data-look="lead"] .f-art g, .f-read-hero .f-art g, .f-hero .f-art g { animation: f-settle var(--dur-slow) var(--ease-out) both; }
 
-/* ── The top of an edition: the day, and the facets as tabs ─────────── */
+/* ── The top of an edition ─────────────────────────────────────────── */
+/* Three levels under each other: the menu on the page's colour, a band in the facet's colour with the day, and the tabs. */
 .f-edition, .f-week { padding-top: 0; }
 .f-mast, .f-tabs { --edge: max(var(--space-5), calc((100vw - var(--page-w)) / 2)); margin-inline: calc(50% - 50vw); padding-inline: var(--edge); }
-.f-bar { display: flex; align-items: center; gap: var(--space-4); min-height: 60px; }
-.f-day { display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 4px 10px; margin: 0 0 0 -10px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-1); }
-.f-page .f-mast .f-day { margin-left: -10px; font-family: var(--font-display); font-size: 27px; line-height: 1.1; font-weight: 750; letter-spacing: -.035em; }
-button.f-day:hover, .f-day[aria-expanded="true"] { background: var(--surface-3); }
-.f-page .f-mast :is(h1:not(.f-day), p) { flex: 1; min-width: 0; margin: 0; padding-left: var(--space-4); border-left: 1px solid var(--border-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 500; letter-spacing: 0; color: color-mix(in srgb, var(--on) 82%, var(--c)); }
-.f-bar-end { display: flex; align-items: center; gap: 2px; margin-right: -10px; }
+.f-mast { position: relative; overflow: hidden; transition: background var(--dur-slow) var(--ease-out); }
+.f-bar { position: relative; display: flex; align-items: center; gap: var(--space-2); min-height: 64px; }
+.f-day { display: inline-flex; flex: none; align-items: center; gap: 8px; padding: 6px 12px; margin: 0 0 0 -12px; border: 0; border-radius: 12px; background: none; color: var(--text-1); }
+.f-page .f-mast .f-day { margin-left: -12px; font-family: var(--font-display); font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -.04em; background: var(--c); }
+.f-mast button.f-day:hover, .f-mast .f-day[aria-expanded="true"] { background: var(--surface-3); }
+/* The pattern starts where the text ends. On phones the text covers it with the band's own colour. */
+.f-page .f-mast :is(h1:not(.f-day), p) { flex: 0 1 auto; min-width: 0; margin: 0; padding: 4px 14px 4px 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--c); font-family: var(--font-sans); font-size: 17px; line-height: 1.5; font-weight: 550; letter-spacing: -.01em; color: var(--on); }
+/* The buttons sit on a plate, clear of the pattern. */
+.f-bar-end { --icon-hover-bg: color-mix(in srgb, var(--page-text) 14%, var(--sheet)); --icon-hover-fg: var(--page-text); position: absolute; right: 0; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: var(--sheet); color: var(--page-text); }
+.f-bar-end .pr-icon-btn { color: var(--page-text); }
 a.pr-icon-btn { display: inline-grid; }
 .pr-icon-btn:disabled { opacity: .4; cursor: not-allowed; background: transparent; }
 
-/* The chosen tab has the page's colour, so the stories below belong to it. It stays within reach while they scroll. */
-.f-tabs { position: sticky; top: var(--header-h); z-index: 20; display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-8); }
-.f-tabs .f-facets { flex: 1; min-width: 0; padding: 0; }
+/* The cubes: three shades of the facet's colour, or every brand colour for all stories. */
+.f-pattern { position: relative; flex: 1 1 0; align-self: stretch; min-width: 0; margin-right: calc(-1 * var(--edge)); overflow: hidden; container-type: inline-size; }
+.f-pattern svg { position: absolute; top: 0; right: 0; max-width: none; }
+.f-pattern .wide { display: none; }
+@container (min-width: 600px) { .f-pattern .wide { display: block; } .f-pattern .narrow { display: none; } }
+.f-pattern path { --h: var(--c); }
+:is(.f-pattern, .f-mark) .t { fill: color-mix(in srgb, white 52%, var(--h)); }
+:is(.f-pattern, .f-mark) .l { fill: color-mix(in srgb, white 8%, var(--h)); }
+:is(.f-pattern, .f-mark) .r { fill: color-mix(in srgb, black 34%, var(--h)); }
+.f-pattern:not([data-every]) .t { fill: color-mix(in srgb, white 40%, var(--h)); }
+.f-pattern:not([data-every]) .l { fill: color-mix(in srgb, white 18%, var(--h)); }
+.f-pattern:not([data-every]) .r { fill: color-mix(in srgb, black 24%, var(--h)); }
+.f-pattern:not([data-every]) [data-hue="magenta"].l { fill: var(--lift); }
+[data-hue="violet"] { --h: var(--f-violet-solid); }
+[data-hue="magenta"] { --h: var(--f-magenta-solid); }
+[data-hue="coral"] { --h: var(--f-coral-solid); }
+[data-hue="amber"] { --h: var(--f-amber-solid); }
+[data-hue="teal"] { --h: var(--f-teal-solid); }
+[data-hue="ink"] { --h: color-mix(in srgb, var(--page-text) 72%, var(--sheet)); }
+.f-pattern[data-every] [data-hue="violet"] { --h: var(--f-violet-solid); }
+.f-pattern[data-every] [data-hue="magenta"] { --h: var(--f-magenta-solid); }
+.f-pattern[data-every] [data-hue="coral"] { --h: var(--f-coral-solid); }
+.f-pattern[data-every] [data-hue="teal"] { --h: var(--f-teal-solid); }
+.f-mark { flex: none; }
+.f-mark[data-every] .t { fill: var(--f-amber-solid); }
+.f-mark[data-every] .l { fill: var(--f-magenta-solid); }
+.f-mark[data-every] .r { fill: var(--f-violet-solid); }
+/* On its own colour a cube is drawn in the text's colour. */
+.f-face .f-mark path.t { fill: var(--on); }
+.f-face .f-mark path.l { fill: color-mix(in srgb, var(--on) 62%, var(--c)); }
+.f-face .f-mark path.r { fill: color-mix(in srgb, var(--on) 34%, var(--c)); }
+
+/* The tabs have a strip of their own with a firm lower edge. The chosen one hangs from the band in its colour, and the strip
+   stays within reach while the stories scroll. */
+.f-tabs { position: sticky; top: var(--header-h); z-index: 20; display: flex; align-items: center; gap: var(--space-2); height: 50px; margin-bottom: 26px; padding-bottom: 5px; border-bottom: 1px solid var(--border-strong); background: var(--surface-3); }
+.f-tabs .f-facets { flex: 1; align-self: stretch; min-width: 0; padding: 0; }
 .f-tabs .f-facets > .pr-icon-btn { margin: 0; }
-.f-tabs .f-facets .row { gap: 0; margin-left: -12px; padding: 0 12px; }
-.f-tabs .f-facets .row button { position: relative; min-height: 48px; padding: 0 18px; border-radius: 14px 14px 0 0; background: none; color: color-mix(in srgb, var(--on) 82%, var(--c)); }
+.f-tabs .f-facets .row { align-self: stretch; gap: 0; margin-left: -12px; padding: 0 12px; }
+.f-tabs .f-facets .row button { position: relative; min-height: 44px; padding: 0 16px; border-radius: 0 0 14px 14px; background: none; color: var(--text-2); }
 .f-tabs .f-facets .row button .n { color: inherit; }
-.f-tabs .f-facets .row button:hover { color: var(--on); box-shadow: none; }
-.f-tabs .f-facets .row button:not([aria-pressed="true"]):hover { background: linear-gradient(var(--surface-3), var(--surface-3)) center / calc(100% - 8px) 34px no-repeat; }
-.f-tabs .f-facets .row button[aria-pressed="true"] { background: var(--sheet); color: var(--page-text); }
-.f-tabs .f-facets .row button[aria-pressed="true"]::before, .f-tabs .f-facets .row button[aria-pressed="true"]::after { content: ""; position: absolute; bottom: 0; width: 12px; height: 12px; background: radial-gradient(circle at 0 0, transparent 11.5px, var(--sheet) 12px); }
+.f-tabs .f-facets .row button:hover { color: var(--text-1); box-shadow: none; }
+.f-tabs .f-facets .row button:not([aria-pressed="true"]):hover { background: linear-gradient(var(--sheet), var(--sheet)) center 70% / calc(100% - 6px) 34px no-repeat; }
+.f-tabs .f-facets .row button[aria-pressed="true"] { background: var(--c); color: var(--on); }
+.f-tabs .f-facets .row button[aria-pressed="true"]::before, .f-tabs .f-facets .row button[aria-pressed="true"]::after { content: ""; position: absolute; top: 0; width: 10px; height: 10px; background: radial-gradient(circle at 0 100%, transparent 9.5px, var(--c) 10px); }
 .f-tabs .f-facets .row button[aria-pressed="true"]::before { right: 100%; }
 .f-tabs .f-facets .row button[aria-pressed="true"]::after { left: 100%; scale: -1 1; }
-.f-tabs > .f-btn[data-on], .f-tabs > .f-btn[aria-expanded="true"] { background: var(--on); color: var(--c); }
-@media (max-width: 860px) { .f-tabs { margin-bottom: var(--space-6); } }
+.f-tabs > .f-btn[data-on], .f-tabs > .f-btn[aria-expanded="true"] { background: var(--text-1); color: var(--page); }
+@media (max-width: 860px) { .f-tabs { margin-bottom: var(--space-5); } }
 @media (max-width: 640px) {
-  .f-bar { flex-wrap: wrap; gap: 0 var(--space-2); min-height: 0; padding: 2px 0 6px; }
-  .f-page .f-mast .f-day { font-size: 24px; }
-  .f-bar-end { margin-left: auto; }
-  .f-page .f-mast :is(h1:not(.f-day), p) { order: 1; flex: 1 0 100%; padding: 0; border: 0; font-size: 15px; }
+  .f-bar { flex-wrap: wrap; gap: 0 var(--space-2); min-height: 72px; padding: 12px 0 10px; align-content: center; }
+  .f-page .f-mast .f-day { font-size: 26px; padding-block: 2px; }
+  .f-page .f-mast :is(h1:not(.f-day), p) { order: 1; max-width: 100%; margin-left: -4px; padding: 0 8px 0 4px; white-space: normal; text-wrap: balance; font-size: 15px; line-height: 1.35; }
+  .f-page .f-mast .f-bar > :is(h1:not(.f-day), p) { max-width: calc(100% - 104px); }
+  .f-pattern { position: absolute; inset: 0 0 0 auto; width: 190px; }
+  .f-pattern svg { width: 190px; height: auto; }
+  .f-page .f-mast :is(.f-day, h1, p) { z-index: 1; }
+  .f-bar-end { z-index: 1; padding: 0; }
+  .f-tabs .f-facets .row button { padding: 0 13px; }
 }
+@media (max-width: 360px) { .f-page .f-mast .f-day { gap: 2px; font-size: 18px; padding-right: 0; } }
+@media (max-width: 1100px) { .f-tabs .f-facets .row { padding-right: 28px; mask-image: linear-gradient(90deg, black calc(100% - 28px), transparent); } }
 
 /* Facets: a row of pills. It scrolls sideways when it's too long. */
 .f-facets { display: flex; align-items: center; gap: var(--space-2); padding-bottom: var(--space-4); }
 .f-facets .row { display: flex; flex: 1; min-width: 0; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .f-facets .row::-webkit-scrollbar { display: none; }
-.f-facets .row button { flex: none; min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--text-2); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.f-facets .row button { display: inline-flex; flex: none; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: var(--surface-3); color: var(--text-2); font-size: 15px; font-weight: 600; white-space: nowrap; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 .f-facets .row button:hover { color: var(--text-1); box-shadow: inset 0 0 0 1.5px var(--border-strong); }
-.f-facets .row button[aria-pressed="true"] { background: var(--text-1); color: var(--page); box-shadow: none; }
+.f-facets .row button[aria-pressed="true"] { background: var(--c); color: var(--on); box-shadow: none; }
 .f-facets .row button[aria-pressed="true"] .n { color: inherit; }
 .f-facets .row button[data-empty]:not([aria-pressed="true"]) { color: var(--text-3); }
 .f-facets .row button:focus-visible { outline-offset: -3px; }
 .f-facets .n { font-size: 12px; font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .f-facets > .pr-icon-btn { flex: none; margin-right: -10px; }
-@media (max-width: 640px) { .f-facets .row { margin-left: calc(-1 * var(--space-5)); padding-left: var(--space-5); mask-image: linear-gradient(90deg, black calc(100% - 28px), transparent); padding-right: 28px; } }
+@media (max-width: 640px) { .f-facets .row { margin-left: calc(-1 * var(--space-5)); padding-left: var(--space-5); mask-image: linear-gradient(90deg, black calc(100% - 18px), transparent); padding-right: 28px; } }
 /* Set before the first paint when the reader's facet isn't the one the page was built with. Shows by itself if scripts fail. */
 [data-wait] :is(.f-tabs, .f-stories) { animation: f-wait 1ms 3s both; }
 @keyframes f-wait { from { visibility: hidden; } to { visibility: visible; } }
@@ -804,7 +850,7 @@ details[open] > summary::after { rotate: 225deg; margin-top: 3px; }
   .f-edition-head { margin-bottom: 7mm; }
   .f-stories { container-type: normal; }
   .f-tabs { display: none; }
-  .f-mast { margin: 0 0 5mm; padding: 0; }
+  .f-mast { margin: 0 0 5mm; padding: 0; } .f-pattern { display: none; }
   .f-front { columns: 2; column-gap: 8mm; }
   .f-need, .f-briefs, .f-lines, .f-tier { display: contents; }
   .f-tier > h2 { column-span: all; }
@@ -842,8 +888,10 @@ html.theme-ink [data-facet] { --accent: var(--text-1); --accent-ink: var(--text-
 .high-contrast :is(.f-btn-primary, .f-btn-danger-solid, .f-switch, .f-phonebar .n) { border: 1.5px solid var(--text-1); }
 .high-contrast .f-switch::after { border-color: var(--text-1); }
 .high-contrast .f-facets .row button { box-shadow: inset 0 0 0 1.5px var(--border-strong); }
-.high-contrast .f-face:not(.f-header, .f-mast, .f-tabs) { box-shadow: inset 0 0 0 2px var(--on); }
-.high-contrast .f-tabs { border-bottom: 2px solid var(--on); }
+.high-contrast .f-face:not(.f-mast) { box-shadow: inset 0 0 0 2px var(--on); }
+.high-contrast .f-tabs { border-block: 2px solid var(--text-1); }
+.high-contrast .f-tabs .f-facets .row button { box-shadow: none; }
+.high-contrast .f-tabs .f-facets .row button[aria-pressed="true"]:is(::before, ::after) { display: none; }
 .high-contrast .f-face .f-art polygon { stroke: var(--on); stroke-width: 1.2; }
 .high-contrast .f-facets .row { mask-image: none; }
 .high-contrast .f-dot { width: 10px; height: 10px; border: 1.5px solid var(--text-1); }
@@ -864,7 +912,7 @@ html.theme-ink [data-facet] { --accent: var(--text-1); --accent-ink: var(--text-
 .f-bar, .f-read, .f-story:has(> .f-swipe) { touch-action: pan-y pinch-zoom; }
 [data-drag].f-bar, [data-drag].f-read, .f-story[data-drag] > :not(.f-swipe) { transform: translateX(var(--drag, 0)); }
 [data-drag="back"], .f-story[data-drag="back"] > * { transition: transform var(--dur-base) var(--ease-out); }
-.f-bar[data-armed] time { color: var(--lift); }
+.f-bar[data-armed] time { text-decoration: underline; text-decoration-thickness: 3px; }
 .f-story[data-drag] { position: relative; overflow-x: clip; }
 .f-story[data-drag] > .f-swipe { display: flex; position: absolute; inset: 0 0 0 auto; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--text-3); }
 .f-story[data-armed] > .f-swipe { color: var(--accent-ink); }
@@ -882,7 +930,7 @@ html.theme-ink [data-facet] { --accent: var(--text-1); --accent-ink: var(--text-
   .f-input { height: 44px; font-size: 16px; }
   .f-textarea { font-size: 16px; }
   .f-input-wrap > .ip { top: 13px; } .f-input-wrap > .end { top: 0; right: 0; }
-  .f-facets .row button { min-width: 44px; }
+  .f-facets .row button { min-width: 44px; min-height: 44px; }
   .f-lockup, .f-topics a, .f-footer a { min-height: 44px; }
   .f-lockup { min-width: 44px; }
   .f-topics a { min-width: 44px; }
@@ -901,7 +949,7 @@ html.theme-ink [data-facet] { --accent: var(--text-1); --accent-ink: var(--text-
 
 @media (max-width: 640px) {
   :root { --bar-h: 58px; }
-  .f-tabs { top: 0; } .f-tabs > .f-btn { padding: 0 10px; } .f-tabs > .f-btn .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .f-tabs { top: 0; } .f-tabs > .f-btn { min-width: 44px; justify-content: center; padding: 0 10px; } .f-tabs > .f-btn .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .f-header { position: static; padding-right: calc(var(--space-3) - 6px); }
   html { scroll-padding-top: 16px; }
   body { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom)); }

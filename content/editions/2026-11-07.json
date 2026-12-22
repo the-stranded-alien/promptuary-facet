@@ -58,6 +58,161 @@
         "whyRead": "Read this if you ask AI to write everything for you now. There may be something in it for you when you do it yourself.",
         "summary": "The author had trouble reading long texts as a child, so he began to make notes. Later he understood that the notes weren't there to be kept. Making them was how he worked things out.\n\nHe thinks of paper as extra space for your mind. Often he only finds out what he hasn't understood when he starts to write. So if a program writes for you, you may skip the part where the thinking happens."
       }
+    },
+    {
+      "id": "ai-may-have-doubled-the-pace-of-ai-research-at-anthropic",
+      "title": "AI may have doubled the pace of AI research at Anthropic",
+      "url": "https://www.planned-obsolescence.org/p/ai-is-dramatically-accelerating-ai",
+      "authors": [
+        "Ajeya Cotra"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you want to judge claims about AI improving itself. It says what was measured, and how much of the evidence the public can't see.",
+      "summary": "METR was given deep access to study how much Anthropic's own models speed up its work. By an internal version of a public index, progress between October 2025 and October 2026 was about twice as fast as in the year before.\n\nThe author, who didn't work on the report, thinks a line in Anthropic's own policy has already been crossed, and calls this the most important update on AI risk in years. There's a catch: most of what the investigators found most convincing has been removed from the public version.",
+      "gist": "METR's report finds that progress at Anthropic went about twice as fast over the last year, probably mostly because of AI.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50397994",
+      "importance": 7.1,
+      "published": "2026-11-06T20:23:40.000Z",
+      "plain": {
+        "title": "Is AI now helping to build better AI, faster?",
+        "whyRead": "Read this to understand a question behind many AI headlines, and why the honest answer still has gaps.",
+        "summary": "An independent group was allowed to look closely at how the company Anthropic works. It found that the company's AI improved about twice as fast in the last year as in the year before, and that AI itself is probably the main reason.\n\nIf that's right, things could change sooner than many experts expected. But much of the evidence was kept out of the public report, so outsiders can't check it."
+      }
+    },
+    {
+      "id": "a-forgotten-test-page-could-unlock-any-car-of-one-brand",
+      "title": "A forgotten test page could unlock any car of one brand",
+      "url": "https://shubs.io/unlocking-any-car-from-x-brand-in-most-of-the-world/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if your company has an admin tool on the public internet. This one belonged to a carmaker, and it was found by looking up names.",
+      "summary": "The author owns a car of the brand, which isn't named, and wanted to know what happens when the app unlocks it from afar. Reading the app's code led to one address that nearly everything talks to.\n\nLooking for other systems under the same address turned up an administration tool that should never have been public. The post shows how that led to control over cars in most of the world. Its point is that car security depends on web servers as much as on anything in the car.",
+      "gist": "Two researchers found a carmaker's admin page, titled “TEST HARNESS”, open to anyone on the internet.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50419215",
+      "importance": 8.5,
+      "published": "2026-11-07T10:56:40.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "How two people could have opened thousands of strangers' cars",
+        "whyRead": "Read this if you use an app to lock or start your car. The weak spot was the company's website, not the car.",
+        "summary": "Many new cars can be unlocked with a phone. Your phone doesn't talk to the car directly. It asks the carmaker's computers, and they tell the car.\n\nTwo security researchers looked at those computers and found a tool for employees that anyone on the internet could open. With it they could have unlocked cars of that brand in most of the world. They didn't name the brand."
+      }
+    },
+    {
+      "id": "linux-on-m3-macs-is-ready-for-everyone-to-try",
+      "title": "Linux on M3 Macs is ready for everyone to try",
+      "url": "https://asahilinux.org/2026/11/progress-report-7-3/",
+      "authors": [
+        "Asahi Linux"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you have an M3 Mac and miss Linux, or if you want to see how a small team moves thousands of lines of drivers into the kernel.",
+      "summary": "Early testers reported almost no problems, so support for the M3 series is now open to all. Better control of the display brings longer battery life, more speed, and sleep.\n\nMuch of the report is about getting the project's changes into Linux itself. The audio driver took years of preparation and makes up about 3100 lines. A video driver of around 13000 lines was submitted after barely 3 months. First files for the M4 Pro, M4 Max and M5 are in review too, though those only start up to a text screen for now.",
+      "gist": "Asahi Linux no longer hides M3 support behind an expert setting, and sleep now works on those machines.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50401867",
+      "importance": 7.6,
+      "published": "2026-11-07T05:20:18.000Z"
+    },
+    {
+      "id": "agent-notes-need-one-shared-format",
+      "title": "Agent notes need one shared format",
+      "url": "https://www.lorekit.io/blog/open-agent-memory-format",
+      "authors": [
+        "Mads Thines"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "tools",
+      "art": "agreement",
+      "whyRead": "Read this if you've written the same advice into three different files for three different agents. It suggests what tools could agree on.",
+      "summary": "Instruction files, rule files, a folder of memories and a graph on a server all hold the same thing: a note an agent left for later. What one tool learns, the next can't use.\n\nThe author compares it with monitoring before OpenTelemetry, when every vendor had its own format and switching meant starting again. Vendors then agreed on a data model, names and a protocol, and went on competing over everything else. The author makes one of these tools, and says so.",
+      "gist": "A normal setup now has four kinds of agent memory that can't read each other. Observability solved the same problem in 2019.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50411467",
+      "importance": 6.7,
+      "published": "2026-11-07T00:00:00.000Z"
+    },
+    {
+      "id": "a-fake-fridge-controller-that-catches-break-in-attempts",
+      "title": "A fake fridge controller that catches break-in attempts",
+      "url": "https://github.com/hedgerow-dev/coldframe",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this if you defend industrial equipment, or are curious how a convincing decoy is made. It follows attacks on supermarket freezers in Europe.",
+      "summary": "This year attackers got into refrigeration systems across Europe with default passwords and old firmware. Coldframe pretends to be such a system. It copies the headers, page titles and certificates that scanners see on real units.\n\nWeak passwords work, on purpose. The visitor then gets a dashboard of refrigerators that don't exist, and every button they press is recorded. It has no dependencies outside Python's standard library, and gives attackers nothing real.",
+      "gist": "Coldframe is one Python file that poses as three kinds of refrigeration controller and records who tries to get in.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50406292",
+      "importance": 7.1,
+      "published": "2026-11-07T17:27:30.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "predicting-how-a-molecule-behaves-from-very-little-data",
+      "title": "Predicting how a molecule behaves from very little data",
+      "url": "https://news.mit.edu/2026/how-to-predict-molecule-behavior-with-scant-data-1106",
+      "authors": [
+        "David L. Chandler"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this for a use of machine learning where data is scarce, which is the usual situation outside of text and pictures.",
+      "summary": "Finding a molecule with the right properties is still mostly trial and error, and for a new drug target there may be only a handful of measurements to learn from. That's where the team says their model does better than others.\n\nCheMeleon is open source and built on ChemProp, a package from the same group that anyone can fine-tune. Drug companies started asking about it after a contest on predicting properties of new molecules, before the paper had even been reviewed.",
+      "gist": "MIT's CheMeleon helps where only a few measurements exist. Nine of the top 20 entries in an open contest used it.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 4.2,
+      "published": "2026-11-06T19:00:00.000Z"
     }
   ]
 }

@@ -10,7 +10,7 @@
     "clickhouse": 2,
     "trail-of-bits": 1,
     "hf-papers": 5,
-    "hacker-news": 41
+    "hacker-news": 42
   },
   "failed": [],
   "picked": [
@@ -102,6 +102,24 @@
       "because": "An unusual native interface toolkit with bindings for many languages, taken from a well-tested program.",
       "impact": 4,
       "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "outlook-com-turned-away-mail-from-small-senders-for-four-day",
+      "source": "hacker-news",
+      "url": "https://mailroute.net/blog/outlook-rejecting-email-without-dmarc",
+      "because": "Explains a real mail outage, corrects itself after Microsoft's reply, and gives a one-line fix worth keeping.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "getting-into-metas-ray-ban-glasses-through-their-update",
+      "source": "hacker-news",
+      "url": "https://p0pcycle.com/2026/11/06/hacking-the-meta-ray-ban-smartglasses/",
+      "because": "A readable first-hand account of reverse engineering a consumer device without opening it.",
+      "impact": 4,
+      "importance": 6.8,
       "also": []
     }
   ],

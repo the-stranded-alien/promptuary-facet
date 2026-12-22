@@ -212,6 +212,59 @@
       },
       "importance": 6.2,
       "published": "2026-11-05T14:00:00.000Z"
+    },
+    {
+      "id": "an-agent-eight-soil-probes-and-a-60-lettuce",
+      "title": "An agent, eight soil probes and a €60 lettuce",
+      "url": "https://jatorre.github.io/garden/",
+      "authors": [
+        "Javier de la Torre"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this for a friendly picture of what an agent needs before it can look after something real: senses first, then data, then something to switch on.",
+      "summary": "It began with asking Claude what to plant, how deep and how far apart. Watering was the first decision worth handing over, and that needed measurements: soil moisture, dew on the leaves, rain, sun, wind.\n\nThe sensors are cheap, run on batteries and report to a small gateway, so the bed ended up with eight soil probes and a weather station. The author is cheerful about the sums. If everything goes perfectly, it might grow €40 worth of vegetables.",
+      "gist": "One gardener put about €300 of sensors on two square metres of vegetables, then let an agent decide on the watering.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50415162",
+      "importance": 6.6,
+      "published": "2026-11-05T00:00:00.000Z",
+      "plain": {
+        "title": "Someone let AI look after their vegetables",
+        "whyRead": "Read this for a light story that also explains what an “AI agent” is: a program that measures, decides and then does something.",
+        "summary": "Javier de la Torre wanted to grow some cabbage and lettuce and asked Claude for advice. Then they wondered if it could do the watering too.\n\nFor that it needed to know how dry the soil was. So they bought sensors for the soil, the rain, the sun and the wind, for about €300. The bed might produce €40 worth of vegetables. The children were interested for about two hours."
+      }
+    },
+    {
+      "id": "github-puts-whats-blocking-a-pull-request-at-the-top",
+      "title": "GitHub puts what's blocking a pull request at the top",
+      "url": "https://github.blog/changelog/2026-11-05-new-pull-request-overview-page-in-public-preview/",
+      "authors": [
+        "GitHub"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you review long pull requests. You can switch the new page on yourself and see if it saves you the scrolling.",
+      "summary": "On a long pull request, finding out what's holding it up means scrolling past every comment to the merge box. The Overview page moves that summary to the top, in less than half the space, with the actions beside it.\n\nYou can also filter for conversations that aren't resolved or that you wrote, and read the newest comments first. It's an early version, and there's a button in the header of a pull request to try it.",
+      "gist": "A new Overview page shows checks, approvals and the next step first. It's a preview you turn on yourself.",
+      "scores": {
+        "interest": 5,
+        "depth": 3,
+        "novelty": 4,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50408931",
+      "importance": 6.9,
+      "published": "2026-11-05T08:00:00.000Z"
     }
   ]
 }

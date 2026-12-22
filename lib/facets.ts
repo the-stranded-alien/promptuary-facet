@@ -31,6 +31,11 @@ export const FACETS: readonly Facet[] = [
   { id: "deep-end", name: "Long reads", about: "Papers, deep dives and case studies, with the deepest first.", kinds: ["deep_dive", "research", "case_study"], sort: "depth" },
   { id: "on-call", name: "Security and outages", about: "Security, outages, postmortems and breaking changes.", kinds: ["incident", "security", "reliability", "breaking"], sort: "importance" },
 ];
+/** Each facet has a colour of its own: the band, the chosen tab and the small cube beside its name. */
+export type FacetHue = "violet" | "magenta" | "coral" | "amber" | "teal" | "ink";
+const FACET_HUES: Record<string, FacetHue> = { all: "amber", frontier: "violet", "plain-english": "coral", toolbox: "teal", "deep-end": "ink", "on-call": "magenta" };
+const OWN_HUES: readonly FacetHue[] = ["teal", "coral", "magenta", "amber", "ink"];
+export const hueOf = (id: string): FacetHue => FACET_HUES[id] ?? OWN_HUES[[...id].reduce((n, c) => n + c.charCodeAt(0), 0) % OWN_HUES.length]!;
 export const KINDS = [...TYPES, ...TAGS] as const;
 export const MAX_OWN = 8;
 

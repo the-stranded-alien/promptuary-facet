@@ -1,0 +1,42 @@
+{
+  "day": "2026-11-08",
+  "at": "2026-11-08T18:30:00.000Z",
+  "offered": {
+    "hacker-news": 18
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "what-malloc-does-when-you-ask-for-16-bytes",
+      "source": "hacker-news",
+      "url": "https://benmandrew.com/articles/what-is-malloc-doing-anyway",
+      "because": "A clear explanation with experiments you can repeat, on something nearly every program depends on.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "a-queue-for-everything-your-agents-need-from-you",
+      "source": "hacker-news",
+      "url": "https://sergeykuhne.com/blog/fighting-ai-brain-fry",
+      "because": "A worked-out personal system for a common new problem, with a clear split between what agents do and what a person decides.",
+      "impact": 5,
+      "importance": 7.3,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Llama-modchip: 284B DeepSeek on 64GB RAM, no GPU",
+      "url": "https://github.com/synchopate/llama-modchip",
+      "reason": "The speed claims come only from the project itself, and much of the page is advertising for its own releases."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Goodbye Claude, hello Pi",
+      "url": "https://caleb.software/posts/claude-to-pi.html",
+      "reason": "Written in September."
+    }
+  ]
+}

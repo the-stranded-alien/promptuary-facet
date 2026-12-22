@@ -105,13 +105,14 @@ test("filter, sort and expand", async ({ page }) => {
   await expect(page.getByRole("group", { name: "Topic" })).toBeHidden();
 });
 
-test("the front page has a lead, the day in short and three tiers", async ({ page }) => {
+test("the front page has a lead and three tiers, right under the tabs", async ({ page }) => {
   await ready(page);
   const tier = (name: string) => page.getByRole("region", { name, exact: true });
-  await expect(page.getByRole("region", { name: "The day in 30 seconds" }).getByRole("listitem")).toHaveCount(3);
+  // Nothing may push the stories down.
+  expect((await page.locator(".f-story").first().boundingBox())!.y).toBeLessThan(220);
   await expect(tier("Need to know").locator(".f-story")).toHaveCount(3);
   await expect(tier("Worth your time").locator(".f-story")).toHaveCount(4);
-  await page.getByRole("link", { name: /^SQLite has far more test code/ }).click();
+  await page.getByRole("link", { name: "Summary of How SQLite is tested" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { name: "How SQLite is tested" })).toBeVisible();
 });
 
@@ -207,18 +208,17 @@ test("a topic has its own page, with stories that open beside the list", async (
 test("facets: switch, share, count, and an empty one offers the last edition that had something", async ({ page }) => {
   await ready(page);
   const cards = page.locator(".f-story");
-  const h1 = page.getByRole("heading", { level: 1 });
-  await page.getByRole("button", { name: "Toolbox 3" }).click();
+  await page.getByRole("button", { name: "New tools 3" }).click();
   await expect(cards).toHaveCount(3);
   await expect(cards.first()).toHaveAttribute("data-look", "lead");
-  await expect(h1).toHaveText("Toolbox");
+  await expect(page.locator(".f-mast")).toHaveAttribute("data-facet", "teal");
   await expect(page).toHaveURL("/?facet=toolbox");
   await page.keyboard.press("3");
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText("Talk to an AI without opening a website");
   await page.keyboard.press("6");
   await page.getByRole("link", { name: "Older edition" }).first().click();
-  await expect(page.getByRole("heading", { name: "Nothing for On Call in this edition" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Nothing for Security and outages in this edition" })).toBeVisible();
   expect(await axe(page)).toEqual([]);
   await page.getByRole("link", { name: "Open Sun 20 December" }).click();
   await expect(cards).toHaveCount(1);
@@ -235,13 +235,13 @@ test("the default facet opens every time without showing the others first", asyn
   await page.addInitScript(() => {
     localStorage.setItem("facet-prefs", JSON.stringify({ facet: "deep-end" }));
     const seen: string[] = ((window as unknown as { seen: string[] }).seen = []);
-    const look = () => { const s = document.querySelector(".f-stories"); if (s && getComputedStyle(s).visibility === "visible") seen.push(document.querySelector("h1")?.textContent ?? ""); requestAnimationFrame(look); };
+    const look = () => { const s = document.querySelector(".f-stories"); if (s && getComputedStyle(s).visibility === "visible") seen.push(document.querySelector('.f-tabs [aria-pressed="true"]')?.textContent ?? ""); requestAnimationFrame(look); };
     look();
   });
   await ready(page);
   await expect(page.locator(".f-story")).toHaveCount(3);
   await page.waitForTimeout(300);
-  expect(await page.evaluate(() => [...new Set((window as unknown as { seen: string[] }).seen)])).toEqual(["Deep End"]);
+  expect(await page.evaluate(() => [...new Set((window as unknown as { seen: string[] }).seen)])).toEqual(["Long reads 3"]);
 });
 
 test("make a facet, mute a word, and get both back from a backup", async ({ page }) => {
@@ -269,7 +269,7 @@ test("make a facet, mute a word, and get both back from a backup", async ({ page
   await page.getByText("1 story hidden by your muted words.").getByRole("button", { name: "Show" }).click();
   await expect(page.locator(".f-story")).toHaveCount(2);
   await page.reload();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Data");
+  await expect(page.locator('.f-tabs [aria-pressed="true"]')).toHaveText(/^Data/);
   await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
   await ready(page);
   await expect(page.locator(".f-story")).toHaveCount(8);
@@ -291,7 +291,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
 }
 
 test("the reading font can be changed, and stays", async ({ page }) => {
-  const font = () => page.locator(".f-story-title").first().evaluate((e) => getComputedStyle(e).fontFamily);
+  const font = () => page.locator(".f-story-why").first().evaluate((e) => getComputedStyle(e).fontFamily);
   await ready(page);
   expect(await font()).toMatch(/^"?Newsreader/);
   await page.keyboard.press(",");
@@ -322,10 +322,10 @@ test("save, note, read and keep it after a reload, with undo and history", async
   const popup = context.waitForEvent("page");
   await page.locator(".f-story-title a").first().click();
   await (await popup).close();
-  await expect(page.getByText("1 of 8 read")).toBeVisible();
+  await expect(page.locator(".f-story[data-read]")).toHaveCount(1);
 
   await page.reload();
-  await expect(page.getByText("1 of 8 read")).toBeVisible();
+  await expect(page.locator(".f-story[data-read]")).toHaveCount(1);
   await page.goto("/reading-list/");
   await page.getByRole("button", { name: /^Read / }).click();
   await expect(page.locator(".f-list .note")).toHaveText("First");
@@ -373,7 +373,7 @@ test("the week's ten stories, with their days and a story beside the list", asyn
   await page.goto("/2026-12-22/");
   await page.locator(".f-week-link").click();
   await expect(page).toHaveURL(/\/week\/$/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The week so far");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This week");
   const stories = page.locator(".f-stories article");
   expect(await stories.count()).toBeLessThanOrEqual(10);
   await expect(stories.first()).toContainText(/Monday|Tuesday/);

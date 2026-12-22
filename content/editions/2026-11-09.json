@@ -1,0 +1,237 @@
+{
+  "date": "2026-11-09",
+  "title": "Smaller can be better",
+  "intro": "New top models from Anthropic, a small one that replaced a large one at Amazon, and a stop button for research models that works in 35 seconds.",
+  "stories": [
+    {
+      "id": "claude-fable-5-2-and-mythos-5-2-are-faster-and-cost-less",
+      "title": "Claude Fable 5.2 and Mythos 5.2 are faster and cost less",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if you use Fable or are thinking about it. The price is lower, and it explains who can get the version with fewer limits.",
+      "summary": "Fable has strong safeguards for security and biology and is open to everyone. Mythos is the same model for organisations that apply for access. Both write up to 30% faster than 5.1, and there's a fast mode for twice the price.\n\nAnthropic says it helped with software migrations that weren't feasible before, designed three working electronic devices and formalised the proof of Fermat's Last Theorem in 30 hours. It reports fewer needless refusals. These are the company's own results.",
+      "gist": "The two are one model with different safeguards. A million tokens cost $8 going in and $40 coming out.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50429906",
+      "importance": 8.8,
+      "published": "2026-11-09T00:00:00.000Z",
+      "plain": {
+        "title": "Anthropic's most powerful AI gets an update",
+        "whyRead": "Read this to keep the names straight: Fable is for everyone, and Mythos is for approved experts.",
+        "summary": "Anthropic released new versions of its strongest AI models. They work faster and cost less than before.\n\nFable and Mythos are really the same model. Fable refuses more requests about computer attacks and biology, so everyone can use it. Mythos is only for organisations that have been checked. Anthropic says the model designed three electronic devices that work, and wrote out a famous mathematical proof in a form computers can check."
+      }
+    },
+    {
+      "id": "amazon-swapped-sonnet-for-a-small-model-and-cut-the-cost-by",
+      "title": "Amazon swapped Sonnet for a small model and cut the cost by 98%",
+      "url": "https://strandsagents.com/blog/amazon-saves-millions-replacing-sonnet-with-strands-decider/",
+      "authors": [
+        "Strands Agents"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you pay a large model to put things into categories. Two engineers explain how they replaced it, and how they checked it was safe to.",
+      "summary": "Every ticket in a huge internal system went to Sonnet 4.6 with a long prompt, to be sorted into 20 categories. A decision model works differently: it gets the ticket and the list of choices, and returns a probability for each.\n\nThe team tested two sizes, picked the larger, and set how sure it must be before a label is applied. On a separate set of tickets it did better than Sonnet. A request takes about 640 ms on a single inexpensive GPU. They expect to save millions of dollars a year. Strands Decider is Amazon's own product.",
+      "gist": "A decision model that can't write text, only choose, labels Amazon's tickets as well as Sonnet 4.6 did.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50436640",
+      "importance": 8.4,
+      "published": "2026-11-09T00:00:00.000Z"
+    },
+    {
+      "id": "how-openai-stops-a-model-in-35-seconds",
+      "title": "How OpenAI stops a model in 35 seconds",
+      "url": "https://openai.com/index/control-room",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "labs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you run many automated jobs and couldn't say how you'd stop all of them at once. The design works for more than AI.",
+      "summary": "Research jobs at OpenAI train, test and run models in many places, which makes them hard to stop quickly. Control Room gives each job an identity. A model checks with it before serving a request, and refuses if the job has been stopped.\n\nOutput ends within 35 seconds of a decision. If Control Room itself fails, models stop as well. Any job that lets a model act by itself also has to be linked to an approved safety case. It covers research systems. The public service already had its own way of doing this.",
+      "gist": "Every research job needs a number from Control Room, and the model asks permission before it answers. If in doubt, it stops.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.9,
+      "published": "2026-11-09T13:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "claude-designed-three-gadgets-and-the-circuits-worked-first",
+      "title": "Claude designed three gadgets, and the circuits worked first time",
+      "url": "https://www.anthropic.com/research/claude-electronics-design",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you think AI only makes text and code. Here it dealt with real parts, factory limits and three boards that had to work.",
+      "summary": "A little over a year ago, Claude couldn't reliably lay out a circuit board. This time it wrote the specifications, drew the circuit, placed the parts, ran the copper between them, designed a case to print and wrote the firmware.\n\nDiode Computers assembled the boards and followed Claude's directions. None needed a fix to its circuitry, and the speakerphone still works after weeks of use. Diode works with Anthropic on this, and three devices are a small sample.",
+      "gist": "From short prompts, Fable 5.2 designed a speakerphone, a voice hub and a virtual pet, down to the board and the firmware.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 6.6,
+      "published": "2026-11-09T00:00:00.000Z",
+      "plain": {
+        "title": "AI designed three gadgets that really work",
+        "whyRead": "Read this to see AI move from the screen into things you can hold.",
+        "summary": "Anthropic asked its Claude AI to design a speaker for phone calls, a voice assistant and a small virtual pet. The instructions were short.\n\nClaude chose the parts, planned the circuit boards, drew the cases and wrote the software. People put them together. The electronics worked without any corrections. A year ago it couldn't do this. It's still a small test, done with a partner company."
+      }
+    },
+    {
+      "id": "people-may-read-your-mail-if-you-connect-it-to-gemini",
+      "title": "People may read your mail if you connect it to Gemini",
+      "url": "https://github.com/thisisme6598/gemini_files/",
+      "authors": [],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you've linked a personal Gmail or Drive account to Gemini. Google's own help page now tells you not to do so with anything confidential.",
+      "summary": "In 2023 Google said that personal content from Gmail, Docs and Drive wasn't seen by human reviewers. According to this write-up, the help pages now say reviewers may see a connected email or file, and an October edit changed the old announcement too.\n\nThe author also found that Gemini sometimes looks through mail and files without being asked to, when a chat touches on something personal. What it takes varies from nothing to a whole document. This applies to personal accounts. Work and school accounts have different terms.",
+      "gist": "Google used to say reviewers never see connected Gmail and Drive content. Its help page now says that they may.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50429426",
+      "importance": 8.6,
+      "published": "2026-11-09T18:24:38.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Check this setting if you use Gemini with your Gmail",
+        "whyRead": "Read this if you've let Google's AI look at your email or files. Other people might see parts of them.",
+        "summary": "Google's Gemini assistant can read your Gmail and Drive if you connect them. Google once promised that no person would see that content.\n\nIts help page now says that people who check Gemini's answers may see an email or file, and warns against connecting anything confidential. This is about personal accounts, not work or school ones. You can disconnect the apps in Gemini's settings."
+      }
+    },
+    {
+      "id": "muse-ember-metas-small-model-for-an-agents-routine-work",
+      "title": "Muse Ember: Meta's small model for an agent's routine work",
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "authors": [
+        "Meta AI Research"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if your agents spend most of their tokens on small jobs such as calling tools and pulling out data. That's where this one is meant to save money.",
+      "summary": "Large models plan and small ones do the repeated work: calling tools, sorting, extracting, reading long documents. Meta built its smallest model for that second part.\n\nOn Artificial Analysis's index it scores 35.8 at $0.136 a task. Haiku 5.5 gets 36.2 at $0.411, and GPT-6 Luna stays below both. It does best on business workflows and terminal tasks, and Haiku still leads on one test of real engineering work. The costs for Muse Ember are estimates based on the proposed price.",
+      "gist": "Meta says Muse Ember matches Claude Haiku 5.5's best score at about a third of the cost per task.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50429024",
+      "importance": 7.6,
+      "published": "2026-11-09T00:00:00.000Z"
+    },
+    {
+      "id": "one-debugger-for-code-that-runs-on-the-cpu-and-the-gpu",
+      "title": "One debugger for code that runs on the CPU and the GPU",
+      "url": "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/",
+      "authors": [
+        "Meta"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you've chased a bug that starts in ordinary code and ends in a GPU kernel. It explains why ordinary debuggers can't follow it.",
+      "summary": "A debugger normally expects one process with one kind of processor. GPU code breaks that: different instructions, separate memory, and thousands of lanes that run in step and don't look like threads. Vendors answered with their own tools, such as ROCgdb and CUDA-GDB.\n\nMeta's version keeps the shared parts of the debugger in one place, and lets each hardware maker add only what's specific to its chips. Engineers from Meta and other companies have worked on it in the open.",
+      "gist": "Meta added a plugin design to LLDB that shows the CPU and the GPU as two processes in a single debugging session.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-11-09T17:00:12.000Z"
+    },
+    {
+      "id": "checking-that-a-plot-summary-is-true-for-half-the-price",
+      "title": "Checking that a plot summary is true, for half the price",
+      "url": "https://netflixtechblog.com/fact-checking-at-scale-building-a-more-accurate-and-efficient-synopsis-factuality-system-d7d85859d808",
+      "authors": [
+        "Netflix"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you use a model to check other text. Netflix cut the cost and got explanations that match what people would say.",
+      "summary": "A description has to tempt you without giving the plot away, and above all it has to be right. With thousands of titles in many languages, people can't check them all.\n\nThe current system gives a reasoning model everything known about a title and asks for a verdict. That's expensive, and its reasons often differ from those of human checkers. That matters because the reasons are used to correct mistakes. The new approach improves both the verdict and the explanation while using less.",
+      "gist": "Netflix's new checker for show descriptions costs 52.4% less per text, and is more accurate than the one it replaces.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-11-09T17:01:02.000Z"
+    },
+    {
+      "id": "one-model-simulates-sand-liquids-and-proteins",
+      "title": "One model simulates sand, liquids and proteins",
+      "url": "https://news.mit.edu/2026/single-ai-model-simulates-many-substances-behavior-1109",
+      "authors": [
+        "Adam Zewe"
+      ],
+      "source": "news",
+      "type": "research",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this for a hint of where simulation may go. Today every kind of physics needs its own program, and this is one model for many.",
+      "summary": "To simulate cloth, water or a protein, researchers usually write a separate program for each. This model learns how things move from examples and isn't given the equations.\n\nIt breaks everything down into particles and predicts where they go next. It can cope with materials and forces it didn't meet in training, and may allow different kinds of physics to be combined in one simulation. The researchers want something like GPT for simulation, and call this a first step.",
+      "gist": "WorldParticle treats every material as tiny particles and predicts each step, even for materials it wasn't trained on.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 4
+      },
+      "importance": 4.9,
+      "published": "2026-11-09T05:00:00.000Z"
+    }
+  ]
+}

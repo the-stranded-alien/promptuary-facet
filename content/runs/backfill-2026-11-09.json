@@ -1,0 +1,111 @@
+{
+  "day": "2026-11-09",
+  "at": "2026-11-09T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 4,
+    "hugging-face": 1,
+    "bair": 1,
+    "netflix": 1,
+    "meta-engineering": 1,
+    "discord": 2,
+    "spotify": 1,
+    "clickhouse": 7,
+    "import-ai": 1,
+    "mit-news": 2,
+    "hf-papers": 5,
+    "hacker-news": 39
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "claude-fable-5-2-and-mythos-5-2-are-faster-and-cost-less",
+      "source": "hacker-news",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "because": "New versions of a leading model with prices, limits and the difference between the two names explained.",
+      "impact": 8,
+      "importance": 8.8,
+      "also": []
+    },
+    {
+      "id": "amazon-swapped-sonnet-for-a-small-model-and-cut-the-cost-by",
+      "source": "hacker-news",
+      "url": "https://strandsagents.com/blog/amazon-saves-millions-replacing-sonnet-with-strands-decider/",
+      "because": "A real, high-volume case with the setup and numbers, for a job many teams give to a large model.",
+      "impact": 7,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "how-openai-stops-a-model-in-35-seconds",
+      "source": "openai",
+      "url": "https://openai.com/index/control-room",
+      "because": "A concrete design for a central stop button, including what happens when the button itself breaks.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "claude-designed-three-gadgets-and-the-circuits-worked-first",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/claude-electronics-design",
+      "because": "A test of AI on physical design, where a mistake shows up in a real object, carried out with an electronics company.",
+      "impact": 7,
+      "importance": 6.6,
+      "also": []
+    },
+    {
+      "id": "people-may-read-your-mail-if-you-connect-it-to-gemini",
+      "source": "hacker-news",
+      "url": "https://github.com/thisisme6598/gemini_files/",
+      "because": "Points to a change in Google's own help pages about who sees connected files, with the limits of the test stated.",
+      "impact": 7,
+      "importance": 8.6,
+      "also": []
+    },
+    {
+      "id": "muse-ember-metas-small-model-for-an-agents-routine-work",
+      "source": "hacker-news",
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "because": "A new option among small models, with price and scores against its two main rivals.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "one-debugger-for-code-that-runs-on-the-cpu-and-the-gpu",
+      "source": "meta-engineering",
+      "url": "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus/",
+      "because": "Open design work in LLDB that could replace separate debuggers for each GPU maker.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "checking-that-a-plot-summary-is-true-for-half-the-price",
+      "source": "netflix",
+      "url": "https://netflixtechblog.com/fact-checking-at-scale-building-a-more-accurate-and-efficient-synopsis-factuality-system-d7d85859d808",
+      "because": "A measured improvement to automatic fact-checking, useful beyond film descriptions.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "one-model-simulates-sand-liquids-and-proteins",
+      "source": "mit-news",
+      "url": "https://news.mit.edu/2026/single-ai-model-simulates-many-substances-behavior-1109",
+      "because": "A step towards one simulator for many physical systems, from researchers at several universities.",
+      "impact": 5,
+      "importance": 4.9,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "clickhouse",
+      "title": "The observability UI as we know it is dead. So what comes next?",
+      "url": "https://clickhouse.com/blog/observability-ui-is-dead-whats-next",
+      "reason": "Mostly an announcement of the company's own product."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "day": "2026-11-10",
+  "at": "2026-11-10T18:30:00.000Z",
+  "offered": {
+    "anthropic-news": 1,
+    "openai": 7,
+    "deepmind": 4,
+    "google-research": 1,
+    "hugging-face": 2,
+    "meta-engineering": 2,
+    "aws-architecture": 2,
+    "nvidia-developer": 5,
+    "tailscale": 2,
+    "neon": 1,
+    "go": 1,
+    "mit-news": 1,
+    "mozilla": 1,
+    "hf-papers": 5,
+    "hacker-news": 47
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "ai-agents-proved-the-code-that-protects-signal-messages",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/introducing-alphaproof-code/",
+      "because": "First formal proof of the running code of a widely used cryptographic protocol, with a clear account of who did what.",
+      "impact": 9,
+      "importance": 9.2,
+      "also": []
+    },
+    {
+      "id": "gemini-4-carbon-opens-to-everyone-at-the-same-price-as-argon",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/gemini-4-carbon-is-now-available/",
+      "because": "A new frontier model with its price, where it's strongest, and when the smaller model is the better choice.",
+      "impact": 8,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "net-11-brings-union-types-to-c",
+      "source": "hacker-news",
+      "url": "https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/",
+      "because": "A yearly release of a widely used platform, with a language feature developers have waited for.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "what-happened-to-freelance-work-after-chatgpt",
+      "source": "openai",
+      "url": "https://openai.com/index/ai-effect-on-freelance-work",
+      "because": "Data from a large marketplace on which kinds of work grew and shrank, with a fair warning about cause.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "e-means-finds-clusters-in-a-tenth-of-the-passes",
+      "source": "hacker-news",
+      "url": "https://e-means.github.io/",
+      "because": "A better algorithm for one of the most used methods in data work, tested on many datasets.",
+      "impact": 5,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "four-ways-generated-code-makes-a-system-fragile",
+      "source": "hacker-news",
+      "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
+      "because": "Concrete examples from someone who generates all their code and works on large systems.",
+      "impact": 5,
+      "importance": 7.8,
+      "also": []
+    },
+    {
+      "id": "tlx-gives-triton-programmers-more-control-over-the-gpu",
+      "source": "meta-engineering",
+      "url": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
+      "because": "An open extension used in production that deals with the gap between easy GPU programming and full control.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "letting-teams-switch-regions-without-asking-for-permission",
+      "source": "aws-architecture",
+      "url": "https://aws.amazon.com/blogs/architecture/self-service-regional-failover-with-amazon-application-recovery-controller-region-switch-and-centralized-ingress-controls/",
+      "because": "A pattern for disaster recovery in regulated companies, where one team's gate holds up everyone else's plan.",
+      "impact": 4,
+      "importance": 5.8,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Smart home devices should work without the internet",
+      "url": "https://docodethatmatters.com/home-automation-overnight-success/",
+      "reason": "Written in October."
+    }
+  ]
+}

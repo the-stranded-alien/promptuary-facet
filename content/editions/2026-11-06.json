@@ -252,6 +252,58 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=50389333",
       "importance": 7.5,
       "published": "2026-11-06T07:40:35.000Z"
+    },
+    {
+      "id": "outlook-com-turned-away-mail-from-small-senders-for-four-day",
+      "title": "Outlook.com turned away mail from small senders for four days",
+      "url": "https://mailroute.net/blog/outlook-rejecting-email-without-dmarc",
+      "authors": [
+        "MailRoute"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if your domain sends any mail at all and has no DMARC record. Adding one line of DNS would have got your messages through.",
+      "summary": "Mail to Outlook.com, Hotmail, Live and MSN addresses bounced with a message about missing authentication records. Most of the affected domains had working SPF, and many had DKIM. What they lacked was the DMARC record that connects the two to the sender's address.\n\nMicrosoft's published rules only ask this of domains that send more than 5,000 messages a day, but even a single reply from a small office could bounce. It says an update to its spam rules was wrong. The article was corrected afterwards, and still recommends the record.",
+      "gist": "From 5 to 9 November, Outlook.com refused mail from some domains without DMARC. Microsoft called it a mistake and undid it.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50416158",
+      "importance": 7.9,
+      "published": "2026-11-06T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "getting-into-metas-ray-ban-glasses-through-their-update",
+      "title": "Getting into Meta's Ray-Ban glasses through their update",
+      "url": "https://p0pcycle.com/2026/11/06/hacking-the-meta-ray-ban-smartglasses/",
+      "authors": [],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this to follow a security researcher step by step. It starts with the phone app, not with a screwdriver.",
+      "summary": "The author borrowed a pair from a relative and didn't want to take them apart. The app that controls the glasses offered an update, so they looked at how it asks for one, and found the address of the file.\n\nThat was only a partial update. The request had a setting for the full version, which the app always leaves off. Switching it on gave the researcher everything. Meta was told about the hole and paid a reward, after some discussion about how much.",
+      "gist": "By changing one value in the phone app's request, a researcher got the glasses' full firmware, and later ran code on them.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50406224",
+      "importance": 6.8,
+      "published": "2026-11-06T17:51:45.000Z",
+      "tags": [
+        "security"
+      ]
     }
   ]
 }

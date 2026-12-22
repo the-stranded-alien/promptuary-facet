@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { CheckCircle, Link as LinkIcon, More, Rss, Settings } from "@/icons";
-import { ALL } from "@/lib/facets";
+import { ALL, hueOf } from "@/lib/facets";
+import { FacetMark } from "./FacetPattern";
 import { useFacet } from "./FacetProvider";
 import { Menu, type MenuEntry } from "./ui";
 
@@ -38,8 +39,8 @@ export function FacetTabs({ counts }: { counts: Record<string, number | undefine
     <div className="f-facets">
       <div ref={row} className="row" role="group" aria-label="Facets">
         {facets.map((f) => (
-          <button key={f.id} type="button" aria-pressed={f.id === facet.id} data-empty={counts[f.id] === 0 || undefined} onClick={() => setFacet(f.id)}>
-            {f.name}{counts[f.id] !== undefined && <> <span className="n">{counts[f.id]}</span></>}
+          <button key={f.id} type="button" className={f.id === facet.id ? "f-face" : undefined} data-facet={hueOf(f.id)} aria-pressed={f.id === facet.id} data-empty={counts[f.id] === 0 || undefined} onClick={() => setFacet(f.id)}>
+            <FacetMark hue={hueOf(f.id)} every={f.id === ALL.id} />{f.name}{counts[f.id] !== undefined && <> <span className="n">{counts[f.id]}</span></>}
           </button>
         ))}
       </div>

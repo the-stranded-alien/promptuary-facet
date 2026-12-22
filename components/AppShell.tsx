@@ -31,7 +31,7 @@ function Header() {
   const router = useRouter();
   const themeLabel = `Switch to ${otherTheme.label} theme`;
   return (
-    <header className="f-header f-face" data-facet="ink">
+    <header className="f-header">
       <Link href="/" className="f-lockup" aria-label="Promptuary Facet, latest edition">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimiser */}
         <img src="/promptuary-mark.svg" alt="" width={26} height={26} />

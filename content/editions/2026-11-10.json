@@ -1,0 +1,209 @@
+{
+  "date": "2026-11-10",
+  "title": "Proved, not promised",
+  "intro": "The code behind Signal's encryption is now mathematically proved, Google's strongest model opens to everyone, and .NET 11 arrives.",
+  "stories": [
+    {
+      "id": "ai-agents-proved-the-code-that-protects-signal-messages",
+      "title": "AI agents proved the code that protects Signal messages",
+      "url": "https://deepmind.google/blog/introducing-alphaproof-code/",
+      "authors": [
+        "Pushmeet Kohli",
+        "Swarat Chaudhuri"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this for the strongest result yet in proving software correct. It covers the compiled code, where most proofs stop at the design.",
+      "summary": "Experts have analysed protocols like this for decades, mostly on paper. A flaw in the program itself could still get through. Google DeepMind's AlphaProof Code went down to what's really run.\n\nPeople and models wrote the security goals as formal statements together, and experts reviewed every one. Agents then produced the proofs, which Lean checks by itself, and marked the parts that needed a human eye. The team says no method had proved the implementation of such a widely used protocol before.",
+      "gist": "Agents wrote over six million lines of Lean to prove key security properties of Signal's code. People checked about one percent.",
+      "scores": {
+        "interest": 10,
+        "depth": 9,
+        "novelty": 10,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50439193",
+      "importance": 9.2,
+      "published": "2026-11-10T12:02:28.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Mathematicians and AI have proved that Signal's code does its job",
+        "whyRead": "Read this to know why this matters for private messages: it's the difference between testing a lock and proving it can't be picked in certain ways.",
+        "summary": "Signal and Google Messages use the same method to keep chats private. Billions of conversations depend on it. Until now, experts had checked the idea behind it, but not proved every step of the real program.\n\nGoogle DeepMind let AI agents write that proof, over six million lines long. A computer checks each line. People made sure the right things were being proved. It doesn't protect you if someone takes your phone, but the code itself now stands on firmer ground."
+      }
+    },
+    {
+      "id": "gemini-4-carbon-opens-to-everyone-at-the-same-price-as-argon",
+      "title": "Gemini 4 Carbon opens to everyone, at the same price as Argon",
+      "url": "https://deepmind.google/blog/gemini-4-carbon-is-now-available/",
+      "authors": [
+        "Google DeepMind"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if you choose models for a team. Google is clear that Argon is still right for most work, and says what Carbon is for.",
+      "summary": "Security teams have had Carbon for two weeks. Now it's in the API, the Gemini app and Search for people on the Ultra plan. It uses more tokens than Argon to explore and check its work, so it's meant for long coding tasks, debugging and research.\n\nGoogle says it leads several tests of real work at less than half the cost per task of the next best model from another company. In Antigravity, a preview called /swarm lets one prompt start a team of agents. The price is described as introductory.",
+      "gist": "Carbon costs $2 per million input tokens and $10 per million output tokens, and thinks longer than Argon on hard problems.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50442303",
+      "importance": 8.5,
+      "published": "2026-11-10T16:03:47.000Z"
+    },
+    {
+      "id": "net-11-brings-union-types-to-c",
+      "title": ".NET 11 brings union types to C#",
+      "url": "https://devblogs.microsoft.com/dotnet/announcing-dotnet-11/",
+      "authors": [
+        "Microsoft"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you write C#. Union types let the compiler tell you when you've forgotten a case, and there's a choice to make about support.",
+      "summary": "With union types and closed hierarchies you can list every form a value may take, and the compiler checks that your code handles each one. The command line starts faster, and builds reuse a server that's already warm.\n\nASP.NET Core gets validation that can wait for other work, and apps for phones now run on CoreCLR by default. This is a short-term release. .NET 10 keeps its long-term support, so there's no need to hurry if you prefer to stay there.",
+      "gist": ".NET 11 is out with C# 15 union types, faster commands and built-in Zstandard compression. It's supported for two years.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50442225",
+      "importance": 8.1,
+      "published": "2026-11-10T16:11:00.000Z"
+    },
+    {
+      "id": "what-happened-to-freelance-work-after-chatgpt",
+      "title": "What happened to freelance work after ChatGPT",
+      "url": "https://openai.com/index/ai-effect-on-freelance-work",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you freelance or hire freelancers. The familiar small jobs are losing ground, and mixed projects with bigger budgets are gaining.",
+      "summary": "OpenAI and Upwork compared what people ask ChatGPT for with what clients post as jobs. Writing is a much larger part of ChatGPT use, while video and animation are larger parts of the job posts.\n\nProjects involving AI bring several skills together and come with larger budgets and more hours. Freelance jobs are short, so changes show up here before they reach national statistics. In 20 kinds of work the pattern was reversed, and the authors say ChatGPT alone doesn't explain the shifts. OpenAI has an interest in how this is told.",
+      "gist": "In 43 of 63 kinds of work on Upwork, what people do a lot with ChatGPT lost share, and what they rarely do gained.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.5,
+      "published": "2026-11-10T07:00:00.000Z",
+      "plain": {
+        "title": "Is AI taking freelance jobs?",
+        "whyRead": "Read this for numbers instead of guesses. The answer is that the kind of work is changing.",
+        "summary": "OpenAI and the job site Upwork looked at which jobs people offer to freelancers. Work that many people now do with ChatGPT, such as some writing, makes up a smaller part than before. Video and animation make up more.\n\nJobs that involve AI are often larger and better funded. It isn't a simple story, though. In about a third of the areas the opposite happened. And OpenAI makes ChatGPT, so it isn't a neutral observer."
+      }
+    },
+    {
+      "id": "e-means-finds-clusters-in-a-tenth-of-the-passes",
+      "title": "E-means finds clusters in a tenth of the passes",
+      "url": "https://e-means.github.io/",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if k-means is part of your pipeline. This one asks for no tuning, and the authors report better results as well as shorter runs.",
+      "summary": "K-means splits points into groups, and it's one of the few methods in machine learning that still goes through all the data for every update. Versions that use small batches exist, but mostly follow a rule from 1967.\n\nE-means updates its centres with moving averages and sets its own batch and step sizes. The authors estimate it's 17 to 32 times faster on a GPU than the best existing version, and 8 to 12 times on a CPU against Faiss. Two settings didn't get there within 5 passes.",
+      "gist": "On 13 of 15 settings, e-means beat 25 passes of the usual k-means in 1 to 2.6 passes over the data.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50429734",
+      "importance": 7.3,
+      "published": "2026-11-09T18:45:43.000Z"
+    },
+    {
+      "id": "four-ways-generated-code-makes-a-system-fragile",
+      "title": "Four ways generated code makes a system fragile",
+      "url": "https://evanxmerz.com/post/ai-usage-generates-a-fragile-codebase/",
+      "authors": [],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if your team merges a lot of generated code. The author uses AI for all of theirs, so this isn't a complaint from the outside.",
+      "summary": "The author worked at Meta and now works at another large company, where generating everything is expected. They see AI solve problems that fit in its view and miss those that only show up over time.\n\nShallow tests come first: plenty for trivial methods, few for what people care about, and end-to-end tests that only repeat cases that were already covered. One of the best programmers on the team nearly merged code that used JavaScript events for a simple hover effect. It's one person's experience, and it's specific enough to check against your own code.",
+      "gist": "AI writes many tests that check very little, says an engineer who now generates 100% of their code.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 4,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50438318",
+      "importance": 7.8,
+      "published": "2026-11-10T10:25:58.000Z"
+    },
+    {
+      "id": "tlx-gives-triton-programmers-more-control-over-the-gpu",
+      "title": "TLX gives Triton programmers more control over the GPU",
+      "url": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/",
+      "authors": [
+        "Meta"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you write GPU kernels in Triton and have hit its limits. You can take control of the parts that matter and leave the rest.",
+      "summary": "New GPUs are fastest when groups of threads specialise, some moving data while others calculate. High-level tools hide that, and low-level ones make every kernel slow to write.\n\nTLX adds explicit control over those groups to Triton, on both NVIDIA and AMD hardware. Much of Meta's production code for GPUs is already written in Triton, so gains there spread widely. It's in use for recommendation systems and for training large language models.",
+      "gist": "Meta's open extension to Triton lets engineers say which groups of GPU threads do what, without leaving Python-like code.",
+      "scores": {
+        "interest": 5,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-11-10T16:59:31.000Z"
+    },
+    {
+      "id": "letting-teams-switch-regions-without-asking-for-permission",
+      "title": "Letting teams switch regions without asking for permission",
+      "url": "https://aws.amazon.com/blogs/architecture/self-service-regional-failover-with-amazon-application-recovery-controller-region-switch-and-centralized-ingress-controls/",
+      "authors": [
+        "Greg Willson"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "agreement",
+      "whyRead": "Read this if your recovery plan includes the words “ask the network team”. It shows how to keep the central checks and lose the wait.",
+      "summary": "Banks and hospitals often send all incoming traffic through central servers that check it. That's good for security, but a team that promised quick recovery can't switch regions by itself.\n\nAWS describes a set-up in which application teams run their own switch while the central checks stay in place. A parent plan can start every team's plan in order when a whole region is in trouble. It uses several AWS services, so the idea travels better than the details.",
+      "gist": "Each team gets its own plan for moving to another region, and a parent plan can run all of them together.",
+      "scores": {
+        "interest": 4,
+        "depth": 7,
+        "novelty": 4,
+        "utility": 7
+      },
+      "importance": 5.8,
+      "published": "2026-11-10T16:48:09.000Z",
+      "tags": [
+        "reliability"
+      ]
+    }
+  ]
+}

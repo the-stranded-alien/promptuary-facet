@@ -165,6 +165,157 @@
         "whyRead": "Read this to understand why a company saying it does not keep your data is not always enough.",
         "summary": "OpenRouter is a service that sends people's questions to many different AI models. It has added a stricter option that only uses providers who promise not to keep a copy of what you send, and who are checked by outside auditors. The company says this covers 127 models at launch.\n\nOpenRouter says a promise alone can fail by accident, for example when a system keeps an activity log or a crash report that contains the text. Under the new option, providers are checked regularly, according to OpenRouter."
       }
+    },
+    {
+      "id": "claude-opus-5-6-and-sonnet-5-6-arrive-with-a-ban-on-llm-pret",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 arrive with a ban on LLM pretraining research",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "authors": [
+        "Simon Willison"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you build on Claude or do model research, because the usage rules for the next Opus model are changing.",
+      "summary": "Simon Willison reports that Anthropic released Claude Sonnet 5.6 and Claude Opus 5.6 on 21 December. They cost the same as their predecessors. He describes them as major upgrades in capability, and says Anthropic subscribers get doubled usage limits and a free reset over the holidays.\n\nHe says the release is overshadowed by an announcement from Anthropic co-founder Sam McCandlish: from the next Opus model, Claude will block research on LLM pretraining. Anthropic frames this as a safety measure and says its own research models don't have the limit. Willison reads it as a way to keep outside researchers from catching up. He says the policy has been badly received, and that a license called MITNC-1.0 (\"MIT + NO CLAUDE\") has appeared in about 11,000 repositories. Anthropic's benchmark results are self-reported.",
+      "gist": "Anthropic released Claude Sonnet 5.6 and Opus 5.6 at unchanged prices, and says the next Opus will block pretraining research.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 5.1,
+      "published": "2026-12-21T23:47:39.000Z",
+      "plain": {
+        "title": "Anthropic's new Claude models come with a new limit on what they will help with",
+        "whyRead": "Read this to understand why some people are upset about the latest Claude update.",
+        "summary": "Anthropic has released two new versions of its Claude AI, called Sonnet 5.6 and Opus 5.6. They cost the same as the old ones, and the company says they are much better.\n\nThe company has also said its next top model will refuse to help with research on how to build new AI models. Anthropic says this is about safety. Blogger Simon Willison thinks it also stops outsiders from catching up. Many developers are unhappy about it."
+      }
+    },
+    {
+      "id": "openai-now-requires-an-approved-safety-case-before-any-resea",
+      "title": "OpenAI now requires an approved safety case before any research job that runs a model",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "authors": [
+        "OpenAI"
+      ],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you run risky AI workloads and want to see how one lab gates them before they start.",
+      "summary": "OpenAI says it began requiring safety cases for novel research workloads after the Hugging Face incident. It now says every research job involving inference must have an approved safety case before it can run, and a central tracking system called Control Room enforces this.\n\nEach case answers three questions: how aligned the model checkpoints are, whether the workload's perimeter limits model egress, and whether the model can be monitored for undesired behavior. Owners back the case with red-teaming and evaluations, and research and safety leads review it, with other bodies as required. OpenAI says the process cost research speed at first, and that more evidence has let it decide which experiments need extra review. It also publishes a redacted safety case for a recent frontier training run. These are OpenAI's own descriptions.",
+      "gist": "OpenAI says every research job that runs inference now needs an approved safety case, enforced by a system called Control Room.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.3,
+      "published": "2026-12-22T12:00:00.000Z"
+    },
+    {
+      "id": "intellect-4-an-open-284b-model-post-trained-for-long-agentic",
+      "title": "INTELLECT-4: an open 284B model post-trained for long agentic work",
+      "url": "https://arxiv.org/abs/2612.35428",
+      "authors": [
+        "Prime Intellect Team"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if you train or evaluate agent models and want an open stack covering data, RL and the agent harness.",
+      "summary": "The authors post-train a 284B-parameter mixture-of-experts model from DeepSeek-V4-Flash-Base on one stack covering data generation, supervised fine-tuning, asynchronous reinforcement learning and evaluation. The RL phase ran 1,130 steps over 9.5 days on 456 B200 GPUs. They release the weights on Hugging Face along with the prime-rl, verifiers and prime-agent code.\n\nThe model is trained inside prime-agent, where it works as a recursive language model: it writes Python in a persistent kernel, calls tools from code, compacts context beyond its window and hands subtasks to sub-agents. The authors report that it beats DeepSeek-V4-Flash-0731, post-trained from the same base, on 13 of 14 agentic benchmarks, and ranks first overall among six open-weight models they evaluated. They also report that running in its native harness gives the best pass rate for the cost. These are the authors' own results, taken from the abstract.",
+      "gist": "Prime Intellect released an open 284B agent model and says it beats the model it started from on 13 of 14 suites.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.8,
+      "published": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "id": "population-serving-letting-a-deployed-model-learn-from-the-i",
+      "title": "Population serving: letting a deployed model learn from the inference compute it already uses",
+      "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/",
+      "authors": [
+        "C.K. Wolfe"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you serve models at scale and wonder whether serving traffic could improve them without extra training compute.",
+      "summary": "The post proposes population serving. Instead of giving every user the same weights, a service adds a small amount of Gaussian noise to a source model to create a population of N perturbed copies. Each copy handles a share of users, and its quality is judged from the real requests it gets. Periodically the copies are merged into a new source model, and a fresh population is drawn.\n\nThe authors argue that backpropagation would make inference more expensive, which is unacceptable when compute is short, so they use Evolution Strategies, a gradient-free method that has recently been shown to work for fine-tuning LLMs. I read only the first part of the post, which sets out the idea, so I can't report their results here.",
+      "gist": "Berkeley researchers propose serving many noisy copies of one model, scoring each on real traffic, and merging them.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 4
+      },
+      "importance": 5.5,
+      "published": "2026-12-21T20:54:00.000Z"
+    },
+    {
+      "id": "openai-releases-gpt-6-2-cyber-to-vetted-defenders-and-loosen",
+      "title": "OpenAI releases GPT-6.2 Cyber to vetted defenders and loosens some guardrails",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "authors": [
+        "Tim Fernholz"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this if you work in security and want to know what OpenAI's new defender model does and who can use it.",
+      "summary": "TechCrunch reports that OpenAI released GPT-6.2 Cyber on Monday to select teams in its Daybreak Red program, a tier for vetted defenders. OpenAI says it is relaxing guardrails that kept security professionals from using its models effectively. The company says it also plans to add more organizations to Daybreak Blue, its lower-tier partnership program.\n\nOn the ExploitBench Plus test, OpenAI says its new model outscored three rivals: its own GPT-6.3 Astra, Gemini Titanium from Google and Claude Mythos 5.2. It also says the model needs very little human direction. OpenAI also claims that GPT-6.2 Cyber and GPT-6.3 Astra each found flaws in the Windows kernel that it values at over $1 million in bounties. These are the company's claims. TechCrunch notes that OpenAI didn't say what the model costs, and that its benchmark data shows it used twice as many tokens as GPT-6.3 Astra.",
+      "gist": "OpenAI released GPT-6.2 Cyber to vetted teams in its Daybreak Red program and says it is relaxing some guardrails.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 4.6,
+      "published": "2026-12-21T21:35:40.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "OpenAI gives security teams a stronger AI tool for finding software flaws",
+        "whyRead": "Read this to see how AI companies are handing hacking-style skills to defenders.",
+        "summary": "OpenAI has released a new AI model for computer security work, and only checked security teams can use it. The company says it is also easing some of the limits that stopped defenders from using its AI.\n\nOpenAI says the model is better at turning known software flaws into working attacks than rivals, which helps defenders test their own systems. The company did not say what it costs. Microsoft's chief executive has said companies should not have to keep paying more just to stay as safe as before."
+      }
+    },
+    {
+      "id": "physicist-ben-safdi-on-using-claude-to-design-a-cheaper-dark",
+      "title": "Physicist Ben Safdi on using Claude to design a cheaper dark matter experiment",
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "authors": [
+        "Ben Safdi"
+      ],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this to see what a scientist says Claude did in a real research project, and what it didn't do.",
+      "summary": "Ben Safdi, a particle physicist at UC Berkeley, writes on Anthropic's site that he and collaborators worked with Claude this fall to design the Cal Axion LC (CAL) experiment, which searches for axions as a possible form of dark matter. He says such experiments have cost on the order of $100 million, and that the new design could make it about half as expensive.\n\nHe says Claude helped develop a code package of hundreds of thousands of lines of C++ and Python that replaces proprietary code for modeling axion detectors, and that the team used it to optimize the design. His title says Claude won't find dark matter, only help. This is the researcher's own account, published by Anthropic, and I read only the opening part of it.",
+      "gist": "A Berkeley physicist says Claude helped design a dark matter experiment that could cost about half as much.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 4
+      },
+      "importance": 5.6,
+      "published": "2026-12-22T00:00:00.000Z"
     }
   ]
 }

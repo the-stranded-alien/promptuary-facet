@@ -1,0 +1,259 @@
+{
+  "day": "2026-12-23",
+  "at": "2026-12-23T06:31:58.295Z",
+  "offered": {
+    "hacker-news": 11,
+    "anthropic-news": 0,
+    "anthropic-research": 1,
+    "openai": 3,
+    "deepmind": 0,
+    "google-research": 1,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 2,
+    "hf-papers": 17,
+    "arxiv-ai": 15,
+    "arxiv-systems": 15,
+    "cloudflare": 1,
+    "github-engineering": 1,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 1,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 1,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 5,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 0,
+    "duckdb": 1,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 7,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 2,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 1,
+    "github-trending": 15,
+    "techcrunch-ai": 10,
+    "mit-tech-review": 4,
+    "404-media": 1,
+    "ieee-spectrum": 1,
+    "mit-news": 2,
+    "quanta": 0,
+    "eff": 3,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [
+    "netflix"
+  ],
+  "picked": [
+    {
+      "id": "claude-opus-5-6-and-sonnet-5-6-arrive-with-a-ban-on-llm-pret",
+      "source": "simon-willison",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "because": "Reports new model releases and a usage restriction that changes what builders can do with Claude, with a first-hand reading of the reaction.",
+      "impact": 7,
+      "importance": 5.1,
+      "also": []
+    },
+    {
+      "id": "openai-now-requires-an-approved-safety-case-before-any-resea",
+      "source": "openai",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "because": "Describes a concrete internal control, with its three questions and its enforcement system, and publishes a redacted example.",
+      "impact": 6,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "intellect-4-an-open-284b-model-post-trained-for-long-agentic",
+      "source": "hf-papers",
+      "url": "https://arxiv.org/abs/2612.35428",
+      "because": "Open weights and the full training stack for agent models, with measured results on 14 agentic benchmarks.",
+      "impact": 6,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "population-serving-letting-a-deployed-model-learn-from-the-i",
+      "source": "bair",
+      "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/",
+      "because": "Proposes a concrete gradient-free method for learning during serving without raising inference cost.",
+      "impact": 5,
+      "importance": 5.5,
+      "also": []
+    },
+    {
+      "id": "openai-releases-gpt-6-2-cyber-to-vetted-defenders-and-loosen",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "because": "Security teams learn what the new model is limited to, what OpenAI says it scored, and that guardrails are being relaxed for defenders.",
+      "impact": 6,
+      "importance": 4.6,
+      "also": []
+    },
+    {
+      "id": "physicist-ben-safdi-on-using-claude-to-design-a-cheaper-dark",
+      "source": "anthropic-research",
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "because": "A first-hand account of using a model to write a large simulation code base and to cut the cost of an experiment.",
+      "impact": 5,
+      "importance": 5.6,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "mistral",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "reason": "Announces a new research team and its goals, with little about methods or results yet."
+    },
+    {
+      "source": "krebs",
+      "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge",
+      "url": "https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/",
+      "reason": "A criminal case against a hacking group, which readers can't act on."
+    },
+    {
+      "source": "techcrunch-ai",
+      "title": "Are we in the middle of the next crypto war?",
+      "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+      "reason": "A policy dispute between cryptographers and the government, and I read only part of it."
+    },
+    {
+      "source": "simon-willison",
+      "title": "datasette-export-database 0.3a3",
+      "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+      "reason": "A one-line alpha release note for a small plugin, with no detail on the bug."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Anthropic's Crypto-Notes",
+      "url": "https://github.com/anthropics/crypto-notes",
+      "reason": "A repository front page with no readable content to write from."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261223/p2#a261223p2",
+      "result": "none",
+      "reason": "I couldn't find JFrog's original report, only other firms' coverage of similar campaigns."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261223/p1#a261223p1",
+      "result": "none",
+      "reason": "No original Anthropic page was found."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261222/p55#a261222p55",
+      "result": "none",
+      "reason": "Searching found no report of this event, so I can't verify it."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261222/p54#a261222p54",
+      "result": "none",
+      "reason": "Chip policy and business news, on the skip list."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261222/p53#a261222p53",
+      "result": "none",
+      "reason": "Chip export politics, not about how to build software."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261222/p52#a261222p52",
+      "result": "none",
+      "reason": "A legal settlement, not about building software."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261222/p51#a261222p51",
+      "result": "none",
+      "reason": "Trade policy politics."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261222/p50#a261222p50",
+      "result": "none",
+      "reason": "Crypto finance and politics, not relevant."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261222/p49#a261222p49",
+      "result": "passed"
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261222/p48#a261222p48",
+      "result": "none",
+      "reason": "A surveillance company investigation that is not a tech change for readers."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261222/p47#a261222p47",
+      "result": "none",
+      "reason": "Politics of a chip export bill."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261222/p46#a261222p46",
+      "result": "none",
+      "reason": "Company finances, on the skip list."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-22",
+      "result": "picked"
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-22",
+      "result": "none",
+      "reason": "A rocket flight, outside the topics."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-22",
+      "result": "none",
+      "reason": "No original article found."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-22",
+      "result": "picked"
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-22",
+      "result": "none",
+      "reason": "Only an invitation-only preview was found, with no original post."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-22",
+      "result": "picked"
+    }
+  ]
+}

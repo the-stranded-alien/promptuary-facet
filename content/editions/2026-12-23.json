@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-23",
+  "title": "Agents on both sides of the wall",
+  "intro": "Cloudflare describes AI-driven attacks and a firewall built to spot them, DeepMind describes a guard for agents, and two engineering write-ups cover a sandbox gap and a memory-limit surprise.",
+  "stories": [
+    {
+      "id": "cloudflares-front-line-view-of-ai-driven-attacks-test-sites",
+      "title": "Cloudflare's front-line view of AI-driven attacks: test sites, stolen tokens and error messages",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "authors": [
+        "Blake Darché",
+        "Grant Bourzikas",
+        "Tom De Stefano"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "whyRead": "Read this if you run staging, preview or test sites, or issue API tokens. Cloudflare's incident team shows how automated attack tools worked through one real compromise.",
+      "summary": "Cloudflare's incident response team reports that calls have risen 3,000% since December 1, and says it saw several threat actors using agentic offensive frameworks. It says they focus on staging, development and test sites, which often lack production-level monitoring but can hold production code, credentials or cloned data. Its anonymized case study walks through about a day of activity, including guessable numbered pull-request preview URLs and a custom domain that was also reachable at its default platform address without the same protections.\n\nThe team also describes agents using error messages as instructions. In one 22-minute example, an attacker spread across 35 rotating Tor IPs fixed its request step by step as the server returned a 415, then a 400, then a 500. Cloudflare reports one read-only token pulling more than 28 GB in roughly 10 hours, which a rate limit slowed, and says attacks are shifting from SQL injection towards business logic flaws. Its advice includes giving non-production systems production-level security or an identity-gated edge, and validating API request payloads.",
+      "gist": "Cloudflare says AI-driven attackers now go after test sites, stolen tokens and logic flaws, and incident calls are up 3,000%.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.9,
+      "published": "2026-12-22T17:10:18.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Hackers are using AI tools to break into company websites, says Cloudflare",
+        "whyRead": "Read this to see how automated attacks now work and why a company's forgotten test sites can be the weak spot.",
+        "summary": "Cloudflare, a company that protects websites, says attacks run by AI tools have surged. It reports that the number of calls it gets from companies dealing with a break-in has gone up 3,000% since December 1.\n\nCloudflare says the attackers often skip the main website and go after test and preview copies of it, which are usually less protected but can still hold real passwords or customer data. It also says the tools read the error messages a website shows and use them as hints, trying again until something works. In one case it describes, a single stolen access key was used to copy more than 28 GB of data over about 10 hours. Cloudflare's advice is to protect test sites as carefully as the real one."
+      }
+    },
+    {
+      "id": "cloudflare-autonomous-waf-spotting-scanner-campaigns-by-thei",
+      "title": "Cloudflare Autonomous WAF: spotting scanner campaigns by their pattern over time",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "authors": [
+        "Juan Miguel Cejuela",
+        "Denzil Correa",
+        "Daniele Molteni"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "whyRead": "Read this to see why a request-by-request firewall misses automated scanners that look harmless one request at a time, and what Cloudflare is trying instead.",
+      "summary": "Cloudflare says automated attack frameworks string together ready-made scanners, pull API routes out of a site's front-end code, and keep swapping tools and IP addresses. It reports that most of their requests match no signature and look harmless alone. Its example is one client requesting /backup.zip, /db.sql and /.env, trying passwords on the login page, then calling /api/admin/users, and carrying on from a new IP with a different TLS fingerprint after a block.\n\nAutonomous WAF is Cloudflare's answer: it studies a zone's traffic over time to find odd behaviour, multi-request attacks and automated vulnerability scanning. The first version is a closed beta that notifies the application owner and suggests a WAF rule. It does not block or challenge traffic by default. Cloudflare says it plans to automate more of the loop before general availability. How well it works is Cloudflare's claim; the post gives no detection results.",
+      "gist": "Cloudflare's new Autonomous WAF watches a zone's traffic over time to flag scanner campaigns and suggest a blocking rule.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-12-22T20:50:57.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-missing-flag-let-lean-web-editor-sessions-read-each-others",
+      "title": "A missing flag let Lean web editor sessions read each other's messages",
+      "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+      "authors": [
+        "Trail of Bits"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "tools",
+      "whyRead": "Read this if you run untrusted code in sandboxes on shared machines. One missing Bubblewrap option let separate sessions share an IPC namespace.",
+      "summary": "Trail of Bits reports a sandbox escape in the Lean web editor at live.lean-lang.org. The launch script for its Bubblewrap sandbox omitted --unshare-ipc, so separate sessions could share an IPC namespace. In their test, a System V message queue created in one session, with owner-only permissions, could be read from another session. They say they showed a breach of isolation between sessions, not access to the host or elevated privileges.\n\nLean fixed it last month by adding the flag. Trail of Bits says it found the bug during a one-week campaign for the Lean FRO using OpenAI models, which also turned up other, mostly fixed, bugs in the runtime, standard library and an external kernel called Con-leche. Its advice is to define what sandboxed sessions may share and test whether they can reach private resources.",
+      "gist": "Trail of Bits found that Lean's web editor sandbox lacked --unshare-ipc, so one session could read another's messages.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6,
+      "published": "2026-12-22T12:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "strict-memory-overcommit-on-postgres-how-a-ruby-upgrade-stop",
+      "title": "Strict memory overcommit on Postgres: how a Ruby upgrade stopped metrics",
+      "url": "https://clickhouse.com/blog/lessons-from-strict-overcommit-on-postgres",
+      "authors": [
+        "ClickHouse"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "whyRead": "Read this if you run Postgres or other services with vm.overcommit_memory=2. It shows how one large virtual-memory request can block a process even with free RAM.",
+      "summary": "ClickHouse runs its Managed Postgres with strict memory overcommit (vm.overcommit_memory=2). It says this means only the query that asked for too much memory fails, instead of the OOM killer ending a backend and dropping every client. The catch it describes is that all programs on the VM share the commit limit, so Linux can refuse to start a process even with RAM free.\n\nIn October, smaller VMs stopped reporting metrics. The kernel log showed a refused 920 MB allocation from the pg_stat_ch exporter and another of 128 KiB from Ruby. The cause was Ruby on Ubuntu 26.04, which brought Ruby from 3.0.2 to 3.3.8. Both versions used about 11 MB of RAM, but strace showed Ruby 3.3.8 asking for 384 MiB in one mmap, which counted fully against the limit because the mapping was private and writable. The post goes on to cover how they reduced the footprint.",
+      "gist": "With strict overcommit, ClickHouse found Ruby 3.3.8 asking for 384 MiB at startup and stalling metrics on small VMs.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 5.8,
+      "published": "2026-12-22T16:34:02.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "google-deepminds-security-oversight-agent-checks-what-ai-age",
+      "title": "Google DeepMind's security oversight agent checks what AI agents do before they act",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "authors": [
+        "Pushmeet Kohli",
+        "Raluca Ada Popa"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "whyRead": "Read this if you build agents that run commands or read outside content. It describes mixing fixed security rules with selective AI judgement to stop prompt injection.",
+      "summary": "Google DeepMind describes a security oversight agent that sits beside an autonomous agent and reviews each real action in a multi-step workflow before it runs, not just the prompts and outputs. The authors argue that static rules struggle with open-ended tasks and that standalone AI monitors can be fooled, so it pairs rule-based code and security tools with selective AI reasoning.\n\nPer the post, ordinary actions go through without interruption, threats it detects are meant to be stopped automatically, and high-stakes moves for example deleting unsaved work or sending data to a site it does not know are meant to wait for approval or be halted. DeepMind says tens of millions of live developer actions inside Google are already covered, and it has started a rollout for individuals in Google Antigravity's Auto mode. These are the company's own claims and it published an early assessment and a white paper.",
+      "gist": "DeepMind says its oversight agent screens agent actions mid-workflow to block prompt injection, and shares an early assessment.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.1,
+      "published": "2026-12-22T14:02:46.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "openrouter-adds-verified-zdr-a-stricter-zero-data-retention",
+      "title": "OpenRouter adds Verified ZDR, a stricter zero data retention tier",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+      "authors": [
+        "OpenRouter"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "whyRead": "Read this if you send private prompts through a model router. It explains why a provider's promise not to keep data is not the same as proof, and how OpenRouter checks.",
+      "summary": "OpenRouter has launched Verified ZDR, a tier above its standard zero data retention. Turning it on sends requests only to providers that meet a higher bar, across 127 models on day one, the company says. It argues that contracts only show what a provider promised, and that a copy can be kept by accident, for instance through logging that stays on, debug settings, crash dumps, caches without expiry or mirroring.\n\nProviders qualify by passing a quarterly independent audit against OpenRouter's ZDR definition, with Modal the first. Major clouds and first-party labs such as Google Vertex, Amazon Bedrock and OpenAI can qualify through Stripe's vendor security assessment instead. These are OpenRouter's own descriptions of its program.",
+      "gist": "OpenRouter says Verified ZDR routes requests only to providers that pass audits, covering 127 models on day one.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51012951",
+      "importance": 7.2,
+      "published": "2026-12-22T20:33:31.000Z",
+      "plain": {
+        "title": "AI router OpenRouter adds a stricter promise that your chats are not stored",
+        "whyRead": "Read this to understand why a company saying it does not keep your data is not always enough.",
+        "summary": "OpenRouter is a service that sends people's questions to many different AI models. It has added a stricter option that only uses providers who promise not to keep a copy of what you send, and who are checked by outside auditors. The company says this covers 127 models at launch.\n\nOpenRouter says a promise alone can fail by accident, for example when a system keeps an activity log or a crash report that contains the text. Under the new option, providers are checked regularly, according to OpenRouter."
+      }
+    }
+  ]
+}

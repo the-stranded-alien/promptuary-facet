@@ -1,0 +1,274 @@
+{
+  "day": "2026-12-23",
+  "at": "2026-12-23T04:14:04.519Z",
+  "offered": {
+    "hacker-news": 15,
+    "anthropic-news": 0,
+    "anthropic-research": 1,
+    "openai": 3,
+    "deepmind": 1,
+    "google-research": 1,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 1,
+    "bair": 2,
+    "hf-papers": 18,
+    "arxiv-ai": 15,
+    "arxiv-systems": 15,
+    "cloudflare": 3,
+    "github-engineering": 1,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 1,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 1,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 4,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 1,
+    "duckdb": 1,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 7,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 2,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 1,
+    "krebs": 1,
+    "github-trending": 15,
+    "techcrunch-ai": 13,
+    "mit-tech-review": 4,
+    "404-media": 1,
+    "ieee-spectrum": 1,
+    "mit-news": 2,
+    "quanta": 0,
+    "eff": 3,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [
+    "netflix"
+  ],
+  "picked": [
+    {
+      "id": "cloudflares-front-line-view-of-ai-driven-attacks-test-sites",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "because": "First-hand incident data with concrete attack timelines and specific steps defenders can take.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "cloudflare-autonomous-waf-spotting-scanner-campaigns-by-thei",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "because": "Explains why per-request signatures miss agentic scanning and describes a stateful approach, with a concrete example.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "a-missing-flag-let-lean-web-editor-sessions-read-each-others",
+      "source": "trail-of-bits",
+      "url": "https://blog.trailofbits.com/2026/12/22/escaping-the-lean-web-editors-sandbox/",
+      "because": "A reproduced sandbox isolation bug with the exact cause and fix, and a lesson for anyone running untrusted code on shared hosts.",
+      "impact": 5,
+      "importance": 6,
+      "also": []
+    },
+    {
+      "id": "strict-memory-overcommit-on-postgres-how-a-ruby-upgrade-stop",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/lessons-from-strict-overcommit-on-postgres",
+      "because": "A debugging story with strace evidence about how vm.overcommit_memory=2 interacts with a language runtime.",
+      "impact": 4,
+      "importance": 5.8,
+      "also": []
+    },
+    {
+      "id": "google-deepminds-security-oversight-agent-checks-what-ai-age",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "because": "Describes a hybrid design for defending agents against prompt injection, with a white paper behind it.",
+      "impact": 5,
+      "importance": 6.1,
+      "also": []
+    },
+    {
+      "id": "openrouter-adds-verified-zdr-a-stricter-zero-data-retention",
+      "source": "hacker-news",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+      "because": "Explains how provider data retention can happen by accident and what audits back the new tier.",
+      "impact": 4,
+      "importance": 7.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "mistral",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "reason": "Announces a new research team and its goals, with few technical details or results to learn from."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Google got Gemini back to the frontier",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "reason": "A company Q&A about how Gemini was built that mostly describes progress in general terms."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Anthropic's Crypto-Notes",
+      "url": "https://github.com/anthropics/crypto-notes",
+      "reason": "A repository of rough notes with no explanation on the page, so there is nothing solid to summarise."
+    },
+    {
+      "source": "cloudflare",
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "reason": "Useful eBPF filter write-up, but I only had the introduction and could not check its design details."
+    },
+    {
+      "source": "openai",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "reason": "Describes an internal approval process for research jobs, with little that readers can reuse."
+    },
+    {
+      "source": "anthropic-research",
+      "title": "Will Claude discover dark matter? No, but it can help (a lot)",
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "reason": "A first-person physics account of using Claude, more of a testimonial than a technical write-up."
+    },
+    {
+      "source": "bair",
+      "title": "Learning Continually from Inference Compute",
+      "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/",
+      "reason": "An interesting research idea, but I could only check the introduction, not the experiments."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261222/p53#a261222p53",
+      "result": "none",
+      "reason": "Reported only by the Wall Street Journal, which is not an allowed source here, and is mainly about export policy."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261222/p52#a261222p52",
+      "result": "none",
+      "reason": "A legal settlement, not a technical story."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261222/p51#a261222p51",
+      "result": "none",
+      "reason": "Trade and export policy reporting from a paywalled site."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261222/p50#a261222p50",
+      "result": "none",
+      "reason": "Crypto finance investigation, outside the topics covered."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261222/p49#a261222p49",
+      "result": "passed"
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261222/p48#a261222p48",
+      "result": "none",
+      "reason": "Reporting on a police surveillance company, outside the topics covered."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261222/p47#a261222p47",
+      "result": "none",
+      "reason": "Politics and chip policy."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261222/p46#a261222p46",
+      "result": "none",
+      "reason": "Company finances, which are on the skip list."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261222/p45#a261222p45",
+      "result": "none",
+      "reason": "Politics and chip policy."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261222/p44#a261222p44",
+      "result": "none",
+      "reason": "Crypto industry news, outside the topics covered."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261222/p43#a261222p43",
+      "result": "none",
+      "reason": "A product launch and pricing story with no technical detail."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261222/p42#a261222p42",
+      "result": "none",
+      "reason": "Government rulemaking news with no direct effect on how software is built."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-22",
+      "result": "none",
+      "reason": "Already on the page from an earlier run."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-22",
+      "result": "none",
+      "reason": "A space launch, not about software."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-22",
+      "result": "none",
+      "reason": "No original article could be found from the headline alone."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-22",
+      "result": "none",
+      "reason": "Already on the page from an earlier run."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-22",
+      "result": "none",
+      "reason": "No original article could be found from the headline alone."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-22",
+      "result": "none",
+      "reason": "The only OpenAI page I tried returned HTTP 404, and no original could be found."
+    }
+  ]
+}

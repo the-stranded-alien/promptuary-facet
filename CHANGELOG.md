@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 (2026-12-23)
+
+- Help with search replaces the shortcuts dialog (`components/HelpDialog.tsx`). The word facet is gone from it and from About.
+- Restore shows what is in a backup, then adds or replaces. A reminder once a month for people with notes or five saved stories.
+- What's new card once after an update, and a message when a new version of the app is ready (`components/Notices.tsx`).
+- Settings: 760px, App section, About last, Hide AI features. Settings and Help are last in the header. On phones the theme is under More.
+- Own logo everywhere, home screen icons, and Newsletter as the tab title. Messages are shown inside an open dialog.
+- Each deploy keeps the last build's files for tabs that are still open (`scripts/keep-previous-assets.mjs`).
+
 ## 2.0.1 (2026-12-22)
 
 - Downloads (PDF, email HTML and text, reading list, backup) are named `promptuary-newsletter-…`. Backups with the old name still open.

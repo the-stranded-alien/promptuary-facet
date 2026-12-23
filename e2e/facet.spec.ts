@@ -56,8 +56,8 @@ for (const [theme, hc] of THEMES) {
     await expect(page.locator(".f-list li")).toHaveCount(1);
     expect(await axe(page), "list").toEqual([]);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
-    for (const tab of ["Appearance", "Your view", "Features", "Storage", "About", "Versions"]) {
-      await page.getByRole("tab", { name: tab }).click();
+    for (const tab of ["Appearance", "Your view", "Features", "Storage", "App", "Versions", "About"]) {
+      await page.getByRole("tab", { name: tab, exact: true }).click();
       expect(await axe(page), tab).toEqual([]);
     }
     await page.keyboard.press("Escape");
@@ -262,7 +262,7 @@ test("make a facet, mute a word, and get both back from a backup", async ({ page
   await dialog.getByLabel("Muted words").fill("sqlite,");
   await page.getByRole("tab", { name: "Storage" }).click();
   const dl = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export" }).click();
+  await page.getByRole("button", { name: "Back up" }).click();
   const path = await (await dl).path();
   await page.keyboard.press("Escape");
   await expect(page.locator(".f-story")).toHaveCount(1);
@@ -276,6 +276,8 @@ test("make a facet, mute a word, and get both back from a backup", async ({ page
   await page.keyboard.press(",");
   await page.getByRole("tab", { name: "Storage" }).click();
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: fs.readFileSync(path) });
+  await expect(page.getByText("1 view", { exact: false }).first()).toBeVisible();
+  await page.getByRole("button", { name: "Restore", exact: true }).click();
   await expect(page.getByText("and 1 view you made")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("button", { name: /^Data/ })).toBeVisible();
@@ -491,7 +493,7 @@ test.describe("on a phone with a touch screen", () => {
     await ready(page);
     await page.getByRole("button", { name: "Settings", exact: true }).click();
     await page.waitForTimeout(400);
-    for (const tab of ["Appearance", "Your view", "Features", "Storage"]) { await page.getByRole("tab", { name: tab }).click(); expect(await small(), tab).toEqual([]); }
+    for (const tab of ["Appearance", "Your view", "Features", "Storage"]) { await page.getByRole("tab", { name: tab, exact: true }).click(); expect(await small(), tab).toEqual([]); }
   });
 
   test("can be installed, with its own icon and opening picture", async ({ page }) => {
@@ -512,14 +514,17 @@ test("back up, clear, restore", async ({ page }) => {
   await page.keyboard.press(",");
   await page.getByRole("tab", { name: "Storage" }).click();
   const dl = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Export" }).click();
+  await page.getByRole("button", { name: "Back up" }).click();
   const path = await (await dl).path();
-  await page.getByRole("button", { name: "Clear…" }).click();
+  await page.getByRole("button", { name: "Delete everything…" }).click();
   await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
-  await page.getByRole("button", { name: "Clear everything" }).click();
+  await page.getByRole("button", { name: "Delete everything", exact: true }).click();
   await expect(page.getByText("0 saved stories")).toBeVisible();
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: fs.readFileSync(path) });
-  await expect(page.getByText("1 saved story, ")).toBeVisible();
+  await expect(page.locator(".f-found")).toContainText("1 saved story, 0 notes");
+  expect(await axe(page), "restore").toEqual([]);
+  await page.getByRole("button", { name: "Restore", exact: true }).click();
+  await expect(page.getByText("Restored 1 saved story")).toBeVisible();
   await page.getByLabel("Backup file").setInputFiles({ name: "b.zip", mimeType: "application/zip", buffer: Buffer.from("junk") });
   await expect(page.getByText("This file isn't a newsletter backup")).toBeVisible();
 });
@@ -563,7 +568,7 @@ test("on-device AI: hidden without it, works with it, and switches off", async (
   expect(await axe(page)).toEqual([]);
   await page.keyboard.press(",");
   await page.getByRole("tab", { name: "Features" }).click();
-  await page.getByRole("switch", { name: "On-device AI" }).click();
+  await page.getByRole("switch", { name: "Hide AI features" }).click();
   await page.keyboard.press("Escape");
   await expect(page.getByText("A short summary.")).toBeHidden();
 });
@@ -609,12 +614,12 @@ test("fits every width, and menus stay on screen", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  await page.getByRole("button", { name: "Pages" }).click();
+  await page.getByRole("button", { name: "More", exact: true }).click();
   const box = (await page.getByRole("menu").boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(390);
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Pages" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "More", exact: true })).toBeFocused();
   await page.goto("/compose/");
   await page.getByRole("button", { name: "New edition" }).click();
   await expect(page.getByLabel("Date", { exact: true })).toBeVisible();
@@ -748,4 +753,29 @@ test("the reading list prints with its notes", async ({ page }) => {
   await page.getByRole("radio", { name: "All" }).click();
   await expect(page.locator(".f-sheet .piece")).toHaveCount(2);
   await expect(page.locator(".f-sheet .note").filter({ hasText: "Try this on Monday" })).toBeVisible();
+});
+
+test("help answers, and opens the settings it talks about", async ({ page }) => {
+  await ready(page);
+  await page.getByRole("button", { name: "Help", exact: true }).click();
+  const help = page.getByRole("dialog", { name: "Help" });
+  expect(await axe(page)).toEqual([]);
+  await expect(help).not.toContainText(/facet/i);
+  await help.getByRole("searchbox").fill("another device");
+  await expect(help.getByRole("heading", { level: 4 })).toHaveCount(1);
+  await help.getByRole("button", { name: "Open Storage" }).click();
+  await expect(page.getByRole("tab", { name: "Storage" })).toHaveAttribute("aria-selected", "true");
+});
+
+test("what's new shows once after an update, and never to a new reader", async ({ page }) => {
+  const card = page.getByRole("complementary", { name: /What’s new/ });
+  await ready(page);
+  await expect(page).toHaveTitle(/(^| · )Newsletter$/);
+  await expect(card).toHaveCount(0);
+  await page.evaluate(() => localStorage.setItem("facet-last-version", "2.0.1"));
+  await page.reload();
+  await expect(card).toBeVisible();
+  expect(await axe(page)).toEqual([]);
+  await page.reload();
+  await expect(card).toHaveCount(0);
 });

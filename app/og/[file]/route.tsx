@@ -68,7 +68,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ file: stri
           <div style={{ marginTop: 26, fontSize: 27 }}>{plain(card.detail)}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", fontSize: 27 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, marginRight: 16, borderRadius: 14, background: "#ffffff" }}><img src={svg(file("public/promptuary-mark.svg").toString())} width={44} height={44} /></div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 56, height: 56, marginRight: 16, borderRadius: 14, background: "#ffffff" }}><img src={svg(file("public/favicon.svg").toString())} width={44} height={44} /></div>
           Promptuary Newsletter
         </div>
       </div>

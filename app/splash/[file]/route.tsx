@@ -10,7 +10,7 @@ export const generateStaticParams = () => SCREENS.map((s) => ({ file: splashName
 
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
   const [width, height] = (await params).file.replace(".png", "").split("x").map(Number);
-  const mark = `data:image/svg+xml;base64,${fs.readFileSync(path.join(process.cwd(), "public/promptuary-mark.svg")).toString("base64")}`;
+  const mark = `data:image/svg+xml;base64,${fs.readFileSync(path.join(process.cwd(), "public/favicon.svg")).toString("base64")}`;
   const size = Math.round(Math.min(width, height) * 0.26);
   return new ImageResponse((
     <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "center", justifyContent: "center", background: "#f4f3fa" }}>

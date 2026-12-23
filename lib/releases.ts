@@ -1,7 +1,17 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "2.0.1";
+export const APP_VERSION = "2.1.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "2.1.0",
+    date: "2026-12-23",
+    notes: [
+      "Help, on the button at the top or with ?, answers questions and lists the shortcuts.",
+      "Restoring a backup shows what’s inside first. Add it to what’s here, or replace it.",
+      "The newsletter has its own logo, and tells you when a new version is ready.",
+      "Settings have the same order as in the other Promptuary apps, with one switch to hide AI features.",
+    ],
+  },
   { version: "2.0.1", date: "2026-12-22", notes: ["Downloaded files are named promptuary-newsletter instead of facet."] },
   {
     version: "2.0.0",

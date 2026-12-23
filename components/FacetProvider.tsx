@@ -12,10 +12,10 @@ import { PHONE, useMedia } from "./ui";
 
 export const libraryStore = createLibrary();
 
-export interface ToastInput { message: string; action?: { label: string; run: () => void }; tone?: "default" | "error" }
+export interface ToastInput { message: string; action?: { label: string; run: () => void }; tone?: "default" | "error"; /** A toast with the same key replaces the one before it. */ key?: string; /** Stays until it is used or closed. */ sticky?: boolean }
 interface Toast extends ToastInput { id: number }
 export interface ConfirmInput { title: string; body: string; confirmLabel: string; danger?: boolean }
-export type SettingsTab = "appearance" | "facet" | "features" | "storage" | "about" | "versions";
+export type SettingsTab = "appearance" | "facet" | "features" | "storage" | "app" | "versions" | "about";
 
 interface FacetContextValue {
   /** The newest editions. useEditions() has them all. */
@@ -48,7 +48,7 @@ interface FacetContextValue {
   ui: {
     palette: boolean; setPalette: (open: boolean) => void;
     settings: SettingsTab | null; setSettings: (tab: SettingsTab | null) => void;
-    shortcuts: boolean; setShortcuts: (open: boolean) => void;
+    help: boolean; setHelp: (open: boolean) => void;
     note: StoryRef | null; setNote: (ref: StoryRef | null) => void;
   };
 }
@@ -78,7 +78,7 @@ export function FacetProvider({ editions, years, children }: { editions: Edition
 
   const [palette, setPalette] = useState(false);
   const [settings, setSettings] = useState<SettingsTab | null>(null);
-  const [shortcuts, setShortcuts] = useState(false);
+  const [help, setHelp] = useState(false);
   const [note, setNote] = useState<StoryRef | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [pendingConfirm, setPendingConfirm] = useState<FacetContextValue["pendingConfirm"]>(null);
@@ -115,15 +115,20 @@ export function FacetProvider({ editions, years, children }: { editions: Edition
   const dismissToast = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
   const toast = useCallback((t: ToastInput) => {
     const id = ++toastId.current;
-    setToasts((list) => [...list.slice(-2), { ...t, id }]);
-    setTimeout(() => dismissToast(id), t.action ? 8000 : 4000);
+    // At most three, and a notice that stays is not pushed out by one that doesn't
+    setToasts((list) => {
+      const next = list.filter((x) => !t.key || x.key !== t.key);
+      const passing = next.filter((x) => !x.sticky);
+      return [...(next.length > 2 && passing.length ? next.filter((x) => x !== passing[0]) : next), { ...t, id }];
+    });
+    if (!t.sticky) setTimeout(() => dismissToast(id), t.action ? 8000 : 4000);
   }, [dismissToast]);
   const confirm = useCallback((c: ConfirmInput) => new Promise<boolean>((resolve) => {
     setPendingConfirm({ ...c, resolve: (ok) => { setPendingConfirm(null); resolve(ok); } });
   }), []);
 
   useEffect(() => {
-    libraryStore.onError(() => toast({ tone: "error", message: "Your browser didn't save that. Storage may be full or blocked; export a backup from Settings → Storage." }));
+    libraryStore.onError(() => toast({ key: "save-failed", tone: "error", message: "Your browser didn’t save that. Storage may be full or blocked. Back up now to keep what you have.", action: { label: "Open Storage", run: () => setSettings("storage") } }));
   }, [toast]);
 
   const actions = useMemo(() => {
@@ -166,7 +171,7 @@ export function FacetProvider({ editions, years, children }: { editions: Edition
     editions, years, library, libraryState, prefs, theme, otherTheme, highContrast, setPrefs: prefsStore.set,
     setHighContrast: (on) => { prefsStore.set({ contrast: on ? "on" : "off" }); toast({ message: `High contrast is ${on ? "on" : "off"}.` }); }, facet, facets, setFacet: viewStore.set, ...actions,
     toast, confirm, toasts, dismissToast, pendingConfirm,
-    ui: { palette, setPalette, settings, setSettings, shortcuts, setShortcuts, note, setNote },
+    ui: { palette, setPalette, settings, setSettings, help, setHelp, note, setNote },
   };
   return (
     <Ctx.Provider value={value}>

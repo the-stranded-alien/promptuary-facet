@@ -8,11 +8,12 @@ import { Archive, Bookmark, Chart, ExitFullScreen, FullScreen, Help, Lock, Menu 
 import { HUB_URL, SITE_NAME } from "@/lib/taxonomy";
 import { CommandPalette } from "./CommandPalette";
 import { StartupPictures } from "./Install";
+import { HelpDialog } from "./HelpDialog";
 import { NoteDialog } from "./NoteDialog";
+import { Notices, WhatsNew } from "./Notices";
 import { Overlays } from "./Overlays";
 import { PhoneBar } from "./PhoneBar";
 import { SettingsDialog } from "./SettingsDialog";
-import { ShortcutsDialog } from "./ShortcutsDialog";
 import { Menu, isTyping } from "./ui";
 import { useFacet } from "./FacetProvider";
 import { toggleFullScreen, useFullScreen } from "./useFullScreen";
@@ -32,11 +33,14 @@ function Header() {
   const full = useFullScreen() === "on";
   const fullLabel = full ? "Exit full screen" : "Full screen";
   const themeLabel = `Switch to ${otherTheme.label} theme`;
+  const ThemeIcon = theme.dark ? Sun : Moon;
+  const switchTheme = () => setPrefs({ theme: otherTheme.id });
+  const switchFull = async () => { if (!(await toggleFullScreen())) toast({ message: "Your browser didn’t allow full screen." }); };
   return (
     <header className="f-header">
-      <Link href="/" className="f-lockup" aria-label="Promptuary Newsletter, latest edition">
+      <Link href="/" className="f-lockup" aria-label="Promptuary Newsletter, home">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimiser */}
-        <img src="/promptuary-mark.svg" alt="" width={26} height={26} />
+        <img src="/favicon.svg" alt="" width={28} height={28} />
         <span className="f-lockup-brand">Promptuary</span>{" "}
         <span className="f-lockup-product">Newsletter</span>
       </Link>
@@ -47,17 +51,20 @@ function Header() {
       </nav>
       <div className="f-header-end">
         <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Search" data-tooltip="Search" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setPalette(true)}><Search size={18} /></button>
-        <button type="button" className="pr-icon-btn" aria-label={themeLabel} data-tooltip={themeLabel} data-tooltip-align="end" onClick={() => setPrefs({ theme: otherTheme.id })}>
-          {theme.dark ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-        <button type="button" className="pr-icon-btn f-fullscreen" aria-label={fullLabel} data-tooltip={fullLabel} data-tooltip-align="end" onClick={async () => { if (!(await toggleFullScreen())) toast({ message: "Your browser didn't allow full screen." }); }}>
+        <button type="button" className="pr-icon-btn f-fullscreen f-hide-sm" aria-label={fullLabel} data-tooltip={fullLabel} data-tooltip-align="end" onClick={() => void switchFull()}>
           {full ? <ExitFullScreen size={18} /> : <FullScreen size={18} />}
         </button>
-        <button type="button" className="pr-icon-btn f-hide-sm" aria-label="Keyboard shortcuts" data-tooltip="Keyboard shortcuts" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setShortcuts(true)}><Help size={18} /></button>
-        <button type="button" className="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setSettings("appearance")}><Settings size={18} /></button>
+        <button type="button" className="pr-icon-btn f-hide-sm" aria-label={themeLabel} data-tooltip={themeLabel} data-tooltip-align="end" onClick={switchTheme}>
+          <ThemeIcon size={18} />
+        </button>
         <span className="f-only-mobile">
-          <Menu label="Pages" items={NAV.map((n) => ({ label: n.label, icon: n.icon, onSelect: () => router.push(n.href) }))}><MenuIcon size={18} /></Menu>
+          <Menu label="More" items={[
+            ...NAV.map((n) => ({ label: n.label, icon: n.icon, onSelect: () => router.push(n.href) })),
+            { divider: true }, { label: themeLabel, icon: ThemeIcon, onSelect: switchTheme },
+          ]}><MenuIcon size={18} /></Menu>
         </span>
+        <button type="button" className="pr-icon-btn" aria-label="Settings" data-tooltip="Settings" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setSettings("appearance")}><Settings size={18} /></button>
+        <button type="button" className="pr-icon-btn" aria-label="Help" data-tooltip="Help" data-tooltip-align="end" aria-haspopup="dialog" onClick={() => ui.setHelp(true)}><Help size={18} /></button>
       </div>
     </header>
   );
@@ -90,7 +97,7 @@ function GlobalKeys() {
       }
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target) || document.querySelector('[aria-modal="true"], [role="menu"]')) return;
       if (e.key === "/") { e.preventDefault(); ui.setPalette(true); }
-      else if (e.key === "?") { e.preventDefault(); ui.setShortcuts(true); }
+      else if (e.key === "?") { e.preventDefault(); ui.setHelp(true); }
       else if (e.key === ",") { e.preventDefault(); ui.setSettings("appearance"); }
       else if (e.key === "c") setHighContrast(!highContrast);
       else if (e.key === "t") setPrefs({ theme: otherTheme.id });
@@ -113,7 +120,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GlobalKeys />
       <CommandPalette />
       <SettingsDialog />
-      <ShortcutsDialog />
+      <HelpDialog />
+      <Notices />
+      <WhatsNew />
       <NoteDialog />
       <Overlays />
       <StartupPictures />

@@ -59,7 +59,7 @@ function Palette({ input }: { input: React.RefObject<HTMLInputElement | null> })
         { id: "hc", title: highContrast ? "Turn off high contrast" : "Turn on high contrast", end: "c", icon: <Contrast size={16} />, run: () => setHighContrast(!highContrast) },
         ...(full === "none" ? [] : [{ id: "full", title: full === "on" ? "Exit full screen" : "Full screen", end: "z", icon: full === "on" ? <ExitFullScreen size={16} /> : <FullScreen size={16} />, run: () => void toggleFullScreen() }]),
         { id: "settings", title: "Open settings", end: ",", icon: <Settings size={16} />, run: () => ui.setSettings("appearance") },
-        { id: "keys", title: "Keyboard shortcuts", end: "?", icon: <Help size={16} />, run: () => ui.setShortcuts(true) },
+        { id: "keys", title: "Help and keyboard shortcuts", end: "?", icon: <Help size={16} />, run: () => ui.setHelp(true) },
       ].filter((a) => has(a.title)).map((a) => ({ ...a, group: "Actions" })),
     ];
   }, [query, docs, editions, theme, prefs.day, prefs.night, highContrast, setHighContrast, setPrefs, ui, router, facet, facets, setFacet, full]);

@@ -10,12 +10,22 @@ import { useDrag } from "./useDrag";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/* The dialog on top. Messages are shown inside it, because nothing behind an open dialog can be reached. */
+let openDialogs: HTMLElement[] = [];
+const watchers = new Set<() => void>();
+const setOpenDialogs = (next: HTMLElement[]) => { openDialogs = next; watchers.forEach((w) => w()); };
+export function useTopDialog(): HTMLElement | null {
+  return useSyncExternalStore((w) => { watchers.add(w); return () => { watchers.delete(w); }; }, () => openDialogs.at(-1) ?? null, () => null);
+}
+
 /* ── Dialog ────────────────────────────────────────────────────────── */
 
 interface DialogProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** A line under the title. */
+  note?: string;
   /** Hide the visible header (the palette has its own input row). */
   bare?: boolean;
   /** Buttons beside Close. */
@@ -30,7 +40,7 @@ interface DialogProps {
   children: ReactNode;
 }
 
-export function Dialog({ open, onClose, title, bare, actions, className, center, side, initialFocus, role = "dialog", describedBy, children }: DialogProps) {
+export function Dialog({ open, onClose, title, note, bare, actions, className, center, side, initialFocus, role = "dialog", describedBy, children }: DialogProps) {
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const onCloseRef = useRef(onClose);
@@ -40,6 +50,7 @@ export function Dialog({ open, onClose, title, bare, actions, className, center,
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
     const node = ref.current;
+    if (node) setOpenDialogs([...openDialogs, node]);
     (initialFocus?.current ?? node)?.focus();
 
     function onKey(e: KeyboardEvent) {
@@ -58,6 +69,7 @@ export function Dialog({ open, onClose, title, bare, actions, className, center,
     node?.addEventListener("keydown", onKey);
     return () => {
       node?.removeEventListener("keydown", onKey);
+      setOpenDialogs(openDialogs.filter((d) => d !== node));
       if (previous && document.contains(previous)) previous.focus();
     };
   }, [open, initialFocus]);
@@ -78,7 +90,7 @@ export function Dialog({ open, onClose, title, bare, actions, className, center,
         {!bare && <SheetDrag sheet={ref} head=".f-dialog-head" off={center} onClose={onClose} />}
         {!bare && (
           <div className="f-dialog-head">
-            <h2 id={titleId}>{title}</h2>
+            <h2 id={titleId}>{title}{note && <small aria-hidden="true">{note}</small>}</h2>
             {actions}
             <button type="button" className="pr-icon-btn" aria-label="Close" data-tooltip="Close" data-tooltip-align="end" onClick={onClose}>
               <X size={16} />

@@ -80,7 +80,7 @@ describe("backups", () => {
   const manifest = { app: "promptuary-facet", version: 1, exportedAt: "x" };
   it("round-trips, with facets the reader made", () => {
     const own = [{ id: "my-db", name: "Databases", about: "A view you made.", topics: ["databases"], sort: "depth" as const }];
-    expect(readBackup(makeBackup(full, { own, mute: ["crypto"] }))).toEqual({ library: full, own, mute: ["crypto"] });
+    expect(readBackup(makeBackup(full, { own, mute: ["crypto"] }, new Date("2026-12-23T10:00:00Z")))).toEqual({ at: "2026-12-23T10:00:00.000Z", library: full, own, mute: ["crypto"] });
   });
   it("opens one from before facets existed", () => expect(readBackup(zip(manifest, { saved: [saved("a")], notes: [], read: [], drafts: [] }))).toMatchObject({ library: { saved: { a: saved("a") } }, own: [], mute: [] }));
   it("explains what's wrong", () => {

@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-24",
+  "title": "Agents that learn, and crypto to inventory",
+  "intro": "GitHub shows how its analytics agent learns between requests, Trail of Bits ships a tool to find your cryptography, and Cloudflare explains a fix for shared rate limits. Also: Claude 5.6 structured outputs and a new Kimi Flash model.",
+  "stories": [
+    {
+      "id": "githubs-analytics-agent-learns-from-query-history-and-its-ow",
+      "title": "GitHub's analytics agent learns from query history and its own failed sessions",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "authors": [
+        "Tobias Tschuemperlin"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you run an agent on internal data and want a way to improve it from logs you already have, with the filtering rules GitHub used.",
+      "summary": "GitHub describes two automations that run between requests for Qubot, its in-house data analytics agent. A nightly job picks successful, human-written ad hoc queries, collapses repeats into one fingerprint, ranks them by how many people and days used them, and has an agent describe each one so it can be searched by intent.\n\nA weekly job reads Qubot's session logs, looks for repeated errors or user corrections, and opens a pull request with a fix. GitHub gives two examples: a stale catalog entry and query guidance that assumed the same column types everywhere. In its offline tests, the company reports accuracy on hard questions rose by about 20 percentage points with the query library, with no meaningful change in response time. These are the team's own results on its own warehouse.",
+      "gist": "GitHub's Qubot agent improves from a nightly query library and weekly reviews of its own session logs.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6,
+      "published": "2026-12-22T16:00:00.000Z"
+    },
+    {
+      "id": "cryptogrep-trail-of-bits-releases-a-tool-to-inventory-the-cr",
+      "title": "Cryptogrep: Trail of Bits releases a tool to inventory the cryptography in your code",
+      "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+      "authors": [
+        "Trail of Bits"
+      ],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this before you plan a post-quantum migration, since you first need to know which algorithms and libraries your code uses.",
+      "summary": "Trail of Bits released Cryptogrep, a static analysis tool that finds cryptographic use across a codebase and builds an inventory. It records calls to known libraries and accesses to things like keys, and classifies each use by algorithm and operation, with key size when known. A bundled policy flags algorithms that are not post-quantum secure; the post shows it flagging X25519 in the Go implementation of WireGuard.\n\nIt supports 26 libraries across nine languages and can output JSON, SARIF or a CycloneDX cryptographic bill of materials. Because it only recognizes libraries that have been cataloged, code using anything else will be missed, and the company says it plans to add more. The post cites an NSA guidance of December 2 and a joint OpenAI and Anthropic statement of December 5 as the reason to start migrating.",
+      "gist": "Cryptogrep scans code for cryptographic use and flags algorithms that are not post-quantum safe.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.5,
+      "published": "2026-12-23T12:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-cloudflare-built-ebpf-udp-flood-protection-for-its-stun",
+      "title": "How Cloudflare built eBPF UDP flood protection for its STUN and TURN services",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "authors": [
+        "Tristan-Mihai Radulescu"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you run a public UDP service and want to see why one shared packet limit lets a single source hurt everyone.",
+      "summary": "Cloudflare says a UDP flood burst in 2025 caused an incident in which video calls using its TURN relay were throttled. The cause was not the media services but its generic denial-of-service protection, which caps packets per second for the whole service. Because that budget was shared by every source, one strong sender could hit the cap and affect all other users. The cap exists partly because the STUN server's answers are about 50% bigger than requests, which could be abused for amplification.\n\nThe team built a protocol-specific filter using eBPF socket filters at the edge. Its stated goal is to drop traffic from very high-rate sources without adding latency for others, and to separate real STUN and TURN traffic from random packets that scanners send to ports 3478 and 443. I only saw part of the post, so the filter's design details and results are not covered here.",
+      "gist": "A shared packet limit let one source throttle everyone on Cloudflare's TURN service, so it built an eBPF filter.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 5.8,
+      "published": "2026-12-22T18:28:16.000Z",
+      "tags": [
+        "reliability",
+        "security"
+      ]
+    },
+    {
+      "id": "claude-5-6-no-longer-guarantees-schema-valid-json-and-failed",
+      "title": "Claude 5.6 no longer guarantees schema-valid JSON, and failed replies are billed",
+      "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+      "authors": [
+        "Yuval Goel"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this before you move a schema-based workflow to Claude 5.6, because errors can come back as a successful response and still cost money.",
+      "summary": "Notebookcheck reports that Anthropic updated its Structured Outputs documentation to say that on models later than Claude 5.5, output may not match the schema. Per the report, a failure can come back as a successful request with a schema_enforcement_failed flag in the reply, and the official SDKs do not retry automatically. It also says failed schema responses are billed, and that Anthropic suggests roughly doubling max_tokens because hidden text counts toward the limit.\n\nThe article says newer models raise the strict tool cap from 20 to 256 per request, and that schema requests are not moved to newer models through aliases unless developers opt in. This is a secondary report of the documentation, not Anthropic's own announcement, so check the current docs before acting.",
+      "gist": "Notebookcheck reports Anthropic's docs say models after Claude 5.5 may return output that doesn't match your schema.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51022703",
+      "importance": 6.8,
+      "published": "2026-12-23T13:19:20.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "moonshot-releases-kimi-k3-2-flash-a-cheaper-faster-model-wit",
+      "title": "Moonshot releases Kimi K3.2 Flash, a cheaper, faster model with a 1M-token context",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "authors": [
+        "Moonshot AI"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you pick models for high-volume or latency-sensitive work and want the price and context numbers to compare.",
+      "summary": "Moonshot describes Kimi K3.2 Flash as its first Flash model, built for speed and cost in high-frequency, latency-sensitive work. It has a 1M-token context window and accepts image and video input. The company says it complements K3.1 Pro, which stays stronger for complex planning and code review, and suggests using the two together with Flash as parallel subagents.\n\nMoonshot lists prices of $0.30 per million input tokens, $1.20 per million output tokens and $0.006 for cached input. It reports scores such as 76.2 on APEX-Agents and 93.2 on GPQA-Diamond, and says it leads the compared models on several benchmarks. These are the company's own evaluations.",
+      "gist": "Moonshot says Kimi K3.2 Flash costs $0.30 per million input tokens and has a 1M-token context.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51019176",
+      "importance": 7.6,
+      "published": "2026-12-23T06:27:34.000Z"
+    },
+    {
+      "id": "cloudflare-says-calls-to-its-attack-response-team-are-up-3-0",
+      "title": "Cloudflare says calls to its attack response team are up 3,000% since December 1",
+      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "authors": [
+        "Sarah Perez"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "tools",
+      "art": "outlier",
+      "whyRead": "Read this if you run staging or test sites, which Cloudflare says AI-driven attackers now go after first.",
+      "summary": "TechCrunch reports that Cloudflare says calls to its incident response unit have risen 3,000% since December 1, which it links to attackers using autonomous AI tools, including nation-states. Cloudflare says these attacks tend to start where defenses are weakest, such as staging, development and test sites that lack production-level monitoring and access controls.\n\nThe company recommends listing every domain, subdomain and API endpoint, including forgotten ones, and putting non-production sites behind identity-gated access. Cloudflare did not share more detailed data when asked, so the size of the increase rests on its own statement.",
+      "gist": "Cloudflare says AI-powered attacks hit weakly defended staging and test sites first.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 5,
+      "published": "2026-12-23T16:43:29.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Cloudflare says hacking help calls are up 3,000% as attackers use AI",
+        "whyRead": "Read this to understand why companies are being told to protect even their unfinished test websites.",
+        "summary": "Cloudflare, a company that helps keep websites safe, says the number of calls to its emergency hacking response team has jumped 3,000% since December 1. It says attackers are using AI tools that work on their own to break in, and that includes government-backed groups.\n\nCloudflare says these tools go first for the weakest spots, which are often test or practice versions of a company's websites that get less protection. It tells companies to list every website and service they run and to lock down the unfinished ones too. Cloudflare has not shared more detail on the numbers, so this is the company's own account."
+      }
+    }
+  ]
+}

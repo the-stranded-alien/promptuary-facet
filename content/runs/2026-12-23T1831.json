@@ -1,0 +1,251 @@
+{
+  "day": "2026-12-24",
+  "at": "2026-12-23T18:31:15.681Z",
+  "offered": {
+    "hacker-news": 14,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 2,
+    "deepmind": 0,
+    "google-research": 2,
+    "meta-ai": 0,
+    "mistral": 1,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 20,
+    "arxiv-ai": 15,
+    "arxiv-systems": 15,
+    "cloudflare": 1,
+    "github-engineering": 1,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 1,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 1,
+    "fly": 0,
+    "tailscale": 1,
+    "vercel": 6,
+    "planetscale": 0,
+    "neon": 1,
+    "clickhouse": 0,
+    "duckdb": 1,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 5,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 1,
+    "krebs": 0,
+    "github-trending": 15,
+    "techcrunch-ai": 7,
+    "mit-tech-review": 8,
+    "404-media": 3,
+    "ieee-spectrum": 2,
+    "mit-news": 3,
+    "quanta": 1,
+    "eff": 5,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [
+    "netflix"
+  ],
+  "picked": [
+    {
+      "id": "githubs-analytics-agent-learns-from-query-history-and-its-ow",
+      "source": "github-engineering",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "because": "Shows two concrete learning loops for an agent, with the filtering steps and a measured accuracy gain.",
+      "impact": 6,
+      "importance": 6,
+      "also": []
+    },
+    {
+      "id": "cryptogrep-trail-of-bits-releases-a-tool-to-inventory-the-cr",
+      "source": "trail-of-bits",
+      "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing/",
+      "because": "A released tool with supported libraries and output formats, aimed at a migration many teams now have to plan.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "how-cloudflare-built-ebpf-udp-flood-protection-for-its-stun",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "because": "Explains an incident cause, a shared rate limit hurting all users, and the per-source filtering built to replace it.",
+      "impact": 5,
+      "importance": 5.8,
+      "also": []
+    },
+    {
+      "id": "claude-5-6-no-longer-guarantees-schema-valid-json-and-failed",
+      "source": "hacker-news",
+      "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+      "because": "Lists concrete API behaviours that change how developers must handle structured outputs on newer models.",
+      "impact": 6,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "moonshot-releases-kimi-k3-2-flash-a-cheaper-faster-model-wit",
+      "source": "hacker-news",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "because": "A model release with prices, context size and benchmark scores that builders can compare.",
+      "impact": 5,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "cloudflare-says-calls-to-its-attack-response-team-are-up-3-0",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "because": "Reports a company's data on AI-driven attacks and its concrete advice to protect test and staging sites.",
+      "impact": 5,
+      "importance": 5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "dropbox",
+      "title": "Shaping how AI tools save files: Building the MCP upload standard with Claude",
+      "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp",
+      "reason": "Mostly announces a Claude to Dropbox save feature; the upload standard it mentions is not described in enough detail to learn from."
+    },
+    {
+      "source": "openai",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "reason": "A product update for financial professionals that mainly announces features and partners, with benchmarks that are internal."
+    },
+    {
+      "source": "hacker-news",
+      "title": "GLM-5.4 Weights Released",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "reason": "Only a model card with no results, so there is nothing to check beyond a one-line claim about the architecture."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261223/p27#a261223p27",
+      "result": "none",
+      "reason": "Not about software or AI building; original not found."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261223/p26#a261223p26",
+      "result": "none",
+      "reason": "An opinion post I could not find and read in the original."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261223/p25#a261223p25",
+      "result": "none",
+      "reason": "Original METR and Redwood reports not found in this run, so nothing to check."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261223/p24#a261223p24",
+      "result": "none",
+      "reason": "Original reports not found in this run, so nothing to check."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261223/p23#a261223p23",
+      "result": "none",
+      "reason": "Policy lobbying, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261223/p22#a261223p22",
+      "result": "none",
+      "reason": "A streamer controversy, not relevant to the audience."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261223/p21#a261223p21",
+      "result": "none",
+      "reason": "Politics and export policy that doesn't directly change how people build software."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261223/p20#a261223p20",
+      "result": "none",
+      "reason": "A business investigation of a prediction market, not relevant."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261223/p19#a261223p19",
+      "result": "none",
+      "reason": "Corporate gossip and audit news, on the skip list."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261223/p18#a261223p18",
+      "result": "none",
+      "reason": "Politics and deal news, on the skip list."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261223/p17#a261223p17",
+      "result": "none",
+      "reason": "A culture story with no practical use for readers."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261223/p16#a261223p16",
+      "result": "none",
+      "reason": "A report based on anonymous sources; I found no original to read."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, with no original found."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, and policy news."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, with no original found."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-23",
+      "result": "none",
+      "reason": "Original METR report not found in this run."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-23",
+      "result": "none",
+      "reason": "Mistral's team announcement is a research-team launch, not read in detail this run."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-23",
+      "result": "none",
+      "reason": "A product launch report on Devin for iPhone that I did not read this run."
+    }
+  ]
+}

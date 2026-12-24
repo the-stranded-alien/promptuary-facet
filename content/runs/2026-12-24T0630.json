@@ -1,0 +1,227 @@
+{
+  "day": "2026-12-24",
+  "at": "2026-12-24T06:30:40.322Z",
+  "offered": {
+    "hacker-news": 16,
+    "anthropic-news": 0,
+    "anthropic-research": 1,
+    "openai": 2,
+    "deepmind": 0,
+    "google-research": 1,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 20,
+    "arxiv-ai": 15,
+    "arxiv-systems": 15,
+    "cloudflare": 1,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 2,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 1,
+    "fly": 1,
+    "tailscale": 1,
+    "vercel": 5,
+    "planetscale": 0,
+    "neon": 1,
+    "clickhouse": 0,
+    "duckdb": 1,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 6,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 15,
+    "techcrunch-ai": 5,
+    "mit-tech-review": 5,
+    "404-media": 2,
+    "ieee-spectrum": 1,
+    "mit-news": 2,
+    "quanta": 1,
+    "eff": 4,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "openais-eim-1-agents-wrote-poetry-and-held-a-wedding-while-o",
+      "source": "openai",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "because": "A first-hand lab report on long-running agents setting their own goals, plus an access incident, with the lab's own caveats.",
+      "impact": 7,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "cloudflare-splits-tokenizing-and-image-encoding-out-of-llm-s",
+      "source": "cloudflare",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "because": "Explains a concrete serving design for multimodal models with production latency and throughput numbers.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "short-prompts-can-still-trap-vllm-in-a-prefix-cache-failure",
+      "source": "arxiv-systems",
+      "url": "https://arxiv.org/abs/2612.37815",
+      "because": "A load-testing result with numbers that changes how agent serving should be stress tested, with clearly stated limits.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+      "reason": "A vendor comparison from a company selling one of the options, so its recommendation is not neutral."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Beating optimized CUDA with ordinary Rust",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "reason": "A company's own benchmark claim about Rust on GPUs; I only read the opening, which is mostly framing, so I could not check the results."
+    },
+    {
+      "source": "arxiv-systems",
+      "title": "Agentic Sandboxes in the Wild: Workloads, Resource Use, and Failures",
+      "url": "https://arxiv.org/abs/2612.38219",
+      "reason": "Interesting production traces, but I only saw the abstract and could not verify the findings well enough to summarise them."
+    },
+    {
+      "source": "anthropic-research",
+      "title": "Tools for building a golden library for all of mathematics",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "reason": "A guest post on formalizing mathematics in Lean, which is outside the audience's main interests."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261224/p3#a261224p3",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261224/p2#a261224p2",
+      "result": "none",
+      "reason": "Criminal charges in a chip smuggling case: legal and company news, not engineering."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261224/p1#a261224p1",
+      "result": "none",
+      "reason": "A state settlement over school supplies sold on a shopping site, not about technology."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261223/p40#a261223p40",
+      "result": "none",
+      "reason": "Only reported by news sites; the original METR report was not found to add and read."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261223/p39#a261223p39",
+      "result": "none",
+      "reason": "A personal net worth story, on the skip list."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261223/p38#a261223p38",
+      "result": "none",
+      "reason": "Trade politics that does not directly change how people build software."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261223/p37#a261223p37",
+      "result": "none",
+      "reason": "A legal settlement over a games company's child safety claims, not a build or tooling story."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261223/p36#a261223p36",
+      "result": "none",
+      "reason": "A story about wording in a company's IPO filing, on the skip list."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261223/p35#a261223p35",
+      "result": "none",
+      "reason": "An investment fund announcement, on the skip list."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261223/p34#a261223p34",
+      "result": "none",
+      "reason": "A product delivery and regulator story about cars, not covered by the topics."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261223/p33#a261223p33",
+      "result": "none",
+      "reason": "A policy dispute about satellite internet use, not an engineering story."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261223/p32#a261223p32",
+      "result": "none",
+      "reason": "A cost and funding analysis behind a paywall, on the skip list."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, with too little to identify an article."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, with too little to identify an article."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, with too little to identify an article."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-23",
+      "result": "none",
+      "reason": "Probably the METR report on Anthropic, which I could only find through news coverage."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, with too little to identify an article."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-23",
+      "result": "none",
+      "reason": "Headline only, with too little to identify an article, and likely a product launch."
+    }
+  ]
+}

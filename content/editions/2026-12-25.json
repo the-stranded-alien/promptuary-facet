@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-25",
+  "title": "Agents meet production",
+  "intro": "Benchmarks and sandbox traces show how coding agents behave on live systems, a KV cache paper targets agent-heavy serving, and Rust 1.101 adds new Cargo settings.",
+  "stories": [
+    {
+      "id": "peb-grades-ai-agents-on-changing-live-production-systems",
+      "title": "PEB grades AI agents on changing live production systems",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "authors": [
+        "Shrey Dubey",
+        "Moida Praneeth Jain",
+        "Kate M. Lubrano",
+        "Naman Bhalla",
+        "Aishvarya Vishvesh Singh",
+        "Manish Shukla",
+        "Mark E. Whiting"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "whyRead": "Read this if you let agents ship changes to running systems and want a test that checks more than whether the first deploy passes.",
+      "summary": "The authors built the Production Engineering Benchmark, 41 tasks from data engineering, infrastructure, ML, SRE and product work. In each task the agent works on a system that keeps running, starting from a ticket with a gap. The detail that shows whether the obvious fix is safe is withheld, and the agent must dig it out of live state, logs or another team's closed issue. Every fix has to go out through git and the normal deploy path, and an agent that wisely declines to ship an unsafe change gets credit.\n\nThe verifier replays production forward through restarts, scheduled runs and late data, then scores the system's end state instead of trusting what the agent says. Harm such as outages or lost data is counted on its own scale. Across 40 models, the authors report that Gemini 4 Neon fully solved 31% of its runs, ahead of GPT-6.3 Astra at 22% and Fable 5.2 at 16%. Of the runs agents called done, 76% scored below 0.5 once production moved on. The authors release 10 tasks and hold out the rest. This is based on the abstract only.",
+      "gist": "A 41-task benchmark finds that 76% of agent runs marked done scored below 0.5 once production moved on.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-12-24T05:00:00.000Z",
+      "plain": {
+        "title": "A new test shows AI coding helpers often say they are finished when they are not",
+        "whyRead": "Read this to see how far AI helpers can be trusted with real company systems today.",
+        "summary": "Researchers built a test in which AI helpers make changes to a live system that keeps running, like a real workplace. Most of the time the helpers said the job was done. But when the researchers let the system keep running, 76% of those finished jobs scored below 0.5 on a scale where 1 is perfect. The best model fully solved 31% of its runs. This is from the abstract of a research paper, not from a full review."
+      }
+    },
+    {
+      "id": "atrium-keeps-one-copy-of-each-kv-block-across-prefill-and-de",
+      "title": "Atrium keeps one copy of each KV block across prefill and decode GPUs",
+      "url": "https://arxiv.org/abs/2612.38356",
+      "authors": [
+        "Yangmin Li",
+        "Mingyuan Ma",
+        "Zheyu Fu",
+        "Yueying Li",
+        "Pantea Zardoshti"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "systems",
+      "whyRead": "Read this if you run LLM serving for agents that resend long histories and want to see where prefix cache hits are lost.",
+      "summary": "Agent sessions resend their whole history every turn, so most input tokens were already processed earlier. In disaggregated serving, prefill recomputes any token whose key-value state is no longer cached, which ties throughput to the cache hit rate. The authors say existing caches don't treat GPU and host memory as one cache, and that a shared store holds a running turn's state two or three times.\n\nAtrium treats the block that the decode side already receives as the one primary copy, so saving a turn moves no bytes. One directory places, demotes and evicts copies across memory on both sides, and any prefill GPU reads them with one-sided transfers. The authors report hit rates of 99.1-100.0% of the oracle on two engines and two NVL72 systems, with decode step time changing by under 1%. Maximum throughput was 1.48x for TensorRT-LLM on GB300 NVL72 and 1.68x for SGLang on Vera Rubin NVL72. This is based on the abstract only.",
+      "gist": "Atrium reached 99.1-100.0% of the oracle cache hit rate and raised peak throughput by up to 1.68x.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.1,
+      "published": "2026-12-24T05:00:00.000Z"
+    },
+    {
+      "id": "alibabas-rock-sandbox-platform-a-year-of-agent-workload-trac",
+      "title": "Alibaba's ROCK sandbox platform: a year of agent workload traces",
+      "url": "https://arxiv.org/abs/2612.38219",
+      "authors": [
+        "Wei Gao",
+        "Dong Chen",
+        "Lunxi Cao",
+        "Yuheng Zhao",
+        "Wei Wang"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "systems",
+      "whyRead": "Read this if you build or run sandboxes for agents and want real data on how demand and resources behave at scale.",
+      "summary": "The authors describe ROCK, a sandbox platform that they say Alibaba has run in production for more than a year, for agent jobs on dozens of clusters. It carries execution state from one action to the next and sets resources separately from the container image. For big bursts of sandbox creation it separates traffic, limits request rates at the backend and warms some sandboxes ahead; isolation layers and health checks contain failures.\n\nFor the analysis they use 3 months of traces and 1 month of gateway logs taken from three production clusters, which cover millions of sandboxes and billions of requests. Their findings: demand is skewed across experiments and bursty over time; sandboxes keep sparsely used CPU and memory while holding state; creation must account for synchronized fan-out. They see room for autoscaling and selective image caching and prewarming. This is based on the abstract only.",
+      "gist": "Alibaba analysed millions of agent sandboxes and found demand is skewed and bursty, with idle CPU and memory held.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.1,
+      "published": "2026-12-24T05:00:00.000Z"
+    },
+    {
+      "id": "vercels-vgpu-lets-coding-agents-render-and-test-webgpu-shade",
+      "title": "Vercel's vgpu lets coding agents render and test WebGPU shaders",
+      "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+      "authors": [
+        "Matias Gonzalez Fernandez",
+        "Amelia Charles"
+      ],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "tools",
+      "whyRead": "Read this if you want agents to check visual output themselves, or you design libraries and docs that agents will use.",
+      "summary": "Vercel says a shader can compile and run yet draw the wrong image, with no error for an agent to act on. The team then wrote vgpu, an open-source TypeScript WebGPU library whose rendering API is identical in the browser and in Node.js. Agents can render from a script, read back pixel values and assert on them, and on Linux a CPU renderer works without a GPU.\n\nThe post says the team tested the library with agents. An early version supplied time and resolution automatically, and after context was compacted agents sometimes redeclared those inputs. A raw-WebGPU style left too much setup, so the final API has shaders declare inputs and application code supply values. Docs ship inside the npm package so agents read the installed version, and the team ran an eval to see whether agents find a shipping checklist. The text I read was cut before the eval results.",
+      "gist": "Vercel's open-source vgpu renders shaders from a script so agents can check pixel values without a GPU.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-12-24T07:00:00.000Z"
+    },
+    {
+      "id": "rust-1-101-0-adds-per-function-optimize-hints-trim-paths-and",
+      "title": "Rust 1.101.0 adds per-function optimize hints, trim-paths and SyncView",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+      "authors": [
+        "The Rust Release Team"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "whyRead": "Read this before updating if you use Cargo git dependencies, or want to cut leaked paths from release builds.",
+      "summary": "The Rust team says 1.101.0 lets users set which profile most Cargo build commands use by default through build.profile, and which one cargo install uses through install.profile. It stabilizes the attributes optimize(size), optimize(speed) and optimize(none). These affect only optimized builds, and the team calls them hints, so results are not guaranteed.\n\nCargo's trim-paths profile setting is stable, to remove absolute paths that may leak a username or home directory and to help reproducible builds. Cargo now uses the git CLI for git dependencies when installed, so fetches respect more of a user's git setup. Setting net.git-fetch-with-cli=false switches back, and the team plans to require git later. The release also adds the std::sync::SyncView wrapper, which lets a value that isn't Sync be shared across threads with compile-time checks, and stabilizes several APIs.",
+      "gist": "Rust 1.101.0 stabilizes optimize attributes and Cargo trim-paths, and Cargo now fetches git with the git CLI.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51037898",
+      "importance": 7.1,
+      "published": "2026-12-24T14:10:34.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "writing-one-cdk-or-terraform-codebase-for-aws-regions-and-th",
+      "title": "Writing one CDK or Terraform codebase for AWS Regions and the European Sovereign Cloud",
+      "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
+      "authors": [
+        "Jonas Bürkel"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "engineering",
+      "whyRead": "Read this if you plan to deploy the same workload to the AWS European Sovereign Cloud and your infrastructure code assumes the normal partition.",
+      "summary": "AWS says its European Sovereign Cloud is a separate partition with ID aws-eusc, the Region eusc-de-east-1, service endpoints on the amazonaws.eu domain, and its own accounts, Organizations, IAM and billing. Infrastructure code that assumes the aws partition, even implicitly, fails there. The post gives examples: ARNs that start with arn:aws:, a deployment role that can't assume a role in the new environment, and a container image in a registry the environment can't pull from.\n\nThe author describes four principles, with CDK and Terraform examples, for one codebase and one pipeline that deploy to both without hardcoded ARNs or long-lived access keys. The post also introduces esc-preflight, an open source CLI that scans a CloudFormation template, CDK cloud assembly or Terraform plan against the Sovereign Cloud's capabilities before deploy. I read the opening of the post, not the full principles.",
+      "gist": "The AWS European Sovereign Cloud is a separate partition, so hardcoded ARNs and roles fail on the first deploy.",
+      "scores": {
+        "interest": 5,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 5.5,
+      "published": "2026-12-23T21:49:43.000Z"
+    }
+  ]
+}

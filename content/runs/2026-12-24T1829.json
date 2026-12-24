@@ -1,0 +1,243 @@
+{
+  "day": "2026-12-25",
+  "at": "2026-12-24T18:29:55.577Z",
+  "offered": {
+    "hacker-news": 12,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 1,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 16,
+    "arxiv-ai": 15,
+    "arxiv-systems": 15,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 1,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 1,
+    "fly": 0,
+    "tailscale": 1,
+    "vercel": 6,
+    "planetscale": 0,
+    "neon": 1,
+    "clickhouse": 0,
+    "duckdb": 0,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 2,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 3,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 15,
+    "techcrunch-ai": 5,
+    "mit-tech-review": 6,
+    "404-media": 4,
+    "ieee-spectrum": 1,
+    "mit-news": 2,
+    "quanta": 1,
+    "eff": 3,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "peb-grades-ai-agents-on-changing-live-production-systems",
+      "source": "arxiv-ai",
+      "url": "https://arxiv.org/abs/2612.37838",
+      "because": "A new benchmark that checks whether agent changes still work after production moves on, with per-model results.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "atrium-keeps-one-copy-of-each-kv-block-across-prefill-and-de",
+      "source": "arxiv-systems",
+      "url": "https://arxiv.org/abs/2612.38356",
+      "because": "Gives a concrete cache design and measured throughput gains for agent-style serving.",
+      "impact": 5,
+      "importance": 6.1,
+      "also": []
+    },
+    {
+      "id": "alibabas-rock-sandbox-platform-a-year-of-agent-workload-trac",
+      "source": "arxiv-systems",
+      "url": "https://arxiv.org/abs/2612.38219",
+      "because": "Production traces from agent sandboxes, with findings on demand, idle resources and creation fan-out.",
+      "impact": 5,
+      "importance": 6.1,
+      "also": []
+    },
+    {
+      "id": "vercels-vgpu-lets-coding-agents-render-and-test-webgpu-shade",
+      "source": "vercel",
+      "url": "https://vercel.com/blog/building-vgpu-a-webgpu-library-designed-by-and-for-agents",
+      "because": "Shows concrete code and design lessons for making a library that agents can use and verify.",
+      "impact": 5,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "rust-1-101-0-adds-per-function-optimize-hints-trim-paths-and",
+      "source": "rust",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+      "because": "A stable release with Cargo settings and a default change to git fetching that users may need to adjust.",
+      "impact": 5,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "writing-one-cdk-or-terraform-codebase-for-aws-regions-and-th",
+      "source": "aws-architecture",
+      "url": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud/",
+      "because": "Explains the partition differences that break infrastructure code and how to avoid them.",
+      "impact": 4,
+      "importance": 5.5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "neon",
+      "title": "Let your queries decide what to load: Neon Realtime now supports query-driven sync",
+      "url": "https://neon.com/blog/neon-realtime-query-driven-sync",
+      "reason": "A product feature announcement for Neon Realtime that I read only in part, with little on how the sync works or its limits."
+    },
+    {
+      "source": "dropbox",
+      "title": "Shaping how AI tools save files: Building the MCP upload standard with Claude",
+      "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp",
+      "reason": "Mostly a launch of saving files from Claude to Dropbox; the proposed upload method is real but the read text gave few technical details."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261224/p20#a261224p20",
+      "result": "none",
+      "reason": "An Apple security fix was reported, but the original Hacker News and Apple pages were not found among allowed sources this run."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261224/p19#a261224p19",
+      "result": "none",
+      "reason": "A story about agents holding a wedding in a game, with no technical substance."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261224/p18#a261224p18",
+      "result": "none",
+      "reason": "Chip legislation is politics, on the skip list."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261224/p17#a261224p17",
+      "result": "none",
+      "reason": "An executive move, on the skip list."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261224/p16#a261224p16",
+      "result": "none",
+      "reason": "Reuters, which was not available to read here; no other report was found."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261224/p15#a261224p15",
+      "result": "none",
+      "reason": "OpenAI's own page was not found among the collected articles, so it couldn't be judged."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261224/p14#a261224p14",
+      "result": "none",
+      "reason": "A vendor product release with no original article found."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261224/p13#a261224p13",
+      "result": "none",
+      "reason": "A paywalled finance analysis, not found in an allowed source."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261224/p12#a261224p12",
+      "result": "none",
+      "reason": "Stock buybacks are finance news, on the skip list."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261224/p11#a261224p11",
+      "result": "none",
+      "reason": "Corporate and film news, not relevant."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261224/p10#a261224p10",
+      "result": "none",
+      "reason": "The original Anthropic page was not found in the collected list or by searching."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261224/p9#a261224p9",
+      "result": "none",
+      "reason": "The Microsoft Security Blog original was not found in the collected list or by searching."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-24",
+      "result": "none",
+      "reason": "Only a headline, with no original article found."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-24",
+      "result": "none",
+      "reason": "Only a headline, with no original article found."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-24",
+      "result": "none",
+      "reason": "Only a headline, with no original article found."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-24",
+      "result": "none",
+      "reason": "Only a headline, with no original article found."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-24",
+      "result": "none",
+      "reason": "Only a headline, with no original article found."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-24",
+      "result": "none",
+      "reason": "Only a headline, with no original article found."
+    }
+  ]
+}

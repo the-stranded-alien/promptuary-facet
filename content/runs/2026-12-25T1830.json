@@ -1,0 +1,221 @@
+{
+  "day": "2026-12-26",
+  "at": "2026-12-25T18:30:38.318Z",
+  "offered": {
+    "hacker-news": 11,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 16,
+    "arxiv-ai": 15,
+    "arxiv-systems": 15,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 2,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 0,
+    "duckdb": 0,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 3,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 1,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 14,
+    "techcrunch-ai": 3,
+    "mit-tech-review": 2,
+    "404-media": 3,
+    "ieee-spectrum": 0,
+    "mit-news": 1,
+    "quanta": 0,
+    "eff": 2,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "google-finds-a-year-old-backdoor-in-debians-anacron-package",
+      "source": "web",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "because": "Readers on Debian testing, Ubuntu 26.10 or Kali need to check their Anacron version, and the report explains how the trigger works.",
+      "impact": 7,
+      "importance": 7.3,
+      "also": [
+        {
+          "source": "hacker-news",
+          "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/"
+        }
+      ]
+    },
+    {
+      "id": "zerotier-says-attackers-may-have-reached-its-hosted-network",
+      "source": "web",
+      "url": "https://cyberinsider.com/zerotier-data-breach-network-security/",
+      "because": "ZeroTier users are told to recreate networks and reset MFA, and the report lists what was reached and what is unknown.",
+      "impact": 7,
+      "importance": 5.6,
+      "also": []
+    },
+    {
+      "id": "ruby-4-1-ships-with-zjit-called-production-ready",
+      "source": "hacker-news",
+      "url": "https://nithinbekal.com/posts/ruby-4-1/",
+      "because": "A Rails developer lists the changes in Ruby 4.1.0 that affect JIT choice, boot time and everyday code, with examples.",
+      "impact": 5,
+      "importance": 6.1,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Found a backdoor on my NixOS laptop",
+      "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+      "reason": "The forum post is from October 27 and is an unresolved user report with no confirmed cause, so it is not new."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Zerotier Data Security Incident",
+      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+      "reason": "The page could not be read, so nothing can be checked."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261225/p11#a261225p11",
+      "result": "none",
+      "reason": "Business reporting on an industry bubble, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261225/p10#a261225p10",
+      "result": "none",
+      "reason": "Unconfirmed talks reported from sources, and about business deals."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261225/p9#a261225p9",
+      "result": "none",
+      "reason": "No original article that passed the checks was found in this run."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261225/p8#a261225p8",
+      "result": "none",
+      "reason": "Politics and trade policy, not about how people build software."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261225/p7#a261225p7",
+      "result": "none",
+      "reason": "Policy and coordination news reported from sources, with no original article found."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261225/p6#a261225p6",
+      "result": "none",
+      "reason": "A funding round, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261225/p5#a261225p5",
+      "result": "none",
+      "reason": "Only reported by a news site; no original article found that passed the checks."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261225/p4#a261225p4",
+      "result": "none",
+      "reason": "A religious sermon, not about building software."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261225/p3#a261225p3",
+      "result": "none",
+      "reason": "Only reported by a site that was not found in a usable form this run."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261225/p2#a261225p2",
+      "result": "none",
+      "reason": "A minor product feature on a social network."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261225/p1#a261225p1",
+      "result": "none",
+      "reason": "Business and politics reporting on a company."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261224/p27#a261224p27",
+      "result": "none",
+      "reason": "Financing and business plans, on the skip list."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "Only a short headline; no article found."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "Only a short headline; no article found."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "Only a short headline; no article found."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "Only a short headline; no article found."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "Only a short headline; no article found."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "Only a short headline; no article found."
+    }
+  ]
+}

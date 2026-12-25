@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-26",
+  "title": "Backdoors and breaches over the holidays",
+  "intro": "A year-old backdoor in Debian's Anacron package and a break-in at ZeroTier both ask readers to check what they run, and Ruby 4.1.0 ships with ZJIT called production ready.",
+  "stories": [
+    {
+      "id": "google-finds-a-year-old-backdoor-in-debians-anacron-package",
+      "title": "Google finds a year-old backdoor in Debian's Anacron package",
+      "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
+      "authors": [
+        "BleepingComputer"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "whyRead": "Read this if you run Debian testing or unstable, Ubuntu 26.10 or Kali Linux, to check your Anacron version and see how the hidden trigger worked.",
+      "summary": "BleepingComputer reports that Google security researcher Charlie Schaezlein found a backdoor in Debian's Anacron packages during an audit. It is tracked as CVE-2026-159651 and affects versions 2.3-46 through 2.3-53. Debian 13 stable ships 2.3-43 and is not affected. The package also reached Ubuntu 26.10 and Kali Linux. A commit that described itself as adding hash checks for job scripts introduced the code in version 2.3-46 on December 18, 2025.\n\nAccording to the report, the code is spread over several parts of Anacron. It looks for a 4KB file in /tmp with a name built from the system time, compares its SHA256 hash to one hidden in an error message, and if they match runs the file's contents as root through the email notification feature. Google says it confirmed this with a modified binary and a test payload. It has not recovered the real payload. Google told Debian privately on December 23, and version 2.3-53.1 removed the code. It is unclear whether anyone used it.",
+      "gist": "Google found a backdoor in Anacron versions 2.3-46 to 2.3-53 that can give a local user root.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51045657",
+      "importance": 7.3,
+      "published": "2026-12-25T15:21:32.000Z",
+      "also": [
+        {
+          "url": "https://codon.org.uk/~mjg59/blog/p/anacron-was-backdoored-what-now/",
+          "name": "codon.org.uk"
+        }
+      ],
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "zerotier-says-attackers-may-have-reached-its-hosted-network",
+      "title": "ZeroTier says attackers may have reached its hosted network controller keys",
+      "url": "https://cyberinsider.com/zerotier-data-breach-network-security/",
+      "authors": [
+        "Amar Ćemanović"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "whyRead": "Read this if you use ZeroTier-hosted networks, because the company advises creating new networks, moving devices and resetting MFA.",
+      "summary": "CyberInsider reports that ZeroTier detected unauthorized activity on December 21 and that, according to preliminary findings, attackers had access between December 18 and December 22. Its internal networks and databases were reached, along with a limited amount of billing data, and maybe code repositories. The company says four of its services were affected, including both its old and new dashboards and the pool that runs hosted controllers.\n\nThe main worry is that ZeroTier-hosted controller keys may have been exposed, which could let attackers change network settings or add devices. ZeroTier says it has not established whether the keys were taken and has found no evidence of unauthorized changes. It says traffic in its networks is end-to-end encrypted. It advises users to create new networks and move devices, reset or enable MFA, and check for unfamiliar devices or admins. Networks made after the notice use new keys. The number of affected customers and how the attackers got in have not been disclosed.",
+      "gist": "ZeroTier says attackers were in its systems from December 18 to 22 and may have reached controller keys.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 8
+      },
+      "importance": 5.6,
+      "published": "2026-12-25T10:20:40.000Z",
+      "tags": [
+        "security",
+        "reliability",
+        "breaking"
+      ],
+      "plain": {
+        "title": "ZeroTier, a tool for linking devices, was broken into",
+        "whyRead": "Read this if you or your workplace use ZeroTier to connect computers or devices from far apart.",
+        "summary": "ZeroTier makes private links between computers and devices in different places. The company says someone got into its systems between December 18 and 22. It has not found proof that they changed anything on customers' networks, but they may have reached keys that would let them add their own devices.\n\nZeroTier says it has changed its keys and passwords. It advises users to set up new networks, move their devices over, and reset their two-step sign-in. It also says to look for devices or admins you don't recognize."
+      }
+    },
+    {
+      "id": "ruby-4-1-ships-with-zjit-called-production-ready",
+      "title": "Ruby 4.1 ships with ZJIT called production ready",
+      "url": "https://nithinbekal.com/posts/ruby-4-1/",
+      "authors": [
+        "Nithin Bekal"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "whyRead": "Read this to see which Ruby 4.1.0 changes a working Rubyist may care about, such as ZJIT, faster boot and trailing commas in parameters.",
+      "summary": "Nithin Bekal's personal list of changes in Ruby 4.1.0, which he says is released on Christmas Day. He says ZJIT is now production ready and beats YJIT on many benchmarks while trailing slightly on others, and that YJIT warms up noticeably faster. He suggests picking whichever performs better for your workload.\n\nHe also says Ractors are closer to working for Rails apps, though he would not yet run a production app on them. Lazy loading of error display gems cut boot time of a Ruby script on an M1 Pro from 114ms to 30ms, per the patch author. Smaller additions include trailing commas in method parameters, AbstractMethodError, Enumerator::Lazy#tap_each, Module#descendants, autoload_relative and ENV.fetch_values. He notes this is only the changes he found most interesting.",
+      "gist": "Ruby 4.1.0 is due on Christmas Day, and the author says ZJIT is now production ready.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51045612",
+      "importance": 6.1,
+      "published": "2026-12-25T02:58:54.000Z"
+    }
+  ]
+}

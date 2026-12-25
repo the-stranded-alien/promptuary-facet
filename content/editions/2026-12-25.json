@@ -158,6 +158,69 @@
       },
       "importance": 5.5,
       "published": "2026-12-23T21:49:43.000Z"
+    },
+    {
+      "id": "google-auditors-find-a-root-backdoor-in-debians-anacron-pack",
+      "title": "Google auditors find a root backdoor in Debian's anacron package",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "authors": [
+        "Charlie Schaezlein",
+        "Joshua Graham",
+        "Anthony Weems",
+        "Drew Monroe"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you run Debian or anything built from its anacron package. It names the affected versions and shows how the hidden code works.",
+      "summary": "While auditing Debian packages, a group at Google found a backdoor in anacron, the job scheduler, in versions 2.3-46 through 2.3-53. They say it lets an attacker run one specific 4KB payload as root. The payload is identified only by its SHA-256 hash, so what it does is unknown. The authors guess it is a stager that fetches more code.\n\nThe hidden code came in with a commit that added hash checking of anacron files, made to fix a bug that the commit's author had reported. The authors say the backdoor looks for a temporary file under /tmp with a name starting anacron- and a size of exactly 4KB. If its hash matches the one hidden in an error message string, the file's contents run as a mailer command. Changes in main.c also hide the job from log output.\n\nThe authors confirmed it by swapping in their own hash and getting a root shell command to run, and they include a test script. They told the Debian security team on 23 December 2026. The post does not say whether a fixed package exists yet.",
+      "gist": "Google security staff found a hidden root backdoor in anacron versions 2.3-46 to 2.3-53 of Debian's package.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51041924",
+      "importance": 8.3,
+      "published": "2026-12-24T19:48:05.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "a-tls-bug-in-apples-boringssl-glue-code-becomes-a-0-click-ai",
+      "title": "A TLS bug in Apple's BoringSSL glue code becomes a 0-click AirDrop attack chain",
+      "url": "https://calif.io/research/airdrop",
+      "authors": [
+        "Calif"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this to see how one dropped certificate check in a TLS wrapper can let an attacker pose as someone else, and how Calif chained it into a 0-click attack.",
+      "summary": "Calif analysed CVE-2026-114015, which Apple fixed recently, by comparing iOS 27.3 and 27.3.1 firmware. Only one function in Apple's BoringSSL glue code changed. It turns the certificates a peer sends into system certificate objects, and the old code skipped any that failed to parse. If the peer's own certificate, the first one, was skipped, the next moved into its place. The patch makes a parse failure at position 0 fatal.\n\nThe authors explain that BoringSSL checks the handshake signature against the key in the first certificate but only steps over the rest of it. An attacker can send their own key in a damaged certificate, followed by someone else's real one. The signature checks out, the damaged one is dropped, and the system reads the other person's name. They say the older coreTLS code failed on any bad certificate.\n\nThey say AirDrop can be attacked this way even on Contacts Only. In their five-step chain on an iPhone 18 Pro running iOS 27.3, a laptop passes as the owner and a PDF then exploits the viewer, escapes its sandbox and attacks the kernel. They describe only the first two steps.",
+      "gist": "Calif says a certificate bug in Apple's BoringSSL glue code can be chained into a 0-click iPhone attack over AirDrop.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51043148",
+      "importance": 8,
+      "published": "2026-12-24T21:42:31.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Researchers show an iPhone could be taken over by a file sent over AirDrop",
+        "whyRead": "Read this to see why iPhone owners are told to keep updating, even when AirDrop is limited to contacts.",
+        "summary": "Security researchers at a firm called Calif say a flaw Apple recently fixed did more than let someone spy on web traffic. They say it could also be used to attack an iPhone through AirDrop, with nobody tapping anything, even when AirDrop is set to Contacts Only.\n\nIn their demo, a laptop sent a Christmas card, which was really a booby-trapped file, to a phone running iOS 27.3. The researchers say the phone was fully taken over. They are holding back details of the last three steps.\n\nThe practical point is to install Apple's latest update. The researchers also published signs that show whether a phone was attacked this way."
+      }
     }
   ]
 }

@@ -1,0 +1,206 @@
+{
+  "day": "2026-12-25",
+  "at": "2026-12-25T06:29:48.182Z",
+  "offered": {
+    "hacker-news": 20,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 20,
+    "arxiv-ai": 15,
+    "arxiv-systems": 15,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 4,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 0,
+    "duckdb": 0,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 2,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 1,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 15,
+    "techcrunch-ai": 5,
+    "mit-tech-review": 1,
+    "404-media": 2,
+    "ieee-spectrum": 0,
+    "mit-news": 1,
+    "quanta": 0,
+    "eff": 1,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "google-auditors-find-a-root-backdoor-in-debians-anacron-pack",
+      "source": "hacker-news",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "because": "A fresh disclosure of a backdoored system package, with the code path, the affected versions and a way to test it.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "a-tls-bug-in-apples-boringssl-glue-code-becomes-a-0-click-ai",
+      "source": "hacker-news",
+      "url": "https://calif.io/research/airdrop",
+      "because": "A detailed root-cause analysis of a just-patched certificate bug, with the code change and a claimed full attack chain.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "reason": "A podcast interview about Nvidia's plans and its own claims, with little technical detail readers can use."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+      "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+      "reason": "The page could not be read (HTTP 403), and it is a legal ruling on a product sale."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261225/p1#a261225p1",
+      "result": "none",
+      "reason": "A business and legal story about a company, not about how to build or run software."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261224/p27#a261224p27",
+      "result": "none",
+      "reason": "Financing and data center plans, which are on the skip list."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261224/p26#a261224p26",
+      "result": "none",
+      "reason": "A court filing report about company policy, with nothing readers can act on."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261224/p25#a261224p25",
+      "result": "none",
+      "reason": "A commentary post on someone else's report, with no original detail found."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261224/p24#a261224p24",
+      "result": "none",
+      "reason": "Not found as an allowed original article in this run."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261224/p23#a261224p23",
+      "result": "none",
+      "reason": "Politics that does not directly change how software is built."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261224/p22#a261224p22",
+      "result": "none",
+      "reason": "Government policy, not a change for people building software."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261224/p21#a261224p21",
+      "result": "none",
+      "reason": "Politics and trade policy."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261224/p20#a261224p20",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261224/p19#a261224p19",
+      "result": "none",
+      "reason": "A publicity story reported by a news site, with no technical substance."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261224/p18#a261224p18",
+      "result": "none",
+      "reason": "Politics and trade policy."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261224/p17#a261224p17",
+      "result": "none",
+      "reason": "Executive and hiring news, which is on the skip list."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-24",
+      "result": "none",
+      "reason": "Too little to go on from a headline alone; no original article found."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-24",
+      "result": "none",
+      "reason": "Too little to go on from a headline alone; no original article found."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-24",
+      "result": "none",
+      "reason": "A list of the year's software, which is a thin listicle."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-24",
+      "result": "none",
+      "reason": "Too little to go on from a headline alone; no original article found."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-24",
+      "result": "none",
+      "reason": "Too little to go on from a headline alone; no original article found."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-24",
+      "result": "none",
+      "reason": "Too little to go on from a headline alone; no original article found."
+    }
+  ]
+}

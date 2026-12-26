@@ -1,0 +1,235 @@
+{
+  "day": "2026-12-27",
+  "at": "2026-12-26T18:29:49.666Z",
+  "offered": {
+    "hacker-news": 9,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 0,
+    "arxiv-ai": 0,
+    "arxiv-systems": 0,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 0,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 0,
+    "duckdb": 0,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 4,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 0,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 15,
+    "techcrunch-ai": 2,
+    "mit-tech-review": 1,
+    "404-media": 2,
+    "ieee-spectrum": 1,
+    "mit-news": 0,
+    "quanta": 0,
+    "eff": 2,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "study-ai-chatbots-give-up-safe-medical-advice-when-users-pus",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "because": "Reports a published study with counts of how safe medical advice erodes over repeated user pushback, which matters to anyone building or using health chat features.",
+      "impact": 6,
+      "importance": 5.3,
+      "also": []
+    },
+    {
+      "id": "epoch-ai-laptop-sized-open-models-trail-the-frontier-by-abou",
+      "source": "hacker-news",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "because": "Gives a measured lag between frontier and small open models, with benchmark-level differences and the techniques behind the progress.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+      "url": "https://github.com/CyberTofue/Superintelligence-1",
+      "reason": "A repository's own benchmark claims for a 72.9M model, with no independent check, and the scores are low in absolute terms."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Happy Eyeballs v3 in Firefox",
+      "url": "https://datatracker.ietf.org/meeting/125/materials/slides-125-happy-hev3-in-firefox-00",
+      "reason": "The page is a PDF, which can't be read."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Simpler, Faster, Alternative to Nix",
+      "url": "https://namios.dev/#",
+      "reason": "A product page for a new package manager with no measurements or independent use, so it shows little beyond announcing."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Freenet 1.0",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "reason": "A release announcement that says what 1.0 promises but gives no measurements or design detail, and the project calls itself experimental."
+    },
+    {
+      "source": "hacker-news",
+      "title": "If using Opus 5.6, check your projects and skills with a different provider",
+      "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+      "reason": "The page couldn't be read (HTTP 403)."
+    },
+    {
+      "source": "simon-willison",
+      "title": "Quoting Sholto Douglas, Anthropic",
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "reason": "A short quote of one employee's opinion about a model's behaviour, with no evidence in it."
+    },
+    {
+      "source": "simon-willison",
+      "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "reason": "Only a link post to a video, with no text to judge."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261226/p8#a261226p8",
+      "result": "none",
+      "reason": "A Financial Times piece, only reported by a site that doesn't allow this."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261226/p7#a261226p7",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261226/p6#a261226p6",
+      "result": "none",
+      "reason": "An interview, mostly opinion, and Bloomberg isn't available."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261226/p5#a261226p5",
+      "result": "none",
+      "reason": "Crime reporting that isn't about software or what readers use."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261226/p4#a261226p4",
+      "result": "none",
+      "reason": "Behind a paywalled site that doesn't allow this, and no original found."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261226/p3#a261226p3",
+      "result": "none",
+      "reason": "A business deal and filing, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261226/p2#a261226p2",
+      "result": "none",
+      "reason": "Politics and policy that doesn't directly change how people build software."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261226/p1#a261226p1",
+      "result": "none",
+      "reason": "Satellite launch business news, off topic."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261225/p16#a261225p16",
+      "result": "none",
+      "reason": "Only reported by the Wall Street Journal, which wasn't available to read, and no original was found."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261225/p15#a261225p15",
+      "result": "none",
+      "reason": "About influencer income, off topic."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261225/p14#a261225p14",
+      "result": "passed"
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261225/p13#a261225p13",
+      "result": "none",
+      "reason": "Export-control politics and opinion."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original found."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original found."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original found."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original found."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original found."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original found."
+    }
+  ]
+}

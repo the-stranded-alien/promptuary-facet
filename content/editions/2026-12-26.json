@@ -90,6 +90,29 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=51045612",
       "importance": 6.1,
       "published": "2026-12-25T02:58:54.000Z"
+    },
+    {
+      "id": "the-2kb-token-compressing-a-tokens-kv-cache-across-all-layer",
+      "title": "The 2KB Token: compressing a token's KV cache across all layers into one shared code",
+      "url": "https://arxiv.org/abs/2612.40502",
+      "authors": [
+        "Lucian Bicsi"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if you serve long-context models on small GPUs and the KV cache is what limits your batch size.",
+      "summary": "The author says the KV cache limits long-context inference. On Qwen3-4B, one token's keys and values take 147 KB in bf16, so a 24 GB GPU runs out of memory at four concurrent 32k-token sequences.\n\nThe method squeezes all layers' keys and values for a token, 64 to 72 times smaller, into one shared 2 KB int4 code. A fused Triton kernel attends to the code directly, and each layer reads only a slice of it. Model weights stay frozen, and a small linear encoder and decoder are trained offline in a few hours on one GPU.\n\nThe author reports keeping 98.8 to 99.3 percent of exact bf16 quality on an 8-task LongBench set across Qwen3-4B and Llama-3.1-8B-Instruct, and matching bf16 on 32k RULER needle retrieval. On one 24 GB L4 the paper reports decoding faster than FlashDecoding bf16 and batches 21 to 32 times larger. These are the author's own results from the abstract, which is all this summary draws on.",
+      "gist": "A paper compresses each token's KV cache across all layers into one 2 KB code and reports far larger batches on one GPU.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.1,
+      "published": "2026-12-25T00:00:00.000Z"
     }
   ]
 }

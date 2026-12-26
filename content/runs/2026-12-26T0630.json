@@ -1,0 +1,215 @@
+{
+  "day": "2026-12-26",
+  "at": "2026-12-26T06:30:29.670Z",
+  "offered": {
+    "hacker-news": 19,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 19,
+    "arxiv-ai": 0,
+    "arxiv-systems": 0,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 2,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 0,
+    "duckdb": 0,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 4,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 1,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 1,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 14,
+    "techcrunch-ai": 2,
+    "mit-tech-review": 1,
+    "404-media": 1,
+    "ieee-spectrum": 0,
+    "mit-news": 0,
+    "quanta": 0,
+    "eff": 1,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "the-2kb-token-compressing-a-tokens-kv-cache-across-all-layer",
+      "source": "hf-papers",
+      "url": "https://arxiv.org/abs/2612.40502",
+      "because": "Gives measured memory, accuracy and throughput numbers for a KV cache compression that people serving long-context models could try.",
+      "impact": 5,
+      "importance": 6.1,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "reason": "The page's site doesn't allow reading it, and it is a post about the same remark as the Simon Willison quote."
+    },
+    {
+      "source": "simon-willison",
+      "title": "Quoting Sholto Douglas, Anthropic",
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "reason": "A one-paragraph quote of a social post about one model's behaviour, with no data or detail to learn from."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Found a backdoor on my NixOS laptop",
+      "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+      "reason": "Posted in October, so not new, and it is a single user's unconfirmed report."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Inference Cooperative",
+      "url": "https://docs.inference.coop/",
+      "reason": "A documentation front page for a cooperative AI service, with no technical detail or news."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Freenet 1.0",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "reason": "A release announcement with a list of apps and a compatibility promise, but little on how it works or how it performs."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261226/p2#a261226p2",
+      "result": "none",
+      "reason": "A policy item about data rules in China, which is politics."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261226/p1#a261226p1",
+      "result": "none",
+      "reason": "Satellite launch counts, not about software."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261225/p16#a261225p16",
+      "result": "none",
+      "reason": "Only reported by a site that wasn't found open to this; not searched further in this run."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261225/p15#a261225p15",
+      "result": "none",
+      "reason": "About influencer incomes, not on the topic list."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261225/p14#a261225p14",
+      "result": "passed"
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261225/p13#a261225p13",
+      "result": "none",
+      "reason": "Politics and trade policy commentary."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261225/p12#a261225p12",
+      "result": "none",
+      "reason": "Already on the page."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261225/p11#a261225p11",
+      "result": "none",
+      "reason": "Industry bubble reporting, which is business news."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261225/p10#a261225p10",
+      "result": "none",
+      "reason": "Rumour from unnamed sources."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261225/p9#a261225p9",
+      "result": "none",
+      "reason": "No original source found within 12 hours; a company incident claim only reported second-hand."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261225/p8#a261225p8",
+      "result": "none",
+      "reason": "Politics."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261225/p7#a261225p7",
+      "result": "none",
+      "reason": "Policy and legal coordination news from unnamed sources."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A short headline with no original article found."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A short headline with no original article found."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A short headline with no original article found."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A short headline with no original article found."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A short headline with no original article found."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A short headline with no original article found."
+    }
+  ]
+}

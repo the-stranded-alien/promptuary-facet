@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-28",
+  "title": "Guardrails, hashes and faster decoding",
+  "intro": "Google restricts Gemini from cryptanalysis, a new paper pushes practical SHA-512 collisions further, and dav1d 1.6.0 scales better across many threads.",
+  "stories": [
+    {
+      "id": "google-adds-safeguards-so-gemini-cant-be-used-to-break-widel",
+      "title": "Google adds safeguards so Gemini can't be used to break widely used cryptography",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "authors": [
+        "Google DeepMind"
+      ],
+      "source": "labs",
+      "type": "news",
+      "topic": "ai",
+      "whyRead": "Read this if you use an AI model for security work or a cryptography migration and want to know which requests Google says will still be allowed.",
+      "summary": "Google DeepMind says it will update its prohibited use policy to state that using its models to reduce the security of widely used cryptography is not allowed. It has started rolling out safeguards on its latest Gemini models, currently Carbon and Neon, aimed at blocking attempts to break common schemes or weaken the hardness assumptions behind them.\n\nThe company points to a 2 December advisory from US agencies urging a faster move to post-quantum encryption. It says defenders can still use Gemini to port code to post-quantum cryptography, use cryptographic libraries and run security reviews, and that textbook study and proof checking continue. Google also admits the guardrails can sometimes refuse requests they shouldn't, and says it is working to cut those false positives.",
+      "gist": "Google is rolling out safeguards on Gemini Carbon and Neon against using them to break common cryptography.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51074534",
+      "importance": 7.4,
+      "published": "2026-12-27T15:01:07.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Google tells its AI not to help break the codes that protect your data",
+        "whyRead": "Read this to see how one big AI company is trying to stop its tools from being used against online security.",
+        "summary": "The locks that protect your messages, bank and software updates are built on secret-code maths. Google says AI is making it easier to find weaknesses in those codes. So it is adding new limits to its Gemini AI to stop it helping people break them.\n\nGoogle says the limits should affect only a small number of requests. Security teams can still use Gemini to protect their own software, and students can still learn how codes work. Google admits the limits will sometimes block things they shouldn't, and says it is working on that."
+      }
+    },
+    {
+      "id": "researchers-find-practical-sha-512-collisions-for-37-and-38",
+      "title": "Researchers find practical SHA-512 collisions for 37 and 38 steps",
+      "url": "https://eprint.iacr.org/2026/3595",
+      "authors": [
+        "Sitong Yuan",
+        "Hongbo Yu"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you want to see how far attacks on reduced-step SHA-512 have moved, with the concrete costs the authors report.",
+      "summary": "This is an abstract-only read. The authors report the first practical collision attacks on SHA-512 limited to 37 and 38 steps. Earlier practical results on the standard starting values stopped at 36 steps, and attacks at 37, 38 and 39 steps were only theoretical.\n\nThey say a SAT-based search for message differences, plus custom filtering and matching, brings the work to about 2^52.39 compressions at 37 steps and 2^53.58 at 38 steps, checked with real colliding pairs. They also report a cheaper theoretical attack on 39 steps. These are step-reduced versions, so the paper does not show a break of the full hash.",
+      "gist": "A new paper reports practical collisions on SHA-512 cut to 37 and 38 steps, beyond the earlier 36.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51072633",
+      "importance": 7.2,
+      "published": "2026-12-27T11:10:56.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "dav1d-1-6-0-reworks-threading-so-the-av1-decoder-keeps-scali",
+      "title": "dav1d 1.6.0 reworks threading so the AV1 decoder keeps scaling to many cores",
+      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+      "authors": [
+        "Jean-Baptiste Kempf"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this if you ship software that decodes AV1 video or you want a worked example of removing lock contention in a task scheduler.",
+      "summary": "The VideoLAN team released dav1d 1.6.0, mostly work on threading. In the old version each thread that took a task woke another one, and with many threads they fought over one lock. The new scheduler wakes a thread only when there is work for it. The team reports 20 times fewer context switches at 64 threads, and about 12% faster decoding at 32 threads and 40% at 64.\n\nThe release also moves loop filter mask creation out of the near-serial first pass, shrinks per-block data for 6% to 17% less memory at 1080p, and adds faster film grain and motion compensation code for x86 and ARM64. It fixes several bugs, including a few scheduling stalls and out-of-bounds accesses. The speed figures come from the authors' own merge requests and commits on their machines, and results will differ elsewhere.",
+      "gist": "dav1d 1.6.0 uses a mostly lock-free scheduler, and the team reports about 40% faster decoding on 64 threads.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51071146",
+      "importance": 7.3,
+      "published": "2026-12-27T06:48:48.000Z"
+    },
+    {
+      "id": "json-huang-parsing-json-on-a-gpu-with-prefix-scans",
+      "title": "JSON Huang: parsing JSON on a GPU with prefix scans",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "authors": [
+        "friendlymatthew"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you want a clear introduction to prefix scans and to how a state machine can run in parallel on a GPU.",
+      "summary": "This is the first post in a series on parsing JSON entirely on the GPU. The author's plan is to turn the bytes into a flat list of tokens in six steps, each built from a few parallel building blocks.\n\nThe post covers how GPUs run code, then explains the prefix scan and why it works for any operation that is associative and has an identity value. It then uses that idea to work out which bytes fall inside a string. A simple quote-counting trick breaks on escaped quotes, so the author builds on a state machine instead. The code uses the author's own Rust library, pleasant. This first post gives no speed results.",
+      "gist": "The first post in a series shows how to find which bytes sit inside JSON strings using a parallel prefix scan.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51075712",
+      "importance": 6.3,
+      "published": "2026-12-27T16:51:00.000Z"
+    }
+  ]
+}

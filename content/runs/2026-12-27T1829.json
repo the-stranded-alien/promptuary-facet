@@ -1,0 +1,265 @@
+{
+  "day": "2026-12-28",
+  "at": "2026-12-27T18:29:53.575Z",
+  "offered": {
+    "hacker-news": 15,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 0,
+    "arxiv-ai": 0,
+    "arxiv-systems": 0,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 0,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 1,
+    "duckdb": 0,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 3,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 0,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 12,
+    "techcrunch-ai": 2,
+    "mit-tech-review": 0,
+    "404-media": 1,
+    "ieee-spectrum": 1,
+    "mit-news": 0,
+    "quanta": 0,
+    "eff": 2,
+    "google-blog-ai": 0,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "google-adds-safeguards-so-gemini-cant-be-used-to-break-widel",
+      "source": "deepmind",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "because": "Spells out what Gemini will and won't help with in security work, which affects teams migrating to post-quantum cryptography.",
+      "impact": 6,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "researchers-find-practical-sha-512-collisions-for-37-and-38",
+      "source": "hacker-news",
+      "url": "https://eprint.iacr.org/2026/3595",
+      "because": "Gives concrete costs for reduced-round attacks on a hash that real systems use, showing how much margin remains.",
+      "impact": 4,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "dav1d-1-6-0-reworks-threading-so-the-av1-decoder-keeps-scali",
+      "source": "hacker-news",
+      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+      "because": "A release post with before and after numbers and the reasons behind a lock-free scheduler change.",
+      "impact": 5,
+      "importance": 7.3,
+      "also": []
+    },
+    {
+      "id": "json-huang-parsing-json-on-a-gpu-with-prefix-scans",
+      "source": "hacker-news",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "because": "Explains how a seemingly serial parsing problem can be turned into parallel primitives, with a worked example.",
+      "impact": 3,
+      "importance": 6.3,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "reason": "Only a chart caption was readable, with no method or numbers I could check."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "reason": "A vendor product preview about an upcoming chip, with specs but no measurements."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Asahi Linux Progress Linux 7.4",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "reason": "A hobby port progress report for Apple hardware, relevant to few readers."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "reason": "A dictionary's word of the year, which adds nothing new about how AI works."
+    },
+    {
+      "source": "simon-willison",
+      "title": "Publishing Git repos with a static site generator",
+      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "reason": "A short link to someone else's post with a one-line summary."
+    },
+    {
+      "source": "simon-willison",
+      "title": "Endings and Beginnings",
+      "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "reason": "A link post quoting an opinion piece, and the original wasn't read."
+    },
+    {
+      "source": "simon-willison",
+      "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "reason": "A short comment on a Hacker News thread, with no new facts."
+    },
+    {
+      "source": "clickhouse",
+      "title": "Alexey's favorite features of 2026",
+      "url": "https://clickhouse.com/blog/alexey-favorite-features-2026",
+      "reason": "A personal year-end list dominated by contributor names, with little detail on any feature."
+    },
+    {
+      "source": "techcrunch-ai",
+      "title": "Asia-Pacific ends 2026 on high cyber alert",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "reason": "A roundup that relays a Caixin report and says it's unclear which tools or flaws were involved."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261227/p9#a261227p9",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261227/p8#a261227p8",
+      "result": "none",
+      "reason": "Geopolitics and chip export policy, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261227/p7#a261227p7",
+      "result": "none",
+      "reason": "Only reported by the Financial Times, which wasn't read, and it's about workloads, not a technical change."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261227/p6#a261227p6",
+      "result": "none",
+      "reason": "Couldn't find the original benchmark results, and the lead is only a hint."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261227/p5#a261227p5",
+      "result": "passed"
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261227/p4#a261227p4",
+      "result": "none",
+      "reason": "Patent politics, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261227/p3#a261227p3",
+      "result": "none",
+      "reason": "A funding and partnership deal, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261227/p2#a261227p2",
+      "result": "none",
+      "reason": "An executive's opinion, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261227/p1#a261227p1",
+      "result": "none",
+      "reason": "Only reported by Bloomberg, which wasn't available to read."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261226/p10#a261226p10",
+      "result": "none",
+      "reason": "Only reported by the Financial Times, and it's about trade, not engineering."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261226/p9#a261226p9",
+      "result": "none",
+      "reason": "An opinion piece without new facts."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261226/p8#a261226p8",
+      "result": "none",
+      "reason": "Only reported by the Financial Times, which wasn't read."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original article found."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original article found."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original article found."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original article found."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original article found."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-25",
+      "result": "none",
+      "reason": "A headline only, with no original article found."
+    }
+  ]
+}

@@ -109,6 +109,111 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=51075712",
       "importance": 6.3,
       "published": "2026-12-27T16:51:00.000Z"
+    },
+    {
+      "id": "m4-max-macbook-pro-on-linux-18-battery-fixes-cut-power-use-b",
+      "title": "M4 Max MacBook Pro on Linux: 18 battery fixes cut power use by 32% to 64%",
+      "url": "https://axxzywastaken.github.io/aurora-feed/",
+      "authors": [
+        "axxzywastaken"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "systems",
+      "whyRead": "Read this if you run Linux on Apple laptops or care how much of battery life is driver and desktop work rather than hardware.",
+      "summary": "The author measured one 16-inch MacBook Pro before and after 18 battery fixes to Linux, along with work on the graphics driver and the desktop. With the screen on but idle, power fell from 3.49 W to 2.38 W. For a 1080p video in a window it fell from 8.83 W to 3.16 W, and for nonstop scrolling at 120 fps from 15.50 W to 5.71 W. The author's idle figure for macOS at matching brightness is 4.78 W.\n\nThe author says the gains are not just the GPU driver. They come from the display hardware handling pictures and video itself, unused chip blocks and devices being switched off, a window manager bug that redrew each scrolling frame nine times (fixing it saved 1.0 W), and the CPU with its background apps. The screen was very dim for the tests, so battery hours at normal brightness will be lower. The author reports no change in peak 3D performance. These are one person's measurements on one machine.",
+      "gist": "One M4 Max laptop on Linux now draws 32% to 64% less power after 18 battery fixes.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51080048",
+      "importance": 7.5,
+      "published": "2026-12-28T00:56:44.000Z"
+    },
+    {
+      "id": "steergen-telling-llm-agents-how-to-recover-when-a-policy-che",
+      "title": "SteerGen: telling LLM agents how to recover when a policy check rejects an action",
+      "url": "https://arxiv.org/abs/2612.39241",
+      "authors": [
+        "Debangshu Banerjee",
+        "Hrishi Sunder",
+        "Changming Xu",
+        "Gagandeep Singh"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "whyRead": "Read this if you build agents that must follow business rules across several tool calls and want guardrails that do more than say no.",
+      "summary": "The authors say existing agent guardrails can miss the later consequences of an action and often give the model little to go on after a rejection. They design a policy language, write-once temporal data logic, for rules about the order of actions and how data values relate, such as a fixed user identity or order price.\n\nThey report a proof that, for every such policy, one can decide whether a proposed action still allows a compliant ending, with checks precomputed so monitoring is efficient. On rejection, SteerGen suggests alternative arguments, short sequences of prerequisite actions, or explains that the action is impossible. On tau2-bench and MANTRA, with frontier GPT models and one open-weight model, the authors report up to 18.4 percentage points better task completion than the strongest baseline. This summary is from the abstract only.",
+      "gist": "SteerGen checks agent actions against rules and, when it rejects one, suggests a compliant way forward.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.7,
+      "published": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "id": "angle-scheduled-muon-sets-each-updates-size-as-a-fraction-of",
+      "title": "Angle-Scheduled Muon sets each update's size as a fraction of the weight norm",
+      "url": "https://arxiv.org/abs/2612.34357",
+      "authors": [
+        "Chengxiang Huang",
+        "Haopeng Zhang",
+        "Rui Dai",
+        "Kaikui Liu",
+        "Xiangxiang Chu",
+        "Piotr Koniusz"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "whyRead": "Read this if you train models with the Muon optimizer and wonder why steps shrink even at a constant learning rate.",
+      "summary": "The authors observe that with Muon, weight norms keep growing during training while update norms stay nearly constant. Each update therefore moves the weights by a shrinking fraction, which they call implicit step decay.\n\nTheir fix, Angle-Scheduled Muon, keeps Muon's orthogonalized update direction but scales each update to a chosen share of the weight's present norm, so all weight matrices follow one angular-step schedule. They say it only adds norm computations. They report consistent gains over Muon and recent variants on language modeling and image classification with limited overhead, and the paper is accepted at ICLR 2027. This summary is from the abstract only.",
+      "gist": "Muon's steps shrink as weights grow, and an explicit angle schedule is proposed to replace that effect.",
+      "scores": {
+        "interest": 5,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 6.8,
+      "published": "2026-12-28T00:00:00.000Z"
+    },
+    {
+      "id": "reported-ai-assisted-attacks-hit-more-than-50-payment-firms",
+      "title": "Reported AI-assisted attacks hit more than 50 payment firms in China as breaches pile up across Asia-Pacific",
+      "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/",
+      "authors": [
+        "Kate Park"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "systems",
+      "whyRead": "Read this if you run finance or ERP systems, or want a dated list of recent breaches in the region and what is still unknown.",
+      "summary": "TechCrunch, citing a Caixin report, reports that over 50 outside payment companies in China were hit by attacks said to involve AI during Christmas week, and at least one lost hundreds of thousands of dollars. Many used ERP software from providers such as Kingdee and Yony, or services that link company systems to banks. The attackers are believed to have compromised internal systems and used the bank connections to start unauthorized transactions. It is unclear whether flaws in the software played a part or which AI tools were used.\n\nThe article also lists other recent incidents: Japan's Digital Agency said a breach of Mynaportal could have exposed data on 300,000 people, South Korea's customs authority said a suspected AI-linked attack may have compromised data on roughly 860,000 travelers, and Singapore's NHG Health and Synapxe said unauthorized access exposed personal data of around 1.1 million people. Singapore's health minister said AI may have been involved, which is not confirmed.",
+      "gist": "Over 50 Chinese payment firms were reportedly hit by AI-assisted attacks during Christmas week.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 4.9,
+      "published": "2026-12-27T17:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Hackers reportedly used AI to steal from payment companies in China",
+        "whyRead": "Read this to see how fast online attacks on money and personal data are spreading in Asia, and how much is still unknown.",
+        "summary": "More than 50 payment companies in China were reportedly attacked over Christmas week. The attackers are believed to have got into company accounting systems and used links to banks to move money. At least one business lost hundreds of thousands of dollars. It is not yet known which AI tools were used.\n\nOther countries in the region also reported data leaks this week. In Singapore, personal data of about 1.1 million people was exposed at a health provider. Officials say AI may have played a part, but that is not confirmed."
+      }
     }
   ]
 }

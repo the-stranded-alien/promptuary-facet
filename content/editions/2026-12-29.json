@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-29",
+  "title": "Simpler DNS, safer defaults",
+  "intro": "GitHub explains how it replaced three DNS systems with one and tested the change on real traffic. FastAPI adds a built-in way to expose tools to AI assistants, and Google limits what Gemini will do with cryptography.",
+  "stories": [
+    {
+      "id": "how-github-rebuilt-its-internal-dns-on-powerdns-and-tested-i",
+      "title": "How GitHub rebuilt its internal DNS on PowerDNS and tested it with shadowed traffic",
+      "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+      "authors": [
+        "Fabian Aguilar Gomez"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you run DNS or any layered lookup path and want to see how a team simplified it and checked it safely before switching traffic.",
+      "summary": "GitHub says an internal DNS lookup could depend on three systems: Unbound for resolving and caching, NSD as an intermediate server, and PowerDNS as the hidden primary. The team writes that failures were hard to place because the trouble was in the handoffs between them.\n\nThe new design, called Excelsior, uses PowerDNS for every role. Before cutover, the team used dnstap to send a copy of real queries to the new stack while the old one still answered, then compared responses, latency and resource use. Instead of zone transfers, hosts share state with Lightning Stream through Azure Blob Storage, and GitHub says it contributed an Azure backend upstream. A Zone Updater service keeps the recursor's forward zones in line. The post is the team's own account and gives no outage or latency figures in the part we read.",
+      "gist": "GitHub replaced three DNS systems with one PowerDNS stack and checked it against copies of real queries.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-12-28T16:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "fastapi-can-now-serve-mcp-tools-from-the-same-app",
+      "title": "FastAPI can now serve MCP tools from the same app",
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "authors": [
+        "FastAPI documentation"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you have a FastAPI service and want AI assistants to call its functions as tools without a separate server.",
+      "summary": "The FastAPI docs describe an optional mcp extra, installed with fastapi[standard,mcp], that brings in FastMCP. Calling app.mcp() creates an MCP server at /mcp, and decorating a function with @mcp.tool makes it available as a tool.\n\nThe example turns a small stock lookup function into a tool. FastMCP reads the function's docstring and type annotations to describe it to clients. A client connects over Streamable HTTP and can list and call the tool with the FastMCP command line. The page is a short tutorial, so it does not cover authentication or production use in the part we read.",
+      "gist": "FastAPI's docs now show an mcp extra that adds an MCP server to an app at /mcp.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51086720",
+      "importance": 7.1,
+      "published": "2026-12-28T12:43:26.000Z"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-30",
+  "title": "Leaks, trackers and AI privacy",
+  "intro": "Google says an attacker copied code for two Gemini 4 models from a test environment. Anthropic pulled a device-fingerprinting test from Claude Desktop, and Sony's new privacy rules let it train AI on player data.",
+  "stories": [
+    {
+      "id": "google-says-an-attacker-copied-gemini-4-hydrogen-and-carbon",
+      "title": "Google says an attacker copied Gemini 4 Hydrogen and Carbon code from a test environment",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "authors": [
+        "Google"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this if you run model code or credentials in test environments, or want to see how an AI lab describes a breach and what it says it checked.",
+      "summary": "Google says its security teams found an intrusion into a standalone cloud testing environment that hosted Gemini models, on December 24 and 25, 2026. According to the company, the attacker exploited a flaw involving an employee credential and obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon.\n\nGoogle says it blocked the access. It reports finding nothing to suggest the models were altered, that an insider helped, or that customer, user or training data was reached. It also says it has no indication that unreleased models were reached, and that it is working with law enforcement. The company adds that it has seen other attempts to access, distill or exfiltrate AI model code, and lists automated detection, anti-distillation sampling and account enforcement among its defences. These are Google's own statements, and the post gives no technical detail on how the credential was obtained.",
+      "gist": "Google says an attacker used an employee credential to copy code for two Gemini 4 models from a cloud test environment.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51104011",
+      "importance": 8.7,
+      "published": "2026-12-29T14:16:35.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Google says someone stole some code behind two of its AI models",
+        "whyRead": "Read this to see what Google says was taken and what it says was not.",
+        "summary": "Google says a hacker got into a private testing system on December 24 and 25 and copied some of the computer code behind two of its Gemini AI models. The hacker got in using a flaw tied to an employee's login details.\n\nGoogle says nothing was changed in the models, and that no customer, user or training data was reached. It says it has blocked the hacker and is working with the police. The company says other attackers have been trying to copy AI models too."
+      }
+    },
+    {
+      "id": "anthropic-removes-the-umber-finch-device-fingerprinting-test",
+      "title": "Anthropic removes the Umber Finch device-fingerprinting test from Claude Desktop",
+      "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/",
+      "authors": [
+        "Igor Bonifacic"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you use Claude Desktop or ship an app with abuse-prevention code, to see what the module could gather and what the company says it did.",
+      "summary": "A developer who goes by Wild Variable found a module called Umber Finch in the Windows app of Claude Desktop. Engadget reports that in an offline test it could gather 136 fields, including machine identifiers and the status of the computer's Windows license, and could count keyboard and mouse activity inside the app. Wild Variable found it did not capture what was typed or cursor positions.\n\nAnthropic says it was a fraud-prevention test aimed at account farms and resellers, run from December 15 to December 27, 2026 for fewer than 10 percent of Free, Pro, Max and Ultra accounts. It says the test did not read chats or documents, that it is deleting the data, and that the code was broader than the test needed. Mobile apps held similar code, which the company says it is stopping. Users are told to update the desktop app to remove the inactive code.",
+      "gist": "Anthropic says it ran a fraud test inside Claude Desktop from December 15 to 27 and has now removed it and is deleting the data.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51101985",
+      "importance": 7.6,
+      "published": "2026-12-29T16:40:41.000Z",
+      "also": [
+        {
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+          "name": "theverge.com"
+        }
+      ],
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Anthropic removes hidden device-checking code from the Claude desktop app",
+        "whyRead": "Read this if you use the Claude desktop app and want to know what was checked on your computer.",
+        "summary": "A developer found code inside the Claude desktop app that could collect a lot of details about a computer, such as identifying numbers and whether Windows was licensed. Anthropic says it used this as a short test to catch people who create fake accounts and resell access.\n\nThe company says the test ran for about two weeks in late December on fewer than one in ten personal accounts, and that it did not read chats or documents. It says it has turned the test off and is deleting what it collected. It also admits the code went further than the test needed. Updating the app removes the leftover code."
+      }
+    },
+    {
+      "id": "sonys-playstation-privacy-policy-now-lets-it-use-personal-da",
+      "title": "Sony's PlayStation privacy policy now lets it use personal data to train AI, with no dedicated opt-out",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "authors": [
+        "Notebookcheck"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you or your family play on PlayStation and want to know how the updated policy treats your personal information for AI.",
+      "summary": "Notebookcheck reports that Sony updated the PlayStation Privacy Policy (Version 10, 08.2026). The new wording lets Sony put players' personal information to work when it builds and trains AI and machine learning models. The policy took effect on September 29, 2026, but players were only emailed in late December.\n\nThe email says the policy now covers AI-powered tools and capabilities, and that players need take no action for it to apply. The update also merges older region-specific policies into one global document. Archived copies reviewed by Inven Global show the earlier US policy from March 2026 did not mention AI.",
+      "gist": "Sony says it may train AI on players' personal data under a policy in force since September 29, with no dedicated opt-out.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51102198",
+      "importance": 6.5,
+      "published": "2026-12-29T11:37:46.000Z",
+      "plain": {
+        "title": "Sony says it can now use PlayStation players' personal data to train AI",
+        "whyRead": "Read this to learn what changed in PlayStation's privacy rules and when.",
+        "summary": "Sony changed the privacy rules for PlayStation. They now say Sony may use players' personal information to build and train AI systems. The new rules started on September 29, but Sony only emailed players in late December.\n\nThe website Notebookcheck reports there is no special way to opt out. Sony's email says players do not need to do anything for the change to apply. Older versions of the policy did not mention AI."
+      }
+    }
+  ]
+}

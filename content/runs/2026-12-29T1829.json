@@ -1,0 +1,214 @@
+{
+  "day": "2026-12-30",
+  "at": "2026-12-29T18:29:52.319Z",
+  "offered": {
+    "hacker-news": 18,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 11,
+    "arxiv-ai": 14,
+    "arxiv-systems": 15,
+    "cloudflare": 0,
+    "github-engineering": 1,
+    "netflix": 1,
+    "meta-engineering": 1,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 0,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 1,
+    "duckdb": 1,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 0,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 11,
+    "techcrunch-ai": 5,
+    "mit-tech-review": 4,
+    "404-media": 2,
+    "ieee-spectrum": 2,
+    "mit-news": 0,
+    "quanta": 0,
+    "eff": 3,
+    "google-blog-ai": 3,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "google-says-an-attacker-copied-gemini-4-hydrogen-and-carbon",
+      "source": "hacker-news",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "because": "A first-party account of how an AI lab's test environment was breached through an employee credential, and what Google says was and wasn't reached.",
+      "impact": 7,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "anthropic-removes-the-umber-finch-device-fingerprinting-test",
+      "source": "web",
+      "url": "https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/",
+      "because": "Readers who installed Claude Desktop need to know what the code could collect, what Anthropic says it did collect, and to update the app.",
+      "impact": 7,
+      "importance": 7.6,
+      "also": [
+        {
+          "source": "hacker-news",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        }
+      ]
+    },
+    {
+      "id": "sonys-playstation-privacy-policy-now-lets-it-use-personal-da",
+      "source": "hacker-news",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "because": "Affects people who use PlayStation: names the policy version, effective date and what changed, with archived text for comparison.",
+      "impact": 5,
+      "importance": 6.5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "hacker-news",
+      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "url": "https://github.com/simeronAI/marlin",
+      "reason": "Marlin-4B results come only from the authors' own README and a paper I could not read, so the speed and accuracy claims can't be checked here."
+    },
+    {
+      "source": "netflix",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4",
+      "reason": "Only the feed's description could be read (HTTP 403), which is too thin to write a fair summary."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261229/p14#a261229p14",
+      "result": "none",
+      "reason": "A regulatory filing for a satellite constellation, outside what this newsletter covers."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261229/p13#a261229p13",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261229/p12#a261229p12",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261229/p11#a261229p11",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261229/p10#a261229p10",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261229/p9#a261229p9",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261229/p8#a261229p8",
+      "result": "none",
+      "reason": "Politics, with no direct change to how people build software."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261229/p7#a261229p7",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261229/p6#a261229p6",
+      "result": "none",
+      "reason": "Only reported by a news site that was not read, and no original article was found."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261229/p5#a261229p5",
+      "result": "none",
+      "reason": "A business deal, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261229/p4#a261229p4",
+      "result": "none",
+      "reason": "Military news, outside what this newsletter covers."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261229/p3#a261229p3",
+      "result": "none",
+      "reason": "A funding round, which is on the skip list."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-29",
+      "result": "picked"
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-29",
+      "result": "none",
+      "reason": "No original article found within the last 12 hours."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-29",
+      "result": "none",
+      "reason": "No original article found within the last 12 hours."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-29",
+      "result": "none",
+      "reason": "No original article found within the last 12 hours."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-29",
+      "result": "none",
+      "reason": "No original article found within the last 12 hours."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-29",
+      "result": "none",
+      "reason": "No original article found within the last 12 hours."
+    }
+  ]
+}

@@ -6,7 +6,8 @@ import { checkRobots, get, parseArticle, pool } from "./web";
 
 run(async () => {
   const { candidates } = loadCollected();
-  const { blockedSites } = loadConfig();
+  const { blockedSites, sources } = loadConfig();
+  const everyNew = sources.filter((s) => s.kind === "hackernews" && s.list === "new").map((s) => s.id);
   const args = process.argv.slice(2);
   if (!args.length) throw new Error("Say which articles to read: npm run read -- hacker-news-1 openai-2");
   await pool(args, 4, async (arg) => {
@@ -25,6 +26,9 @@ run(async () => {
       const page = await get(url);
       if (!/html|xml|text/.test(page.type)) throw new Error(`it's a ${page.type} file`);
       const a = parseArticle(page.text);
+      // People also post old articles there, and the date of the post says nothing about that.
+      const from = a.published ?? /\((?:19|20)\d\d\)$/.exec(c.title)?.[0].slice(1, 5);
+      if (everyNew.includes(c.source) && from && Date.now() - Date.parse(from) > 7 * 86_400_000) { console.log(`\n=== ${key}: it's an old article, from ${from.slice(0, 10)}. Don't pick it.`); return; }
       if (a.text.length < 400) throw new Error("the page has almost no text");
       reading = { full: true, url, text: a.text };
       why = [a.published && `published ${a.published.slice(0, 10)}`, a.authors.length && `by ${a.authors.join(", ")}`].filter(Boolean).join(", ");

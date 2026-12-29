@@ -1,7 +1,15 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "2.3.0";
+export const APP_VERSION = "2.4.0";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  {
+    version: "2.4.0",
+    date: "2026-12-30",
+    notes: [
+      "Every new post on Hacker News is looked at, not only the popular ones, so good articles few people saw can make the page.",
+      "Ten more sources, mostly on databases and systems, among them ParadeDB, Percona, QuestDB and matklad.",
+    ],
+  },
   {
     version: "2.3.0",
     date: "2026-12-30",

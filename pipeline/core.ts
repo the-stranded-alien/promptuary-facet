@@ -57,6 +57,13 @@ export function sameTitle(a: string, b: string): boolean {
   return shared / Math.max(x.size, y.size) >= (Math.min(x.size, y.size) < 5 ? 1 : 0.8);
 }
 
+/** Half-day windows from the last run until now: at least one, at most two days. One Hacker News answer holds at most 1000 posts. */
+export function windowsSince(last: string | null, now: number): [number, number][] {
+  const end = Math.floor(now / 1000), half = 43_200;
+  const from = Math.max(end - 4 * half, Math.min(end - half, last ? Math.floor(Date.parse(last) / 1000) : end - 2 * half));
+  return Array.from({ length: Math.ceil((end - from) / half) }, (_, n) => [Math.max(from, end - (n + 1) * half), end - n * half]);
+}
+
 /** Tells whether something was already published, or already seen in this run. */
 export class Known {
   private urls = new Set<string>();

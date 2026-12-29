@@ -17,7 +17,7 @@
     ]
   },
   "aim": { "stories": 8, "read": 25 },
-  "blockedSites": ["lobste.rs", "arstechnica.com", "theverge.com", "theregister.com", "news.google.com", "figma.com", "pragmaticengineer.com", "lwn.net", "arena.ai", "artificialanalysis.ai", "cockroachlabs.com", "mongodb.com"],
+  "blockedSites": ["lobste.rs", "arstechnica.com", "theverge.com", "theregister.com", "news.google.com", "figma.com", "pragmaticengineer.com", "lwn.net", "arena.ai", "artificialanalysis.ai", "cockroachlabs.com", "mongodb.com", "antithesis.com", "dbos.dev"],
   "audience": "Software engineers and AI builders who want to know what's new to use, what's worth learning, and how things work. Also people who follow AI and technology but don't write code: they read the Plain English view.",
   "lookFor": [
     "New releases people can use: models, APIs, agents, frameworks, languages, databases, libraries and apps",
@@ -230,6 +230,16 @@
     { "id": "mongodb", "name": "MongoDB", "kind": "feed", "enabled": false, "group": "blogs", "url": "https://www.mongodb.com/company/blog/rss", "limit": 8, "note": "Off: its terms of use forbid reading the site with scripts." },
     { "id": "turso", "name": "Turso", "kind": "page", "group": "blogs", "url": "https://turso.tech/blog", "links": "^/blog/(?!category|feed)[^/]+$", "limit": 10 },
     { "id": "tigerdata", "name": "Tiger Data (Timescale)", "kind": "feed", "group": "blogs", "url": "https://www.tigerdata.com/blog/rss" },
+    { "id": "paradedb", "name": "ParadeDB", "kind": "feed", "group": "blogs", "url": "https://www.paradedb.com/feed.xml" },
+    { "id": "fzakaria", "name": "Farid Zakaria", "kind": "feed", "group": "blogs", "url": "https://fzakaria.com/feed.xml" },
+    { "id": "boringsql", "name": "boringSQL", "kind": "feed", "group": "blogs", "url": "https://boringsql.com/atom.xml" },
+    { "id": "percona", "name": "Percona", "kind": "feed", "group": "blogs", "url": "https://www.percona.com/blog/feed/", "limit": 6 },
+    { "id": "hazy-research", "name": "Hazy Research (Stanford)", "kind": "page", "group": "blogs", "url": "https://hazyresearch.stanford.edu/blog", "links": "^/blog/20\\d\\d-[^/]+$", "limit": 4 },
+    { "id": "matklad", "name": "matklad", "kind": "feed", "group": "blogs", "url": "https://matklad.github.io/feed.xml" },
+    { "id": "tigris", "name": "Tigris Data", "kind": "feed", "group": "blogs", "url": "https://www.tigrisdata.com/blog/rss.xml" },
+    { "id": "turbopuffer", "name": "turbopuffer", "kind": "feed", "group": "blogs", "url": "https://turbopuffer.com/blog/rss.xml" },
+    { "id": "questdb", "name": "QuestDB", "kind": "feed", "group": "blogs", "url": "https://questdb.com/rss.xml", "limit": 10 },
+    { "id": "victoriametrics", "name": "VictoriaMetrics", "kind": "page", "group": "blogs", "url": "https://victoriametrics.com/blog/", "links": "^/blog/(?!authors|categories|tags|page)[^/]+/$", "limit": 8 },
     { "id": "railway", "name": "Railway", "kind": "feed", "group": "blogs", "url": "https://blog.railway.com/rss.xml" },
     { "id": "all-things-distributed", "name": "All Things Distributed", "kind": "feed", "group": "blogs", "url": "https://www.allthingsdistributed.com/atom.xml" },
     { "id": "marc-brooker", "name": "Marc Brooker", "kind": "feed", "group": "blogs", "url": "https://brooker.co.za/blog/rss.xml" },
@@ -272,6 +282,7 @@
     { "id": "404-media", "name": "404 Media", "kind": "feed", "group": "news", "url": "https://www.404media.co/rss/", "enabled": false, "note": "Off since 2026-12-30: nothing was picked in its first 15 runs, and it's mostly news." },
     { "id": "eff", "name": "Electronic Frontier Foundation", "kind": "feed", "group": "news", "url": "https://www.eff.org/rss/updates.xml", "enabled": false, "note": "Off since 2026-12-30: nothing was picked in its first 15 runs, and it's mostly news." },
     { "id": "the-register", "name": "The Register, AI and software", "kind": "feed", "group": "news", "url": "https://www.theregister.com/software/ai_ml/headlines.atom", "enabled": false, "note": "Off: its robots.txt blocks unlisted bots." },
-    { "id": "google-news", "name": "Google News", "kind": "google-news", "group": "news", "enabled": false, "url": "https://news.google.com/rss/search?q=%22artificial+intelligence%22+when:1d&hl=en-IN&gl=IN&ceid=IN:en", "limit": 25, "note": "Off: the feed says it may only be shown in a personal feed reader and forbids any other use, also for free projects, and robots.txt closes /rss to every bot. Its topic pages are open, so they are used as leads, under references." }
+    { "id": "google-news", "name": "Google News", "kind": "google-news", "group": "news", "enabled": false, "url": "https://news.google.com/rss/search?q=%22artificial+intelligence%22+when:1d&hl=en-IN&gl=IN&ceid=IN:en", "limit": 25, "note": "Off: the feed says it may only be shown in a personal feed reader and forbids any other use, also for free projects, and robots.txt closes /rss to every bot. Its topic pages are open, so they are used as leads, under references." },
+    { "id": "hacker-news-new", "name": "Hacker News, every new post", "kind": "hackernews", "group": "hn", "list": "new", "limit": 2000, "note": "Leads, whatever their points. Keep it last, so a post about an article from another source joins that one." }
   ]
 }

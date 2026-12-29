@@ -12,7 +12,7 @@ const base = {
   group: z.enum(groups),
   enabled: z.boolean().default(true),
   /** The most items to consider in one run, newest or most popular first. */
-  limit: z.number().int().min(1).max(100).default(40),
+  limit: z.number().int().min(1).max(2000).default(40),
   /** Overrides the shared maxAgeHours. */
   maxAgeHours: z.number().positive().optional(),
   /** Keep only items whose title or description has one of these words, or drop items that do. */
@@ -27,7 +27,7 @@ const sourceSchema = z.discriminatedUnion("kind", [
   z.strictObject({ ...base, kind: z.literal("feed"), url }),
   /** A page that lists articles and has no feed. `links` is a pattern for the article paths. */
   z.strictObject({ ...base, kind: z.literal("page"), url, links: regex }),
-  z.strictObject({ ...base, ...points, kind: z.literal("hackernews"), /** The front page, or things people made. */ list: z.enum(["front_page", "show_hn"]).default("front_page") }),
+  z.strictObject({ ...base, ...points, kind: z.literal("hackernews"), /** The front page, things people made, or every post since the last run, whatever its points. */ list: z.enum(["front_page", "show_hn", "new"]).default("front_page") }),
   z.strictObject({ ...base, ...points, kind: z.literal("hf-papers") }),
   z.strictObject({ ...base, kind: z.literal("github-trending") }),
   /** New versions of these projects, from their releases pages. Test versions and small fixes are left out. */

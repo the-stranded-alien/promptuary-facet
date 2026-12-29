@@ -3,7 +3,7 @@ import { Readability } from "@mozilla/readability";
 import { XMLParser } from "fast-xml-parser";
 import { parseHTML } from "linkedom";
 import type { ReferenceConfig, SourceConfig } from "../lib/sources";
-import { bigVersion, robotsAllow, sharedNews, topStories, wanted, type Item } from "./core";
+import { bigVersion, robotsAllow, sharedNews, topStories, wanted, type Item, windowsSince } from "./core";
 
 const AGENT = "Mozilla/5.0 (compatible; FeedReader/1.0)";
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -94,7 +94,8 @@ export async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>
 
 const HN = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60";
 const SHOW_HN = "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&hitsPerPage=100";
-const hnList = (s: { list: "front_page" | "show_hn"; minPoints: number }) => (s.list === "show_hn" ? `${SHOW_HN}&numericFilters=${encodeURIComponent(`points>=${s.minPoints}`)}` : HN);
+const hnNew = ([from, to]: [number, number]) => `https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=1000&numericFilters=${encodeURIComponent(`created_at_i>=${from},created_at_i<${to}`)}`;
+const hnList = (s: { list: "front_page" | "show_hn" | "new"; minPoints: number }) => (s.list === "new" ? hnNew(windowsSince(null, Date.now())[0]!) : s.list === "show_hn" ? `${SHOW_HN}&numericFilters=${encodeURIComponent(`points>=${s.minPoints}`)}` : HN);
 const HF_PAPERS = "https://huggingface.co/api/daily_papers?limit=60";
 // Shows the day by default. The address with “?since=” isn't allowed by robots.txt.
 const TRENDING = "https://github.com/trending";
@@ -182,8 +183,8 @@ export async function papersOn(date: string, minPoints: number): Promise<Item[]>
   return paperItems((await get(url)).text, minPoints);
 }
 
-/** Everything a source lists now, before any filtering by age or history. */
-export async function listItems(s: SourceConfig): Promise<Item[]> {
+/** Everything a source lists now, before any filtering by age or history. `last` is when the last run was, for lists that go on from there. */
+export async function listItems(s: SourceConfig, last: string | null = null): Promise<Item[]> {
   switch (s.kind) {
     case "feed": return parseFeed((await get(s.url)).text, s.url);
     case "google-news": {
@@ -191,7 +192,9 @@ export async function listItems(s: SourceConfig): Promise<Item[]> {
       const hosts = [...xml.matchAll(/<source url="([^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^(www|m)\./, ""));
       return parseFeed(xml, s.url).map((i, n) => ({ ...i, title: i.title.replace(/ - [^-]+$/, ""), excerpt: "", publisher: hosts[n] }));
     }
-    case "hackernews": return hnItems((await get(hnList(s))).text, s.minPoints).map((i) => ({ ...i, title: i.title.replace(/^Show HN:\s*/, "") }));
+    case "hackernews":
+      if (s.list === "new") return (await pool(windowsSince(last, Date.now()), 2, async (w) => hnItems((await get(hnNew(w))).text, 0))).flat();
+      return hnItems((await get(hnList(s))).text, s.minPoints).map((i) => ({ ...i, title: i.title.replace(/^Show HN:\s*/, "") }));
     case "hf-papers": return paperItems((await get(HF_PAPERS)).text, s.minPoints);
     case "github-releases": {
       const lists = await pool(s.repos, 4, async (repo) => { try { await checkRobots(releasesOf(repo)); return parseReleases((await get(releasesOf(repo))).text, repo); } catch (e) { return e as Error; } });

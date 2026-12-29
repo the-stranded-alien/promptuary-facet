@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 (2026-12-30)
+
+- Every new post on Hacker News since the last run is a lead, whatever its points (`"list": "new"`). `collect` lists them apart, one line each, and `read` refuses articles older than a week, because people also post old ones.
+- Ten more sources: ParadeDB, Farid Zakaria, boringSQL, Percona, Hazy Research, matklad, Tigris Data, turbopuffer, QuestDB and VictoriaMetrics.
+- Antithesis and DBOS are in `blockedSites`, because their terms of use forbid reading the sites with scripts.
+
 ## 2.3.0 (2026-12-30)
 
 - 16 more sources: Qwen, DeepSeek, Nous Research, Unsloth, Epoch AI, PortSwigger Research, GitHub Security Lab, Let's Encrypt, CISA (only holes attackers already use), Spring, Inside Java, Laravel News, PHP, SQLite, Turso and Tiger Data. Six more projects in `github-releases`: ComfyUI, Zed, Terraform, OpenTofu, Tailwind CSS and pandas.

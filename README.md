@@ -29,7 +29,7 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
   - `page`: a page that lists articles and has no feed. `links` is a pattern for the article paths, such as `^/news/[^/]+$`. Articles without a findable date are skipped.
     Before adding a site, read its `robots.txt` and its terms of use. If either forbids reading it with scripts, leave it off and add it to `blockedSites`.
   - `github-releases`: new versions of the projects in `repos`. Test versions and small fixes are left out.
-  - `hackernews` (`"list": "show_hn"` for things people made), `hf-papers`, `github-trending`: built in. `minPoints` sets how popular an item must be, for the first two.
+  - `hackernews` (`"list": "show_hn"` for things people made, `"list": "new"` for every post since the last run, whatever its points), `hf-papers`, `github-trending`: built in. `minPoints` sets how popular an item must be, for the first two.
 - **Per source:** `limit`, `maxAgeHours`, and `include` or `exclude` words. `"enabled": false` switches one off.
 - **For all:** `lookFor`, `skip` and `audience` describe what's relevant, in plain words. `aim` is how many stories a run aims for and how many articles it reads at least; a run below that has to say why. There's no maximum. A page needs two stories to use or learn from for each news story. `maxAgeHours` is how old an item from a source may be.
 - **Searching the web:** every run also searches for the subjects in `search.topics`, for articles from the last `search.maxAgeHours` hours. Sites in `blockedSites`, and pages their `robots.txt` closes to Claude, are refused.

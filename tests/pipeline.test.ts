@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyPicks, bigVersion, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, sharedNews, sourceReport, targetDay, tidyUrl, topStories, wanted, type Collected, type Item, type Picks, type Reading, type RunLog } from "@/pipeline/core";
+import { applyPicks, bigVersion, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, sharedNews, sourceReport, targetDay, tidyUrl, topStories, wanted, windowsSince, type Collected, type Item, type Picks, type Reading, type RunLog } from "@/pipeline/core";
 import { dateIn, digestLeads, parseArticle, parseFeed, parseReleases, topicHeadlines } from "@/pipeline/web";
 import { parseConfig } from "@/lib/sources";
 import type { EditionFile } from "@/lib/schema";
@@ -120,6 +120,16 @@ describe("hints from reference pages", () => {
     const url = "https://example.com/2026-12-28/";
     expect(digestLeads(xml, "https://example.com/rss.xml", Date.parse("2026-12-29T12:00:00Z"))).toEqual([{ title: "Faster bitmaps", url }, { title: "Locks & queues explained", url }]);
     expect(digestLeads(xml, "https://example.com/rss.xml", Date.parse("2027-01-02T00:00:00Z"))).toEqual([]);
+  });
+  it("asks for Hacker News posts since the last run, in half days", () => {
+    const now = Date.parse("2026-12-30T12:00:00Z"), hours = (last: string | null) => windowsSince(last, now).map(([a, b]) => (b - a) / 3600);
+    expect(hours("2026-12-30T00:00:00Z")).toEqual([12]);
+    expect(hours("2026-12-30T11:00:00Z")).toEqual([12]);
+    expect(hours("2026-12-29T18:00:00Z")).toEqual([12, 6]);
+    expect(hours("2026-12-01T00:00:00Z")).toEqual([12, 12, 12, 12]);
+    expect(hours(null)).toEqual([12, 12]);
+    const w = windowsSince("2026-12-29T18:00:00Z", now);
+    expect(w[1]![1]).toBe(w[0]![0]);
   });
   it("finds a date in a title or address when the page gives none", () => {
     expect(dateIn("SQLite Release 3.55.0 On 2026-12-07", "https://sqlite.org/releaselog/3_55_0.html")).toBe("2026-12-07T00:00:00.000Z");

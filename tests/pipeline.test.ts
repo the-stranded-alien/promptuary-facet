@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { applyPicks, bigVersion, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, sharedNews, sourceReport, targetDay, tidyUrl, topStories, wanted, type Collected, type Item, type Picks, type Reading, type RunLog } from "@/pipeline/core";
-import { parseArticle, parseFeed, parseReleases, topicHeadlines } from "@/pipeline/web";
+import { dateIn, digestLeads, parseArticle, parseFeed, parseReleases, topicHeadlines } from "@/pipeline/web";
 import { parseConfig } from "@/lib/sources";
 import type { EditionFile } from "@/lib/schema";
 
@@ -114,6 +114,18 @@ describe("reading feeds and pages", () => {
 
 describe("hints from reference pages", () => {
   it("splits a newsletter's issue title into its stories", () => expect(topStories("Claude blocks research 🛑, building hardware in Shenzhen 🛠️")).toEqual(["Claude blocks research", "building hardware in Shenzhen"]));
+  it("takes the headlines of a daily selection's newest issue, and nothing once it's old", () => {
+    const item = (d: string, a: string) => `<item><title>Issue ${d}</title><link>https://example.com/${d}/</link><description>&lt;p&gt;Featured&lt;/p&gt;&lt;ul&gt;&lt;li&gt;${a}&lt;/li&gt;&lt;li&gt;Locks &amp;amp; queues explained&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;A selection of 77 stories.&lt;/p&gt;</description><pubDate>${d}T00:00:00Z</pubDate></item>`;
+    const xml = `<rss><channel><description>About</description>${item("2026-12-28", "Faster bitmaps")}${item("2026-12-27", "Older story")}</channel></rss>`;
+    const url = "https://example.com/2026-12-28/";
+    expect(digestLeads(xml, "https://example.com/rss.xml", Date.parse("2026-12-29T12:00:00Z"))).toEqual([{ title: "Faster bitmaps", url }, { title: "Locks & queues explained", url }]);
+    expect(digestLeads(xml, "https://example.com/rss.xml", Date.parse("2027-01-02T00:00:00Z"))).toEqual([]);
+  });
+  it("finds a date in a title or address when the page gives none", () => {
+    expect(dateIn("SQLite Release 3.55.0 On 2026-12-07", "https://sqlite.org/releaselog/3_55_0.html")).toBe("2026-12-07T00:00:00.000Z");
+    expect(dateIn("DeepSeek-V4.1", "https://api-docs.deepseek.com/news/news261214/")).toBe("2026-12-14T00:00:00.000Z");
+    expect(dateIn("Version 3.55.0", "https://example.com/blog/post-1")).toBeNull();
+  });
   it("takes only fitting headlines from a Google News topic page, and never its links", () => {
     const a = (t: string, href = "./read/x") => `<a href="${href}">${t}</a>`;
     expect(topicHeadlines(`<html><body>${a("")}${a("Acme releases an open source agent")}${a("Acme releases an open source agent")}${a("Shares fall in a quiet week")}${a("Release notes for everyone", "./topics/y")}</body></html>`, ["release"])).toEqual(["Acme releases an open source agent"]);

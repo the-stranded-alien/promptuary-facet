@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.0 (2026-12-30)
+
+- 16 more sources: Qwen, DeepSeek, Nous Research, Unsloth, Epoch AI, PortSwigger Research, GitHub Security Lab, Let's Encrypt, CISA (only holes attackers already use), Spring, Inside Java, Laravel News, PHP, SQLite, Turso and Tiger Data. Six more projects in `github-releases`: ComfyUI, Zed, Terraform, OpenTofu, Tailwind CSS and pandas.
+- The Daily Diff (tdd.cat) is a reference page, with the new kind `digest`. Its headlines are leads to the original articles. Its text is never used.
+- Arena, Artificial Analysis, CockroachDB and MongoDB stay off and are in `blockedSites`, because their terms of use forbid reading the sites with scripts.
+- Pages that give their date only in the title or address, such as SQLite and DeepSeek, now have one (`dateIn` in `pipeline/web.ts`).
+
 ## 2.2.1 (2026-12-30)
 
 - December follows the new mix: 157 more stories for 1 to 29 December (none on the 6th), mostly releases, tools, techniques and guides. They were added afterwards with `npm run backfill`, each on the day its article came out and with the same checks.

@@ -23,10 +23,11 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
 `config/sources.json` is the only file to edit when you want different stories.
 
 - **See how each source is doing** with `npm run sources`. It points out the ones that fail or never give a story, and sites worth adding.
-- **Reference pages** under `references` only hint at what matters today. Their headlines are never published. Google News is one of them, through its topic pages (`google-topic`): its `robots.txt` allows those, and closes its feeds, searches and article links.
+- **Reference pages** under `references` only hint at what matters today. Their headlines are never published. Google News is one of them, through its topic pages (`google-topic`): its `robots.txt` allows those, and closes its feeds, searches and article links. The Daily Diff (`digest`, a feed that lists each issue's headlines) is another: a run looks for the original articles and never uses its words.
 - **Add a source** to `sources`. `kind` says how to read it:
   - `feed`: any RSS or Atom address. Use this whenever a site has one.
   - `page`: a page that lists articles and has no feed. `links` is a pattern for the article paths, such as `^/news/[^/]+$`. Articles without a findable date are skipped.
+    Before adding a site, read its `robots.txt` and its terms of use. If either forbids reading it with scripts, leave it off and add it to `blockedSites`.
   - `github-releases`: new versions of the projects in `repos`. Test versions and small fixes are left out.
   - `hackernews` (`"list": "show_hn"` for things people made), `hf-papers`, `github-trending`: built in. `minPoints` sets how popular an item must be, for the first two.
 - **Per source:** `limit`, `maxAgeHours`, and `include` or `exclude` words. `"enabled": false` switches one off.

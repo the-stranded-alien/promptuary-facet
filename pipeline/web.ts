@@ -124,6 +124,22 @@ export function topicHeadlines(html: string, about: string[]): string[] {
   return [...new Set(titles)].filter((title) => wanted({ title, url: "", published: null, excerpt: "", authors: [] }, { include: about }));
 }
 
+/** The headlines in the newest issue of a daily selection, unless it's older than three days. */
+export function digestLeads(xml: string, base: string, now: number): { title: string; url: string }[] {
+  const newest = parseFeed(xml, base)[0];
+  if (!newest?.published || now - Date.parse(newest.published) > 3 * 86_400_000) return [];
+  const body = /<item\b[^>]*>[\s\S]*?<description>([\s\S]*?)<\/description>/.exec(xml)?.[1] ?? "";
+  // Escaped markup becomes markup first, then its list says what the stories are.
+  const { document } = parseHTML(`<!doctype html><html><body>${parseHTML(`<!doctype html><html><body>${body}</body></html>`).document.body.textContent ?? ""}</body></html>`);
+  return [...document.querySelectorAll("li")].map((li) => clean(li.textContent ?? "")).filter((t) => t.length > 3).map((title) => ({ title, url: newest.url }));
+}
+
+/** The date in a title such as “Release 3.55.0 On 2026-12-07” or an address such as /news/news261214, for pages that say it nowhere else. */
+export function dateIn(title: string, url: string): string | null {
+  const m = /\b(20\d\d)-(\d\d)-(\d\d)\b/.exec(title) ?? /\/news(\d\d)(\d\d)(\d\d)\/?$/.exec(url);
+  return m ? day(`${m[1].length === 2 ? `20${m[1]}` : m[1]}-${m[2]}-${m[3]}`) : null;
+}
+
 /** What a reference page leads with now. */
 export async function listLeads(r: ReferenceConfig): Promise<{ title: string; url: string }[]> {
   if (r.kind === "gdelt") {
@@ -134,7 +150,9 @@ export async function listLeads(r: ReferenceConfig): Promise<{ title: string; ur
   }
   await checkRobots(r.url);
   if (r.kind === "google-topic") return topicHeadlines((await get(r.url)).text, r.words).slice(0, r.limit).map((title) => ({ title, url: r.url }));
-  const items = parseFeed((await get(r.url)).text, r.url);
+  const text = (await get(r.url)).text;
+  if (r.kind === "digest") return digestLeads(text, r.url, Date.now()).slice(0, r.limit);
+  const items = parseFeed(text, r.url);
   if (r.kind === "feed") return items.slice(0, r.limit).map(({ title, url }) => ({ title, url }));
   // These skip weekends and holidays, and an old issue has nothing to add.
   return items.slice(0, 1).filter((i) => i.published && Date.now() - Date.parse(i.published) < 3 * 86_400_000).flatMap((i) => topStories(i.title).map((title) => ({ title, url: i.url }))).slice(0, r.limit);
@@ -199,7 +217,7 @@ export async function listItems(s: SourceConfig): Promise<Item[]> {
       }))].slice(0, s.limit);
       // These lists rarely say when something was posted, so ask each article.
       const items = await pool(urls, 4, async (url): Promise<Item | null> => {
-        try { const a = parseArticle((await get(url)).text); return { title: a.title, url, published: a.published, excerpt: a.text.slice(0, 700), authors: a.authors }; } catch { return null; }
+        try { const a = parseArticle((await get(url)).text); return { title: a.title, url, published: a.published ?? dateIn(a.title, url), excerpt: a.text.slice(0, 700), authors: a.authors }; } catch { return null; }
       });
       if (!urls.length) throw new Error("no article links matched “links”");
       if (items.every((i) => !i)) throw new Error("none of its articles could be opened");

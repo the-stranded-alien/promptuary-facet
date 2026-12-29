@@ -41,6 +41,8 @@ const referenceSchema = z.discriminatedUnion("kind", [
   z.strictObject({ ...referenceBase, kind: z.literal("feed"), url }),
   /** A newsletter whose issue titles are its top stories, split by commas. Only the newest issue counts. */
   z.strictObject({ ...referenceBase, kind: z.literal("issues"), url }),
+  /** A daily selection whose feed lists the headlines of each issue. Only the newest issue counts. */
+  z.strictObject({ ...referenceBase, kind: z.literal("digest"), url }),
   /** A topic page on Google News, which its robots.txt leaves open. Its feeds and searches are closed. Only headlines with one of these words. */
   z.strictObject({ ...referenceBase, kind: z.literal("google-topic"), url: url.refine((u) => u.startsWith("https://news.google.com/topics/"), "Use a news.google.com/topics/ address"), words: z.array(z.string().trim().min(1)).min(1) }),
   /** News coverage worldwide. Only events that several outlets report, with one of these words in the headline. */

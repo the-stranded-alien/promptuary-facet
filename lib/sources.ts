@@ -27,9 +27,11 @@ const sourceSchema = z.discriminatedUnion("kind", [
   z.strictObject({ ...base, kind: z.literal("feed"), url }),
   /** A page that lists articles and has no feed. `links` is a pattern for the article paths. */
   z.strictObject({ ...base, kind: z.literal("page"), url, links: regex }),
-  z.strictObject({ ...base, ...points, kind: z.literal("hackernews") }),
+  z.strictObject({ ...base, ...points, kind: z.literal("hackernews"), /** The front page, or things people made. */ list: z.enum(["front_page", "show_hn"]).default("front_page") }),
   z.strictObject({ ...base, ...points, kind: z.literal("hf-papers") }),
   z.strictObject({ ...base, kind: z.literal("github-trending") }),
+  /** New versions of these projects, from their releases pages. Test versions and small fixes are left out. */
+  z.strictObject({ ...base, kind: z.literal("github-releases"), repos: z.array(z.string().regex(/^[\w.-]+\/[\w.-]+$/, "Use owner/name")).min(1) }),
   z.strictObject({ ...base, kind: z.literal("google-news"), url }),
 ]);
 
@@ -39,6 +41,8 @@ const referenceSchema = z.discriminatedUnion("kind", [
   z.strictObject({ ...referenceBase, kind: z.literal("feed"), url }),
   /** A newsletter whose issue titles are its top stories, split by commas. Only the newest issue counts. */
   z.strictObject({ ...referenceBase, kind: z.literal("issues"), url }),
+  /** A topic page on Google News, which its robots.txt leaves open. Its feeds and searches are closed. Only headlines with one of these words. */
+  z.strictObject({ ...referenceBase, kind: z.literal("google-topic"), url: url.refine((u) => u.startsWith("https://news.google.com/topics/"), "Use a news.google.com/topics/ address"), words: z.array(z.string().trim().min(1)).min(1) }),
   /** News coverage worldwide. Only events that several outlets report, with one of these words in the headline. */
   z.strictObject({ ...referenceBase, kind: z.literal("gdelt"), words: z.array(z.string().trim().min(1)).min(1) }),
 ]);
@@ -49,6 +53,8 @@ export const configSchema = z.strictObject({
   maxAgeHours: z.number().positive(),
   /** Every run also searches the web, for articles no older than this. */
   search: z.strictObject({ maxAgeHours: z.number().positive(), topics: z.array(z.string().trim().min(1)).min(1) }),
+  /** What a run aims for. Publishing fewer stories than `stories`, or reading fewer articles than `read`, needs a reason. */
+  aim: z.strictObject({ stories: z.number().int().positive(), read: z.number().int().positive() }),
   /** Sites that refuse automated or AI use, so their articles are never added from a search. */
   blockedSites: z.array(z.string().regex(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/, "Use a domain, such as example.com")),
   audience: z.string().trim().min(1),

@@ -3,7 +3,7 @@ import { Readability } from "@mozilla/readability";
 import { XMLParser } from "fast-xml-parser";
 import { parseHTML } from "linkedom";
 import type { ReferenceConfig, SourceConfig } from "../lib/sources";
-import { robotsAllow, sharedNews, topStories, type Item } from "./core";
+import { bigVersion, robotsAllow, sharedNews, topStories, wanted, type Item } from "./core";
 
 const AGENT = "Mozilla/5.0 (compatible; FeedReader/1.0)";
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -93,11 +93,36 @@ export async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>
 }
 
 const HN = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60";
+const SHOW_HN = "https://hn.algolia.com/api/v1/search_by_date?tags=show_hn&hitsPerPage=100";
+const hnList = (s: { list: "front_page" | "show_hn"; minPoints: number }) => (s.list === "show_hn" ? `${SHOW_HN}&numericFilters=${encodeURIComponent(`points>=${s.minPoints}`)}` : HN);
 const HF_PAPERS = "https://huggingface.co/api/daily_papers?limit=60";
 // Shows the day by default. The address with “?since=” isn't allowed by robots.txt.
 const TRENDING = "https://github.com/trending";
+const releasesOf = (repo: string) => `https://github.com/${repo}/releases`;
+/** The versions on a project's releases page. The feed next to it isn't allowed by robots.txt. */
+export function parseReleases(html: string, repo: string): Item[] {
+  const { document } = parseHTML(html);
+  return [...document.querySelectorAll("section")].flatMap((s): Item[] => {
+    const a = [...s.querySelectorAll("a[href]")].find((l) => l.getAttribute("href")!.toLowerCase().startsWith(`/${repo.toLowerCase()}/releases/tag/`));
+    const published = day(s.querySelector("relative-time")?.getAttribute("datetime"));
+    if (!a || !published || [...s.querySelectorAll("span,a")].some((x) => clean(x.textContent ?? "") === "Pre-release")) return [];
+    const href = a.getAttribute("href")!;
+    const tag = decodeURIComponent(href.split("/releases/tag/")[1]!);
+    if (!bigVersion(tag)) return [];
+    const name = repo.split("/")[1]!;
+    const said = clean(a.textContent ?? "") || tag;
+    return [{ title: said.toLowerCase().includes(name.toLowerCase()) ? said : `${name} ${said}`, url: `https://github.com${href}`, published, excerpt: clean(s.querySelector(".markdown-body")?.textContent ?? "").slice(0, 700), authors: [repo.split("/")[0]!] }];
+  });
+}
 /** The address a source is read from. */
-export const addressOf = (s: SourceConfig) => ("url" in s ? s.url : s.kind === "hackernews" ? HN : s.kind === "hf-papers" ? HF_PAPERS : TRENDING);
+export const addressOf = (s: SourceConfig) => ("url" in s ? s.url : s.kind === "hackernews" ? hnList(s) : s.kind === "hf-papers" ? HF_PAPERS : s.kind === "github-releases" ? releasesOf(s.repos[0]!) : TRENDING);
+
+/** The headlines on a Google News topic page. Its links are closed to robots, so only the words are used, to know what to search for. */
+export function topicHeadlines(html: string, about: string[]): string[] {
+  const { document } = parseHTML(html);
+  const titles = [...document.querySelectorAll('a[href^="./read/"]')].map((a) => clean(a.textContent ?? "")).filter((t) => t.length > 15);
+  return [...new Set(titles)].filter((title) => wanted({ title, url: "", published: null, excerpt: "", authors: [] }, { include: about }));
+}
 
 /** What a reference page leads with now. */
 export async function listLeads(r: ReferenceConfig): Promise<{ title: string; url: string }[]> {
@@ -108,9 +133,11 @@ export async function listLeads(r: ReferenceConfig): Promise<{ title: string; ur
     return sharedNews((JSON.parse((await get(url)).text) as { articles?: { title: string; url: string; domain: string }[] }).articles ?? [], r.words).slice(0, r.limit);
   }
   await checkRobots(r.url);
+  if (r.kind === "google-topic") return topicHeadlines((await get(r.url)).text, r.words).slice(0, r.limit).map((title) => ({ title, url: r.url }));
   const items = parseFeed((await get(r.url)).text, r.url);
   if (r.kind === "feed") return items.slice(0, r.limit).map(({ title, url }) => ({ title, url }));
-  return items.slice(0, 1).flatMap((i) => topStories(i.title).map((title) => ({ title, url: i.url }))).slice(0, r.limit);
+  // These skip weekends and holidays, and an old issue has nothing to add.
+  return items.slice(0, 1).filter((i) => i.published && Date.now() - Date.parse(i.published) < 3 * 86_400_000).flatMap((i) => topStories(i.title).map((title) => ({ title, url: i.url }))).slice(0, r.limit);
 }
 
 function hnItems(json: string, minPoints: number): Item[] {
@@ -124,9 +151,9 @@ function paperItems(json: string, minPoints: number): Item[] {
     .map(({ publishedAt, paper: p }) => ({ title: clean(p.title), url: `https://arxiv.org/abs/${p.id}`, published: day(p.submittedOnDailyAt ?? publishedAt), excerpt: clean(p.summary).slice(0, 700), authors: p.authors.map((a) => a.name), points: p.upvotes }));
 }
 /** What Hacker News discussed most on a past day (UTC). */
-export async function storiesOn(date: string, minPoints: number): Promise<Item[]> {
+export async function storiesOn(date: string, minPoints: number, tag: "story" | "show_hn" = "story"): Promise<Item[]> {
   const from = Date.parse(date) / 1000;
-  const url = `https://hn.algolia.com/api/v1/search?tags=story&numericFilters=${encodeURIComponent(`created_at_i>=${from},created_at_i<${from + 86_400},points>=${minPoints}`)}&hitsPerPage=60`;
+  const url = `https://hn.algolia.com/api/v1/search?tags=${tag}&numericFilters=${encodeURIComponent(`created_at_i>=${from},created_at_i<${from + 86_400},points>=${minPoints}`)}&hitsPerPage=60`;
   await checkRobots(url);
   return hnItems((await get(url)).text, minPoints);
 }
@@ -146,8 +173,13 @@ export async function listItems(s: SourceConfig): Promise<Item[]> {
       const hosts = [...xml.matchAll(/<source url="([^"]+)"/g)].map((m) => new URL(m[1]).hostname.replace(/^(www|m)\./, ""));
       return parseFeed(xml, s.url).map((i, n) => ({ ...i, title: i.title.replace(/ - [^-]+$/, ""), excerpt: "", publisher: hosts[n] }));
     }
-    case "hackernews": return hnItems((await get(HN)).text, s.minPoints);
+    case "hackernews": return hnItems((await get(hnList(s))).text, s.minPoints).map((i) => ({ ...i, title: i.title.replace(/^Show HN:\s*/, "") }));
     case "hf-papers": return paperItems((await get(HF_PAPERS)).text, s.minPoints);
+    case "github-releases": {
+      const lists = await pool(s.repos, 4, async (repo) => { try { await checkRobots(releasesOf(repo)); return parseReleases((await get(releasesOf(repo))).text, repo); } catch (e) { return e as Error; } });
+      if (lists.every((l) => l instanceof Error)) throw lists[0];
+      return lists.flatMap((l) => (l instanceof Error ? [] : l));
+    }
     case "github-trending": {
       const { document } = parseHTML((await get(TRENDING)).text);
       return [...document.querySelectorAll("article")].flatMap((a): Item[] => {

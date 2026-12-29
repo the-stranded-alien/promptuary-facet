@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
-import { applyPicks, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, sharedNews, sourceReport, targetDay, tidyUrl, topStories, wanted, type Collected, type Item, type Picks, type Reading, type RunLog } from "@/pipeline/core";
-import { parseArticle, parseFeed } from "@/pipeline/web";
+import { applyPicks, bigVersion, canonicalUrl, copiedWords, fresh, justOut, knownFrom, notInArticle, onSite, picksSchema, robotsAllow, sameEvent, sameTitle, sharedNews, sourceReport, targetDay, tidyUrl, topStories, wanted, type Collected, type Item, type Picks, type Reading, type RunLog } from "@/pipeline/core";
+import { parseArticle, parseFeed, parseReleases, topicHeadlines } from "@/pipeline/web";
 import { parseConfig } from "@/lib/sources";
 import type { EditionFile } from "@/lib/schema";
 
@@ -12,7 +12,7 @@ describe("the sources file", () => {
   it("is valid", () => expect(parseConfig(text).sources.length).toBeGreaterThan(0));
   it("names the source and the problem", () => {
     const c = JSON.parse(text);
-    c.sources[1].url = "lobste.rs/rss";
+    c.sources.find((s: { id: string }) => s.id === "lobsters").url = "lobste.rs/rss";
     expect(() => parseConfig(JSON.stringify(c))).toThrow(/source “lobsters”, url: Use a full https/);
     expect(() => parseConfig("{")).toThrow(/not valid JSON/);
     expect(() => parseConfig(JSON.stringify({ ...JSON.parse(text), sources: [c.sources[0], c.sources[0]] }))).toThrow(/same id/);
@@ -101,11 +101,25 @@ describe("reading feeds and pages", () => {
     const a = parseArticle("<html><body><h1>Digital closet</h1><span>April 6, 2026</span><p>Text</p></body></html>");
     expect(a.published).toBe("2026-04-06T00:00:00.000Z");
   });
+  it("reads a project's releases, without test versions and small fixes", () => {
+    const r = (tag: string, extra = "") => `<section><h2>${tag}</h2><a href="/Acme/tool/releases/tag/${tag}">${tag}</a>${extra}<relative-time datetime="2026-12-21T10:00:00Z"></relative-time><div class="markdown-body">Adds a thing</div></section>`;
+    expect(parseReleases(`<html><body>${r("v2.1.0")}${r("v2.0.9")}${r("v3.0.0", "<span>Pre-release</span>")}</body></html>`, "acme/tool")).toEqual([
+      { title: "tool v2.1.0", url: "https://github.com/Acme/tool/releases/tag/v2.1.0", published: "2026-12-21T10:00:00.000Z", excerpt: "Adds a thing", authors: ["acme"] },
+    ]);
+    expect(["v4.0.0", "0.14.0", "langgraph==1.2.0", "rust-v0.140.0", "2026.12.3", "v3.1"].filter((t) => !bigVersion(t))).toEqual([]);
+    expect(["v4.0.1", "0.14.2", "v4.0.0-rc.1", "5.0.0b1", "v1.2.0-nightly.4", "latest"].filter(bigVersion)).toEqual([]);
+  });
   it("gives paper authors in reading order", () => expect(parseArticle('<html><head><meta name="citation_author" content="Zhang, Hengbin"></head><body>x</body></html>').authors).toEqual(["Hengbin Zhang"]));
 });
 
 describe("hints from reference pages", () => {
   it("splits a newsletter's issue title into its stories", () => expect(topStories("Claude blocks research 🛑, building hardware in Shenzhen 🛠️")).toEqual(["Claude blocks research", "building hardware in Shenzhen"]));
+  it("takes only fitting headlines from a Google News topic page, and never its links", () => {
+    const a = (t: string, href = "./read/x") => `<a href="${href}">${t}</a>`;
+    expect(topicHeadlines(`<html><body>${a("")}${a("Acme releases an open source agent")}${a("Acme releases an open source agent")}${a("Shares fall in a quiet week")}${a("Release notes for everyone", "./topics/y")}</body></html>`, ["release"])).toEqual(["Acme releases an open source agent"]);
+    const open = "User-agent: *\nDisallow: /\nAllow: /topics/";
+    expect([robotsAllow(open, "/topics/x"), robotsAllow(open, "/rss/search?q=x"), robotsAllow(open, "/read/x")]).toEqual([true, false, false]);
+  });
   it("keeps only events that three outlets wrote about themselves", () => {
     const a = (title: string, domain: string) => ({ title, domain, url: `https://${domain}/a` });
     expect(sharedNews([
@@ -192,6 +206,19 @@ describe("adding picks to an edition", () => {
     const r = answer([{ lead: "t-1", key: "hn-1" }, { lead: "t-2", reason: "A funding round." }]);
     expect(r).toMatchObject({ problems: [], log: { leads: [{ lead: "t-1", result: "picked" }, { lead: "t-2", result: "none", reason: "A funding round." }] } });
     expect(JSON.stringify(r)).not.toContain("headline");
+  });
+  it("sends a scheduled run back when it's thin, or when news takes over", () => {
+    const candidates = Array.from({ length: 6 }, (_, i) => ({ ...item({ title: `Subject${i} explained`, url: `https://example.com/${i}` }), key: `c-${i}`, source: "s", group: "blogs" as const }));
+    const all = new Map(candidates.map((c) => [c.key, { full: true, url: c.url, text: article }]));
+    const go = (types: string[], more: object = {}, read = 6) => applyPicks({ collected: { ...collected, candidates }, editions: [], readings: new Map([...all].slice(0, read)), aim: { stories: 3, read: 5, searches: 1 }, picks: picksSchema.parse({ edition, searches: ["postgres release December 2026"], stories: types.map((type, i) => pick({ key: `c-${i}`, title: candidates[i]!.title, type })), passed: candidates.slice(types.length, read).map((c) => pass(c.key)), ...more }) });
+    expect(go(["release", "tool", "tutorial"])).toMatchObject({ problems: [], log: { read: 6, searches: ["postgres release December 2026"] } });
+    expect(go(["release"]).problems.join()).toMatch(/thin run: 1 stories/);
+    expect(go(["release", "tool", "tool"], {}, 3).problems.join()).toMatch(/3 articles read/);
+    expect(go(["release"], { short: "A public holiday, and the rest were adverts." })).toMatchObject({ problems: [], log: { short: expect.any(String) } });
+    expect(go(["release", "tool", "tool"], { searches: [] }).problems.join()).toMatch(/listed 0 searches/);
+    expect(go(["release", "news", "opinion"]).problems.join()).toMatch(/2 news stories and essays and 1 to use/);
+    expect(go(["release", "tool", "research", "deep_dive", "news", "news"]).problems).toEqual([]);
+    expect(go(["incident", "incident", "news"]).problems).toEqual([]);
   });
   it("needs a yes to every relevance question", () => {
     expect(() => go([pick({ relevant: { useful: true, new: false, substance: true, because: "It's a nice article." } })])).toThrow(/has to be yes/);

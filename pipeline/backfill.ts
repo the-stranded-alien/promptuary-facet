@@ -21,6 +21,7 @@ const textFile = (key: string) => path.join(WORK, "text", `${key}.json`);
 const PAGED = ["github-engineering", "meta-engineering", "aws-architecture", "microsoft-research", "techcrunch-ai", "mozilla", "trail-of-bits", "webkit", "krebs"];
 const MIN_POINTS = 120;
 const MIN_VOTES = 40;
+const MIN_SHOW = 50;
 
 const config = loadConfig();
 const load = () => JSON.parse(fs.readFileSync(POOL, "utf8")) as Candidate[];
@@ -33,9 +34,9 @@ async function collect(from: string, to: string) {
   const failed: string[] = [];
   const ask = async (id: string, fn: () => Promise<Item[]>) => { try { return await fn(); } catch (e) { failed.push(`${id}: ${(e as Error).message}`); return []; } };
   const feeds = config.sources.filter((s) => s.enabled && !["github-trending", "hackernews", "hf-papers"].includes(s.kind));
-  const lists: { id: string; group: Candidate["group"]; items: Item[] }[] = await pool(feeds, 8, async (s) => ({ id: s.id, group: s.group, items: (await ask(s.id, async () => {
+  const lists: { id: string; group: Candidate["group"]; items: Item[] }[] = await pool(feeds, 24, async (s) => ({ id: s.id, group: s.group, items: (await ask(s.id, async () => {
     await checkRobots(addressOf(s));
-    const items = await listItems(s.kind === "page" ? { ...s, limit: 60 } : s);
+    const items = await listItems(s.kind === "page" ? { ...s, limit: 40 } : s);
     for (let n = 2; PAGED.includes(s.id) && n <= 15 && items.some((i) => i.published && dayOf(i)! >= from); n++) {
       const url = `${addressOf(s)}?paged=${n}`;
       await checkRobots(url);
@@ -46,6 +47,7 @@ async function collect(from: string, to: string) {
     return items;
   })).filter((i) => wanted(i, s)) }));
   lists.push({ id: "hf-papers", group: "papers", items: (await pool(days, 3, (d) => ask(`hf-papers ${d}`, () => papersOn(d, MIN_VOTES)))).flat() });
+  lists.push({ id: "show-hn", group: "hn", items: (await pool(days, 3, (d) => ask(`show-hn ${d}`, () => storiesOn(d, MIN_SHOW, "show_hn")))).flat().map((i) => ({ ...i, title: i.title.replace(/^Show HN:\s*/, "") })) });
   lists.push({ id: "hacker-news", group: "hn", items: (await pool(days, 3, (d) => ask(`hacker-news ${d}`, () => storiesOn(d, MIN_POINTS)))).flat() });
 
   const published = knownFrom(loadEditions());

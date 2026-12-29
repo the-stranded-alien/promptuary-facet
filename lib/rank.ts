@@ -33,13 +33,19 @@ export interface Signals {
   original: boolean;
   /** Hours since it came out. Leave out when unknown. */
   age?: number;
+  /** The story type. */
+  type?: string;
 }
-/** Impact 35%, discussion 30%, original source 20%, freshness 15%. */
-export function importanceOf({ impact, points, also, original, age }: Signals): number {
+/** Something to use or learn. The rest reports what happened or what someone thinks. */
+export const isUseful = (type: string) => !["news", "opinion", "incident"].includes(type);
+/** News gets talked about most, so without this it would lead every page. Incidents keep their place: people have to act on them. */
+const lean = (type?: string) => (!type || type === "incident" ? 0 : isUseful(type) ? 0.7 : -0.7);
+/** Impact 45%, discussion 15%, original source 25%, freshness 15%. Then something to use or learn moves up a little, and news and essays down. */
+export function importanceOf({ impact, points, also, original, age, type }: Signals): number {
   // Twice the points is one step up, not twice as important: 20 points is about 4, 400 about 8.
   const discussion = Math.min(10, (points ? 3 + 3.6 * Math.log10(1 + points / 20) : 3) + 1.5 * also);
   const fresh = age === undefined ? 5 : age <= 12 ? 10 : Math.max(5, 10 - ((age - 12) / 24) * 5);
-  return round(0.35 * impact + 0.3 * discussion + 0.2 * (original ? 10 : 4) + 0.15 * fresh);
+  return Math.min(10, Math.max(1, round(0.45 * impact + 0.15 * discussion + 0.25 * (original ? 10 : 4) + 0.15 * fresh + lean(type))));
 }
 /** Stories published before importance existed have quality scores only, so they rank a little below equally good new ones. */
 export const importance = (s: Pick<Story, "importance" | "scores">) => s.importance ?? round(overall(s.scores) * 0.7);

@@ -66,6 +66,9 @@ describe("importance", () => {
     const base = importanceOf(usual);
     for (const more of [{ impact: 8 }, { points: 300 }, { also: 2 }]) expect(importanceOf({ ...usual, ...more })).toBeGreaterThan(base);
     for (const less of [{ original: false }, { age: 30 }]) expect(importanceOf({ ...usual, ...less })).toBeLessThan(base);
+    // Something to use or learn from beats much-discussed news of the same weight.
+    expect(importanceOf({ ...usual, type: "release" })).toBeGreaterThan(importanceOf({ ...usual, points: 600, type: "news" }));
+    expect(importanceOf({ impact: 1, also: 0, original: false, age: 99, type: "news" })).toBeGreaterThanOrEqual(1);
     expect(importanceOf({ impact: 10, points: 9000, also: 9, original: true, age: 0 })).toBe(10);
   });
   it("puts a big event above a well-written small one", () => {

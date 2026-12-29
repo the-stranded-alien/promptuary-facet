@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { applyPicks, picksSchema, type Reading } from "./core";
-import { EDITIONS, loadCollected, loadEditions, ROOT, run, RUNS, save, WORK } from "./files";
+import { EDITIONS, loadCollected, loadConfig, loadEditions, ROOT, run, RUNS, save, WORK } from "./files";
 
 const git = (...a: string[]) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
 const npm = (script: string) => execFileSync("npm", ["run", "--silent", script], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -33,7 +33,8 @@ run(async () => {
   for (const f of fs.existsSync(texts) ? fs.readdirSync(texts) : []) if (f.endsWith(".json")) readings.set(f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(texts, f), "utf8")) as Reading);
 
   const before = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
-  const result = applyPicks({ collected, picks: parsed.data, readings, editions: loadEditions() });
+  const { aim, search } = loadConfig();
+  const result = applyPicks({ collected, picks: parsed.data, readings, editions: loadEditions(), aim: { ...aim, searches: search.topics.length } });
   if (!result.edition) throw new Error(`Nothing was published. Fix these and run it again:\n${result.problems.map((p) => `  ${p}`).join("\n")}`);
   const { edition, log } = result;
   const logFile = path.join(RUNS, `${collected.at.slice(0, 16).replace(":", "")}.json`);

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 (2026-12-30)
+
+- Something to use or learn comes first. `lookFor`, `skip` and the search subjects are about releases, tools and techniques, and a page needs two of those for each news story or essay (`applyPicks`). Published editions are unchanged.
+- More stories. `aim` in `config/sources.json` sets at least 8 stories and 25 articles read in each run, and a search for every subject. A run below that has to say why, and the log keeps it.
+- Importance is now impact 45%, original source 25%, discussion 15% and freshness 15%, with a small lift for things to use or learn from.
+- Over 130 new sources: AI labs and startups, languages, frameworks, databases, cloud and engineering blogs, Show HN, and new versions of open source projects (`github-releases`). MIT Technology Review, 404 Media and EFF are off.
+- Articles may be 48 hours old, so a good one isn't lost between runs. What a recent run read and passed isn't offered again.
+
 ## 2.1.0 (2026-12-23)
 
 - Help with search replaces the shortcuts dialog (`components/HelpDialog.tsx`). The word facet is gone from it and from About.

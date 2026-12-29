@@ -23,13 +23,14 @@ A static site. There are no accounts, no server and no tracking. Reading lists, 
 `config/sources.json` is the only file to edit when you want different stories.
 
 - **See how each source is doing** with `npm run sources`. It points out the ones that fail or never give a story, and sites worth adding.
-- **Reference pages** under `references` only hint at what matters today. Their headlines are never published.
+- **Reference pages** under `references` only hint at what matters today. Their headlines are never published. Google News is one of them, through its topic pages (`google-topic`): its `robots.txt` allows those, and closes its feeds, searches and article links.
 - **Add a source** to `sources`. `kind` says how to read it:
   - `feed`: any RSS or Atom address. Use this whenever a site has one.
   - `page`: a page that lists articles and has no feed. `links` is a pattern for the article paths, such as `^/news/[^/]+$`. Articles without a findable date are skipped.
-  - `hackernews`, `hf-papers`, `github-trending`: built in. `minPoints` sets how popular an item must be, for the first two.
+  - `github-releases`: new versions of the projects in `repos`. Test versions and small fixes are left out.
+  - `hackernews` (`"list": "show_hn"` for things people made), `hf-papers`, `github-trending`: built in. `minPoints` sets how popular an item must be, for the first two.
 - **Per source:** `limit`, `maxAgeHours`, and `include` or `exclude` words. `"enabled": false` switches one off.
-- **For all:** `lookFor`, `skip` and `audience` describe what's relevant, in plain words. There's no minimum or maximum number of stories: whatever is relevant is published. `maxAgeHours` is how old an item from a source may be.
+- **For all:** `lookFor`, `skip` and `audience` describe what's relevant, in plain words. `aim` is how many stories a run aims for and how many articles it reads at least; a run below that has to say why. There's no maximum. A page needs two stories to use or learn from for each news story. `maxAgeHours` is how old an item from a source may be.
 - **Searching the web:** every run also searches for the subjects in `search.topics`, for articles from the last `search.maxAgeHours` hours. Sites in `blockedSites`, and pages their `robots.txt` closes to Claude, are refused.
 
 `group` is the label shown on the site: `blogs`, `labs`, `papers`, `github`, `hn` or `news`.
@@ -44,9 +45,9 @@ npm run publish-edition             # check .facet/picks.json, write the edition
 npm run publish-edition -- --push   # the same, then commit and push
 ```
 
-The scripts refuse stories that weren't collected and read, were published before (by link, paper number or title), or copy the article's sentences. Articles found by searching must also be from the last 12 hours. They never change stories that are already published.
+The scripts refuse stories that weren't collected and read, were published before (by link, paper number or title), or copy the article's sentences. Articles found by searching must also be from the last 48 hours (`search.maxAgeHours`). They never change stories that are already published.
 
-Before you add a source, check that its `robots.txt` and terms allow this use. Google News (licensed for personal feed readers only), Lobsters, The Verge, The Register and Ars Technica are in the file but switched off, each with the reason in `note`.
+Before you add a source, check that its `robots.txt` and terms allow this use. Google News (its feed may only be shown in a personal feed reader, also for free projects), Lobsters, The Verge, The Register and Ars Technica are in the file but switched off, each with the reason in `note`.
 
 ## Past days
 

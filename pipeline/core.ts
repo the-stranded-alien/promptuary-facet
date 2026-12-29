@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { ARTS, type ArtId } from "../lib/art";
 import { domainOf, slugify } from "../lib/format";
-import { importanceOf } from "../lib/rank";
+import { importanceOf, isUseful } from "../lib/rank";
 import { checkEdition, describeIssue, type EditionFile } from "../lib/schema";
 import { TAGS, type SourceId, type TagId } from "../lib/taxonomy";
 
@@ -135,6 +135,17 @@ export function copiedWords(text: string, article: string, limit = 12): string |
   return null;
 }
 
+/**
+ * Whether a version is worth a look: not a test version, and not a small fix such as 4.2.7. Versions numbered by date
+ * don't say which is which, so those count.
+ */
+export function bigVersion(tag: string): boolean {
+  if (/(^|[^a-z])(alpha|beta|rc|canary|nightly|preview|dev|next|insiders|snapshot)|\d(a|b|rc)\d+$/i.test(tag)) return false;
+  const v = /(\d+)\.(\d+)(?:\.(\d+))?/.exec(tag);
+  if (!v) return /\d/.test(tag);
+  return Number(v[1]) >= 2000 || !Number(v[3] ?? 0);
+}
+
 /** Groups of articles whose titles share most of their telling words, so they may be about the same event. */
 export function sameEvent(items: { key: string; title: string }[]): string[][] {
   const telling = items.map((i) => ({ key: i.key, all: words(i.title), words: new Set(words(i.title).filter((w) => w.length > 3 || /\d/.test(w))) }));
@@ -245,6 +256,10 @@ export const picksSchema = z.strictObject({
   /** Every article that was read and not picked, with the reason. */
   passed: z.array(z.strictObject({ key: z.string(), reason })).default([]),
   /** One answer for every lead from the reference pages: the article about it, or why there isn't one. */
+  /** The words searched for, one line for each subject under `search.topics`. Kept with the run. */
+  searches: z.array(z.string().trim().min(5).max(200)).default([]),
+  /** Why there are fewer stories, or fewer articles read, than the config aims for. */
+  short: reason.optional(),
   leads: z.array(z.union([z.strictObject({ lead: z.string(), key: z.string() }), z.strictObject({ lead: z.string(), reason: z.string().trim().min(5).max(200) })])).default([]),
 });
 export type Picks = z.infer<typeof picksSchema>;
@@ -257,15 +272,20 @@ export interface RunLog {
   passed: { source: string; title: string; url: string; reason: string }[];
   /** Only the link to the reference page is kept, never its headline. */
   leads?: { lead: string; url: string; result: "picked" | "passed" | "none"; reason?: string }[];
+  searches?: string[];
+  read?: number;
+  short?: string;
 }
+/** What a scheduled run has to do before it may publish. */
+export interface Aim { stories: number; read: number; searches: number }
 type Result = { edition: EditionFile; log: RunLog; problems: [] } | { edition: null; problems: string[] };
 
 /**
  * Adds the picks to the day's edition, or lists everything wrong with them. Never changes stories already there.
- * There's no limit on how many: being relevant is the only test, and that's decided before this.
+ * There's no limit on how many. With an `aim`, a thin run has to say why, and news can't take over the page.
  */
-export function applyPicks(args: { collected: Collected; picks: Picks; readings: Map<string, Reading>; editions: EditionFile[] }): Result {
-  const { collected, picks, readings, editions } = args;
+export function applyPicks(args: { collected: Collected; picks: Picks; readings: Map<string, Reading>; editions: EditionFile[]; aim?: Aim }): Result {
+  const { collected, picks, readings, editions, aim } = args;
   const problems: string[] = [];
   const byKey = new Map(collected.candidates.map((c) => [c.key, c]));
   const known = knownFrom(editions);
@@ -273,6 +293,18 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
   const existing = editions.find((e) => e.date === collected.day);
   if (!picks.stories.length) problems.push("No stories were picked.");
   if (!existing && !picks.edition) problems.push(`${collected.day} is a new page, so it needs an edition title and intro.`);
+
+  if (aim) {
+    if (picks.searches.length < aim.searches) problems.push(`You listed ${picks.searches.length} searches. Search for each of the ${aim.searches} subjects under “search.topics”, and list what you searched for under “searches”.`);
+    const thin = [picks.stories.length < aim.stories && `${picks.stories.length} stories, and a run aims for at least ${aim.stories}`, readings.size < Math.min(aim.read, collected.candidates.length) && `${readings.size} articles read, and a run reads at least ${aim.read}`].filter(Boolean);
+    if (thin.length && !picks.short) problems.push(`This is a thin run: ${thin.join("; ")}. Read more of the list, starting with releases, tools and techniques. If there really is nothing more worth publishing, say why under “short”.`);
+    const all = [...(existing?.stories ?? []), ...picks.stories];
+    const useful = all.filter((s) => isUseful(s.type)).length;
+    const isNews = (s: { type: string }) => s.type === "news" || s.type === "opinion";
+    const news = all.filter(isNews).length;
+    // One is always fine, so a page that starts with big news isn't stuck.
+    if (picks.stories.filter(isNews).length > 1 && news * 2 > useful) problems.push(`The page would have ${news} news stories and essays and ${useful} to use or learn from. Have at least two of those for each news story: find more releases, tools, guides and techniques, or pass on the weakest news. Don't change a story's type to get past this.`);
+  }
 
   const stories: unknown[] = [];
   const picked: RunLog["picked"] = [];
@@ -306,7 +338,7 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     }
     // Votes on Hugging Face are far rarer than points on Hacker News.
     const points = Math.max(0, ...[c, ...also].map((x) => (x.points ?? 0) * (x.source === "hf-papers" ? 4 : 1))) || undefined;
-    const importance = importanceOf({ impact: p.impact, points, also: also.length, original: p.original, age: c.published ? Math.max(0, (Date.parse(collected.at) - Date.parse(c.published)) / 3_600_000) : undefined });
+    const importance = importanceOf({ impact: p.impact, points, also: also.length, original: p.original, age: c.published ? Math.max(0, (Date.parse(collected.at) - Date.parse(c.published)) / 3_600_000) : undefined, type: p.type });
     const discussionUrl = c.discussionUrl ?? also.find((a) => a.discussionUrl)?.discussionUrl;
 
     let id = slugify(p.title) || p.key;
@@ -352,7 +384,7 @@ export function applyPicks(args: { collected: Collected; picks: Picks; readings:
     stories: [...(existing?.stories ?? []), ...stories],
   });
   if (!edition) return { edition: null, problems: issues.map(describeIssue) };
-  return { edition, log: { day: collected.day, at: collected.at, offered: collected.offered ?? {}, failed: collected.failed ?? [], picked, passed, ...(leads.length ? { leads } : {}) }, problems: [] };
+  return { edition, log: { day: collected.day, at: collected.at, offered: collected.offered ?? {}, failed: collected.failed ?? [], picked, passed, ...(leads.length ? { leads } : {}), ...(picks.searches.length ? { searches: picks.searches } : {}), ...(aim ? { read: readings.size } : {}), ...(picks.short ? { short: picks.short } : {}) }, problems: [] };
 }
 
 export interface SourceRow { id: string; runs: number; offered: number; picked: number; merged: number; passed: number; failed: number; say: string }

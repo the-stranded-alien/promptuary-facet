@@ -1,0 +1,64 @@
+{
+  "day": "2026-12-24",
+  "at": "2026-12-24T18:30:00.000Z",
+  "offered": {
+    "sakana": 2,
+    "snorkel": 2,
+    "github-releases": 1,
+    "github-changelog": 1,
+    "kubernetes": 1,
+    "vercel": 3,
+    "simon-willison": 1,
+    "latent-space": 1,
+    "aws-ml": 3,
+    "aws-database": 1,
+    "lyft": 1,
+    "motherduck": 1,
+    "socket": 2,
+    "techcrunch-ai": 4,
+    "mit-news": 1,
+    "hf-papers": 5,
+    "show-hn": 4,
+    "hacker-news": 34
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "clean-up-and-edit-a-sqlite-file-in-your-browser-without-uplo",
+      "source": "simon-willison",
+      "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "because": "A private, simple way to edit a very common kind of file.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "stop-one-pod-from-using-up-all-of-a-nodes-process-ids",
+      "source": "kubernetes",
+      "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+      "because": "Closes a gap for clusters that run code they don't trust.",
+      "impact": 5,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "a-free-font-that-shows-how-english-words-sound",
+      "source": "show-hn",
+      "url": "https://adam.am/saysans/",
+      "because": "A clever idea that helps learners at no cost.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "turn-a-file-memory-or-a-remote-image-into-a-disk-your-comput",
+      "source": "show-hn",
+      "url": "https://github.com/guilt/buse",
+      "because": "A practical tool that also teaches how storage layers fit.",
+      "impact": 4,
+      "importance": 7.3,
+      "also": []
+    }
+  ],
+  "passed": []
+}

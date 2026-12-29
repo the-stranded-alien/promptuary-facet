@@ -23,7 +23,7 @@
         "novelty": 10,
         "utility": 6
       },
-      "importance": 6.4,
+      "importance": 7.1,
       "published": "2026-12-21T16:25:56.000Z",
       "plain": {
         "title": "A rule about what computers can't do has been broken",
@@ -50,7 +50,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50990681",
-      "importance": 8.8,
+      "importance": 9.5,
       "published": "2026-12-21T14:00:00.000Z",
       "plain": {
         "title": "OpenAI has a new AI that designs chips, but you can't use it yet",
@@ -76,7 +76,7 @@
         "novelty": 8,
         "utility": 9
       },
-      "importance": 7.2,
+      "importance": 7.9,
       "published": "2026-12-21T15:50:17.370Z",
       "tags": [
         "reliability"
@@ -103,7 +103,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50989599",
-      "importance": 8.7,
+      "importance": 8,
       "published": "2026-12-21T12:02:10.000Z",
       "tags": [
         "security"
@@ -132,7 +132,7 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 5.6,
+      "importance": 4.9,
       "published": "2026-12-21T18:13:37.000Z"
     },
     {
@@ -153,7 +153,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-21T00:00:00.000Z"
     },
     {
@@ -175,7 +175,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50990663",
-      "importance": 7.9,
+      "importance": 8.6,
       "published": "2026-12-21T06:00:00.000Z"
     },
     {
@@ -196,7 +196,7 @@
         "novelty": 6,
         "utility": 8
       },
-      "importance": 5.3,
+      "importance": 6,
       "published": "2026-12-21T17:42:29.000Z",
       "tags": [
         "security"
@@ -228,7 +228,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50991037",
-      "importance": 7.3,
+      "importance": 8,
       "published": "2026-12-21T00:01:00.000Z"
     },
     {
@@ -249,7 +249,7 @@
         "novelty": 6,
         "utility": 8
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-21T16:10:56.000Z"
     },
     {
@@ -271,7 +271,186 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50988234",
+      "importance": 8.1,
+      "published": "2026-12-21T00:00:00.000Z"
+    },
+    {
+      "id": "what-opus-5-6-does-better-than-5-5-shown-with-the-same-tasks",
+      "title": "What Opus 5.6 does better than 5.5, shown with the same tasks",
+      "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+      "authors": [],
+      "source": "labs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you use Claude and wonder which of your tasks are worth trying again.",
+      "summary": "Rather than a table of scores, this post gives both models the same jobs and shows the results. With 12 repair drawings of an old building, Opus 5.6 got all 31 quantities that were checked right, five times out of five. Asked for a chess engine, it trained a small neural network that nobody had suggested, and beat Opus 5.5's engines 98 times out of 100.\n\nThe article then shows how to get the most out of it. The useful idea is to go back to tasks that failed before, such as reading plans or screenshots, and work where requirements change halfway. Some examples took a lot of effort: a dinosaur scene took about 32 hours. The author works at Anthropic and chose the examples, so test a few of your own before you change anything.",
+      "gist": "It reads drawings better, handles visual work better and is more precise with a mouse.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.6,
+      "published": "2026-12-21T00:00:00.000Z"
+    },
+    {
+      "id": "a-quick-start-with-open-models-for-people-who-only-know-clau",
+      "title": "A quick start with open models, for people who only know Claude Code or Codex",
+      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+      "authors": [
+        "abalashov"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you'd like to try open models and don't know which pieces you need.",
+      "summary": "It's easy to think of an AI coding tool as one thing. This guide takes it apart. A harness is the program that runs the loop, offers tools and manages the conversation. The model is separate. Between them is a server that answers requests. Every part has open alternatives, and you can change one and keep the others.\n\nFrom there it leads you through the decisions: which harness, which model, and whether to run it on your own machine or rent it from a provider. The author says it's opinionated and quick, with less reading and more doing, and that other routes are just as good. It's critical of the large companies, so read it as one person's view. Advice on specific models also ages in weeks. The explanation of the three parts will last longer.",
+      "gist": "The program, the model and the server between them can each be swapped.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50991550",
+      "importance": 8.9,
+      "published": "2026-12-21T14:59:51.000Z"
+    },
+    {
+      "id": "letting-users-give-your-server-a-link-is-riskier-than-it-loo",
+      "title": "Letting users give your server a link is riskier than it looks",
+      "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this if your app downloads a picture, page or file from an address that a user typed.",
+      "summary": "An app that fetches a link for a user acts with the server's rights. A link could point to an internal address that hands out cloud credentials. A reply could be endless, or arrive very slowly to keep your server busy. Or the name could lead to a safe address when you check it and to another when you connect, which is called DNS rebinding.\n\nSimon Willison looked at `safehttpx`, a Python library made for this, with an AI agent doing the tests. It does check and fix the address, which stops rebinding. But its simple calls load the full reply into memory: a 128 MiB file took about 350 MiB, while streaming stayed near 44. Use the library, set limits on size and time, and stream. The findings are for version 0.2.3.",
+      "gist": "A stranger's link can point at your internal network, never end, or change after you've checked it.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.3,
+      "published": "2026-12-21T04:55:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "put-your-data-on-a-map-with-the-postgres-you-already-have",
+      "title": "Put your data on a map with the Postgres you already have",
+      "url": "https://neon.com/blog/geospatial-data-in-postgres",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "columns",
+      "whyRead": "Read this if you store places, routes or areas, and search for what's nearby.",
+      "summary": "An ordinary index sorts values in a row, which doesn't help when you ask which shops are nearby. Postgres can be extended with new types and a different kind of index, and PostGIS uses both. It goes back to 2001, when a small team built the first version in about two months to avoid a licence of roughly a quarter of a million dollars.\n\nThe article explains the basics. A coffee shop is a point, a road is a line, and a piece of land is a polygon. You then see how they're stored, indexed and searched. After that it covers what's new: Postgres 19 fixes long-standing problems with maps in large tables, and PostGIS 3.7.0 makes “what's near me” queries faster. Neon sells hosted Postgres, but everything here works on your own server.",
+      "gist": "PostGIS adds points, lines and shapes to Postgres, with indexes made for them.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 4,
+        "utility": 8
+      },
       "importance": 7.4,
+      "published": "2026-12-21T12:00:00.000Z"
+    },
+    {
+      "id": "how-to-test-whether-memory-helps-your-agent-starting-from-on",
+      "title": "How to test whether memory helps your agent, starting from one support ticket",
+      "url": "https://redis.io/blog/how-to-test-and-benchmark-ai-memory-performance/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this before you pick a memory product by its score on a public benchmark.",
+      "summary": "A customer switches payouts to PayPal, then asks for a summary a minute later from another device. The assistant remembers to send it by email, which is right. But the message says bank transfer, which is no longer true, because the change hadn't reached memory yet. What score does it deserve?\n\nThat's the question behind this guide. Public tests such as LongMemEval and LoCoMo ask about long past chats. They don't show whether a correction arrives in time, or whether something a user asked to forget stays forgotten. So build a test from your own conversations, include corrections and quick returns, measure the wait, and run every product through it. Redis sells one of those products, but the method doesn't favour it, and the ticket is an example anyone can copy.",
+      "gist": "A useful test checks for wrong memories and slow updates, not only for facts that come back.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.6,
+      "published": "2026-12-21T00:00:00.000Z"
+    },
+    {
+      "id": "the-best-skills-at-github-prepare-the-work-and-leave-the-jud",
+      "title": "The best skills at GitHub prepare the work and leave the judgment to people",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you'd like to write your first skill for a coding assistant and need a good idea.",
+      "summary": "You change one sentence that many help pages share. The pull request shows a single file. Which pages should you look at? A technical writer at GitHub built a Copilot skill that finds them and opens them. The checking is still done by a person.\n\nThat's a good way to choose what to hand over: ask what you'd like to have ready before you begin. The article shows several skills that people at GitHub use, and leads you through a tiny first one. It's a folder with a `SKILL.md` file that says when and how to do the task, so you can share it and improve it in a pull request. The example only sorts file paths, which makes it easy to see whether it worked. Most other coding agents read the same kind of file.",
+      "gist": "One writer's skill finds every page that a shared sentence appears on. The writer still reviews them.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 9
+      },
+      "importance": 7.4,
+      "published": "2026-12-21T16:00:00.000Z"
+    },
+    {
+      "id": "free-prices-from-41-european-exchanges-with-a-15-minute-dela",
+      "title": "Free prices from 41 European exchanges, with a 15-minute delay",
+      "url": "https://sparcero.com/apis/eu-uk-exchanges/",
+      "authors": [
+        "Sparcero"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this if you want to build something with share prices and gave up because the data costs money.",
+      "summary": "Market data is usually expensive. In Europe, the MiFID II rules make exchanges publish their trades after a short delay. Sparcero collects them from 41 exchanges in 27 countries and offers them in one API. You get the last price, every trade of the day, candles from a minute to an hour, and daily history.\n\nA free account needs only an email address, and allows 50,000 requests and 2 GB a day. You have to show a short text credit. Know the limits: prices are about 15 minutes old, there are no bids or offers, and history starts between September 2025 and December 2026. Prices aren't adjusted for splits or dividends, so a long chart can show a false crash. It's good for learning, dashboards and research. It isn't for trading.",
+      "gist": "Sparcero offers trades, candles and closing prices for shares, funds and bonds in 27 countries.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50987780",
+      "importance": 8.1,
+      "published": "2026-12-21T08:55:01.000Z"
+    },
+    {
+      "id": "30-coding-agents-were-asked-to-run-real-cloud-services-the-b",
+      "title": "30 coding agents were asked to run real cloud services. The best one wasn't always the best buy",
+      "url": "https://modal.com/blog/modal-bench-measuring-coding-agent-performance-on-production-cloud-workloads",
+      "authors": [
+        "Modal"
+      ],
+      "source": "blogs",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you're choosing a coding agent and price and speed matter as much as the score.",
+      "summary": "Modal tested 30 coding agents on 16 tasks like those its customers have, such as serving a model or training on several machines. It graded the running service on speed, reliability and cost, not the code alone.\n\nClaude Fable 5.2 came first with 91.7. Gemini 4 Neon got 91.3, about 3 times faster and for a third of the price. GPT-6.3 Astra scored 84.0, but needed 8 minutes a run where Neon took 48, at less than half its cost. Two open-weight models, GLM-5.4 and MiniMax M4, were in the same group as the leaders. So decide which matters most for your work: the last few points, the time or the money. The test covers only Modal's own platform and has 16 tasks, so small gaps mean little.",
+      "gist": "The top two scored 91.7 and 91.3, but the second took a third of the time and the cost.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.6,
       "published": "2026-12-21T00:00:00.000Z"
     }
   ]

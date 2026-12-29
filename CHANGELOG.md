@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.1 (2026-12-30)
+
+- December follows the new mix: 157 more stories for 1 to 29 December (none on the 6th), mostly releases, tools, techniques and guides. They were added afterwards with `npm run backfill`, each on the day its article came out and with the same checks.
+- The stories that were already there keep their text and links. Their `importance` got the same small lift or drop as new ones (`lean` in `lib/rank.ts`), so something useful leads more often.
+
 ## 2.2.0 (2026-12-30)
 
 - Something to use or learn comes first. `lookFor`, `skip` and the search subjects are about releases, tools and techniques, and a page needs two of those for each news story or essay (`applyPicks`). Published editions are unchanged.

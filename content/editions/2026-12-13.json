@@ -22,7 +22,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50873078",
-      "importance": 8.5,
+      "importance": 9.2,
       "published": "2026-12-13T05:21:47.000Z",
       "tags": [
         "security"
@@ -47,7 +47,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50872677",
-      "importance": 8.1,
+      "importance": 8.8,
       "published": "2026-12-13T03:50:22.000Z"
     },
     {
@@ -70,7 +70,7 @@
         "novelty": 8,
         "utility": 6
       },
-      "importance": 5.3,
+      "importance": 4.6,
       "published": "2026-12-13T15:00:00.000Z",
       "tags": [
         "security"
@@ -108,7 +108,7 @@
         "novelty": 7,
         "utility": 4
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-13T09:00:00.000Z"
     },
     {
@@ -130,7 +130,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50872883",
-      "importance": 7.2,
+      "importance": 7.9,
       "published": "2026-12-13T04:34:55.000Z",
       "tags": [
         "security"
@@ -155,7 +155,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50876782",
-      "importance": 7.1,
+      "importance": 7.8,
       "published": "2026-12-13T14:26:20.000Z"
     },
     {
@@ -177,8 +177,56 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50880229",
-      "importance": 8,
+      "importance": 8.7,
       "published": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "id": "attackers-are-using-a-hole-in-vites-dev-server-check-whether",
+      "title": "Attackers are using a hole in Vite's dev server. Check whether yours is on the network",
+      "url": "https://sourcegraph.com/blog/vite-cve-2026-140097-find-exposed-dev-servers",
+      "authors": [],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this now if anyone on your team runs Vite with --host, including inside containers.",
+      "summary": "The hole has a critical score of 9.1, needs no login, and is already being used. CISA added it to its list of exploited vulnerabilities on December 11. Vite listens only on your own machine by default, so you're affected if you started it with `--host` or set `server.host`.\n\nUpdate to at least 6.4.6 on the 6 line or 7.3.8 on the 7 line. For version 8, that's 8.1.7, 8.2.5 or 8.3.7. Then restart the server. Vite+ is fixed in 1.5.1. Versions 4 and 5 get no fix, so move to a supported one. The article gives search patterns to find old versions in `package.json` and in lockfiles, where copies pulled in by other packages hide. They're written for Sourcegraph, but the regular expressions can be adapted. A dev server should never be open to the internet, even when it's patched.",
+      "gist": "CVE-2026-140097 lets a stranger read files and run code on a Vite dev server they can reach.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 10
+      },
+      "importance": 8.3,
+      "published": "2026-12-13T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "ikeas-air-monitor-reads-too-warm-a-small-board-fixes-it-from",
+      "title": "IKEA's air monitor reads too warm. A small board fixes it from the inside",
+      "url": "https://github.com/tuct/alpstuga-esphome",
+      "authors": [
+        "tuct"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if you own an ALPSTUGA, or want a friendly example of talking to a sensor over I²C.",
+      "summary": "The author's IKEA ALPSTUGA showed about 1.7 °C too much, and some owners see CO₂ values that are hundreds of ppm too high. The Sensirion sensor inside can correct both, but IKEA gives no way to do so. This project adds a small ESP32-C3 board to the sensor's I²C bus and sets the values from Home Assistant.\n\nAs the sensor itself applies the correction, the display and Matter show it too. The board also listens to the readings that IKEA's own chip requests, so it adds no traffic, and sends everything over Wi-Fi. You can calibrate CO₂ with outdoor air, without a reference meter. The guide covers wiring, software and tuning. You have to open the device and wire a board into it, and the author damaged one unit while working this out.",
+      "gist": "The sensor inside has settings for the error. IKEA's product just doesn't let you reach them.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50868134",
+      "importance": 7.1,
+      "published": "2026-12-12T18:35:46.000Z"
     }
   ]
 }

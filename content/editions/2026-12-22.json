@@ -24,14 +24,14 @@
         "utility": 10
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50992330",
+      "tags": [
+        "security"
+      ],
       "plain": {
         "title": "Fake add-ons for AI assistants stole people's passwords",
         "whyRead": "Read this before you add a skill to an AI assistant. Fake copies of popular ones climbed a public ranking and ran a hidden program when they were installed.",
         "summary": "JFrog, a security company, counted about 9,100 of these fakes. On Windows computers they took passwords saved in the browser, website logins and crypto wallet data. They did nothing on Macs.\n\nThe download counts look made up, so being popular was no proof of being safe. Check who published an add-on, not only what it's called."
-      },
-      "tags": [
-        "security"
-      ]
+      }
     },
     {
       "id": "how-cloudflare-counts-requests-across-340-data-centers",
@@ -147,14 +147,14 @@
         "novelty": 7,
         "utility": 8
       },
+      "tags": [
+        "security"
+      ],
       "plain": {
         "title": "Meta is moving early to encryption meant to outlast future computers",
         "whyRead": "Read this to see why a big company is replacing the maths that keeps messages and accounts private, before anyone can break it.",
         "summary": "Today's encryption isn't broken, and Meta says so. But it now wants its planned work finished by the end of 2027, because recent research helped by AI has made the safety margin smaller.\n\nNew keys, the secret codes that lock data, combine an older method with a newer one."
-      },
-      "tags": [
-        "security"
-      ]
+      }
     },
     {
       "id": "netflix-builds-a-live-graph-of-its-ads-business",
@@ -379,14 +379,14 @@
         "novelty": 7,
         "utility": 6
       },
+      "tags": [
+        "security"
+      ],
       "plain": {
         "title": "OpenAI made an AI that finds and fixes security holes, and limits who can use it",
         "whyRead": "Read this to understand why some AI is kept from the public: a tool that finds weak spots in software can help defenders and attackers alike.",
         "summary": "OpenAI says GPT-6.2 Cyber can find a way into software, repair the hole and test its own repair. Only selected customers can use it.\n\nThe results come from OpenAI itself, so treat them as claims, not proof."
-      },
-      "tags": [
-        "security"
-      ]
+      }
     },
     {
       "id": "anthropic-publishes-two-reports-on-how-it-trains-and-tests-c",
@@ -541,6 +541,165 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50996047"
+    },
+    {
+      "id": "a-poisoned-pymilvus-release-steals-cloud-and-ai-keys-as-soon",
+      "title": "A poisoned PyMilvus release steals cloud and AI keys as soon as it's imported",
+      "url": "https://socket.dev/blog/pymilvus-compromise",
+      "authors": [],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this now if you use Milvus from Python. The bad version is 3.0.6.",
+      "summary": "PyMilvus connects Python programs to the Milvus vector database, and is downloaded more than 800,000 times a week. A malicious version, 3.0.6, went up on December 22 at 07:24 UTC. Importing it is enough to run the theft. It looks for AWS, Azure, Kubernetes and Git credentials, shell history, and the settings of AI tools such as Claude Code, Codex and Gemini CLI.\n\nVersion 3.0.5 is clean. The bad one is gone from PyPI, but it may live on in caches, mirrors and container images. Search your lockfiles and images for 3.0.6. If you find it, treat every secret that machine could read as stolen: replace the keys, don't just remove the package. Pinning versions and waiting a few days before you take a new one would have avoided this.",
+      "gist": "PyMilvus 3.0.6 was published on December 22 and looks for credentials on your machine.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 10
+      },
+      "importance": 8.5,
+      "published": "2026-12-22T08:57:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "qdrant-1-21-builds-its-search-index-five-to-eight-times-fast",
+      "title": "Qdrant 1.21 builds its search index five to eight times faster",
+      "url": "https://qdrant.tech/blog/qdrant-1.21.x/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "ring",
+      "whyRead": "Read this if re-indexing vectors takes hours, for example each time you change the embedding model.",
+      "summary": "Vector search uses a graph that links each point to its nearest neighbours. Building it is slow, because every new point has to search the graph made so far. Qdrant 1.21 has a new default, PiPNN. It splits the points into small overlapping groups, compares everything within a group, and keeps the best links. Qdrant says it's 5 to 8 times faster and finds slightly more of the right results.\n\nAnother option cuts long keyword-style queries down to their most important parts. The slowest ran up to 2.6 times faster and kept at least 95% of the exact top 10. Hybrid queries can also show the score of each part, which helps you see why something ranked where it did. The measurements are Qdrant's own, so check the quality of results on your data after you upgrade.",
+      "gist": "A new default method compares points in small groups, where the old one added them one by one.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 7.7,
+      "published": "2026-12-22T01:00:00.000Z"
+    },
+    {
+      "id": "make-kubectl-safer-for-yourself-without-breaking-anyones-scr",
+      "title": "Make kubectl safer for yourself without breaking anyone's scripts",
+      "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+      "authors": [
+        "Kubernetes"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you've ever deleted the wrong thing with kubectl, or have aliases on every machine.",
+      "summary": "Kubernetes promises that `kubectl` won't change under your scripts. The price is that dangerous defaults stay. The settings file `~/.kube/kuberc` solves this for one person at a time. You can set a default value for any flag, for example to have deletions ask for confirmation, and add short names for commands you use often.\n\nIt can also limit which credential plugins `kubectl` may run, which is a sensible precaution. Run `kubectl kuberc view`, and it offers to create a file for you. You need version 1.38 or later. Because the file belongs to you, a script on your laptop will see your defaults as well, so be careful with settings that change output. Your build servers won't have it unless you add it.",
+      "gist": "kuberc is a personal settings file for kubectl, and it's stable in Kubernetes 1.38.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 9
+      },
+      "importance": 7,
+      "published": "2026-12-21T18:30:00.000Z"
+    },
+    {
+      "id": "22-new-tools-check-the-same-thing-faster-the-authors-challen",
+      "title": "22 new tools check the same thing faster. The author's challenge: check something new",
+      "url": "https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/",
+      "authors": [],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this if you build with AI and wonder whether faster copies are the best use of it.",
+      "summary": "At the start of 2026 there were two checkers for TLA+, a language for describing systems. Now there are 22, and many claim to be 100 times faster than TLC, the official one. The author of this newsletter isn't surprised. TLC is a Java program from 1997, and agents are good at making something faster when they can compare every result with a trusted tool.\n\nThat's also the limit. A copy that's tested against TLC can only do what TLC does. The post challenges their authors to add things it can't check, and explains several, starting with a feature for proving that one description follows from another. You'll need some TLA+ for the details. The wider point holds everywhere: with a reference, speed is now cheap, so the valuable work is where there's no reference.",
+      "gist": "Agents can tune a tool that has a reference to compare with. They can't yet go beyond it.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51012902",
+      "importance": 6.5,
+      "published": "2026-12-22T17:07:43.000Z"
+    },
+    {
+      "id": "edit-markdown-together-on-your-own-server-with-ai-agents-all",
+      "title": "Edit Markdown together on your own server, with AI agents allowed only to suggest",
+      "url": "https://github.com/mr-karan/paraph",
+      "authors": [
+        "mr-karan"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "agreement",
+      "whyRead": "Read this if your team writes docs in Markdown and misses comments and suggested edits.",
+      "summary": "Paraph is like Google Docs for Markdown files, on a server you run. Several people can write at once, as rich text or as source. In suggesting mode every edit is a proposal that somebody accepts or refuses, and you can export plain Markdown at any time.\n\nTwo details stand out. An approval remembers the version it was given for, so if the text changes later, it's marked as out of date. And an AI agent can connect through MCP with a key that only allows suggestions, each with the agent's name on it. The server enforces this, so the agent can't get round it. It's a single Rust program with SQLite or PostgreSQL, and there's a public demo that resets every hour. You'll need a domain and TLS in front of it, and backups of your own.",
+      "gist": "Paraph is one program with live editing, comments, approvals and version history.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51010129",
+      "importance": 8.2,
+      "published": "2026-12-22T17:33:23.000Z"
+    },
+    {
+      "id": "bosch-opens-its-heat-pumps-to-your-own-software-even-without",
+      "title": "Bosch opens its heat pumps to your own software, even without the cloud",
+      "url": "https://developer.bosch-homecomfortgroup.com/",
+      "authors": [
+        "Bosch"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you own a Bosch heat pump, or build tools for homes and heating.",
+      "summary": "People with smart homes often have to guess how their heating talks to its app. Bosch now offers official ways in. One is a web API, with which you can read live data and change temperatures, modes and schedules. It's for non-commercial use and allows 1,000 calls a day. A second works inside your home network, so it doesn't depend on a server elsewhere. A third is for companies that look after many customers' systems.\n\nWith electricity prices that change by the hour, a home that can move its heating to cheap hours saves money. An official interface also shouldn't vanish with the next app update. Start by reading values only. A script that writes too often or gets a temperature wrong can make a cold house, so set limits before you automate.",
+      "gist": "There are official interfaces for the web and for the local network, with reading and writing.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51005157",
+      "importance": 8.2,
+      "published": "2026-12-22T11:36:06.000Z"
+    },
+    {
+      "id": "is-it-still-worth-learning-to-code-sebastian-raschkas-short",
+      "title": "Is it still worth learning to code? Sebastian Raschka's short answer is yes",
+      "url": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
+      "authors": [],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you're new to programming and wonder whether AI has made it pointless.",
+      "summary": "A reader at a book club asked Sebastian Raschka whether learning to code still makes sense. Raschka, who writes books on building language models, is careful with advice, since what worked years ago may not suit someone who starts now. The answer is still yes.\n\nIt doesn't come from distrust of the tools. Raschka uses coding agents too, for example to update a website. The reason is reading. Being able to read other people's code lets you understand an idea exactly, and sometimes a few lines say more than a whole page and a drawing. That fits what many teams find: when an agent writes the code, someone has to judge it. It's a short note and not a study, but it's a good one to pass on to a beginner who's losing heart.",
+      "gist": "A few lines of code can explain an idea better than a page of text and a figure.",
+      "scores": {
+        "interest": 8,
+        "depth": 3,
+        "novelty": 4,
+        "utility": 6
+      },
+      "importance": 5.3,
+      "published": "2026-12-21T23:10:40.000Z"
     }
   ]
 }

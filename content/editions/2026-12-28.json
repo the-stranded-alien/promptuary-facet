@@ -23,7 +23,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51074534",
-      "importance": 7.4,
+      "importance": 6.7,
       "published": "2026-12-27T15:01:07.000Z",
       "tags": [
         "security"
@@ -56,7 +56,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51072633",
-      "importance": 7.2,
+      "importance": 7.9,
       "published": "2026-12-27T11:10:56.000Z",
       "tags": [
         "security"
@@ -83,7 +83,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51071146",
-      "importance": 7.3,
+      "importance": 8,
       "published": "2026-12-27T06:48:48.000Z"
     },
     {
@@ -107,7 +107,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51075712",
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-27T16:51:00.000Z"
     },
     {
@@ -130,7 +130,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51080048",
-      "importance": 7.5,
+      "importance": 8.2,
       "published": "2026-12-28T00:56:44.000Z"
     },
     {
@@ -155,7 +155,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.7,
+      "importance": 7.4,
       "published": "2026-12-28T00:00:00.000Z"
     },
     {
@@ -182,7 +182,7 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 6.8,
+      "importance": 7.5,
       "published": "2026-12-28T00:00:00.000Z"
     },
     {
@@ -204,7 +204,7 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 4.9,
+      "importance": 4.2,
       "published": "2026-12-27T17:00:00.000Z",
       "tags": [
         "security"
@@ -214,6 +214,83 @@
         "whyRead": "Read this to see how fast online attacks on money and personal data are spreading in Asia, and how much is still unknown.",
         "summary": "More than 50 payment companies in China were reportedly attacked over Christmas week. The attackers are believed to have got into company accounting systems and used links to banks to move money. At least one business lost hundreds of thousands of dollars. It is not yet known which AI tools were used.\n\nOther countries in the region also reported data leaks this week. In Singapore, personal data of about 1.1 million people was exposed at a health provider. Officials say AI may have played a part, but that is not confirmed."
       }
+    },
+    {
+      "id": "a-c-compiler-that-runs-entirely-on-a-graphics-card-builds-li",
+      "title": "A C compiler that runs entirely on a graphics card builds Linux in under a second",
+      "url": "https://github.com/kklemon/gpucc",
+      "authors": [
+        "kklemon"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this for a surprising answer to the question of what a GPU can do.",
+      "summary": "Compilers work step by step, with many decisions, which is what graphics cards are bad at. Or so people thought. gpucc does every step on an NVIDIA card: reading the text, understanding it, improving it and writing the machine code. The processor only copies files in and out.\n\nThe project reports about 0.24 seconds for a small Linux kernel, against 11.6 seconds for gcc on a server processor with 31 virtual cores. The kernel starts in an emulator. SQLite gave exactly the same output as when built with gcc. Read the table with care, as it compares times and not the speed of the finished programs, which has a page of its own. The author says it's an experiment and not for real products. The idea matters more: some “step by step” work can be spread out after all.",
+      "gist": "On an RTX 3090 it built one Linux kernel in 0.24 seconds, where gcc needed 11.6.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 10,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51079151",
+      "importance": 7.6,
+      "published": "2026-12-27T22:56:12.000Z"
+    },
+    {
+      "id": "make-clay-animations-with-code-and-let-your-agent-do-the-scu",
+      "title": "Make clay animations with code, and let your agent do the sculpting",
+      "url": "https://github.com/fournarin/claymation",
+      "authors": [
+        "fournarin"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this if you want a short, charming animation for a page, or something fun to do with children.",
+      "summary": "claymation is a kit for three.js, a library for 3D pictures in the browser. It makes everything look like clay and moves it at twelve poses a second, which gives the jerky charm of real stop motion. There's also a skill for coding agents: describe a scene, and the agent shapes it, lights it, animates it and makes the video.\n\nYou can start without any of that. A page lets you draw a creature, add clay eyes or a hat, and keep the film. It works on a phone, and nothing is uploaded. For the full kit you need Node 22.20 or newer, and ffmpeg for video. Because each shape is code, you can change a colour or a movement later without starting again. That's a real advantage over video made by AI, where small corrections are hard.",
+      "gist": "claymation builds every shape in code, with no video AI and no downloaded models.",
+      "scores": {
+        "interest": 10,
+        "depth": 4,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51090336",
+      "importance": 7.0,
+      "published": "2026-12-28T16:52:49.000Z",
+      "plain": {
+        "title": "Turn a drawing into a clay film in your browser",
+        "whyRead": "Read this for a fun half hour with children, or on your own.",
+        "summary": "Draw a creature on a web page, give it clay eyes and a hat, and watch it come alive like an old stop-motion film. It works on a phone, and your drawing isn't uploaded anywhere. You can keep the film or share it with a link.\n\nThere's an activity sheet for families and classes. People who write code can use the same kit to make longer scenes."
+      }
+    },
+    {
+      "id": "requests-can-hit-the-cache-95-of-the-time-and-still-wait-20",
+      "title": "Requests can hit the cache 95% of the time and still wait 20 seconds",
+      "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you serve models to agents and answers are slow though the cache looks perfect.",
+      "summary": "An agent calls a model again and again, and each call repeats most of the last one. So it makes sense to send it back to the machine that remembers. In a test with 128 sessions on 16 GPUs, that worked about 95% of the time. Requests still spent an average of 19.58 seconds in a queue, because several busy sessions had landed on the same machine.\n\nThe vLLM team changed its router to plan for the whole job, and not one request at a time. People saw the first word 5.58 seconds sooner on average. The total time fell by only 1.71%, and the amount of work done hardly changed. It's good that both are reported. The lesson is that one good number can hide a problem, so look at the waiting time along with the cache.",
+      "gist": "Sending every turn back to the same machine saves work, but builds a queue while others sit idle.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-28T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
     }
   ]
 }

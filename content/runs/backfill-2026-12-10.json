@@ -3,28 +3,50 @@
   "at": "2026-12-10T18:30:00.000Z",
   "offered": {
     "anthropic-news": 1,
-    "anthropic-research": 1,
     "openai": 5,
-    "deepmind": 2,
     "hugging-face": 5,
-    "cloudflare": 4,
-    "github-engineering": 1,
+    "google-blog-ai": 5,
+    "sakana": 1,
+    "black-forest-labs": 1,
+    "apple-ml": 3,
+    "ibm-research": 1,
+    "warp": 1,
+    "langchain": 2,
+    "llamaindex": 1,
+    "exa": 1,
+    "vllm": 2,
+    "pytorch": 2,
+    "fireworks": 2,
+    "modal": 1,
+    "qdrant": 1,
+    "pinecone": 1,
+    "vscode": 1,
+    "nextjs": 1,
+    "astro": 1,
+    "kotlin": 1,
+    "android": 1,
+    "supabase": 2,
+    "cloudflare": 1,
     "meta-engineering": 2,
     "nvidia-developer": 2,
     "stripe": 2,
     "dropbox": 1,
     "fly": 1,
     "vercel": 3,
-    "planetscale": 2,
+    "planetscale": 1,
     "neon": 2,
-    "latent-space": 2,
-    "project-zero": 1,
-    "trail-of-bits": 1,
+    "aws-database": 2,
+    "grafana": 3,
+    "sentry": 1,
+    "honeycomb": 1,
+    "fastly": 1,
+    "chainguard": 1,
+    "wiz": 1,
     "techcrunch-ai": 14,
-    "mit-news": 3,
-    "google-blog-ai": 5,
-    "hf-papers": 6,
-    "hacker-news": 35
+    "mit-news": 2,
+    "hf-papers": 7,
+    "show-hn": 4,
+    "hacker-news": 28
   },
   "failed": [],
   "picked": [
@@ -180,6 +202,42 @@
       "impact": 6,
       "importance": 7.9,
       "also": []
+    },
+    {
+      "id": "vs-code-had-a-bot-review-25-000-issues-and-took-four-months",
+      "source": "vscode",
+      "url": "https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper",
+      "because": "Shows a careful way to give a bot more responsibility.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "the-regex-library-inside-nginx-php-and-postgres-images-gets",
+      "source": "chainguard",
+      "url": "https://www.chainguard.dev/unchained/introducing-cg-pcre2-a-memory-safe-rewrite-of-pcre2-available-in-experimental-images",
+      "because": "A drop-in answer to a whole class of bugs in a library that's everywhere.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "read-26-pages-a-second-on-an-ordinary-processor-with-a-55-mb",
+      "source": "llamaindex",
+      "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5",
+      "because": "A cheap option for a common job, with its weak spots visible.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "a-small-open-model-that-checks-whether-your-ai-agent-really",
+      "source": "grafana",
+      "url": "https://grafana.com/blog/introducing-gavel-1/",
+      "because": "Gives people a free way to watch quality, not only uptime.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
     }
   ],
   "passed": [
@@ -200,6 +258,18 @@
       "title": "How Nova helps Dropbox connect AI token spend to measurable engineering ROI",
       "url": "https://dropbox.tech/machine-learning/nova-helps-dropbox-connect-ai-token-spend-to-measurable-engineering-roi",
       "reason": "Mostly describes an internal tool; the lessons are too general."
+    },
+    {
+      "source": "modal",
+      "title": "Any Image, Any GPU, One Command",
+      "url": "https://modal.com/blog/any-image-any-gpu",
+      "reason": "A useful command, but only for customers of one hosting company."
+    },
+    {
+      "source": "github-releases",
+      "title": "neovim Nvim v0.13.0",
+      "url": "https://github.com/neovim/neovim/releases/tag/v0.13.0",
+      "reason": "The page has only download steps, not what's new."
     }
   ]
 }

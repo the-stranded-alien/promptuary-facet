@@ -55,7 +55,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.8,
+      "importance": 7.5,
       "published": "2026-12-07T04:25:27.000Z",
       "tags": [
         "security"
@@ -84,7 +84,7 @@
         "novelty": 8,
         "utility": 7
       },
-      "importance": 6.6,
+      "importance": 7.3,
       "published": "2026-12-07T00:00:00.000Z"
     },
     {
@@ -107,7 +107,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6,
+      "importance": 5.3,
       "published": "2026-12-07T01:44:42.206Z"
     },
     {
@@ -129,10 +129,156 @@
         "utility": 3
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50794739",
-      "importance": 7.3,
+      "importance": 6.6,
       "published": "2026-12-07T07:01:00.000Z",
       "tags": [
         "security"
+      ]
+    },
+    {
+      "id": "cohere-transcribe-2-is-open-and-its-small-version-matches-th",
+      "title": "Cohere Transcribe 2 is open, and its small version matches the original at a quarter of the size",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "authors": [
+        "Cohere"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you need speech to text in 14 languages and want to run it on your own machines.",
+      "summary": "Cohere released two speech recognition models with open weights: Transcribe 2, with 2 billion parameters, and Nano, with 450 million. They cover 14 languages, detect the language, give a timestamp for each word, and can write either every “um” or a clean version. Cohere says Nano is as accurate as the first Transcribe at a quarter of its size.\n\nOn seven public English test sets, the larger model gets 4.39% of words wrong, 3.45 points better than Whisper large-v3. Cohere says that makes it the best open-weight model on Hugging Face's speech leaderboard. Both use the Apache 2.0 licence and run on a device or your own servers, or through an API that charges by the second. Fourteen languages is a short list if you serve the whole world, so check yours is there.",
+      "gist": "Transcribe 2 averages 4.39% word errors on seven English test sets, under an Apache 2.0 licence.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50799662",
+      "importance": 9,
+      "published": "2026-12-07T14:00:59.654Z"
+    },
+    {
+      "id": "train-a-small-add-on-so-an-open-model-works-better-in-your-c",
+      "title": "Train a small add-on so an open model works better in your coding agent",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "authors": [
+        "Hugging Face"
+      ],
+      "source": "labs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if an open-weight model fumbles with the tools in your agent and you have GPUs to spare.",
+      "summary": "The same model can do well in one coding agent and badly in another, because each gives it different prompts and tools. Hugging Face trained small sets of extra weights, called LoRA adapters, that teach a model one harness while the model itself stays frozen. With the adapter for Pi, Inkling 2 Mini solved 70.8% of 89 tasks in at least one of three tries, against 56.2% without it.\n\nIn training, the harness runs a task in a sandbox, a checker decides whether it worked, and a success earns more when it used fewer tool calls. The recipes are public, along with about 200 runs from the community. Since the score counts the best of three tries, a single try will do worse. You also need a set of tasks that can be checked automatically.",
+      "gist": "With an adapter trained for one harness, Inkling 2 Mini solved 70.8% of tasks, up from 56.2%.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 8.1,
+      "published": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "vllm-now-gives-back-almost-all-gpu-memory-while-it-sleeps-3",
+      "title": "vLLM now gives back almost all GPU memory while it sleeps: 3 MiB left, down from 16,730",
+      "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you do reinforcement learning with serving and training on the same GPUs.",
+      "summary": "In one common training setup, vLLM generates answers and then sleeps so a trainer can use the same GPUs. Whatever memory it still holds is lost to the trainer. With NVIDIA and Alibaba Cloud, the vLLM team followed the leftovers in a DeepSeek-V4.1-Flash setup and cut them from 16,730 MiB to 3 MiB. After the first cycle, sleeping takes 3 to 6 seconds and waking 4 to 7.\n\nThe honest part is what it bought. In their training test, freeing the first few gigabytes made a bigger batch possible and gave 6 to 7% more speed. Freeing the rest added under 1%. Waking is also far quicker than a restart, which has to load the weights again. Some of the fixes are merged, and others are still open or need the author's fork.",
+      "gist": "A sleeping vLLM kept 16,730 MiB on the busiest GPU. After these fixes it keeps 3 MiB.",
+      "scores": {
+        "interest": 6,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 7.2,
+      "published": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "warpstream-cut-the-cost-of-reads-by-43-by-storing-data-the-w",
+      "title": "WarpStream cut the cost of reads by 43% by storing data the way clients want it",
+      "url": "https://www.warpstream.com/blog/have-your-cake-and-fetch-it-too",
+      "authors": [
+        "WarpStream"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if many consumers read the same Kafka topics, or your service converts formats on every request.",
+      "summary": "When many groups read the same topic, each byte written is read many times. WarpStream profiled its busiest agents and found one job everywhere: nearly 30% of all CPU was spent unpacking stored records, encoding them again as Kafka batches and compressing the reply. Data already in memory needed the same work, once for every group.\n\nThe reason was history. The storage format was older than the company's focus on Kafka, so it didn't match what clients ask for. Changes to the format, the cache and the read path cut CPU per gigabyte read by 43%, and total CPU by 27% when each byte is read eight times. The wider lesson is to profile first, then ask whether you can store data in the shape in which it leaves. The numbers are the company's own.",
+      "gist": "Nearly 30% of the agents' CPU went on turning stored records into Kafka's own format.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "id": "freecad-26-3-edits-several-documents-at-once-and-recalculate",
+      "title": "FreeCAD 26.3 edits several documents at once and recalculates in the background",
+      "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
+      "authors": [
+        "FreeCAD"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you design parts and gave up on it because large models froze.",
+      "summary": "FreeCAD is a free program for designing 3D parts. In 26.3 you can work on several documents at once, each with its own undo history. Models recalculate in the background in small steps, so big ones stay responsive. A new command gives volume, mass and centre of gravity, based on the material.\n\nMany workbenches gain features: assemblies can save snapshots and export video, the machining tools handle tilted planes, and the building tools have a report with a query language. Versions now follow the calendar with three releases a year, so nothing was skipped between 1.1 and 26.3, and the next is 27.1. Some defaults changed. The team suggests that you read the notes and start with a fresh configuration.",
+      "gist": "The free 3D design program moves to three releases a year, so version 26.3 comes right after 1.1.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50790663",
+      "importance": 8,
+      "published": "2026-12-07T03:31:52.000Z",
+      "plain": {
+        "title": "FreeCAD, the free 3D design program, gets faster with big models",
+        "whyRead": "Read this if you design things for 3D printing or repairs and don't want to pay for software.",
+        "summary": "FreeCAD lets you design 3D parts on your computer for free. The new version keeps responding while it works out changes to a large design, and you can have several designs open at the same time. It can also tell you how much a part will weigh, based on its material.\n\nThe version number jumped from 1.1 to 26.3, but you haven't missed anything. The team now names versions by date and plans three a year. Some settings have changed, so it suggests starting fresh."
+      }
+    },
+    {
+      "id": "in-cursor-your-whole-team-can-now-steer-one-agent-from-slack",
+      "title": "In Cursor, your whole team can now steer one agent from Slack",
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "authors": [
+        "Cursor"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "agreement",
+      "whyRead": "Read this if your team starts coding agents from Slack, Teams or GitHub and shares the results.",
+      "summary": "You can mention Cursor's agent in a Slack or Teams thread, or on a GitHub pull request, and teammates can add context or change its direction while it works. It posts live progress, and asks the right person privately when it needs permission.\n\nThe part to think about is identity. A shared agent runs under a service account owned by the team, so nobody's personal secrets or files land on its machine. Pull requests, commits, approvals and costs go to whoever is steering at the time. Teammates need their own access to the repository. Two things change for existing users: these agents no longer load personal secrets, files or skills, so move what they depend on to the team's settings, and check that shared follow-ups are turned on.",
+      "gist": "Shared Cursor agents run under a team account, and use the login and billing of whoever is steering.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-07T00:00:00.000Z",
+      "tags": [
+        "breaking"
       ]
     }
   ]

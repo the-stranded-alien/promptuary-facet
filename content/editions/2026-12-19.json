@@ -81,7 +81,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50958822",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-18T23:00:00.000Z"
     },
     {
@@ -104,7 +104,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.9,
+      "importance": 6.2,
       "published": "2026-12-19T14:24:43.000Z"
     },
     {
@@ -126,7 +126,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50957517",
-      "importance": 8.3,
+      "importance": 9,
       "published": "2026-12-18T21:24:54.000Z"
     },
     {
@@ -149,7 +149,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 5.6,
+      "importance": 4.9,
       "published": "2026-12-19T14:00:01.000Z",
       "plain": {
         "title": "Soon you'll be able to check whether a picture was made by AI",
@@ -175,7 +175,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.6,
+      "importance": 7.3,
       "published": "2026-12-18T22:05:00.000Z",
       "tags": [
         "security"
@@ -199,7 +199,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-19T12:51:30.000Z"
     },
     {
@@ -220,7 +220,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-19T11:16:31.000Z"
     },
     {
@@ -242,8 +242,131 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50966598",
-      "importance": 7.9,
+      "importance": 7.2,
       "published": "2026-12-19T16:14:51.000Z"
+    },
+    {
+      "id": "bun-1-5-turns-javascript-and-typescript-into-a-native-progra",
+      "title": "Bun 1.5 turns JavaScript and TypeScript into a native program",
+      "url": "https://bun.com/blog/bun-v1.5",
+      "authors": [
+        "Bun"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if a JavaScript tool of yours starts slowly or eats memory, and you were thinking of a rewrite.",
+      "summary": "The usual advice for a slow JavaScript tool is to rewrite it in Go or Rust. Bun 1.5 adds `bun compile`, which turns the code you have, npm packages included, into machine code ahead of time. The team says compiling Claude Code this way cut its memory and processor use by 40%.\n\nBun now also has its own type checker, linter and formatter, and `bun test` runs files written for Vitest. Idle servers use far less processor time, and `Bun.serve()` supports HTTP/2. Check the breaking changes first: `Bun.serve()` and `bun build` now assume production, and asynchronous assertions in tests need an `await`. The compiler is new, and the figures come from Bun, so compare a compiled build with your normal one on real work before you ship it.",
+      "gist": "A compiled Express server starts 3.5 times faster and uses 39% less memory.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 9
+      },
+      "importance": 8.5,
+      "published": "2026-12-18T21:50:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "reading-long-texts-faster-by-grouping-words-that-pay-attenti",
+      "title": "Reading long texts faster by grouping words that pay attention to each other",
+      "url": "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference",
+      "authors": [
+        "Amazon Science"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this if you serve models with long inputs, or want attention explained in plain terms.",
+      "summary": "For every word it writes, a language model looks back at a record of everything it has read. With hundreds of thousands of words, reading that record becomes the slowest part. Reading only the relevant bits would help, but the known ways need retraining, lose accuracy or cost a lot of extra work.\n\nAmazon's researchers noticed that words are often looked at in groups. Their method, CommunityKV, finds those groups and reads only the ones that matter for the next word. On the LongBench v2 test it was as accurate as reading everything, while using a small part of the record. The gain was as much as 71%, so expect less on average. The article also explains keys, queries and values well, which makes it a good read even if you never use the method.",
+      "gist": "CommunityKV raised output speed by up to 71% without any retraining.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 7,
+      "published": "2026-12-18T18:31:31.000Z"
+    },
+    {
+      "id": "how-ruby-4-1-got-smaller-most-of-the-savings-came-from-one-p",
+      "title": "How Ruby 4.1 got smaller: most of the savings came from one place",
+      "url": "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/",
+      "authors": [
+        "Peter Zhu"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "smaller",
+      "whyRead": "Read this if you run Rails and pay for memory, or enjoy a careful hunt for waste.",
+      "summary": "Memory has become expensive, so Ruby's developers went looking for waste. On railsbench, a preview of Ruby 4.1 needs 96 MB, the lowest of any version since 3.2, the oldest that the test supports.\n\nThe article breaks the 18.4 MB saving into parts. Smaller instruction sequences, the form in which Ruby keeps your code, account for 13 MB. Finer sizes for memory slots give 1.5 MB, and better hashes 0.25 MB. Another trick is not to prepare caches for methods that hardly ever run. Each part is explained in detail. The lesson for your own work is to measure first, because the largest saving was a single item and the rest were small. These are results from a preview and from benchmarks, so check your own app before you choose smaller servers.",
+      "gist": "The preview uses 18.4 MB less than Ruby 4.0 on a Rails benchmark, 13 MB of it from bytecode.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50975459",
+      "importance": 8.2,
+      "published": "2026-12-19T00:00:00.000Z"
+    },
+    {
+      "id": "kubernetes-files-can-finally-belong-to-the-user-your-app-run",
+      "title": "Kubernetes files can finally belong to the user your app runs as",
+      "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
+      "authors": [
+        "Kubernetes"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you still have an init container whose only job is to run chown on a secret.",
+      "summary": "Some programs refuse a key file unless a certain user owns it. MongoDB and SSH servers are two examples. In Kubernetes, files from secrets and config maps belong to root. The usual way round that is a small container that runs as root first and changes the owner. In clusters with the strict security standard, even that isn't allowed.\n\nIn v1.38 you can write `defaultUser` on the volume, or `user` on a single file, which wins if both are set. The feature is beta and enabled by default. It works for secrets, config maps, the downward API and projected volumes. If it fits, you can delete the extra container, and with it one more thing that runs as root. Every node has to be on a version that supports it, so check that before you remove the workaround.",
+      "gist": "A new field sets the owner of files from secrets and config maps, and it's on by default in 1.38.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 7,
+      "published": "2026-12-18T18:30:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "run-a-95-billion-parameter-model-on-one-gaming-card-with-the",
+      "title": "Run a 95-billion-parameter model on one gaming card, with the rest in normal memory",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "authors": [
+        "V3sr"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you have a card such as the RTX 3090 and want to try models that shouldn't fit.",
+      "summary": "Many large open models are mixtures of experts, so only a small part is needed for each word. chonk.cpp uses that. It keeps what's needed on the graphics card and the rest in ordinary memory, or on a fast SSD if you allow it. On an RTX 3090 with 33.8 GiB of memory, a 95B model wrote 85.9 tokens a second from a cold start and 105.1 when warm.\n\nA 560B model also runs, at about 6 tokens a second from an SSD on a PC with 64 GB. That's slow, but it works. The models are squeezed hard to fit, which costs quality, and the project says it hasn't measured the loss for its largest one yet. It publishes its method along with the results. Try your own prompts at that size before you decide it's good enough.",
+      "gist": "chonk.cpp reaches 85.9 to 105.1 tokens a second with a 95B model on an RTX 3090.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50956530",
+      "importance": 8.2,
+      "published": "2026-12-18T19:57:18.000Z"
     }
   ]
 }

@@ -2,9 +2,11 @@
   "day": "2026-12-20",
   "at": "2026-12-20T18:30:00.000Z",
   "offered": {
+    "llamaindex": 1,
     "simon-willison": 2,
-    "techcrunch-ai": 4,
-    "hacker-news": 25
+    "techcrunch-ai": 2,
+    "show-hn": 2,
+    "hacker-news": 19
   },
   "failed": [],
   "picked": [
@@ -52,6 +54,15 @@
       "impact": 7,
       "importance": 5.3,
       "also": []
+    },
+    {
+      "id": "how-a-model-learns-to-read-documents-and-how-it-learns-to-ch",
+      "source": "llamaindex",
+      "url": "https://www.llamaindex.ai/blog/training-how-vlms-learn-to-parse",
+      "because": "Explains training stages through one example that's easy to follow.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
     }
   ],
   "passed": [
@@ -78,6 +89,18 @@
       "title": "Cloudflare blocks users who try to avoid being fingerprinted",
       "url": "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
       "reason": "The site doesn't allow automated reading."
+    },
+    {
+      "source": "show-hn",
+      "title": "ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
+      "url": "https://github.com/gianklug/esp-dect",
+      "reason": "The project transmits in a licensed band without approval, so it isn't something to recommend."
+    },
+    {
+      "source": "simon-willison",
+      "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+      "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+      "reason": "The page is a link to a video, with almost no text of its own."
     }
   ]
 }

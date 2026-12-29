@@ -3,21 +3,45 @@
   "at": "2026-12-01T18:30:00.000Z",
   "offered": {
     "openai": 1,
-    "deepmind": 2,
+    "deepmind": 1,
     "google-research": 1,
     "mistral": 1,
     "hugging-face": 1,
-    "cloudflare": 1,
-    "vercel": 6,
+    "ai21": 1,
+    "sakana": 1,
+    "prime-intellect": 1,
+    "amazon-science": 1,
+    "ibm-research": 2,
+    "metr": 1,
+    "vllm": 2,
+    "github-releases": 1,
+    "vscode": 1,
+    "dotnet": 1,
+    "node": 1,
+    "nextjs": 1,
+    "svelte": 1,
+    "django": 1,
+    "webassembly": 1,
+    "kubernetes": 1,
     "neon": 2,
     "duckdb": 2,
-    "techcrunch-ai": 9,
-    "ieee-spectrum": 1,
-    "mit-news": 1,
-    "eff": 2,
     "mozilla": 1,
+    "aws": 3,
+    "datadog": 1,
+    "sentry": 1,
+    "honeycomb": 1,
+    "fastly": 1,
+    "temporal": 2,
+    "redis": 1,
+    "dbt": 1,
+    "phil-schmid": 1,
+    "sean-goedecke": 1,
+    "wiz": 1,
+    "techcrunch-ai": 7,
+    "mit-news": 1,
     "hf-papers": 13,
-    "hacker-news": 43
+    "show-hn": 2,
+    "hacker-news": 22
   },
   "failed": [],
   "picked": [
@@ -137,6 +161,60 @@
       "impact": 4,
       "importance": 4.6,
       "also": []
+    },
+    {
+      "id": "draftmux-an-editor-for-the-messages-your-coding-agent-writes",
+      "source": "show-hn",
+      "url": "https://draftmux.raine.dev/",
+      "because": "A small tool for a chore that most people using coding agents now have.",
+      "impact": 5,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "gomodel-puts-claude-code-codex-and-your-own-agents-behind-on",
+      "source": "show-hn",
+      "url": "https://gomodel.enterpilot.io/",
+      "because": "Gives teams a concrete way to cap and trace agent spending.",
+      "impact": 6,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "agent-swarms-explained-four-parts-and-what-each-one-is-for",
+      "source": "phil-schmid",
+      "url": "https://www.philschmid.de/what-are-agent-swarms",
+      "because": "A clear mental model for a pattern many teams are trying for the first time.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "cpu-usage-looked-the-same-in-both-tests-the-waiting-went-fro",
+      "source": "kubernetes",
+      "url": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/",
+      "because": "Teaches a metric that explains slowness that CPU graphs hide, with a test to repeat.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "how-webassembly-components-written-in-different-languages-ca",
+      "source": "webassembly",
+      "url": "https://bytecodealliance.org/articles/async-component-model",
+      "because": "Explains the piece that makes multi-language Wasm practical, from the people building it.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "profilers-outside-your-app-can-now-tell-which-request-the-ho",
+      "source": "datadog",
+      "url": "https://www.datadoghq.com/blog/engineering/ebpf-profiling-application-context/",
+      "because": "Shows how a real gap in profiling was closed with a standard others can adopt.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
     }
   ],
   "passed": [
@@ -157,6 +235,12 @@
       "title": "Backblaze sending the names of files on B2 to an ad tracker again",
       "url": "https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b",
       "reason": "The page couldn't be read."
+    },
+    {
+      "source": "vscode",
+      "title": "Technical report on the unified GitHub Copilot inline suggestions model",
+      "url": "https://code.visualstudio.com/blogs/2026/12/01/technical-report-building-unified-inline-code-editing-model",
+      "reason": "Only points to a technical report on arXiv and has little detail of its own."
     }
   ]
 }

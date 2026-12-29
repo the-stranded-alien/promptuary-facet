@@ -109,7 +109,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50863065",
-      "importance": 8.9,
+      "importance": 9.6,
       "published": "2026-12-08T14:54:10.000Z",
       "plain": {
         "title": "Your AI may be looking for proof, not for the answer",
@@ -136,7 +136,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50826435",
-      "importance": 8.5,
+      "importance": 9.2,
       "published": "2026-12-08T00:00:00.000Z",
       "tags": [
         "security"
@@ -160,7 +160,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-08T12:00:00.000Z",
       "tags": [
         "security"
@@ -184,7 +184,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-08T18:00:00.000Z",
       "tags": [
         "security"
@@ -211,7 +211,7 @@
         "utility": 3
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50809071",
-      "importance": 8.4,
+      "importance": 7.7,
       "published": "2026-12-08T14:48:53.000Z"
     },
     {
@@ -233,7 +233,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50807851",
-      "importance": 7.7,
+      "importance": 8.4,
       "published": "2026-12-08T00:00:00.000Z"
     },
     {
@@ -254,7 +254,7 @@
         "novelty": 6,
         "utility": 8
       },
-      "importance": 5.9,
+      "importance": 6.6,
       "published": "2026-12-08T00:00:00.000Z",
       "tags": [
         "security"
@@ -280,7 +280,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-08T14:20:38.000Z"
     },
     {
@@ -309,7 +309,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50823377",
-      "importance": 7.9,
+      "importance": 8.6,
       "published": "2026-12-08T00:00:00.000Z"
     },
     {
@@ -332,7 +332,7 @@
         "novelty": 6,
         "utility": 4
       },
-      "importance": 4.6,
+      "importance": 3.9,
       "published": "2026-12-07T20:00:00.000Z",
       "plain": {
         "title": "When is a song “made by AI”?",
@@ -361,7 +361,7 @@
         "novelty": 5,
         "utility": 7
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-08T08:00:00.000Z"
     },
     {
@@ -383,8 +383,212 @@
         "utility": 3
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50818663",
-      "importance": 7.3,
+      "importance": 6.6,
       "published": "2026-12-08T13:00:00.000Z"
+    },
+    {
+      "id": "old-instructions-can-make-a-newer-model-worse-how-to-trim-an",
+      "title": "Old instructions can make a newer model worse: how to trim an agent's harness",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "authors": [
+        "Lance Martin"
+      ],
+      "source": "labs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "topple",
+      "whyRead": "Read this if your agent's prompt has grown for a year and you've since moved to a newer model.",
+      "summary": "Teams add rules to a prompt to fix what a model gets wrong. When the model improves, the rules stay and start to cost money. The author gives examples from a small support-desk test. An instruction to look up an order again after every refund raised the cost of a ticket by about 23% without better results. A reviewer that checked every tool call raised it by about 89%.\n\nThe advice is to remove “check your work” rituals, and to move reviews from every step to one check at the end. Two commands in its `claude-api` skill, `harness-audit` and `prompt-audit`, look for such leftovers. The test is small, with 44 tickets, and it's about Claude only. The habit fits any model, though: when you upgrade, remove one rule at a time and measure.",
+      "gist": "Telling Opus 5.5 to double-check each refund raised costs by about 23% and improved nothing.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "id": "pull-requests-doubled-every-45-days-anthropics-answer-was-to",
+      "title": "Pull requests doubled every 45 days. Anthropic's answer was to choose which ones need a person",
+      "url": "https://claude.dev/blog/our-prs-doubled-every-45-days/",
+      "authors": [],
+      "source": "labs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if code review is now the slowest step because agents write most of the changes.",
+      "summary": "Merged changes at Anthropic grew more than 12-fold in 23 weeks. Some teams began to approve each other's work without reading it, and others built up weeks of backlog. The author points to a Harvard study of 655 firms: agents raised the number of pull requests, and approval took longer, though 79% of those firms already used AI review.\n\nThe response was a policy that decides what each change needs: a person, an automatic review or another signal. It's a fixed set of checks, not a model's mood, and it can be more precise than marking a whole file as sensitive. It became Claude Approvals, now in beta, so this is also a product story. The useful part works without it: write down which changes need human eyes, and make the rule something you can adjust.",
+      "gist": "Adding an AI reviewer isn't enough if a person still has to approve every change, says Anthropic.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 8.1,
+      "published": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "id": "redis-8-12-fits-more-in-the-same-memory-and-can-claim-a-job",
+      "title": "Redis 8.12 fits more in the same memory, and can claim a job in one step",
+      "url": "https://redis.io/blog/more-room-for-your-data-and-simpler-application-workflows-in-redis-812/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "smaller",
+      "whyRead": "Read this if you pay for Redis by memory, or use sorted sets as a job queue.",
+      "summary": "Redis 8.12 is mostly about memory. Large sorted sets now use a packed B+ tree in place of a skip list, and Redis measured up to 63% less memory. JSON documents take up to 32% less. Vector indexes can be compressed by about 70%. Bitmaps with few set bits get an opt-in compressed form, based on a community module: a bitmap that needed 114 MB for three users no longer does.\n\nThere are handy commands too. `ZMOVE` moves an entry from one sorted set to another in one step, so two workers can't claim the same job. You can set an expiry on a single member of a set, and protect entries that are costly to rebuild from being evicted. The savings are Redis's own best cases, so check a copy of your data with `MEMORY USAGE`.",
+      "gist": "Large sorted sets use up to 63% less memory, and ZMOVE moves an item between two of them.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "id": "point-at-the-broken-button-in-chrome-devtools-and-your-codin",
+      "title": "Point at the broken button in Chrome DevTools, and your coding agent fixes it",
+      "url": "https://developer.chrome.com/blog/devtools-agents-context-comments?hl=en",
+      "authors": [],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this if you build web pages with an agent and waste time describing which element is wrong.",
+      "summary": "Checking an agent's work in the browser usually means going back to the chat and explaining which button or request you mean. With agent context comments, you click the element, network request or performance trace in DevTools, write a comment and send it. The agent changes the code and answers in the same place.\n\nYou start it from your agent with the `/inspect-in-devtools` skill. Several comments can be queued and sent together, so the agent can plan them as one job. DevTools sends an ID, not a full copy of the element, and the agent asks only for the details it needs, such as the request's payload or the computed styles. That saves you from pasting HTML into a chat. You need an agent that can connect to your browser session.",
+      "gist": "You can now leave a comment on an element or request in DevTools and send it to your agent.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 9
+      },
+      "importance": 8.3,
+      "published": "2026-12-08T08:00:00.000Z"
+    },
+    {
+      "id": "duckdb-2-0-lets-you-run-your-own-signed-extension-repository",
+      "title": "DuckDB 2.0 lets you run your own signed extension repository",
+      "url": "https://duckdb.org/2026/12/08/create-extension-repository.html",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you'd like to share DuckDB extensions inside a company, or sell one.",
+      "summary": "Until now, an extension for DuckDB had to go into the core or the community repository. DuckDB 2.0 lets anyone publish a repository of their own over HTTPS, HTTP, S3 or a local folder. Users register it once with `CREATE EXTENSION REPOSITORY` and install from it. You control versions and releases.\n\nIt takes three things: the built files in a set folder layout, a pair of 2048-bit RSA keys to sign them, and a small metadata file on your host, which is what DuckDB trusts first. The authors suggest this for internal tools, commercial extensions and special fields such as finance. For a small fix that helps everyone, they still recommend the core or community repositories. A signature proves who made an extension, not that it's safe, so choose publishers with care.",
+      "gist": "CREATE EXTENSION REPOSITORY lets users install signed extensions from your own server.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.2,
+      "published": "2026-12-08T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "kueue-can-now-wait-for-karpenters-new-nodes-before-it-starts",
+      "title": "Kueue can now wait for Karpenter's new nodes before it starts a job",
+      "url": "https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/",
+      "authors": [
+        "Kubernetes"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if you run training or batch jobs on a cluster that grows on demand.",
+      "summary": "Kueue decides when a batch job may start, and Karpenter adds the machines. They didn't talk to each other. Kueue checks quota, which is a budget, not real capacity. A job could be let in with no GPU nodes ready, hold quota that others needed, and leave its first workers idle on costly hardware while the rest waited.\n\nKueue v0.21 adds a check that asks for room through the CapacityBuffer API, which Karpenter supports, and lets the job in only when Karpenter says there's space. If the machines don't arrive in time, Kueue gives the quota back and tries again later. Clusters with Cluster Autoscaler already had something similar. The feature is alpha, so test it away from production first.",
+      "gist": "Without this, a job could start with quota for 16 GPUs while the cluster had none.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.4,
+      "published": "2026-12-08T18:00:00.000Z"
+    },
+    {
+      "id": "a-thousand-workflow-runs-can-now-share-one-rate-limit",
+      "title": "A thousand workflow runs can now share one rate limit",
+      "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this if a burst of background jobs keeps hitting your model provider's limit.",
+      "summary": "If a thousand workflows start at once and each calls the same API, most calls fail and are tried again. Vercel's Workflow SDK now has `experimental_rateLimit()`. You give it a key, a limit and a period, such as 60 per minute, and call it before the step that makes the request. All runs in a project share the key.\n\nThe calls are spread out: 60 a minute means at most one each second, not 60 in the first moment. A run that has to wait is suspended, so waiting costs no compute. It can also pace emails or a crawler. It needs `workflow` 5.8.0 or later, and the name says it's experimental, so expect changes. The idea of a shared, spaced limit works in any queue.",
+      "gist": "experimental_rateLimit() makes every run that uses the same key wait its turn, using no compute.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.2,
+      "published": "2026-12-08T01:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "nvidias-rubin-for-people-who-write-kernels-like-blackwell-on",
+      "title": "NVIDIA's Rubin for people who write kernels: like Blackwell, only bigger and faster",
+      "url": "https://modal.com/blog/reprogramming-rubin",
+      "authors": [
+        "Modal"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you tune model serving on GPUs and wonder what has to be rewritten for Rubin.",
+      "summary": "Modal has been tuning large open models on NVIDIA's Rubin GPUs, and shares what it learned. Earlier generations brought new number formats or hardware units that forced engineers to rewrite their kernels. Rubin does neither. It has about 2.3 times the arithmetic speed of Blackwell Ultra in FP4, and 2.4 times the memory bandwidth.\n\nBecause both grew by a similar factor, the balance between them hardly changes: about 1,000 operations for each byte loaded. Code that was limited by memory still is. Power use rises by about 2.1 times, so work per joule improves by only around 10%. Modal calls this a relief, but says it isn't a simple drop-in swap, and the rest of the post covers what still needs care. It's written for kernel engineers.",
+      "gist": "Rubin has about 2.3 times Blackwell Ultra's FP4 speed and 2.4 times its memory bandwidth.",
+      "scores": {
+        "interest": 6,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 7.2,
+      "published": "2026-12-08T00:00:00.000Z"
+    },
+    {
+      "id": "one-command-line-tool-for-all-of-cloudflare-cf-reaches-1-0",
+      "title": "One command line tool for all of Cloudflare: cf reaches 1.0",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+      "authors": [
+        "Cloudflare"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you deploy to Cloudflare, or let an agent do it, because cf is now the recommended tool.",
+      "summary": "`cf` covers Cloudflare's whole platform, with commands generated from its API schema. You don't have to remember them: `cf cli search \"create a DNS record\"` finds the right one without a login, and `cf schema` shows the fields it needs. Commands print JSON to standard output and send everything else to standard error, so they fit in scripts and agents. Every API command takes `--dry-run`, which shows the request before it's sent.\n\nThe larger change is in your repository. Configuration moves from `wrangler.jsonc` or `wrangler.toml` to `cloudflare.config.ts`. That's real TypeScript, so your editor catches a wrong field before you deploy. Install it with `npm install --global cf@latest`. Cloudflare recommends it for both new and existing projects.",
+      "gist": "cf has more than 2,900 commands, plain JSON output and a dry run for every API command.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50814250",
+      "importance": 8.7,
+      "published": "2026-12-08T00:00:00.000Z"
     }
   ]
 }

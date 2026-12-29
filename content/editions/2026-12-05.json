@@ -22,7 +22,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50775641",
-      "importance": 9.8,
+      "importance": 9.1,
       "published": "2026-12-05T00:00:00.000Z",
       "also": [
         {
@@ -54,7 +54,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50772977",
-      "importance": 8.8,
+      "importance": 8.1,
       "published": "2026-12-05T12:51:07.000Z",
       "tags": [
         "security"
@@ -81,7 +81,7 @@
         "novelty": 7,
         "utility": 10
       },
-      "importance": 7,
+      "importance": 6.3,
       "published": "2026-12-04T23:38:28.000Z",
       "tags": [
         "security"
@@ -107,7 +107,7 @@
         "novelty": 7,
         "utility": 4
       },
-      "importance": 5.4,
+      "importance": 4.7,
       "published": "2026-12-04T21:02:42.000Z"
     },
     {
@@ -135,7 +135,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50770612",
-      "importance": 8.6,
+      "importance": 9.3,
       "published": "2026-12-05T05:29:40.000Z"
     },
     {
@@ -157,7 +157,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50770970",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-05T04:46:07.000Z"
     },
     {
@@ -181,11 +181,150 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50775540",
-      "importance": 7.5,
+      "importance": 6.8,
       "published": "2026-12-05T00:04:57.000Z",
       "tags": [
         "security"
       ]
+    },
+    {
+      "id": "sglang-1-0-stops-guessing-settings-it-cant-honour-now-fail-a",
+      "title": "SGLang 1.0 stops guessing: settings it can't honour now fail at startup",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "authors": [
+        "SGLang"
+      ],
+      "source": "github",
+      "type": "release",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you serve models with SGLang 0.5, because your launch commands may need changes.",
+      "summary": "SGLang serves language models on your own hardware. Version 1.0 begins a line with clearer rules about compatibility. A setting it can't apply now stops the server with an error that names it, where 0.5 changed or ignored it. Options deprecated in 0.5 are gone, and admin routes need a key of their own.\n\nThere's one router now, written in Rust, which replaces the old gateway. The team reports up to 59% more output per GPU for one DeepSeek-V4.1-Flash setup on GB300, and first tokens up to 49% sooner when prompts share a long beginning. It adds 12 models, and can run DeepSeek-V4-Flash on one 16 GB consumer card if the machine has 62 GB of RAM. The speed figures are best cases from the project.",
+      "gist": "SGLang 1.0 removes old flags, locks its admin routes and serves some models up to 59% faster.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 8,
+      "published": "2026-12-04T22:25:32.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "typescript-7-1s-release-candidate-understands-imports-of-tex",
+      "title": "TypeScript 7.1's release candidate understands imports of text, bytes and CSS",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you import files that aren't code, or want to run the TypeScript compiler in a browser.",
+      "summary": "JavaScript lets an import say what it's loading, with `with { type: \"json\" }`. Browsers accept CSS that way too, and proposals would add plain text and raw bytes. Until now, TypeScript could only describe such files by a name pattern such as `*.css`. The 7.1 release candidate supports the attributes in those declarations as well.\n\nThere's also an experimental WebAssembly package, which makes it easier to run the compiler in a browser or a WASI runtime. The team says speed and memory use are better than in the beta, and that the API has improved. Install it with `npm install -D typescript@rc`. It's a release candidate, so try it in a branch and report problems before the final version.",
+      "gist": "You can now describe imports such as CSS or text by their type attribute, not only their file name.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.5,
+      "published": "2026-12-04T18:47:44.000Z"
+    },
+    {
+      "id": "grab-shrank-its-menu-responses-by-sending-shared-options-onc",
+      "title": "Grab shrank its menu responses by sending shared options once",
+      "url": "https://engineering.grab.com/art-of-sending-less",
+      "authors": [
+        "Grab"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "smaller",
+      "whyRead": "Read this if your API sends the same nested objects many times and you count on gzip to hide it.",
+      "summary": "In Grab's menus, many drinks share the same “Choose size” options, and the API repeated those options under every drink. Gzip hid most of that on the network, but phones still had to parse each copy once it was unpacked.\n\nThe team first measured where the bytes went. Merchants with responses of 100 KiB or more made up about 16% of the matched requests and around 80% of the estimated savings, so the few large menus mattered most. The new format sends each shared group once and keeps the data model the apps' business logic relies on, so older clients don't break. The method is worth copying: look at the spread of response sizes before you optimise, and check what your clients do after decompression. The savings are estimated from matched menus, not from all traffic.",
+      "gist": "Responses over 100 KiB were 16% of matched requests, but about 80% of the savings.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 7.6,
+      "published": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "run-linux-containers-on-a-mac-windows-or-android-without-a-v",
+      "title": "Run Linux containers on a Mac, Windows or Android without a virtual machine",
+      "url": "https://github.com/gfire-sigs/gvx",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "wall",
+      "whyRead": "Read this if Docker Desktop feels heavy, or you can't get admin rights on your machine.",
+      "summary": "gvx runs Linux programs straight on your processor, while a kernel written in Go and based on gVisor answers their system calls. Nothing has to be booted or installed as an administrator. The project says it can run ordinary images, Docker inside a container and small k3s clusters on Apple Silicon Macs, Windows, Linux and Android.\n\nThere's a command line tool, `rungvx`, and a Go library for running untrusted code inside your own service. Each sandbox is also locked down with the host system's own protections, such as Seatbelt on macOS and Landlock on Linux. The project gives one warning for Windows: for code you don't trust, use the whpx backend, not systrap. It's a young project, so try it on development work before you depend on it for isolation.",
+      "gist": "gvx runs unmodified Linux containers with no VM, no driver, no background service and no root.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50774390",
+      "importance": 8.2,
+      "published": "2026-12-05T15:20:15.000Z"
+    },
+    {
+      "id": "chronos-3-forecasts-numbers-and-you-can-tell-it-about-a-holi",
+      "title": "Chronos-3 forecasts numbers, and you can tell it about a holiday in plain words",
+      "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "authors": [
+        "Amazon Science"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you forecast demand, load or sales and spend time turning events into columns.",
+      "summary": "Forecasting models look at past numbers. Things people know, such as a holiday, a new policy or a planned deployment, have to be turned into extra columns first. Amazon's Chronos-3 also accepts notes in natural language. In its example, telling it that next Monday is Easter Monday and that demand fell on the last two was enough to predict the dip in electricity load in Austria.\n\nIt comes in five sizes, and needs no training on your data. Amazon says the largest ranks first on three forecasting benchmarks, and that the smallest beats the previous version. The base size was more accurate than Chronos-2 on 90% of tasks. These are Amazon's own results, and the holiday example is one case, so compare it with your current method on your own history.",
+      "gist": "Tell Chronos-3 that Monday is a holiday, and it adjusts the forecast without a special feature.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-04T21:43:06.000Z"
+    },
+    {
+      "id": "why-eslint-wont-be-rewritten-in-rust",
+      "title": "Why ESLint won't be rewritten in Rust",
+      "url": "https://github.com/eslint/eslint/discussions/21626",
+      "authors": [
+        "ESLint"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "agreement",
+      "whyRead": "Read this before you suggest a rewrite, for the costs that a benchmark doesn't show.",
+      "summary": "Linters written in Rust are much faster than ESLint, so people keep asking for a rewrite. The answer here is mostly about people. ESLint has never had full-time maintainers, and even its busiest members give perhaps 10 hours a week. A rewrite would come on top of normal upkeep, with or without AI help.\n\nThe team also knows JavaScript deeply, and so do the users who become contributors. Moving to Rust would shut many of them out. And ESLint checks its own code with ESLint, so the team feels every problem that its users do. It's a good list of questions for any rewrite: who will do it, who can still contribute afterwards, and what would you stop noticing? It's one side of the argument, from people with a stake in it.",
+      "gist": "ESLint's team is all volunteers who know JavaScript, and a rewrite would cost it its contributors.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50773224",
+      "importance": 6.6,
+      "published": "2026-12-05T13:19:55.000Z"
     }
   ]
 }

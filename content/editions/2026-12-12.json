@@ -22,7 +22,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50857431",
-      "importance": 9.3,
+      "importance": 10,
       "published": "2026-12-11T19:00:00.000Z"
     },
     {
@@ -78,7 +78,7 @@
         "novelty": 9,
         "utility": 4
       },
-      "importance": 5.6,
+      "importance": 6.3,
       "published": "2026-12-12T14:00:01.000Z"
     },
     {
@@ -101,7 +101,7 @@
         "novelty": 6,
         "utility": 9
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-11T20:12:41.000Z",
       "tags": [
         "security"
@@ -127,7 +127,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-12T12:21:28.000Z"
     },
     {
@@ -151,7 +151,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50877748",
-      "importance": 7.5,
+      "importance": 6.8,
       "published": "2026-12-12T00:00:00.000Z"
     },
     {
@@ -175,7 +175,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50869544",
-      "importance": 6.5,
+      "importance": 5.8,
       "published": "2026-12-12T17:27:55.000Z"
     },
     {
@@ -197,7 +197,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50859578",
-      "importance": 7.5,
+      "importance": 8.2,
       "published": "2026-12-11T21:32:56.000Z"
     },
     {
@@ -219,8 +219,85 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50860580",
-      "importance": 7.4,
+      "importance": 8.1,
       "published": "2026-12-11T23:10:41.000Z"
+    },
+    {
+      "id": "one-score-per-model-is-only-the-tip-of-the-iceberg",
+      "title": "One score per model is only the tip of the iceberg",
+      "url": "https://eugeneyan.com/speaking/neurips-2026",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you choose models from a results table, or you're writing tests for your own AI feature.",
+      "summary": "Eugene Yan gave this keynote at a NeurIPS workshop on evaluation, and the page has the slides with the full text. He begins with how far things have moved. Not long ago, a model answered multiple-choice questions and the prompt's layout could change the ranking. Now models do office work and use computers, and on one benchmark they work for the equivalent of 130 hours.\n\nOur habit hasn't changed. A new model arrives, and people look at a table with one number for each test, usually at the highest effort setting. The talk covers what that number hides, how to look below it, and five open questions for the field. It's a good reading list for anyone who has to say whether a system is good enough. As a talk, it gives directions and not a recipe.",
+      "gist": "Models now work for hours on open-ended tasks, and we still sum that up in one number.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-12T00:00:00.000Z"
+    },
+    {
+      "id": "see-which-servers-each-mac-app-talks-to-and-block-the-ones-y",
+      "title": "See which servers each Mac app talks to, and block the ones you don't like",
+      "url": "https://github.com/Azzurriii/egron",
+      "authors": [
+        "Azzurriii"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "wall",
+      "whyRead": "Read this if you use a Mac and wonder what your apps send, and to whom.",
+      "summary": "Egron lists every connection your Mac makes, grouped by app, with the server, the amount of data and the rule that applied. You can block by app, domain, country, port and more, or have new connections wait until you approve them. It keeps up to 12 months of history, so you can see where your data goes over time.\n\nThe project compares itself to Little Snitch. All of the code is open, including the paid Pro features, so you can build everything yourself. It needs macOS 15 or later. Install it with `brew install --cask egron`, and approve its filter in the setup, because until then it can only log. Expect many questions in the first days, and take care not to block system services you depend on.",
+      "gist": "Egron is a free, open source firewall for macOS that can ask you before an app connects.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50865651",
+      "importance": 8.3,
+      "published": "2026-12-12T14:06:24.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A free app shows what your Mac sends to the internet",
+        "whyRead": "Read this if you've ever wondered who your apps are talking to.",
+        "summary": "Many apps on your computer quietly contact servers around the world. Egron is a free app for the Mac that shows you which ones, how often and how much they send. You can then block the ones you don't want, or make an app ask first.\n\nIt needs macOS 15 or newer. In the first days it may ask you many questions, which is normal. Be careful with things you don't recognise, since some belong to the Mac itself."
+      }
+    },
+    {
+      "id": "a-skill-that-stops-your-coding-agent-from-making-the-same-in",
+      "title": "A skill that stops your coding agent from making the same interface mistakes",
+      "url": "https://no-slop-ui.dev/",
+      "authors": [
+        "Leo Stehlik"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you keep asking an agent for the same layout fixes, on every screen.",
+      "summary": "The author kept giving coding agents the same notes: don't drop the filters, keep the owner beside the release, check it on a phone. Those notes are now a skill that an agent can load for a first draft or for a screen that already exists.\n\nThe site explains itself with examples. In one, a card layout shows three releases and hides the blocked one you came for, while a table fits all eight. There's also a blind comparison in which you use two versions of the same planner before you learn which skill made each. Install it with `npx skills`, or simply read the instructions, which are useful as a review checklist for people too. The examples include the author's own edits, so a single pass will look less polished.",
+      "gist": "No Slop UI teaches Claude Code and Codex to put the answer in view and to respect small screens.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50865101",
+      "importance": 8,
+      "published": "2026-12-12T12:34:40.000Z"
     }
   ]
 }

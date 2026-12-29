@@ -22,7 +22,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50718402",
-      "importance": 9.3,
+      "importance": 10,
       "published": "2026-12-01T17:45:05.191Z"
     },
     {
@@ -99,7 +99,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50717444",
-      "importance": 8.3,
+      "importance": 9,
       "published": "2026-12-01T00:00:00.000Z"
     },
     {
@@ -121,7 +121,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50717029",
-      "importance": 8.1,
+      "importance": 8.8,
       "published": "2026-12-01T00:00:00.000Z"
     },
     {
@@ -144,7 +144,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 5.6,
+      "importance": 4.9,
       "published": "2026-12-01T16:30:02.000Z",
       "tags": [
         "security"
@@ -169,7 +169,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50717614",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-01T17:01:46.000Z",
       "plain": {
         "title": "An AI that helps choose which cancer drugs to test",
@@ -196,7 +196,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50719485",
-      "importance": 8.1,
+      "importance": 8.8,
       "published": "2026-12-01T00:00:00.000Z"
     },
     {
@@ -220,7 +220,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50712143",
-      "importance": 7.6,
+      "importance": 6.9,
       "published": "2026-11-30T20:49:16.000Z"
     },
     {
@@ -245,7 +245,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50740535",
-      "importance": 7.8,
+      "importance": 8.5,
       "published": "2026-12-01T06:00:00.000Z"
     },
     {
@@ -267,7 +267,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50712416",
-      "importance": 8.1,
+      "importance": 8.8,
       "published": "2026-12-01T08:51:47.000Z"
     },
     {
@@ -290,7 +290,7 @@
         "novelty": 7,
         "utility": 3
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-11-30T20:09:28.000Z"
     },
     {
@@ -313,8 +313,148 @@
         "novelty": 5,
         "utility": 4
       },
-      "importance": 4.6,
+      "importance": 3.9,
       "published": "2026-12-01T17:15:52.000Z"
+    },
+    {
+      "id": "draftmux-an-editor-for-the-messages-your-coding-agent-writes",
+      "title": "Draftmux: an editor for the messages your coding agent writes",
+      "url": "https://draftmux.raine.dev/",
+      "authors": [
+        "raine"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if your agent drafts pull request descriptions, issues or Slack updates and you're tired of fixing them through a chat box.",
+      "summary": "Coding agents know what they changed, so they're a good first author for a pull request description or a team update. Polishing that text by chatting is slow. Draftmux forks the conversation, lets the fork write a first draft, and opens it in an editor next to a preview of how it will look on GitHub, in Slack, as rich text or as plain text.\n\nYou can select a sentence and ask for alternatives or a shorter version, and a chat message then changes only that part. When you're happy, copy it in the right format or hand it back to the agent to file. It installs from the terminal and also opens ordinary Markdown files. The page doesn't say what it costs or which agents it supports.",
+      "gist": "Draftmux takes a draft from your agent's session and lets you edit it beside a live preview.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50713581",
+      "importance": 8,
+      "published": "2026-12-01T11:29:50.000Z"
+    },
+    {
+      "id": "gomodel-puts-claude-code-codex-and-your-own-agents-behind-on",
+      "title": "GoModel puts Claude Code, Codex and your own agents behind one self-hosted gateway",
+      "url": "https://gomodel.enterpilot.io/",
+      "authors": [
+        "Enterpilot"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if several people or agents share AI provider keys and nobody can say who spent what.",
+      "summary": "GoModel sits between your agents and the AI providers. Claude Code needs two environment variables to use it, Codex needs a few lines of config, and apps can keep their OpenAI, Anthropic or Gemini SDKs. You hand out GoModel keys instead of provider keys, so one can be revoked without touching the rest.\n\nEach key, team or agent can have a spending cap, which stops a runaway loop before it uses up the month. It records cost by model and session, limits which models a team may use, and switches provider during an outage. It also keeps a long session on one provider, so its cached prompts stay cheap. It was posted as an alternative to LiteLLM. These are the project's own claims, and a gateway is one more service you have to keep running.",
+      "gist": "GoModel is an open source gateway with a key, a budget and a usage record for each developer or agent.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50715415",
+      "importance": 8.2,
+      "published": "2026-12-01T14:24:52.000Z"
+    },
+    {
+      "id": "agent-swarms-explained-four-parts-and-what-each-one-is-for",
+      "title": "Agent swarms explained: four parts, and what each one is for",
+      "url": "https://www.philschmid.de/what-are-agent-swarms",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this before you run several agents on one job, to see what keeps them from repeating or overwriting each other's work.",
+      "summary": "In the older setup, one agent hands out fixed subtasks and hears back only at the end. In a swarm, agents work at the same time, share leads in a common channel and question each other's results. Philipp Schmid breaks this into four parts. A coordinator splits the goal into pieces that don't collide and says what done looks like. Each worker gets its own context window and its own sandbox or worktree.\n\nA shared board carries updates and questions, and idle agents sleep until someone mentions them, so waiting costs no tokens. A separate verifier runs tests or checks sources, then sends fixes back to the worker who owns that part. Some swarms drop the coordinator and verifier and let roles emerge. The article walks through one example that ships an API feature with a researcher, a builder, a docs writer and a verifier.",
+      "gist": "Most working swarms share a coordinator, isolated workers, a message board and a separate verifier.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.6,
+      "published": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "cpu-usage-looked-the-same-in-both-tests-the-waiting-went-fro",
+      "title": "CPU usage looked the same in both tests. The waiting went from 0.33% to 99.63%",
+      "url": "https://kubernetes.io/blog/2026/12/01/using-psi-to-diagnose-kubernetes-resource-contention/",
+      "authors": [
+        "Kubernetes"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this if your pods are slow while CPU graphs look normal, and learn the metric that shows waiting.",
+      "summary": "Two busy tasks on two CPUs and six tasks fighting over the same two CPUs both show as fully used. The author ran both kinds of setup on a two-CPU Kubernetes node. In each, `kubectl top` reported 2001m of CPU, but CPU pressure was 0.33% in one and 99.63% in the other.\n\nLinux Pressure Stall Information measures the share of time at least one task was ready to run and had to wait. Kubernetes exposes it through the kubelet, and the metrics have been stable since v1.36. The post gives the command to read it for a node, pod or container, and the Prometheus metric to graph: `container_pressure_cpu_waiting_seconds_total`. The author prefers the 10-second average because it reacts quickly. The test is a synthetic busy loop, so your own thresholds will differ.",
+      "gist": "Pressure Stall Information shows how long tasks wait for CPU, which utilization can't tell you.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.3,
+      "published": "2026-12-01T18:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "how-webassembly-components-written-in-different-languages-ca",
+      "title": "How WebAssembly components written in different languages can now share async calls",
+      "url": "https://bytecodealliance.org/articles/async-component-model",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you build Wasm plugins or language tools and wonder how code with async/await can call something built on green threads.",
+      "summary": "Languages handle concurrency in different ways: async/await, coroutines, green threads or pthreads. The Component Model for Wasm lets modules from different languages call each other, so it needs a way to cross that gap. This post explains the async features that WASI 0.3 depends on.\n\nThere are two goals. Each language gets the building blocks to make its own concurrency work in Wasm, and an async function can be called across components while neither side knows how the other implements it. The base is a new async effect on function types, plus an async option used when a function is lifted into the component world or lowered out of it. The author says application developers shouldn't need these details, since they'll use their language's own bindings. It assumes you already know the basics of the Component Model.",
+      "gist": "The async Component Model lets components call each other without knowing how the other side does concurrency.",
+      "scores": {
+        "interest": 6,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 7.2,
+      "published": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "profilers-outside-your-app-can-now-tell-which-request-the-ho",
+      "title": "Profilers outside your app can now tell which request the hot code was serving",
+      "url": "https://www.datadoghq.com/blog/engineering/ebpf-profiling-application-context/",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "search",
+      "whyRead": "Read this if you run eBPF profiling and can see the hot function but not the endpoint or trace behind it.",
+      "summary": "A profiler that watches a whole host with eBPF covers every language, but it sits outside the application, so it can't see which request the code was handling. A profiler inside the process knows, but needs a separate integration for each language. Datadog worked with Elastic, Polar Signals and others in OpenTelemetry to close that gap.\n\nThe result is two accepted proposals. Process context says which service, version and instance a sample belongs to. Thread context says which trace and span were active at that instant. The article explains why the two need different mechanisms, using shared memory for one and ELF thread-local storage for the other. Nine Datadog tracing SDKs already publish process context by default. The OpenTelemetry Profiles signal itself is still in public alpha.",
+      "gist": "Two OpenTelemetry proposals define how apps share process and request context with outside profilers.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 7.6,
+      "published": "2026-12-01T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
     }
   ]
 }

@@ -53,7 +53,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50896804",
-      "importance": 8,
+      "importance": 8.7,
       "published": "2026-12-14T20:43:21.000Z",
       "tags": [
         "security"
@@ -113,7 +113,7 @@
         "novelty": 7,
         "utility": 5
       },
-      "importance": 5.6,
+      "importance": 4.9,
       "published": "2026-12-15T15:11:14.000Z"
     },
     {
@@ -140,7 +140,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-15T18:05:53.000Z",
       "tags": [
         "security"
@@ -165,7 +165,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50895419",
-      "importance": 7.7,
+      "importance": 7,
       "published": "2026-12-14T19:25:33.000Z"
     },
     {
@@ -186,7 +186,7 @@
         "novelty": 8,
         "utility": 8
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-15T00:00:00.000Z"
     },
     {
@@ -210,7 +210,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50906767",
-      "importance": 7.2,
+      "importance": 7.9,
       "published": "2026-12-15T00:00:00.000Z"
     },
     {
@@ -233,7 +233,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-15T12:02:51.000Z"
     },
     {
@@ -256,7 +256,7 @@
         "novelty": 7,
         "utility": 5
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-15T13:00:01.000Z",
       "plain": {
         "title": "AI for phones that cost very little",
@@ -284,7 +284,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 4.6,
+      "importance": 3.9,
       "published": "2026-12-14T19:32:28.000Z",
       "plain": {
         "title": "Apple waits with the watch that listens along",
@@ -310,8 +310,188 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.3,
+      "importance": 5.6,
       "published": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "next-js-security-release-update-and-stop-using-middleware-as",
+      "title": "Next.js security release: update, and stop using middleware as your lock",
+      "url": "https://nextjs.org/blog/december-2026-security-release",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this if you run Next.js 15 or 16, above all if a middleware file decides who may see a page.",
+      "summary": "Two of the fixed problems are rated high. A chain of redirects from a Server Action can hand the platform's credentials to an attacker's site. And if `distDir` places the build output inside a folder that's served to the public, private files and encryption keys can leak. The default `.next` folder isn't affected.\n\nThe policy change matters as much. The team will treat ways around Proxy, which used to be called middleware, as ordinary bugs and not as vulnerabilities. Its view is that Proxy was never meant to decide who has access. Put the permission check next to the code that reads or changes the data, such as in a Server Action or a Route Handler. If your only check is in Proxy, move it, because a future way around it won't come with a security notice.",
+      "gist": "Versions 16.5.2 and 15.5.31 fix the holes. Skipping middleware no longer counts as one.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 10
+      },
+      "importance": 8.8,
+      "published": "2026-12-15T18:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "gemini-decision-2-answers-hundreds-of-fixed-questions-about",
+      "title": "Gemini Decision 2 answers hundreds of fixed questions about a file in one go",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you pay a chat model to label, score or check things, and only need yes or no.",
+      "summary": "A decision model doesn't write. You give it a document, picture, recording or video and a list of fixed questions, and it returns how likely each answer is, all in one step. That suits moderation, routing, scoring an agent's work or checking a contract against dozens of rules.\n\nGoogle says Gemini Decision 2 answers in 120 to 170 ms, takes up to 256K tokens in one request, and is better at long documents and at reasoning in several steps. It shares first place on Artificial Analysis's index with a score of 79. The price hasn't changed. It's in Google AI Studio, and in public preview for businesses. Probabilities are only useful if they're right as often as they claim, so choose your cut-off using examples you've labelled yourself.",
+      "gist": "It gives a probability for each option and costs $0.10 per million input tokens, with free output.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.3,
+      "published": "2026-12-15T09:55:26.000Z"
+    },
+    {
+      "id": "sprites-2-0-computers-for-agents-that-you-can-copy-link-up-a",
+      "title": "Sprites 2.0: computers for agents that you can copy, link up and connect to your apps",
+      "url": "https://fly.io/blog/sprites-2/",
+      "authors": [
+        "Fly.io"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you give agents a machine of their own and need more than a throwaway sandbox.",
+      "summary": "A Sprite is a computer for an agent, with a disk that keeps whatever the agent left there. In version 2.0 you can fork one, start from your own image, and let Sprites find each other and talk in private. They can also reach your Fly Machines and Managed Postgres over your private network.\n\nThe post is more interesting for why the team started over. The first version ran on Machines, which were designed to run many copies of an app and replace one that dies. A Sprite is the opposite: one particular computer whose contents matter. A tool built for one can't easily become the other. It's generally available now. Because a Sprite can now reach your database, think about what an agent should be allowed to do before you connect it.",
+      "gist": "Fly.io rebuilt Sprites after a year, adding forks, custom images and private networking.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-15T00:00:00.000Z"
+    },
+    {
+      "id": "run-programs-built-for-nvidia-cards-on-amd-ones-without-the",
+      "title": "Run programs built for NVIDIA cards on AMD ones, without the huge install",
+      "url": "https://github.com/cleett/amda",
+      "authors": [
+        "cleett"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you have an AMD card for AI work and are tired of ROCm, or of software that wants CUDA.",
+      "summary": "Most AI software is compiled for NVIDIA's CUDA. On AMD cards you normally need special builds and ROCm, which takes 10 to 25 GB. AMDA is a new runtime, written in Rust from scratch, that stands in for NVIDIA's libraries and talks straight to the Linux kernel. You point one environment variable at it, and the existing program runs.\n\nThe project lists standard packages of PyTorch, vLLM and llama.cpp among those that work without being rebuilt. Its performance page also shows open gaps, which is a good sign. It's very new, runs only on Linux and imitates a large set of libraries, so expect missing pieces. Try it on a spare machine, and compare results as well as speed before you trust it with real work.",
+      "gist": "AMDA runs unchanged CUDA programs on AMD cards from a package of about 10 MB.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50906026",
+      "importance": 8.4,
+      "published": "2026-12-15T15:21:50.000Z"
+    },
+    {
+      "id": "how-a-database-on-cheap-object-storage-avoids-slow-first-que",
+      "title": "How a database on cheap object storage avoids slow first queries",
+      "url": "https://www.pinecone.io/blog/disk-caching-cold-starts/",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you keep data in object storage and the first request after a quiet spell is slow.",
+      "summary": "Object storage is cheap and safe, but slow. If a server doesn't have the data for a query, it must fetch it first, and an answer that should take a few milliseconds takes seconds. That's a cold start.\n\nPinecone set three rules. Object storage stays the source of truth, writes mustn't slow down, and the machines that answer queries must always have everything on disk. So data is loaded ahead of time onto NVMe drives and memory, one namespace at a time, and never during a query. The article explains how that copy is kept up to date. The price is obvious: you pay for disk on machines that may not be asked anything. It's a fair trade when steady response times matter more than the lowest bill.",
+      "gist": "Pinecone loads all of a customer's data onto fast disks before a query needs it.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 7.4,
+      "published": "2026-12-15T18:00:09.488Z"
+    },
+    {
+      "id": "vs-code-1-151-pick-up-an-agent-session-from-your-phone-and-d",
+      "title": "VS Code 1.151: pick up an agent session from your phone, and draw tables in Markdown",
+      "url": "https://code.visualstudio.com/updates/v1_151",
+      "authors": [
+        "Visual Studio Code Team"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you use VS Code with agents, or write a lot of Markdown in it.",
+      "summary": "GitHub environments are now generally available. You share your development machine and can then continue its agent sessions from another device, such as the GitHub app on a phone. The work still runs on that machine, so it has to stay on. Repeating tasks can run there too, as a preview.\n\nFor writers, the Markdown editor can insert tables, code blocks and Mermaid diagrams from the side of the page. Two experiments are worth a look: running Dev Containers on Apple silicon Macs without Docker, and handing a plan from one custom agent to another without a new chat. Take version 1.151.1, which has security fixes. Sharing your machine gives another device a way in, so use strong sign-in on your GitHub account.",
+      "gist": "You can share your machine and continue its agent sessions from another device.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-15T17:00:00.000Z"
+    },
+    {
+      "id": "debug-an-agent-by-reading-its-conversation-next-to-the-stack",
+      "title": "Debug an agent by reading its conversation next to the stack trace",
+      "url": "https://blog.sentry.io/debugging-ai-agent-conversations/",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if your agent calls a tool again and again and you can't see why.",
+      "summary": "An engineer at Sentry builds the tools its agents use. Debugging used to mean reading a large JSON file in one program and the stack trace in another. Now the run is shown as a chat, with tool calls, reasoning and prompts at each turn, inside the same trace as the rest of the request.\n\nOne example explains the value. The agent kept calling a new Git search tool and getting nothing back. The conversation made it obvious: the agent didn't know which repository to search, so it was trying names. That points to a missing piece of context, not to a broken tool. The habit works without Sentry: after you add a tool, ask a question that needs it, then check whether it was called, when and how often. The article does promote the company's own feature.",
+      "gist": "A tool that found nothing was being called with one guessed name after another.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 7.4,
+      "published": "2026-12-15T09:00:00.000Z"
+    },
+    {
+      "id": "a-program-could-soon-bring-its-own-loader-without-bringing-i",
+      "title": "A program could soon bring its own loader without bringing its own C library",
+      "url": "https://arxiv.org/abs/2612.23815",
+      "authors": [],
+      "source": "hn",
+      "type": "research",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you've ever fought with shared libraries, or wondered what runs before main().",
+      "summary": "Before your program starts, a loader maps its shared libraries into memory and connects their symbols. On Unix-like systems it's tied to the C library, so a program that wants another loader has to bring its own libc as well. Few people take that on, so loaders rarely change.\n\nRui Ueyama and Takahiro Shinagawa show that the two can be separated. The loader handles loading, linking and thread-local storage, and libc does the rest. They rearranged three C libraries around this interface without changing their binary interfaces, then wrote a new loader that works with all of them. Three added features each needed a small change to the loader and none to libc. It's a paper, not something you can install from your distribution, and the libraries' maintainers would have to agree to it.",
+      "gist": "A small interface lets one loader work with glibc, musl and FreeBSD's C library.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50919789",
+      "importance": 7.6,
+      "published": "2026-12-14T18:30:00.000Z"
     }
   ]
 }

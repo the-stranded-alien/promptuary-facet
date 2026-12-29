@@ -1,0 +1,56 @@
+{
+  "day": "2026-12-27",
+  "at": "2026-12-27T18:30:00.000Z",
+  "offered": {
+    "sakana": 1,
+    "github-releases": 1,
+    "github-changelog": 1,
+    "python": 1,
+    "simon-willison": 3,
+    "sean-goedecke": 1,
+    "techcrunch-ai": 1,
+    "show-hn": 1,
+    "hacker-news": 22
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "linux-on-apples-newest-chips-takes-its-first-steps-and-sound",
+      "source": "hacker-news",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "because": "Real progress, and a rare look at how drivers are written.",
+      "impact": 5,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "pythons-speed-page-lost-its-results-because-of-one-renamed-b",
+      "source": "python",
+      "url": "https://blog.python.org/2026/12/spe-refresh/",
+      "because": "A short, honest story with lessons for any team.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "github-releases",
+      "title": "fastapi 0.169.0",
+      "url": "https://github.com/fastapi/fastapi/releases/tag/0.169.0",
+      "reason": "FastAPI's support for MCP already has a story on 29 December."
+    },
+    {
+      "source": "simon-willison",
+      "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "reason": "A short comment, with too little to build a story on."
+    },
+    {
+      "source": "simon-willison",
+      "title": "Publishing Git repos with a static site generator",
+      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "reason": "A link to someone else's article, with two sentences about it."
+    }
+  ]
+}

@@ -2,19 +2,26 @@
   "day": "2026-12-19",
   "at": "2026-12-19T18:30:00.000Z",
   "offered": {
-    "google-research": 2,
-    "netflix": 1,
+    "google-research": 1,
+    "openai-developers": 1,
+    "amazon-science": 1,
+    "metr": 1,
+    "langchain": 1,
+    "pytorch": 2,
+    "baseten": 1,
+    "snorkel": 1,
+    "github-releases": 1,
+    "bun": 1,
+    "kubernetes": 1,
     "vercel": 3,
     "webkit": 1,
     "simon-willison": 3,
     "latent-space": 1,
-    "interconnects": 1,
-    "raschka": 1,
+    "aws-database": 1,
+    "google-cloud": 3,
     "techcrunch-ai": 3,
-    "404-media": 2,
-    "ieee-spectrum": 1,
-    "eff": 1,
-    "hacker-news": 28
+    "show-hn": 1,
+    "hacker-news": 24
   },
   "failed": [],
   "picked": [
@@ -106,6 +113,51 @@
       "because": "A protest you can copy into a project, and a good reason to think about what licences are for.",
       "impact": 4,
       "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "bun-1-5-turns-javascript-and-typescript-into-a-native-progra",
+      "source": "bun",
+      "url": "https://bun.com/blog/bun-v1.5",
+      "because": "A new option between living with a slow tool and rewriting it.",
+      "impact": 8,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "reading-long-texts-faster-by-grouping-words-that-pay-attenti",
+      "source": "amazon-science",
+      "url": "https://www.amazon.science/blog/finding-communities-in-a-token-graph-speeds-up-long-context-llm-inference",
+      "because": "A clear explanation and a method that needs no new training.",
+      "impact": 5,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "how-ruby-4-1-got-smaller-most-of-the-savings-came-from-one-p",
+      "source": "hacker-news",
+      "url": "https://railsatscale.com/2026-12-19-ruby-4-1-is-the-most-memory-efficient-version-of-ruby/",
+      "because": "Shows exactly where memory went, with a figure for each change.",
+      "impact": 6,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "kubernetes-files-can-finally-belong-to-the-user-your-app-run",
+      "source": "kubernetes",
+      "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/",
+      "because": "Removes an awkward workaround that many teams carry around.",
+      "impact": 5,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "run-a-95-billion-parameter-model-on-one-gaming-card-with-the",
+      "source": "show-hn",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "because": "Makes big models possible at home, with openly stated limits.",
+      "impact": 6,
+      "importance": 8.2,
       "also": []
     }
   ],

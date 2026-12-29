@@ -51,7 +51,7 @@ Before you add a source, check that its `robots.txt` and terms allow this use. G
 
 ## Past days
 
-`npm run backfill` puts together editions for days that have none, with the same checks as a scheduled run. A story only goes on the day its article came out. The editions from 1 November to 21 December 2026 were made this way.
+`npm run backfill` puts together editions for days that have none, with the same checks as a scheduled run. A story only goes on the day its article came out. It can also add stories to a day that has some, and leaves those as they are. The editions from 1 November to 21 December 2026 were made this way, and on 30 December more releases, tools and guides were added to 1 to 29 December.
 
 ```bash
 npm run backfill -- collect 2026-11-01 2026-12-21   # what every source published in those days

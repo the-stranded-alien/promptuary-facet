@@ -1,0 +1,70 @@
+{
+  "day": "2026-12-28",
+  "at": "2026-12-28T18:30:00.000Z",
+  "offered": {
+    "google-blog-ai": 1,
+    "amp": 1,
+    "vllm": 2,
+    "github-releases": 2,
+    "netflix": 1,
+    "meta-engineering": 1,
+    "clickhouse": 1,
+    "latent-space": 1,
+    "aws-ml": 3,
+    "aws-database": 2,
+    "google-cloud": 1,
+    "grafana": 1,
+    "honeycomb": 1,
+    "redis": 1,
+    "motherduck": 1,
+    "techcrunch-ai": 2,
+    "ieee-spectrum": 1,
+    "hf-papers": 1,
+    "show-hn": 1,
+    "hacker-news": 32
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "a-c-compiler-that-runs-entirely-on-a-graphics-card-builds-li",
+      "source": "show-hn",
+      "url": "https://github.com/kklemon/gpucc",
+      "because": "Shows that a very old kind of program can work in a new way.",
+      "impact": 5,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "make-clay-animations-with-code-and-let-your-agent-do-the-scu",
+      "source": "hacker-news",
+      "url": "https://github.com/fournarin/claymation",
+      "because": "A playful tool with a clear advantage over generated video.",
+      "impact": 5,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "requests-can-hit-the-cache-95-of-the-time-and-still-wait-20",
+      "source": "vllm",
+      "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+      "because": "A clear example of a good metric hiding a slow system.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "netflix",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4",
+      "reason": "Only the short description could be read, which isn't enough to teach from."
+    },
+    {
+      "source": "clickhouse",
+      "title": "Alexey's favorite features of 2026",
+      "url": "https://clickhouse.com/blog/alexey-favorite-features-2026",
+      "reason": "The part we could read is mostly a list of contributors."
+    }
+  ]
+}

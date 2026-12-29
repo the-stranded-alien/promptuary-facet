@@ -2,31 +2,57 @@
   "day": "2026-12-18",
   "at": "2026-12-18T18:30:00.000Z",
   "offered": {
-    "anthropic-news": 1,
-    "openai": 7,
+    "openai": 6,
     "google-research": 1,
     "hugging-face": 2,
-    "cloudflare": 1,
+    "google-blog-ai": 1,
+    "claude-articles": 3,
+    "google-developers": 4,
+    "cohere": 1,
+    "prime-intellect": 1,
+    "apple-ml": 1,
+    "factory": 1,
+    "warp": 1,
+    "sourcegraph": 1,
+    "langchain": 1,
+    "exa": 2,
+    "vllm": 2,
+    "together": 1,
+    "fireworks": 1,
+    "github-releases": 3,
+    "typescript": 1,
+    "swift": 1,
+    "kotlin": 1,
+    "kubernetes": 1,
+    "docker": 2,
+    "postgresql": 1,
+    "prisma": 1,
     "github-engineering": 2,
     "aws-architecture": 1,
     "nvidia-developer": 1,
     "stripe": 1,
-    "vercel": 9,
+    "vercel": 8,
     "planetscale": 1,
     "clickhouse": 2,
-    "rust": 1,
     "webkit": 1,
-    "simon-willison": 7,
+    "simon-willison": 5,
     "latent-space": 3,
-    "project-zero": 1,
-    "techcrunch-ai": 8,
-    "mit-tech-review": 4,
-    "404-media": 2,
-    "mit-news": 2,
-    "eff": 2,
-    "google-blog-ai": 1,
+    "aws-database": 1,
+    "google-cloud": 7,
+    "databricks": 2,
+    "grafana": 1,
+    "honeycomb": 1,
+    "motherduck": 1,
+    "railway": 1,
+    "sean-goedecke": 1,
+    "socket": 2,
+    "chainguard": 2,
+    "wiz": 1,
+    "techcrunch-ai": 7,
+    "mit-news": 1,
     "hf-papers": 10,
-    "hacker-news": 38
+    "show-hn": 6,
+    "hacker-news": 30
   },
   "failed": [],
   "picked": [
@@ -155,6 +181,87 @@
       "impact": 6,
       "importance": 5,
       "also": []
+    },
+    {
+      "id": "uv-0-14-stores-each-python-package-once-however-many-indexes",
+      "source": "github-releases",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+      "because": "Saves disk space for many Python users, with the one likely surprise.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "test-your-coding-agents-with-work-your-team-has-already-done",
+      "source": "warp",
+      "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
+      "because": "A method any team can start this week with its own history.",
+      "impact": 7,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "smaller-gifs-that-still-open-everywhere-from-a-new-encoder",
+      "source": "show-hn",
+      "url": "https://github.com/jordanful/supergif",
+      "because": "A useful tool with a simple idea behind it.",
+      "impact": 5,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "an-error-message-for-an-agent-should-name-the-next-command",
+      "source": "langchain",
+      "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+      "because": "Five clear lessons for anyone whose tool is used by agents.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "teach-githubs-code-scanner-to-find-the-mistakes-only-your-pr",
+      "source": "github-engineering",
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "because": "Turns a lesson from one bug into protection against the next.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "the-keeper-of-a-library-inside-countless-programs-is-drownin",
+      "source": "hacker-news",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
+      "because": "Shows a cost of AI tools that lands on very few people.",
+      "impact": 7,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "kubernetes-1-38-can-place-a-group-of-pods-together-or-not-at",
+      "source": "kubernetes",
+      "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+      "because": "Built-in support for something that used to need extra tools.",
+      "impact": 6,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "which-way-should-the-hole-in-a-coffee-lid-point-a-physics-to",
+      "source": "show-hn",
+      "url": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html",
+      "because": "Teaches modelling in a way people will enjoy.",
+      "impact": 3,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "python-or-swift-for-watching-a-camera-same-speed-half-the-pr",
+      "source": "swift",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-december-2026/",
+      "because": "A friendly, honest comparison from a real project.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
     }
   ],
   "passed": [
@@ -163,6 +270,12 @@
       "title": "IP address retention by ISPs approved in Germany",
       "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
       "reason": "The page is a parliamentary record in German only, and we couldn't check the details well enough."
+    },
+    {
+      "source": "typescript",
+      "title": "Announcing TypeScript 7.1",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+      "reason": "The release candidate and one of its main features already have stories on 5 and 20 December."
     }
   ]
 }

@@ -24,7 +24,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50974454",
-      "importance": 8.4,
+      "importance": 9.1,
       "published": "2026-12-20T07:48:49.000Z"
     },
     {
@@ -45,7 +45,7 @@
         "novelty": 5,
         "utility": 5
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-19T20:05:57.000Z"
     },
     {
@@ -67,7 +67,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50979897",
-      "importance": 8.1,
+      "importance": 8.8,
       "published": "2026-12-20T18:22:56.000Z"
     },
     {
@@ -89,7 +89,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50983461",
-      "importance": 6.6,
+      "importance": 5.9,
       "published": "2026-12-20T17:20:08.570Z",
       "plain": {
         "title": "Japan made phones more open. Most people changed nothing",
@@ -115,7 +115,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 5.3,
+      "importance": 4.6,
       "published": "2026-12-19T20:43:28.000Z",
       "tags": [
         "reliability"
@@ -125,6 +125,29 @@
         "whyRead": "Read this if you fly, or if your own work is getting an AI adviser.",
         "summary": "A US air traffic controller has told Congress that an AI tool was brought in too quickly. Sometimes it said the opposite of what experienced local staff advised, and that left people confused.\n\nThe controller says the tool could be helpful if it's introduced with more care. These are one person's claims, and the report doesn't include a reply from the agency."
       }
+    },
+    {
+      "id": "how-a-model-learns-to-read-documents-and-how-it-learns-to-ch",
+      "title": "How a model learns to read documents, and how it learns to cheat",
+      "url": "https://www.llamaindex.ai/blog/training-how-vlms-learn-to-parse",
+      "authors": [
+        "LlamaIndex"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you want to understand how models are trained, through one page you can follow.",
+      "summary": "Today's best document readers are built in much the same way: one network looks at the page, and another writes out the text. What separates them is training. This article follows a single example page through every stage, from random weights, to learning from correct examples, to learning from rewards.\n\nThe last stage is the interesting one. A model improves at exactly what you score, so any gap in the score is something it will learn to use. The authors show how they found such gaps and closed them. The lesson goes far beyond documents: before you reward a model, or a person, for a number, ask how that number could go up without the work getting better. It helps to know what a token is, but you don't need to have trained anything.",
+      "gist": "The hard part isn't the design of the model. It's deciding what to reward.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-20T00:00:00.000Z"
     }
   ]
 }

@@ -2,10 +2,14 @@
   "day": "2026-12-13",
   "at": "2026-12-13T18:30:00.000Z",
   "offered": {
-    "bair": 1,
+    "sourcegraph": 1,
+    "langchain": 1,
     "clickhouse": 2,
-    "techcrunch-ai": 3,
-    "hacker-news": 31
+    "armin-ronacher": 1,
+    "sean-goedecke": 2,
+    "techcrunch-ai": 2,
+    "show-hn": 2,
+    "hacker-news": 26
   },
   "failed": [],
   "picked": [
@@ -70,6 +74,24 @@
       "because": "A large step for running something other than macOS on recent Macs, with an honest list of what doesn't work.",
       "impact": 6,
       "importance": 8,
+      "also": []
+    },
+    {
+      "id": "attackers-are-using-a-hole-in-vites-dev-server-check-whether",
+      "source": "sourcegraph",
+      "url": "https://sourcegraph.com/blog/vite-cve-2026-140097-find-exposed-dev-servers",
+      "because": "An exploited hole in a very common tool, with exact versions and steps.",
+      "impact": 9,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "ikeas-air-monitor-reads-too-warm-a-small-board-fixes-it-from",
+      "source": "show-hn",
+      "url": "https://github.com/tuct/alpstuga-esphome",
+      "because": "A good hardware lesson that also fixes a real product.",
+      "impact": 4,
+      "importance": 7.1,
       "also": []
     }
   ],

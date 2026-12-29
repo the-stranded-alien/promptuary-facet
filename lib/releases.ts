@@ -1,7 +1,8 @@
 /** Release notes shown in Settings → Versions. Newest first; at most 4 points each. */
-export const APP_VERSION = "2.2.0";
+export const APP_VERSION = "2.2.1";
 export interface Release { version: string; date: string; notes: string[] }
 export const RELEASES: Release[] = [
+  { version: "2.2.1", date: "2026-12-30", notes: ["The December editions have many more releases, tools and guides, each on the day it came out."] },
   {
     version: "2.2.0",
     date: "2026-12-30",

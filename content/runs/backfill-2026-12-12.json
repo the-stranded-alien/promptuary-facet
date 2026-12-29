@@ -2,14 +2,16 @@
   "day": "2026-12-12",
   "at": "2026-12-12T18:30:00.000Z",
   "offered": {
-    "openai": 1,
+    "langchain": 1,
+    "vllm": 1,
+    "pytorch": 1,
+    "github-releases": 1,
     "nvidia-developer": 1,
-    "latent-space": 2,
-    "raschka": 1,
-    "techcrunch-ai": 4,
-    "ieee-spectrum": 1,
-    "eff": 2,
-    "hacker-news": 27
+    "eugene-yan": 1,
+    "armin-ronacher": 1,
+    "techcrunch-ai": 3,
+    "show-hn": 6,
+    "hacker-news": 21
   },
   "failed": [],
   "picked": [
@@ -92,6 +94,33 @@
       "because": "A big step for a project that sounds impossible: one build for Linux, Mac, Windows and BSD.",
       "impact": 5,
       "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "one-score-per-model-is-only-the-tip-of-the-iceberg",
+      "source": "eugene-yan",
+      "url": "https://eugeneyan.com/speaking/neurips-2026",
+      "because": "A thoughtful overview of how to judge models, from someone who does it.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "see-which-servers-each-mac-app-talks-to-and-block-the-ones-y",
+      "source": "show-hn",
+      "url": "https://github.com/Azzurriii/egron",
+      "because": "A free way to see and control what a computer sends out.",
+      "impact": 6,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "a-skill-that-stops-your-coding-agent-from-making-the-same-in",
+      "source": "show-hn",
+      "url": "https://no-slop-ui.dev/",
+      "because": "Turns good interface habits into something an agent can follow.",
+      "impact": 5,
+      "importance": 8,
       "also": []
     }
   ],

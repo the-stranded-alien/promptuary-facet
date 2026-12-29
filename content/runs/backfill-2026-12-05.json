@@ -2,13 +2,19 @@
   "day": "2026-12-05",
   "at": "2026-12-05T18:30:00.000Z",
   "offered": {
-    "anthropic-news": 1,
+    "openai": 1,
     "bair": 1,
+    "amazon-science": 1,
+    "metr": 1,
+    "together": 1,
+    "github-releases": 2,
+    "typescript": 1,
     "meta-engineering": 1,
     "vercel": 2,
-    "techcrunch-ai": 6,
-    "eff": 2,
-    "hacker-news": 32
+    "grab": 1,
+    "techcrunch-ai": 5,
+    "show-hn": 3,
+    "hacker-news": 29
   },
   "failed": [],
   "picked": [
@@ -78,6 +84,60 @@
       "because": "Explains a complicated law just before a vote, from a group that opposes it.",
       "impact": 6,
       "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "sglang-1-0-stops-guessing-settings-it-cant-honour-now-fail-a",
+      "source": "github-releases",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "because": "A major version of a widely used server, with breaking changes explained.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "typescript-7-1s-release-candidate-understands-imports-of-tex",
+      "source": "typescript",
+      "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+      "because": "An upcoming version of a tool most web teams use, with a feature that removes a workaround.",
+      "impact": 6,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "grab-shrank-its-menu-responses-by-sending-shared-options-onc",
+      "source": "grab",
+      "url": "https://engineering.grab.com/art-of-sending-less",
+      "because": "Shows how to find and remove repetition without breaking old apps.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "run-linux-containers-on-a-mac-windows-or-android-without-a-v",
+      "source": "show-hn",
+      "url": "https://github.com/gfire-sigs/gvx",
+      "because": "A new way to run containers where a VM isn't possible.",
+      "impact": 6,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "chronos-3-forecasts-numbers-and-you-can-tell-it-about-a-holi",
+      "source": "amazon-science",
+      "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+      "because": "Removes a tedious step for anyone who forecasts, with a usable model.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "why-eslint-wont-be-rewritten-in-rust",
+      "source": "hacker-news",
+      "url": "https://github.com/eslint/eslint/discussions/21626",
+      "because": "A clear account of rewrite costs from the people who'd pay them.",
+      "impact": 5,
+      "importance": 6.6,
       "also": []
     }
   ],

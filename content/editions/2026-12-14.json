@@ -22,7 +22,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50895017",
-      "importance": 9.3,
+      "importance": 10,
       "published": "2026-12-14T18:00:00.000Z",
       "plain": {
         "title": "An assistant that uses your computer while you watch",
@@ -49,7 +49,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50893491",
-      "importance": 8.4,
+      "importance": 9.1,
       "published": "2026-12-14T04:00:03.000Z",
       "tags": [
         "security"
@@ -79,7 +79,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50905666",
-      "importance": 8.2,
+      "importance": 7.5,
       "published": "2026-12-14T00:00:00.000Z"
     },
     {
@@ -102,7 +102,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-14T15:00:00.000Z",
       "tags": [
         "security"
@@ -128,7 +128,7 @@
         "novelty": 8,
         "utility": 6
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-14T17:01:03.000Z",
       "tags": [
         "security"
@@ -152,7 +152,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-14T18:00:29.000Z",
       "plain": {
         "title": "Safari can now turn bright websites dark",
@@ -180,7 +180,7 @@
         "novelty": 6,
         "utility": 8
       },
-      "importance": 5.3,
+      "importance": 4.6,
       "published": "2026-12-14T13:00:01.000Z",
       "tags": [
         "security"
@@ -212,7 +212,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50991112",
-      "importance": 6.1,
+      "importance": 5.4,
       "published": "2026-12-14T14:50:19.000Z"
     },
     {
@@ -256,7 +256,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50903585",
-      "importance": 7.6,
+      "importance": 6.9,
       "published": "2026-12-14T00:00:00.000Z"
     },
     {
@@ -277,13 +277,151 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 5.3,
+      "importance": 6,
       "published": "2026-12-14T17:00:00.000Z",
       "plain": {
         "title": "Google's assistant can now make phone calls for you",
         "whyRead": "Read this if you use Google's mail or calendar and would like some errands done for you.",
         "summary": "Google has a new helper called Gemini agent. You talk to it in one long chat, and it can look through your email, find products and order things. It can also call a shop to ask whether something is in stock, or to book a time.\n\nIt's coming first to the U.S., Canada, Australia and South Korea. Other countries are planned for next year."
       }
+    },
+    {
+      "id": "deepseek-updates-its-v4-1-flash-model-with-the-same-name-and",
+      "title": "DeepSeek updates its V4.1 Flash model, with the same name and price in the API",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "authors": [
+        "DeepSeek"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you call deepseek-flash, because the model behind that name has changed.",
+      "summary": "DeepSeek-V4.1-Flash-1214 replaces the October version on the website, in the app and in the API. The name `deepseek-flash` and the price stay the same, so you get it without doing anything. That also means your prompts may behave differently, so run your own tests again.\n\nDeepSeek says the output is about as long as before, but the model asks for several tools at once and waits less often. It has been trained to operate a computer through long tasks, and works with agents such as Codex, Claude Code and OpenCode. The company reports 61.1 on Terminal Bench 4.1 and 83.3 on part of OSWorld V2.1. The coding scores were measured inside Claude Code, and one of the tests is private.",
+      "gist": "The new version makes tool calls in parallel, so long jobs finish sooner.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50889013",
+      "importance": 9.4,
+      "published": "2026-12-14T12:40:17.000Z"
+    },
+    {
+      "id": "train-a-small-model-for-one-job-and-see-the-price-before-you",
+      "title": "Train a small model for one job, and see the price before you start",
+      "url": "https://github.com/gradiated/grad",
+      "authors": [
+        "Gradiated"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you pay a large model to do something simple, such as routing or safety checks.",
+      "summary": "A large model is a costly way to sort messages or pick a route. Grad helps you train a small one for that single task. You bring in data, choose a recipe and a base model, and start the job from the command line. `grad train --plan` shows the settings and the estimated cost first. The example trains a 0.8-billion-parameter model to talk like Yoda for about $0.02.\n\nYou can run it on your own machine, on Kubernetes or on the company's service, and you keep the data and the model. The project says such models beat the largest ones on their task and often cost 100 to 1,000 times less. That's its own claim, and it depends on good examples, so set some aside to test with. It's in beta, and commands may change.",
+      "gist": "Grad is an open source tool with ready recipes for training small models on your own data.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50893397",
+      "importance": 8.4,
+      "published": "2026-12-14T17:25:06.000Z"
+    },
+    {
+      "id": "postgres-throws-away-the-plan-of-last-nights-slow-query-set",
+      "title": "Postgres throws away the plan of last night's slow query. Set it up to keep it",
+      "url": "https://pganalyze.com/blog/postgres-auto-explain-for-sql-server-dbas",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "search",
+      "whyRead": "Read this if you run Postgres and have ever tried to explain a slow query the morning after.",
+      "summary": "SQL Server's Query Store keeps query plans, so you can look at them later. Postgres makes a plan, uses it and forgets it. A log setting, `log_min_duration_statement`, tells you which query was slow, but not why.\n\nRunning `EXPLAIN ANALYZE` the next morning can mislead you. The data, the statistics and what's in the cache have all changed, and a query that took 40 seconds overnight may finish at once. The `auto_explain` module writes the plan to the log when it happens. This article is the second in a series for people who come from SQL Server, and it explains what to turn on before you need it. Logging has a cost, so begin with a high threshold and only slow queries. It's written by a company that sells Postgres monitoring.",
+      "gist": "auto_explain saves the plan at the time a query was slow, when the data and cache were real.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 9
+      },
+      "importance": 7.9,
+      "published": "2026-12-14T12:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "api-and-abi-explained-and-why-free-threaded-python-needed-a",
+      "title": "API and ABI explained, and why free-threaded Python needed a new one",
+      "url": "https://blog.python.org/2026/12/abi3t/",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you install Python packages and wonder why some aren't ready for free-threaded builds.",
+      "summary": "Petr Viktorin starts from the beginning. An API is what a programmer calls, such as `math.cos`. An ABI is the same promise at the level of compiled code: how data is laid out and how functions are found. If it changes, a compiled extension breaks even when the source is still fine.\n\nPython has long had a stable ABI, so one build of an extension can serve many versions. The free-threaded builds, which can run threads at the same time, didn't have one. The new version is called abi3t and is specified in PEP 803. That document expects you to know Python's C API, and this article is for everyone who doesn't. If you maintain an extension in C or Rust, it's a friendly start before the PEP. Others can read the first half and finally know the difference between the two terms.",
+      "gist": "abi3t lets one compiled extension work on several versions of free-threaded Python.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 7.6,
+      "published": "2026-12-14T00:00:00.000Z"
+    },
+    {
+      "id": "from-nearly-1-gb-to-a-steady-150-mb-however-many-endpoints-a",
+      "title": "From nearly 1 GB to a steady 150 MB, however many endpoints a customer has",
+      "url": "https://www.datadoghq.com/blog/engineering/scaling-api-security-findings-with-streaming-and-bounded-memory/",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if a worker loads everything into memory and your largest customer keeps growing.",
+      "summary": "Datadog's API security product was going to report passes as well as failures, which meant far more results. The old pipeline loaded all of an organization's endpoints at once. That could take close to 1 GB for a large customer, and a single gRPC reply had a 4 MB ceiling.\n\nThe team rebuilt it around streaming before turning the feature on. Endpoints are read and processed bit by bit, and peak memory stays at about 150 MB whether there are 50,000 or 2 million. The article also asks a question that sounds simple: what does it mean for an endpoint to pass a rule? It has to be in scope, evaluated and free of violations, which isn't the same as “nothing was found”. That's worth remembering for any report on compliance.",
+      "gist": "Datadog's worker now handles endpoints one after another, so 2 million cost no more than 50,000.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.2,
+      "published": "2026-12-14T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "windows-sandboxes-that-start-on-demand-for-agents-that-must",
+      "title": "Windows sandboxes that start on demand, for agents that must use desktop apps",
+      "url": "https://modal.com/blog/windows-sandboxes-available-beta",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you need to build or test Windows software, or let an agent use it, without a full-time server.",
+      "summary": "Most agents work in Linux, but much of the world's software for hospitals, banks and offices runs on Windows. Renting it usually means a fixed-size machine that takes minutes to start and costs money while it's idle.\n\nModal now offers small, isolated Windows Server 2025 machines through the API it already uses for Linux sandboxes. They're meant to start quickly, run in large numbers and stop when the work ends. You can run PowerShell and .NET code, build and test Windows programs, and let an agent control the screen. That could suit test suites and one-off jobs as well as agents. It's a beta from a single provider. Windows Server also isn't the same as the Windows on people's desks, so check that your program behaves the same.",
+      "gist": "Modal's sandboxes now come with Windows Server 2025, licence included, in public beta.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.2,
+      "published": "2026-12-14T00:00:00.000Z"
     }
   ]
 }

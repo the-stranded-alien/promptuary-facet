@@ -88,7 +88,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51045612",
-      "importance": 6.1,
+      "importance": 6.8,
       "published": "2026-12-25T02:58:54.000Z"
     },
     {
@@ -111,8 +111,86 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.1,
+      "importance": 6.8,
       "published": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "make-your-own-wall-screen-for-a-smart-home-without-writing-a",
+      "title": "Make your own wall screen for a smart home, without writing any code",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "authors": [
+        "Max Gramser"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you use Home Assistant and want a panel that guests can use as well.",
+      "summary": "Home Assistant controls a smart home, but a phone app is a poor light switch for visitors. Tessera turns inexpensive touch screens into wall panels. You add it to Home Assistant, plug in the screen, choose the model and press install. Then you drag tiles onto a page. For recommended screens the software is ready, so there's nothing to build.\n\nA light looks like a light: tap to switch it, slide to dim it. There are also a doorbell with sound and picture, an intercom between rooms, energy use, a calendar and a photo screen. Later updates go over Wi-Fi. It's free and made by one person beside a day job, who asks for support if you keep it on your wall. Check the list of supported screens before you buy one.",
+      "gist": "Tessera puts lights, music and heating on affordable touch screens, set up by drag and drop.",
+      "scores": {
+        "interest": 8,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51059526",
+      "importance": 6.7,
+      "published": "2026-12-26T10:26:18.000Z",
+      "plain": {
+        "title": "Build a touch panel for your smart home",
+        "whyRead": "Read this if you use Home Assistant and like small projects at home.",
+        "summary": "Tessera is a free add-on that turns a cheap touch screen into a control panel for your wall. You plug it in, choose your screen from a list and drag on what you want: lights, music, heating or the family calendar.\n\nYou don't need to write code. Look at the list of supported screens first, so you buy one that works."
+      }
+    },
+    {
+      "id": "hyperbox-a-very-fast-email-app-that-keeps-your-mail-on-your",
+      "title": "Hyperbox: a very fast email app that keeps your mail on your computer",
+      "url": "https://github.com/daedlock/hyperbox",
+      "authors": [
+        "daedlock"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if your mail app is slow, or you'd like to work with email on a train.",
+      "summary": "Many mail apps are web pages in a window. Hyperbox isn't. It draws messages itself on the graphics card, and the project says a mail opens 17 ms after you click. All your accounts are in one window, with a calendar and booking links next to them. Your mail is stored on your computer, so reading, writing and searching work without a network.\n\nIt can be installed on Linux, macOS and Windows, and the ARM version for Linux is a beta. Drawing email without a browser is quick, but mail is a messy format, so some newsletters may look different. The app needs access to your accounts, so take it only from the project's own site or releases. Try it with one account first, and keep your old app until you trust it.",
+      "gist": "It opens a message in 17 ms and works offline, on Linux, macOS and Windows.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51053511",
+      "importance": 7.7,
+      "published": "2026-12-25T20:26:59.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "ship-a-ruby-app-to-people-who-dont-have-ruby-even-on-a-phone",
+      "title": "Ship a Ruby app to people who don't have Ruby, even on a phone",
+      "url": "https://kerrick.blog/articles/2026/outfit-portable-ruby-for-computers-smartphones/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you love Ruby but have always had to make a web app for other people to use it.",
+      "summary": "Giving someone a Ruby program has always been hard, because they had to install Ruby first. Other solutions compile a smaller version of the language and drop some features. Outfit packs the real one, Ruby 4.1.0, so everything works: any gem that supports that version, code created while running, and plugins.\n\nIt's built for Linux and Windows on both ARM64 and x86_64, for Macs with Apple Silicon, and for iPhone, iPad and Android. Because you'll be handing out someone else's software, licences matter. The default build includes the notices you need. Another one does large sums faster, but has parts under stricter terms, and some app stores may not accept it. Kerrick Long made it as a gift to the community, so it's young. Test it on each system you support.",
+      "gist": "Outfit 1.0 is the full Ruby in a form you can pack with your program.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51055323",
+      "importance": 7.5,
+      "published": "2026-12-25T23:54:59.000Z"
     }
   ]
 }

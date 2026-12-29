@@ -1,0 +1,50 @@
+{
+  "day": "2026-12-26",
+  "at": "2026-12-26T18:30:00.000Z",
+  "offered": {
+    "simon-willison": 1,
+    "eugene-yan": 1,
+    "techcrunch-ai": 1,
+    "ieee-spectrum": 1,
+    "show-hn": 2,
+    "hacker-news": 26
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "make-your-own-wall-screen-for-a-smart-home-without-writing-a",
+      "source": "show-hn",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "because": "Makes a nice project possible for people who don't program.",
+      "impact": 5,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "hyperbox-a-very-fast-email-app-that-keeps-your-mail-on-your",
+      "source": "hacker-news",
+      "url": "https://github.com/daedlock/hyperbox",
+      "because": "A fast, private choice for something people use all day.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "ship-a-ruby-app-to-people-who-dont-have-ruby-even-on-a-phone",
+      "source": "show-hn",
+      "url": "https://kerrick.blog/articles/2026/outfit-portable-ruby-for-computers-smartphones/",
+      "because": "Solves an old problem for a whole community of programmers.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "eugene-yan",
+      "title": "2026 Year in Review",
+      "url": "https://eugeneyan.com/writing/2026-review",
+      "reason": "A personal look back at a year, with little about the work itself."
+    }
+  ]
+}

@@ -23,7 +23,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 5.3,
+      "importance": 6,
       "published": "2026-12-26T18:25:12.000Z",
       "tags": [
         "security"
@@ -55,7 +55,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51062875",
-      "importance": 7.7,
+      "importance": 8.4,
       "published": "2026-12-26T16:19:19.000Z"
     },
     {
@@ -107,7 +107,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-26T23:44:00.000Z"
     },
     {
@@ -130,7 +130,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51066798",
-      "importance": 6.8,
+      "importance": 7.5,
       "published": "2026-12-26T21:18:28.000Z"
     },
     {
@@ -152,8 +152,56 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 4.6,
+      "importance": 3.9,
       "published": "2026-12-26T23:44:20.000Z"
+    },
+    {
+      "id": "linux-on-apples-newest-chips-takes-its-first-steps-and-sound",
+      "title": "Linux on Apple's newest chips takes its first steps, and sound gets quicker",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "authors": [
+        "Asahi Linux"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you run Linux on a Mac, or like to see how hardware support is worked out.",
+      "summary": "Asahi Linux brings Linux to Macs with Apple chips. Its report for Linux 7.4 says that first descriptions of the M5 family have been sent in, and they're enough to start and show something on the screen. For the M3 family, there's now information about processor speeds, which Linux needs to save power. Both are early steps, so don't buy a new Mac for this yet.\n\nThe part about sound is a good read. The speakers used to be locked to 48 kHz, so other music had to be converted, which cost time and power. They now play up to 96 kHz, and the headphone socket up to 192 kHz. That worked on most machines, and the report explains what went wrong on the others. It shows how much patient work hides behind “the sound works”.",
+      "gist": "Early support is enough to start Linux on the M5 family and show a picture.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51072336",
+      "importance": 8.2,
+      "published": "2026-12-27T10:13:54.000Z"
+    },
+    {
+      "id": "pythons-speed-page-lost-its-results-because-of-one-renamed-b",
+      "title": "Python's speed page lost its results because of one renamed block",
+      "url": "https://blog.python.org/2026/12/spe-refresh/",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this for a small story with two lessons: watch your dashboards, and check who can write to them.",
+      "summary": "Every night, Python is built and timed on several machines, and the results go to speed.python.org. In 2024 the tables on its front page disappeared. A part of a template had been given a new name, and the page still asked for the old one. The fix was a single line.\n\nThe other discovery was worse. For many years anyone could send in results without logging in. You could have made Python look twice as fast without touching its code. That's now closed, and the front page shows a graph of the past 30 days. Two questions for your own projects follow from this: would you notice if a dashboard went blank, and which of your internal tools still trust everyone who can reach them?",
+      "gist": "Anyone could upload results to speed.python.org, without a password, until December.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 7.2,
+      "published": "2026-12-27T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
     }
   ]
 }

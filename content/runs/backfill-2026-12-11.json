@@ -2,27 +2,40 @@
   "day": "2026-12-11",
   "at": "2026-12-11T18:30:00.000Z",
   "offered": {
-    "openai": 1,
     "deepmind": 1,
-    "google-research": 1,
     "microsoft-research": 1,
-    "hugging-face": 2,
-    "cloudflare": 2,
-    "github-engineering": 1,
+    "hugging-face": 1,
+    "amazon-science": 2,
+    "metr": 1,
+    "fireworks": 1,
+    "baseten": 2,
+    "modal": 1,
+    "pinecone": 1,
+    "snorkel": 2,
+    "github-releases": 2,
+    "angular": 1,
+    "rails": 1,
+    "django": 2,
+    "supabase": 2,
     "netflix": 1,
     "vercel": 4,
-    "planetscale": 1,
     "clickhouse": 2,
     "chrome": 2,
-    "latent-space": 1,
     "interconnects": 1,
+    "aws-database": 1,
+    "honeycomb": 1,
+    "fastly": 1,
+    "temporal": 2,
+    "redis": 4,
+    "railway": 2,
+    "sean-goedecke": 1,
+    "wiz": 2,
     "krebs": 1,
     "techcrunch-ai": 8,
     "ieee-spectrum": 1,
-    "quanta": 1,
-    "eff": 4,
     "hf-papers": 7,
-    "hacker-news": 40
+    "show-hn": 3,
+    "hacker-news": 38
   },
   "failed": [],
   "picked": [
@@ -133,6 +146,51 @@
       "impact": 6,
       "importance": 7.7,
       "also": []
+    },
+    {
+      "id": "playwright-1-66-can-retry-only-the-failures-that-deserve-it",
+      "source": "github-releases",
+      "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+      "because": "Better control over flaky tests in a tool that many teams use.",
+      "impact": 7,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "want-proof-that-an-agents-code-is-right-look-at-dafny-as-wel",
+      "source": "hacker-news",
+      "url": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
+      "because": "Introduces a practical tool through a clear argument, with its limits.",
+      "impact": 6,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "how-pinecone-made-bulk-updates-four-times-faster-with-a-tric",
+      "source": "pinecone",
+      "url": "https://www.pinecone.io/blog/materialized-writes/",
+      "because": "Explains a classic idea well, through a real bottleneck.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "why-ai-pixel-art-looks-wrong-and-the-rules-that-fix-it",
+      "source": "hacker-news",
+      "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+      "because": "A craft explained well enough to use in the next prompt.",
+      "impact": 4,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "prometheus-3-17-fixes-three-security-problems-and-changes-so",
+      "source": "github-releases",
+      "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+      "because": "Security fixes in a core tool, with the changes that could surprise people.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
     }
   ],
   "passed": [
@@ -153,6 +211,12 @@
       "title": "OpenFace – A permanent archive for open-source AI models",
       "url": "https://openface.co/",
       "reason": "The page has almost no readable text without its scripts."
+    },
+    {
+      "source": "hacker-news",
+      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+      "url": "https://arxiv.org/abs/2509.24372",
+      "reason": "The paper is from 2025. Only its comments page is new."
     }
   ]
 }

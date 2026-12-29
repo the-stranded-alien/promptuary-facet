@@ -1,0 +1,141 @@
+{
+  "day": "2026-12-23",
+  "at": "2026-12-23T18:30:00.000Z",
+  "offered": {
+    "anthropic-research": 1,
+    "openai": 2,
+    "google-research": 1,
+    "cohere": 2,
+    "thinking-machines": 1,
+    "factory": 1,
+    "langchain": 3,
+    "exa": 1,
+    "vllm": 1,
+    "fireworks": 1,
+    "baseten": 2,
+    "modal": 1,
+    "snorkel": 1,
+    "github-releases": 2,
+    "django": 1,
+    "kubernetes": 1,
+    "postgresql": 4,
+    "prisma": 1,
+    "aws-architecture": 1,
+    "dropbox": 1,
+    "fly": 1,
+    "tailscale": 1,
+    "vercel": 4,
+    "neon": 1,
+    "duckdb": 1,
+    "simon-willison": 5,
+    "latent-space": 2,
+    "aws-ml": 7,
+    "databricks": 1,
+    "grab": 1,
+    "motherduck": 1,
+    "socket": 1,
+    "wiz": 2,
+    "techcrunch-ai": 3,
+    "ieee-spectrum": 1,
+    "mit-news": 2,
+    "quanta": 1,
+    "hf-papers": 6,
+    "show-hn": 7,
+    "hacker-news": 40
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "prisma-orm-8-is-a-full-rewrite-smaller-faster-and-ready-for",
+      "source": "prisma",
+      "url": "https://www.prisma.io/blog/prisma-orm-8",
+      "because": "A new major version of a tool many TypeScript apps are built on.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "a-setting-can-break-your-product-as-badly-as-code-grab-now-r",
+      "source": "grab",
+      "url": "https://engineering.grab.com/canary-rollout",
+      "because": "A clear problem most teams have, with a design to copy.",
+      "impact": 7,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "utm-5-free-virtual-machines-on-a-mac-get-snapshots-and-windo",
+      "source": "hacker-news",
+      "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
+      "because": "Useful new abilities in a free tool, with a warning before you update.",
+      "impact": 6,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "which-ai-models-break-the-rules-at-work-and-do-they-tell-you",
+      "source": "langchain",
+      "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+      "because": "Tells people what can go wrong with agents and how to notice it.",
+      "impact": 7,
+      "importance": 8.3,
+      "also": []
+    },
+    {
+      "id": "a-reasoning-model-with-26-billion-parameters-that-fits-in-4",
+      "source": "hacker-news",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "because": "Brings a larger model within reach of ordinary laptops.",
+      "impact": 7,
+      "importance": 9,
+      "also": []
+    },
+    {
+      "id": "live-lists-that-load-only-whats-on-the-screen",
+      "source": "neon",
+      "url": "https://neon.com/blog/neon-realtime-query-driven-sync",
+      "because": "Explains a hard part of live apps in simple terms.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "how-many-gpus-does-it-take-to-train-with-reinforcement-learn",
+      "source": "baseten",
+      "url": "https://www.baseten.co/blog/how-many-gpus-does-reinforcement-learning-take/",
+      "because": "Gives teams a way to judge a cost before they commit.",
+      "impact": 5,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "blood-a-new-language-that-skips-tests-whose-result-cant-have",
+      "source": "hacker-news",
+      "url": "https://github.com/anomalyco/blood",
+      "because": "Interesting ideas about testing, with an honest warning.",
+      "impact": 5,
+      "importance": 7.9,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "postgresql",
+      "title": "pg_parallel_bulkload: parallel bulk loader for PostgreSQL 18",
+      "url": "https://www.postgresql.org/about/news/pg_parallel_bulkload-parallel-bulk-loader-for-postgresql-18-3500/",
+      "reason": "A short notice with one benchmark, and too little to teach from."
+    },
+    {
+      "source": "simon-willison",
+      "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+      "url": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+      "reason": "The page is a link to a video, with almost no text of its own."
+    },
+    {
+      "source": "hacker-news",
+      "title": "GLM-5.4 Weights Released",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "reason": "The page has little text about what's new in the model."
+    }
+  ]
+}

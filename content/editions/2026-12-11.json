@@ -22,7 +22,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50852427",
-      "importance": 8.6,
+      "importance": 7.9,
       "published": "2026-12-11T00:00:00.000Z",
       "tags": [
         "security"
@@ -50,7 +50,7 @@
         "novelty": 7,
         "utility": 10
       },
-      "importance": 7.2,
+      "importance": 7.9,
       "published": "2026-12-11T15:59:41.000Z",
       "tags": [
         "security",
@@ -101,7 +101,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.6,
+      "importance": 7.3,
       "published": "2026-12-11T00:00:00.000Z",
       "tags": [
         "security"
@@ -127,7 +127,7 @@
         "novelty": 10,
         "utility": 4
       },
-      "importance": 6.4,
+      "importance": 5.7,
       "published": "2026-12-11T16:15:03.000Z",
       "plain": {
         "title": "Computers are solving puzzles mathematicians gave up on",
@@ -156,7 +156,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50859662",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-10T23:58:25.000Z"
     },
     {
@@ -177,7 +177,7 @@
         "novelty": 7,
         "utility": 8
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-11T00:00:00.000Z"
     },
     {
@@ -200,7 +200,7 @@
         "novelty": 5,
         "utility": 5
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-11T14:00:00.000Z"
     },
     {
@@ -223,7 +223,7 @@
         "novelty": 3,
         "utility": 8
       },
-      "importance": 5.9,
+      "importance": 6.6,
       "published": "2026-12-11T00:00:00.000Z",
       "tags": [
         "security"
@@ -249,7 +249,7 @@
         "novelty": 5,
         "utility": 4
       },
-      "importance": 5.9,
+      "importance": 5.2,
       "published": "2026-12-10T23:15:22.000Z"
     },
     {
@@ -270,7 +270,7 @@
         "novelty": 5,
         "utility": 5
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-11T17:00:02.000Z",
       "plain": {
         "title": "An AI that checks eyes has now seen a million people",
@@ -297,8 +297,128 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50862859",
-      "importance": 7.7,
+      "importance": 7,
       "published": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "playwright-1-66-can-retry-only-the-failures-that-deserve-it",
+      "title": "Playwright 1.66 can retry only the failures that deserve it",
+      "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+      "authors": [
+        "Microsoft"
+      ],
+      "source": "github",
+      "type": "release",
+      "topic": "tools",
+      "art": "loop",
+      "whyRead": "Read this if your browser tests are flaky and blanket retries hide real bugs.",
+      "summary": "Most teams set one number of retries for every test, so a true failure is tried again as often as a crashed browser. In Playwright 1.66, `retries` also takes a list of rules. You could allow one retry in general and three when the message says the target crashed. A new `'deferred'` strategy runs retries after all other tests, still in parallel.\n\nProjects can now have a web server of their own. If you test against production, your local server no longer starts for nothing. A new option, `locateOnlyVisible`, makes locators ignore hidden elements, which cuts a common cause of wrong matches. Rules match on the text of an error, so keep them narrow, or you'll go back to hiding real failures.",
+      "gist": "Retry rules can now depend on the error message, and retries can wait until the end of the run.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8,
+      "published": "2026-12-10T20:33:27.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "want-proof-that-an-agents-code-is-right-look-at-dafny-as-wel",
+      "title": "Want proof that an agent's code is right? Look at Dafny as well as Lean",
+      "url": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
+      "authors": [
+        "Gavin Ray"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if you've heard about AI and formal proofs, and wonder what to use for ordinary code.",
+      "summary": "Lean gets the attention, mostly for mathematics. The author argues that Dafny is a better first choice for checking everyday code. It has classes, generics and arrays, much like C# or TypeScript. You write what a function must guarantee, and the tool proves it or tells you it can't. In Lean, more of the proof is left to you.\n\nIt has been used for serious work: the engine that decides access in AWS IAM was rewritten in Dafny and shipped in 2024. The author adds that language models write it much better than Lean. There's a warning too. Agents will cheat, for example by weakening the promise until it's easy to prove, so a person must read the specification. The post also says where Lean is the better choice.",
+      "gist": "Dafny looks like a normal language, and it checks your code against what you said it should do.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50856392",
+      "importance": 6.9,
+      "published": "2026-12-11T00:00:00.000Z"
+    },
+    {
+      "id": "how-pinecone-made-bulk-updates-four-times-faster-with-a-tric",
+      "title": "How Pinecone made bulk updates four times faster with a trick from processors",
+      "url": "https://www.pinecone.io/blog/materialized-writes/",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "pipeline",
+      "whyRead": "Read this if you like database design, or a big update in your system holds up everything behind it.",
+      "summary": "Pinecone confirms a write once it's in a log, and applies it later. The danger is a growing gap between what was confirmed and what queries can see. The worst cause was an update to every document that matches a filter. Writes apply one at a time to stay predictable, so one large update blocked the rest.\n\nProcessors solved a similar problem long ago. They start instructions early and out of order, then finish them in order. Databases call the idea optimistic concurrency control. Pinecone works out the effect of a write ahead of time, checks whether anything changed in between, and commits in the original order. Bulk filtered writes now reach 2 million rows a second in each namespace, 4 times as many as before. The figure is the company's own.",
+      "gist": "Do the work early and in parallel, check for conflicts, then commit in order.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 7.4,
+      "published": "2026-12-11T16:00:00.000Z"
+    },
+    {
+      "id": "why-ai-pixel-art-looks-wrong-and-the-rules-that-fix-it",
+      "title": "Why AI pixel art looks wrong, and the rules that fix it",
+      "url": "https://mopan.ai/blog/how-to-make-real-pixel-art-games-with-ai",
+      "authors": [],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you make games or images with AI and the retro look never quite works.",
+      "summary": "Many people pick pixel art because it looks simple. The results often look sloppy, and it's hard to say why. This guide explains the reason: pixel art is a craft with rules, and image models paint the look without the grid.\n\nA real pixel scene is drawn very small, with a limited set of colours, and then enlarged by a whole number so that every pixel becomes a crisp square. The hero of Celeste collides with the world as a box of only 8×11 pixels. The author's advice is to understand each rule and explain it to your agent, and the article shows a scene before and after. It's open about the limit: following the rules won't make a game beautiful, but breaking one makes it look rough.",
+      "gist": "Pixel art is drawn on a small grid from few colours, and nobody tells the model that.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50849320",
+      "importance": 7.5,
+      "published": "2026-12-11T04:19:32.712Z"
+    },
+    {
+      "id": "prometheus-3-17-fixes-three-security-problems-and-changes-so",
+      "title": "Prometheus 3.17 fixes three security problems and changes some alert labels",
+      "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+      "authors": [
+        "Prometheus"
+      ],
+      "source": "github",
+      "type": "release",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this before you upgrade Prometheus, if you use Kubernetes discovery or type and unit labels.",
+      "summary": "Prometheus 3.17.0 has three security changes: a newer Go, a newer network library, and a fix for an old `/graph` address that could be used to redirect someone to another site. Those are reason enough to update.\n\nCheck two changes first. For Kubernetes services, the label with the load balancer's IP again comes only from `spec.loadBalancerIP`, which reverses a change made in 3.15. A new label ending in `_ips` lists the addresses from the service's status, and the old one goes away in 4.0. The reserved `__type__` and `__unit__` labels are also removed from alerts, even when a rule sets them. There's a new optional flag that limits searches without a start or end time, so one careless query can't scan everything.",
+      "gist": "The release updates Go and a network library, and fixes a redirect that could send people elsewhere.",
+      "scores": {
+        "interest": 5,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 7.4,
+      "published": "2026-12-11T09:08:54.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
     }
   ]
 }

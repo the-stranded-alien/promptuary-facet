@@ -51,7 +51,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50836021",
-      "importance": 9.1,
+      "importance": 8.4,
       "published": "2026-12-10T10:00:00.000Z",
       "tags": [
         "breaking"
@@ -83,7 +83,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50850084",
-      "importance": 8.7,
+      "importance": 9.4,
       "published": "2026-12-10T07:55:29.000Z",
       "tags": [
         "security"
@@ -113,7 +113,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50870018",
-      "importance": 8.4,
+      "importance": 9.1,
       "published": "2026-12-10T00:00:00.000Z"
     },
     {
@@ -187,7 +187,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-10T14:02:57.000Z"
     },
     {
@@ -210,7 +210,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-09T20:27:24.000Z",
       "tags": [
         "security"
@@ -263,7 +263,7 @@
         "novelty": 6,
         "utility": 8
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-10T00:00:00.000Z",
       "tags": [
         "security"
@@ -289,7 +289,7 @@
         "novelty": 8,
         "utility": 5
       },
-      "importance": 5.3,
+      "importance": 6,
       "published": "2026-12-09T19:20:00.000Z",
       "plain": {
         "title": "A satellite can see the exhaust of an AI data centre",
@@ -317,7 +317,7 @@
         "novelty": 7,
         "utility": 5
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-10T08:00:00.000Z",
       "tags": [
         "security"
@@ -348,7 +348,7 @@
         "novelty": 6,
         "utility": 4
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-10T00:00:00.000Z"
     },
     {
@@ -370,7 +370,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50838361",
-      "importance": 7.8,
+      "importance": 8.5,
       "published": "2026-12-10T13:59:25.000Z"
     },
     {
@@ -393,7 +393,7 @@
         "novelty": 4,
         "utility": 7
       },
-      "importance": 5.8,
+      "importance": 6.5,
       "published": "2026-12-10T17:06:40.000Z"
     },
     {
@@ -417,7 +417,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50876644",
-      "importance": 7.4,
+      "importance": 8.1,
       "published": "2026-12-10T00:00:00.000Z",
       "plain": {
         "title": "Someone rebuilt their home town as a game by talking to a speaker",
@@ -446,8 +446,102 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50952351",
-      "importance": 7.9,
+      "importance": 7.2,
       "published": "2026-12-10T15:37:33.217Z"
+    },
+    {
+      "id": "vs-code-had-a-bot-review-25-000-issues-and-took-four-months",
+      "title": "VS Code had a bot review 25,000 issues, and took four months to let it close one",
+      "url": "https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you look after a large backlog and are tempted to hand it to an AI.",
+      "summary": "Nearly a hundred issues arrive at VS Code each day, and around 19,000 are open. Many are already solved: duplicates, bugs fixed under another report, features that have since shipped. A model can read an old report, check the code and draft the reply an engineer would write.\n\nThe team's worry was trust. Someone whose careful report is closed by mistake doesn't argue. They stop reporting. So the Sweeper only made proposals at first, and people decided. So far it has gone through over 25,000 issues and suggested closing about 3,300. Three quarters of those are now closed. Automatic closing began only after four months of evidence. The order is what's worth copying: let the tool propose, count how often people agree, and then hand over the cases where they always do.",
+      "gist": "The bot proposed closing about 3,300 issues. Engineers closed most, and it closed about 670 itself.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 8.1,
+      "published": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "the-regex-library-inside-nginx-php-and-postgres-images-gets",
+      "title": "The regex library inside nginx, PHP and Postgres images gets a memory-safe version",
+      "url": "https://www.chainguard.dev/unchained/introducing-cg-pcre2-a-memory-safe-rewrite-of-pcre2-available-in-experimental-images",
+      "authors": [
+        "Chainguard"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you maintain container images, or like seeing how old C code can be replaced safely.",
+      "summary": "PCRE2 handles regular expressions for a great deal of software. It reads patterns it can't trust and even creates machine code while running, all in C. In the past year it had eight published vulnerabilities, and every one was a memory-safety bug.\n\nChainguard's cg-pcre2 rewrites it in Rust and keeps the same binary interface, so a program such as nginx, git or PHP can use it without changes. The parts that can't be memory-safe are formally verified. It's available in 17 experimental images whose names end in `-theseus`, and the company says speed doesn't suffer. PCRE2 is in about a quarter of its images. They're marked experimental, so use them for testing, and compare the results of your own patterns before you switch.",
+      "gist": "cg-pcre2 is a Rust rewrite of PCRE2 that programs can use without being changed.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 7.6,
+      "published": "2026-12-10T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "read-26-pages-a-second-on-an-ordinary-processor-with-a-55-mb",
+      "title": "Read 26 pages a second on an ordinary processor with a 55 MB model",
+      "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1-5",
+      "authors": [
+        "LlamaIndex"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you turn scans or PDFs into text and would like to avoid GPUs or paid services.",
+      "summary": "Many document readers are now large vision models that need a GPU. LlamaIndex goes the other way with OCRia-nano-1.5, which has 32 million parameters, takes 55 MB and reads 26 pages a second on a 16-core processor. It's four times the size of version 1.0, and scores 5 to 8 points higher on text.\n\nThe comparison with bigger models is honest. On one benchmark it gets 74.77 for text, where a much larger GPU model gets 81.24. On tables, the best model scores 80.79 and this one 67.74. Its results on old scans are weak as well. That makes it a sensible first pass for clean documents in large numbers, with a stronger model for tables and bad scans. It works through LiteParse, the company's open parser.",
+      "gist": "OCRia-nano-1.5 has 32 million parameters and runs without a GPU, at some cost in accuracy.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 7.6,
+      "published": "2026-12-10T00:00:00.000Z"
+    },
+    {
+      "id": "a-small-open-model-that-checks-whether-your-ai-agent-really",
+      "title": "A small open model that checks whether your AI agent really did the job",
+      "url": "https://grafana.com/blog/introducing-gavel-1/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if your agents can fail without an error and you'd like to score live conversations.",
+      "summary": "A server that breaks tells you. An agent can give a wrong answer with full confidence and no error at all. One remedy is to have another model read each session and decide whether the agent did what the user asked. Grafana trained a family of models for that single job.\n\nGavel-1, the largest, is in private preview and works only in Grafana Cloud. Flash, with 5 billion parameters, and Nano, with 2 billion, have open weights under Apache 2.0 on Hugging Face, so you can use them with any stack. You could sample live traffic and raise an alert when quality drops, much as you do for latency. A judge makes mistakes too, so first compare its verdicts with a few hundred that people have checked.",
+      "gist": "Two of Grafana's three Gavel-1 models have open weights, and can run on your own machines.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-10T16:54:05.000Z",
+      "tags": [
+        "reliability"
+      ]
     }
   ]
 }

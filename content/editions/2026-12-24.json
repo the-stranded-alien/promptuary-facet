@@ -23,7 +23,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6,
+      "importance": 6.7,
       "published": "2026-12-22T16:00:00.000Z"
     },
     {
@@ -46,7 +46,7 @@
         "novelty": 7,
         "utility": 8
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-23T12:00:00.000Z",
       "tags": [
         "security"
@@ -100,7 +100,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51022703",
-      "importance": 6.8,
+      "importance": 6.1,
       "published": "2026-12-23T13:19:20.000Z",
       "tags": [
         "breaking"
@@ -127,7 +127,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51019176",
-      "importance": 7.6,
+      "importance": 8.3,
       "published": "2026-12-23T06:27:34.000Z"
     },
     {
@@ -150,7 +150,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-23T16:43:29.000Z",
       "tags": [
         "security"
@@ -182,7 +182,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51032133",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-24T02:13:48.000Z",
       "tags": [
         "security"
@@ -214,7 +214,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-23T20:11:04.000Z",
       "tags": [
         "reliability"
@@ -241,11 +241,112 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-24T05:00:00.000Z",
       "tags": [
         "reliability"
       ]
+    },
+    {
+      "id": "clean-up-and-edit-a-sqlite-file-in-your-browser-without-uplo",
+      "title": "Clean up and edit a SQLite file in your browser, without uploading it",
+      "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if someone sends you a messy database and you'd rather not install anything.",
+      "summary": "SQLite files are everywhere: in phone apps, browsers and small projects. Fixing a few rows in one usually needs a program. Datasette Edit, at edit.datasette.io, does it on a web page. You can create a database, change rows and clean up data, and all the work happens on your own machine through WebAssembly.\n\nIt grew out of Datasette Lite, which was made for looking at data. This version is for changing it. If you want help from AI, you can connect your own OpenRouter account to explore or tidy the data. That part does send something to a provider, so leave it off for private files. Work on a copy, since the point of the tool is to change things.",
+      "gist": "Datasette Edit runs fully in the browser, so a private file stays on your computer.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 7.6,
+      "published": "2026-12-23T23:55:15.000Z"
+    },
+    {
+      "id": "stop-one-pod-from-using-up-all-of-a-nodes-process-ids",
+      "title": "Stop one pod from using up all of a node's process IDs",
+      "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+      "authors": [
+        "Kubernetes"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if untrusted code, such as an AI agent's sandbox, shares nodes with your own services.",
+      "summary": "Every process on a machine needs an ID, and there's a fixed number of them. A program that keeps starting new processes can use them all, and then nothing else on that machine can start. Kubernetes has long had a limit for this, but it's the same for every pod on a node. A tight limit hurts monitoring tools that need many. A loose one gives untrusted code too much room.\n\nIn v1.38 you can set `spec.resources.limits.pids` on a pod. The limit for the whole node still works as a ceiling. The feature is in alpha, so you have to switch on `PerPodPIDLimit` yourself, and it may change. Until it's ready, you can keep risky workloads on nodes of their own with a low limit. That's a sensible idea in any case.",
+      "gist": "In Kubernetes 1.38 each pod can have its own limit, as an early test feature.",
+      "scores": {
+        "interest": 5,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7,
+      "published": "2026-12-23T18:30:00.000Z",
+      "tags": [
+        "security",
+        "reliability"
+      ]
+    },
+    {
+      "id": "a-free-font-that-shows-how-english-words-sound",
+      "title": "A free font that shows how English words sound",
+      "url": "https://adam.am/saysans/",
+      "authors": [
+        "Adam"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this if you're learning English, teach it, or build apps for people who do.",
+      "summary": "English spelling is a poor guide to speech. Say Sans is a font that prints small hints with the words: “night” gets a hint for its vowel, and letters you don't say turn grey. Since the hints are part of the font, they appear wherever you can use it, without changing the text.\n\nIt even looks at the words on either side. “Record” is said differently as a thing and as an action, and if the font can't tell which one is meant, it shows no hint. You can hide some hints as you get better. It's an early version, tested on macOS, Chrome and Safari but not yet on Windows, in Word or in Google Docs. A second version uses the phonetic alphabet, and the author asks people who read it to point out mistakes.",
+      "gist": "Red letters show the sound and grey letters are silent, for American English.",
+      "scores": {
+        "interest": 9,
+        "depth": 4,
+        "novelty": 9,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51028540",
+      "importance": 7.7,
+      "published": "2026-12-23T20:34:29.000Z",
+      "plain": {
+        "title": "A free font that helps you pronounce English",
+        "whyRead": "Read this if you or someone you know is learning English.",
+        "summary": "English words often don't sound the way they're written. This free font adds little hints above the letters and turns silent letters grey, so you can read a word aloud correctly. It follows American pronunciation.\n\nYou can try it on the website by typing any sentence. It's still new, so it may not work in every program."
+      }
+    },
+    {
+      "id": "turn-a-file-memory-or-a-remote-image-into-a-disk-your-comput",
+      "title": "Turn a file, memory or a remote image into a disk your computer can use",
+      "url": "https://github.com/guilt/buse",
+      "authors": [
+        "guilt"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you work with disk images, or want to understand how storage is put together.",
+      "summary": "With FUSE, an ordinary program can act as a file system. buse does the same one level down, for disks. It can present a file, a piece of memory or a virtual machine image as a real disk, which you can then format and mount. It can also share one over the network with a protocol called NBD.\n\nThe nice part is that layers stack. You can take an image, add encryption, then RAID, and each layer looks like a disk to the next one. That makes it a good way to learn how storage works: create a 64 MB disk from a file and try things that you'd never risk on a real one. It's a young project from one developer. Don't keep your only copy of anything on it, and note that attaching a disk may need administrator rights.",
+      "gist": "buse does for whole disks what FUSE does for file systems, on Linux, macOS, Windows and more.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51037202",
+      "importance": 7.3,
+      "published": "2026-12-24T13:12:45.000Z"
     }
   ]
 }

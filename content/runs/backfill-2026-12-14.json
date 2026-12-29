@@ -2,28 +2,47 @@
   "day": "2026-12-14",
   "at": "2026-12-14T18:30:00.000Z",
   "offered": {
-    "openai": 6,
-    "microsoft-research": 1,
+    "openai": 5,
     "bair": 2,
+    "claude-articles": 1,
+    "google-developers": 1,
+    "sakana": 1,
+    "amazon-science": 1,
+    "ibm-research": 1,
+    "llamaindex": 2,
+    "exa": 1,
+    "vllm": 2,
+    "modal": 1,
+    "cerebras": 1,
+    "qdrant": 1,
+    "python": 1,
+    "kotlin": 2,
+    "web-dev": 1,
     "cloudflare": 2,
     "meta-engineering": 2,
     "nvidia-developer": 2,
     "stripe": 1,
     "discord": 1,
-    "tailscale": 1,
     "vercel": 6,
     "neon": 1,
     "clickhouse": 1,
-    "go": 1,
-    "webkit": 1,
     "interconnects": 1,
-    "techcrunch-ai": 4,
-    "ieee-spectrum": 2,
+    "aws": 1,
+    "datadog": 1,
+    "sentry": 1,
+    "honeycomb": 1,
+    "fastly": 1,
+    "razorpay": 1,
+    "temporal": 1,
+    "pganalyze": 1,
+    "railway": 2,
+    "wiz": 1,
+    "techcrunch-ai": 3,
+    "ieee-spectrum": 1,
     "mit-news": 1,
-    "quanta": 1,
-    "eff": 2,
     "hf-papers": 4,
-    "hacker-news": 35
+    "show-hn": 5,
+    "hacker-news": 34
   },
   "failed": [],
   "picked": [
@@ -125,6 +144,60 @@
       "impact": 6,
       "importance": 5.3,
       "also": []
+    },
+    {
+      "id": "deepseek-updates-its-v4-1-flash-model-with-the-same-name-and",
+      "source": "hacker-news",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "because": "A widely used model changed behind its name, which users should know.",
+      "impact": 7,
+      "importance": 9.4,
+      "also": []
+    },
+    {
+      "id": "train-a-small-model-for-one-job-and-see-the-price-before-you",
+      "source": "show-hn",
+      "url": "https://github.com/gradiated/grad",
+      "because": "Lowers the effort of a method that can cut costs a lot.",
+      "impact": 6,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "postgres-throws-away-the-plan-of-last-nights-slow-query-set",
+      "source": "pganalyze",
+      "url": "https://pganalyze.com/blog/postgres-auto-explain-for-sql-server-dbas",
+      "because": "Teaches a setting that has to be in place before the problem.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "api-and-abi-explained-and-why-free-threaded-python-needed-a",
+      "source": "python",
+      "url": "https://blog.python.org/2026/12/abi3t/",
+      "because": "Explains a confusing pair of terms and an important change to Python.",
+      "impact": 6,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "from-nearly-1-gb-to-a-steady-150-mb-however-many-endpoints-a",
+      "source": "datadog",
+      "url": "https://www.datadoghq.com/blog/engineering/scaling-api-security-findings-with-streaming-and-bounded-memory/",
+      "because": "A reusable design for growing data, with before and after figures.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "windows-sandboxes-that-start-on-demand-for-agents-that-must",
+      "source": "modal",
+      "url": "https://modal.com/blog/windows-sandboxes-available-beta",
+      "because": "Fills a real gap for people who have to test on Windows.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
     }
   ],
   "passed": [
@@ -139,6 +212,12 @@
       "title": "DeepSeek-v4.1-Flash-1214",
       "url": "https://api-docs.deepseek.com/zh-cn/updates/",
       "reason": "The page is only in Chinese, so most readers couldn't check it."
+    },
+    {
+      "source": "razorpay",
+      "title": "The AI code reviewer that teaches itself: a 30-day update",
+      "url": "https://engineering.razorpay.com/the-ai-code-reviewer-that-teaches-itself-a-30-day-update-0c2d31d1be6e",
+      "reason": "Only the short description could be read, which isn't enough to teach from."
     }
   ]
 }

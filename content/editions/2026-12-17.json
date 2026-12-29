@@ -50,7 +50,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50940325",
-      "importance": 9.3,
+      "importance": 10,
       "published": "2026-12-17T12:00:06.000Z"
     },
     {
@@ -72,7 +72,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50938868",
-      "importance": 8.9,
+      "importance": 9.6,
       "published": "2026-12-17T17:05:34.000Z",
       "plain": {
         "title": "AI had hundreds of ideas about nature. Now people check them",
@@ -129,7 +129,7 @@
         "utility": 10
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50928992",
-      "importance": 8.3,
+      "importance": 9,
       "published": "2026-12-17T01:12:08.000Z",
       "tags": [
         "security",
@@ -155,7 +155,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50926931",
-      "importance": 8.4,
+      "importance": 7.7,
       "published": "2026-12-16T22:01:13.000Z",
       "tags": [
         "security"
@@ -212,7 +212,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-17T00:00:00.000Z",
       "tags": [
         "security"
@@ -238,7 +238,7 @@
         "novelty": 6,
         "utility": 9
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-17T00:00:00.000Z",
       "tags": [
         "reliability"
@@ -264,7 +264,7 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 5.3,
+      "importance": 4.6,
       "published": "2026-12-17T15:21:16.000Z"
     },
     {
@@ -288,7 +288,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50928360",
-      "importance": 6.2,
+      "importance": 5.5,
       "published": "2026-12-16T20:48:00.000Z"
     },
     {
@@ -310,7 +310,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50936753",
-      "importance": 7.8,
+      "importance": 8.5,
       "published": "2026-12-17T00:00:00.000Z"
     },
     {
@@ -331,7 +331,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-17T10:40:34.000Z"
     },
     {
@@ -356,7 +356,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50948647",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-17T00:00:00.000Z"
     },
     {
@@ -378,8 +378,169 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50957839",
-      "importance": 7.7,
+      "importance": 8.4,
       "published": "2026-12-17T00:00:00.000Z"
+    },
+    {
+      "id": "running-node-js-26-one-bad-piece-of-json-can-take-over-your",
+      "title": "Running Node.js 26? One bad piece of JSON can take over your server",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "authors": [
+        "Node.js"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this now if any service uses Node.js 26. Versions 24 and 22 aren't affected.",
+      "summary": "Almost every web service reads JSON from strangers, which makes this one serious. In Node.js 26, a deeply nested, broken document can damage memory inside V8, the engine Node uses. Your code sees an ordinary `SyntaxError`, so catching errors doesn't help. An attacker without a login can crash the process, and the project has seen a demonstration of running code on the server.\n\nThe fix is in 26.15.1, which came out as a normal release before the full danger was known. If you skipped it as routine, install it now. Run `node --version` on servers, in containers and in build images. The team apologised for the timing so close to the holidays, and said waiting would have been worse. The bug's number is CVE-2026-143945.",
+      "gist": "Update to 26.15.1: earlier 26 releases have a critical memory bug in JSON.parse().",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 10
+      },
+      "importance": 8.7,
+      "published": "2026-12-17T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "phps-shell-escaping-can-miss-a-dangerous-character-when-old",
+      "title": "PHP's shell escaping can miss a dangerous character when old text encodings are in use",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+      "authors": [
+        "PHP"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this if a PHP app passes user input to escapeshellcmd() or to the last argument of mail().",
+      "summary": "`escapeshellcmd()` is meant to make text safe before it goes to a shell. It reads characters according to the server's locale. In encodings such as GBK or Big5, one character can be two bytes long, and the second byte may be the same as a pipe. PHP sees one harmless character and copies it. The shell reads bytes, sees the pipe, and runs what follows.\n\nIt can also happen when PHP and the shell use different encodings, and Windows has a variant of its own. On POSIX systems you're less exposed if PHP keeps its default locale, but the shell's environment counts too. Update PHP, then look for every place where input reaches `mail()`'s fifth argument or a shell. The safest fix is to avoid building commands from user input at all. This is CVE-2026-128988.",
+      "gist": "With an encoding such as GBK, a pipe character can hide inside another character and get through.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50936130",
+      "importance": 8.7,
+      "published": "2026-12-17T14:22:02.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "tuning-postgres-18-and-19-five-things-that-changed-since-you",
+      "title": "Tuning Postgres 18 and 19: five things that changed since you learned it",
+      "url": "https://pganalyze.com/blog/postgresql-best-practices",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "columns",
+      "whyRead": "Read this if you still tune Postgres by shared_buffers and work_mem alone, or you've just upgraded.",
+      "summary": "For years, the list of settings to check in Postgres hardly changed. Versions 18 and 19 change it. Postgres can now have many disk reads under way at once, handled by worker processes or by io_uring on Linux. That brings new settings and new waits to watch. In Postgres 19, JIT is off by default. `effective_io_concurrency` now begins at 16 instead of 1.\n\nHosted services make choices of their own. Amazon RDS runs Postgres 18 with the new reads switched off, and Aurora turned off parallel query, so check what you really have. The article covers five practices, among them UUIDv7 keys, a B-tree feature that may let you drop an index, and `REPACK` for bloated tables. Each comes with a way to check your own database. It's from a company that sells Postgres monitoring.",
+      "gist": "Reads can now happen in parallel in the background, and several defaults are different.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.3,
+      "published": "2026-12-17T12:00:00.000Z"
+    },
+    {
+      "id": "what-postgres-19s-self-adjusting-read-workers-do-shown-on-a",
+      "title": "What Postgres 19's self-adjusting read workers do, shown on a table with 500 million rows",
+      "url": "https://cloud.google.com/blog/products/databases/postgresql-19-now-available-on-cloud-sql/",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "outlier",
+      "whyRead": "Read this if you want to see the new I/O settings of Postgres 19 at work before you touch them.",
+      "summary": "Postgres 18 added background workers that read from disk ahead of a query, but you had to choose how many. Postgres 19 adjusts the number itself, between `io_min_workers` and `io_max_workers`. This article from Google Cloud shows the effect with a scan of a table with 500 million rows.\n\nWith a maximum of 8, the query waited for the disk only 17 times in 512,300 operations. With 4, it waited 2,275 times, and the total wait went from 285 ms to 831 ms. So the upper limit is worth setting to match your cores and storage. The article also covers cleaning up tables in parallel and the changes to monitoring and security. It announces a preview on Cloud SQL, but the settings are standard Postgres. Test your own load, as a single scan isn't a busy database.",
+      "gist": "With 8 workers, a large scan had to stop and wait 17 times. With 4 workers, it was 2,275.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.4,
+      "published": "2026-12-17T17:00:00.000Z"
+    },
+    {
+      "id": "go-1-28-is-nearly-here-faster-builds-simd-for-everyone-and-a",
+      "title": "Go 1.28 is nearly here: faster builds, SIMD for everyone and a memory profile that matches reality",
+      "url": "https://go.dev/doc/go1.28",
+      "authors": [
+        "Go"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "engineering",
+      "art": "smaller",
+      "whyRead": "Read this if you write Go and want to try your code before the release in February 2027.",
+      "summary": "The release candidate of Go 1.28 is out, with draft notes. In the language, you can leave out the type of a composite literal where Go can work it out, which removes a lot of repetition. Builds are typically 20% faster and take less disk space.\n\nFor programs that need speed, there are new SIMD APIs: a portable one that adapts to the processor, and others for a specific architecture. `sync.Counter` counts without threads getting in each other's way. A new profile shows the memory a whole process uses, and not only the heap, which helps when a container is killed for reasons the heap doesn't explain. The HTTP client's connection pool has been rewritten, so test services that make many requests. Go also adds more post-quantum cryptography. The notes are still a draft.",
+      "gist": "Builds are typically about 20% faster, and object files are roughly 20% smaller.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50938897",
+      "importance": 8.9,
+      "published": "2026-12-17T17:08:18.000Z"
+    },
+    {
+      "id": "pytorch-2-16-twice-as-fast-attention-on-macs-and-encrypted-t",
+      "title": "PyTorch 2.16: twice as fast attention on Macs, and encrypted traffic between machines",
+      "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you train on Apple silicon, or across several machines on a shared network.",
+      "summary": "PyTorch 2.16 moves several operations on Apple silicon to native Metal kernels, and attention is about 2 times faster than before. People who experiment on a laptop get that by updating.\n\nFor training on many machines, you can now turn on TLS for the traffic that sets up and runs a job. It's off by default, which is worth knowing if you share a network. FSDP2 uses less memory when training mixture-of-experts models. Serving gets compilation ahead of time, so a model can start with its kernels already built. There are packages for CUDA 13.5 and ROCm 10.2, and better support for AMD and Intel GPUs. The post is a long list by project, so look for your hardware first.",
+      "gist": "Attention, LSTM and FFT now run on native Metal code on Apple chips.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-17T17:45:48.000Z"
+    },
+    {
+      "id": "swift-gets-full-official-support-for-building-mcp-servers-an",
+      "title": "Swift gets full official support for building MCP servers and clients",
+      "url": "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if you want an iPhone or Mac app to offer tools to AI agents, or to use them.",
+      "summary": "MCP is the common way for AI agents to use outside tools. The Swift SDK has reached 1.0 and Tier 1, which puts it beside TypeScript, Python, C#, Go, Rust and Ruby. In practice, it passes all conformance tests and will support each new version of the spec by the day it's released. The team promises to look at reports within two business days and fix critical bugs within a week.\n\nIt follows the 2026-07-28 spec, in which a server no longer needs a session. A server can also ask the client for more input in the middle of a request, and say how long a result stays valid. The same handler works for older clients. The SDK is maintained together with Apple and runs on Linux too, so it can also serve a backend written in Swift.",
+      "gist": "Version 1.0 of the Swift SDK covers the whole stable spec, on Linux and every Apple platform.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 7.4,
+      "published": "2026-12-17T09:00:00.000Z"
     }
   ]
 }

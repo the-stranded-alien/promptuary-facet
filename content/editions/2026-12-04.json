@@ -21,7 +21,7 @@
         "novelty": 8,
         "utility": 8
       },
-      "importance": 7,
+      "importance": 7.7,
       "published": "2026-12-04T00:00:00.000Z"
     },
     {
@@ -45,7 +45,7 @@
         "novelty": 7,
         "utility": 9
       },
-      "importance": 6.9,
+      "importance": 6.2,
       "published": "2026-12-03T20:38:31.000Z",
       "tags": [
         "security"
@@ -75,7 +75,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50759957",
-      "importance": 8.6,
+      "importance": 9.3,
       "published": "2026-12-03T21:17:52.000Z",
       "tags": [
         "security"
@@ -105,7 +105,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50758376",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-04T09:15:31.000Z",
       "tags": [
         "security"
@@ -132,7 +132,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50764475",
-      "importance": 7.9,
+      "importance": 7.2,
       "published": "2026-12-04T14:00:01.000Z",
       "tags": [
         "security"
@@ -159,7 +159,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50765700",
-      "importance": 7.4,
+      "importance": 8.1,
       "published": "2026-12-04T00:00:00.000Z"
     },
     {
@@ -181,7 +181,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50751083",
-      "importance": 7.3,
+      "importance": 8,
       "published": "2026-12-03T19:24:34.000Z"
     },
     {
@@ -203,7 +203,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50762625",
-      "importance": 7.9,
+      "importance": 8.6,
       "published": "2026-12-04T16:03:19.000Z"
     },
     {
@@ -224,8 +224,175 @@
         "novelty": 5,
         "utility": 7
       },
-      "importance": 5.9,
+      "importance": 6.6,
       "published": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "android-18s-first-beta-is-here-with-memory-limits-for-backgr",
+      "title": "Android 18's first beta is here, with memory limits for background services",
+      "url": "https://developer.android.com/blog/posts/the-first-beta-of-android-18",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you ship an Android app, because this is the yearly release that can break things.",
+      "summary": "Android 18 is API level 38 and the year's major SDK release, so it includes behaviour changes that can break apps. The first beta sets a soft memory limit for background services in each process. All apps also get a new MessageQueue that works without locks, and the runtime now collects garbage on a time basis by default.\n\nThe Photo Picker gains a camera tile, and work on desktop windows and other screen sizes continues. New betas should arrive about every two weeks, to a supported Pixel or a 64-bit emulator image. Google aims for platform stability in February, with final SDK and NDK APIs. That's the point to finish testing, but services that hold a lot of memory are worth checking now.",
+      "gist": "Android 18 Beta 1 adds soft memory limits per process, and final APIs are planned for February.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 8.1,
+      "published": "2026-12-04T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "refresh-the-page-and-the-agents-answer-is-gone-heres-how-to",
+      "title": "Refresh the page and the agent's answer is gone. Here's how to keep it",
+      "url": "https://neon.com/blog/rethinking-streaming-for-agents",
+      "authors": [
+        "Sam Willis"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you stream model output to a browser and have had bug reports about lost replies.",
+      "summary": "Most apps stream a model's reply through one open HTTP response. While it's running, that connection is the only place the text exists. A refresh, a move from Wi-Fi to mobile data, a sleeping laptop or a deploy closes it. The browser can't ask for the rest, and the server has nothing saved to send again.\n\nThat was fine for short chats. An agent that works for five minutes needs more. The article's answer is to store output as it's written, so any tab or device can pick up at the point it reached. ChatGPT and Claude do something similar with storage of their own. Neon shows a demo with code, built on Durable Streams. It's Neon's own approach, so read it for the problem and the pattern even if you choose another tool.",
+      "gist": "A single HTTP response is the only copy of a streaming answer, so a dropped connection loses it.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 8.3,
+      "published": "2026-12-04T12:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "four-ways-to-stop-ai-functions-in-sql-from-running-up-a-bill",
+      "title": "Four ways to stop AI functions in SQL from running up a bill",
+      "url": "https://docs.getdbt.com/blog/ai-function-guardrails",
+      "authors": [
+        "dbt Labs"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "smaller",
+      "whyRead": "Read this before you put an AI function in a model that runs in development, in CI and every night.",
+      "summary": "Warehouses now let you classify or summarise text from SQL. It looks like any other function, but you pay for each token, and the same rows are often processed again in development, then in CI, then every day in production. The post estimates 4 million tokens, perhaps $10 to $12, to label 50,000 tweet-length reviews once. The same number of support tickets could cost one or two orders of magnitude more.\n\nIt gives four habits: sample the data in development and CI, estimate the total before you deploy, process only new rows, and block accidental full rebuilds. All of them use standard dbt features. The examples use Snowflake's functions, but the reasoning fits any warehouse that charges by the token.",
+      "gist": "Calling an AI function on every row, in every run, is easy to write and easy to overspend on.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-04T00:00:00.000Z"
+    },
+    {
+      "id": "one-number-links-fine-tuning-and-reinforcement-learning-and",
+      "title": "One number links fine-tuning and reinforcement learning, and removes the need for worked answers",
+      "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+      "authors": [
+        "Google Research"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you train reasoning models and don't have clean examples of step-by-step reasoning.",
+      "summary": "Reasoning models are usually trained in two stages: first on worked examples, then with rewards for right answers. The second stage stalls if the model almost never succeeds at first, and worked examples can be hard to get for robots, app use or chemistry.\n\nGoogle Research describes a family of losses with one setting, called commitment, between 0 and 1. At 0 it's plain reinforcement learning. At 1 it maximises the chance of the right answer while leaving the reasoning free. The direction of learning is the same everywhere on the scale, and only the weight given to each example changes. Set high enough, a model can learn to reason from questions and answers alone. The experiments cover only answering text questions, so the harder areas are a hope, not a result.",
+      "gist": "Google Research trains a model to reason from question and answer pairs alone, using one setting.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 7.9,
+      "published": "2026-12-04T16:05:00.000Z"
+    },
+    {
+      "id": "what-the-post-quantum-warning-means-for-a-supabase-project-a",
+      "title": "What the post-quantum warning means for a Supabase project, and what to leave alone",
+      "url": "https://supabase.com/blog/post-quantum-cryptography-and-your-supabase-project",
+      "authors": [
+        "Supabase"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "wall",
+      "whyRead": "Read this if you saw the December 2 warning about cryptography and wondered whether to change something today.",
+      "summary": "After the US government urged a faster move to post-quantum cryptography, Supabase sorted its own services into what's protected and what isn't. Its web APIs already agree keys with a hybrid method that resists quantum attacks, when the client supports it. Direct Postgres connections and the poolers use ordinary TLS for now.\n\nWhat you can do is short. Keep browsers, runtimes and client libraries up to date. For direct connections, test your clients and then enforce TLS with `sslmode=verify-full`. Tokens are still signed with P-256 by default, one of the algorithms that NIST plans to deprecate after 2030, and Supabase says it's working on that second. The table is about Supabase, but its two questions suit any stack: is the connection private, and can a signature be trusted?",
+      "gist": "Nothing has to change right away: keep clients current, and turn on full TLS checks for Postgres.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-04T07:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "agent-teams-often-fail-to-use-the-advantage-a-task-gives-the",
+      "title": "Agent teams often fail to use the advantage a task gives them",
+      "url": "https://research.snorkel.ai/thoughts/agent-swarms-task-structure/",
+      "authors": [],
+      "source": "blogs",
+      "type": "research",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this before you pay for a swarm of agents, to judge whether your task suits one.",
+      "summary": "Some studies find that groups of agents beat one agent, and others find the opposite. Snorkel's researchers looked at the task as the reason. They list traits that should help a team, such as parts that can be solved in parallel, answers that gain from cross-checking, and problems where several approaches are worth trying.\n\nThey then chose five science tasks from a benchmark and looked at whether swarms made use of those traits. Their results suggest that they often can't, and they argue that models need more practice on tasks that reward working together. For now, a task that looks made for a team may still go better with one agent. It's a small study with five tasks, and the traits come from reading the task descriptions, not from measurements.",
+      "gist": "Snorkel asked which tasks should favour teams of agents, and found the teams often don't benefit.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.4,
+      "published": "2026-12-04T18:18:44.000Z"
+    },
+    {
+      "id": "jujutsu-0-48-lets-bookmarks-move-backwards-and-makes-workspa",
+      "title": "Jujutsu 0.48 lets bookmarks move backwards, and makes workspaces safer to start",
+      "url": "https://github.com/jj-vcs/jj/releases/tag/v0.48.0",
+      "authors": [],
+      "source": "github",
+      "type": "release",
+      "topic": "tools",
+      "art": "tree",
+      "whyRead": "Read this if you use jj, because two everyday commands now behave differently.",
+      "summary": "Jujutsu, or jj, is a version control system that works with Git repositories. In 0.48, `jj bookmark set` and `jj bookmark move` go backwards or sideways with a warning, where they used to stop unless you passed `--allow-backwards`. Scripts that relied on that refusal need another check.\n\n`jj workspace add` now starts from the closest commit that can't be changed, not from the parents of your current work. Pass `-r @-` for the old behaviour. `jj git push` checks more commits for conflicts, empty descriptions and private marks before they leave your machine. You can also colour the lines of the log graph, though no colours are set by default. `jj git clone` follows the hash format of the remote, so SHA-256 repositories work without a flag.",
+      "gist": "jj bookmark set and move now go backwards with a warning, instead of refusing.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 6.6,
+      "published": "2026-12-03T19:08:55.000Z",
+      "tags": [
+        "breaking"
+      ]
     }
   ]
 }

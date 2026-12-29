@@ -1,0 +1,142 @@
+{
+  "day": "2026-12-22",
+  "at": "2026-12-22T18:30:00.000Z",
+  "offered": {
+    "openai": 1,
+    "google-research": 1,
+    "mistral": 1,
+    "bair": 1,
+    "google-developers": 2,
+    "kimi": 1,
+    "ai21": 1,
+    "sakana": 1,
+    "apple-ml": 1,
+    "amazon-science": 1,
+    "metr": 3,
+    "warp": 1,
+    "exa": 1,
+    "vllm": 1,
+    "fireworks": 1,
+    "baseten": 2,
+    "qdrant": 1,
+    "github-changelog": 4,
+    "kubernetes": 1,
+    "docker": 3,
+    "discord": 1,
+    "vercel": 5,
+    "duckdb": 1,
+    "simon-willison": 2,
+    "latent-space": 2,
+    "raschka": 2,
+    "aws-ml": 5,
+    "databricks": 1,
+    "honeycomb": 1,
+    "fastly": 1,
+    "lyft": 4,
+    "temporal": 1,
+    "martin-fowler": 1,
+    "sean-goedecke": 1,
+    "hillel-wayne": 1,
+    "socket": 1,
+    "chainguard": 1,
+    "krebs": 1,
+    "techcrunch-ai": 7,
+    "ieee-spectrum": 1,
+    "mit-news": 1,
+    "hf-papers": 5,
+    "show-hn": 8,
+    "hacker-news": 34
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "a-poisoned-pymilvus-release-steals-cloud-and-ai-keys-as-soon",
+      "source": "socket",
+      "url": "https://socket.dev/blog/pymilvus-compromise",
+      "because": "An active attack on a common package, with clear steps.",
+      "impact": 9,
+      "importance": 8.5,
+      "also": []
+    },
+    {
+      "id": "qdrant-1-21-builds-its-search-index-five-to-eight-times-fast",
+      "source": "qdrant",
+      "url": "https://qdrant.tech/blog/qdrant-1.21.x/",
+      "because": "Shortens a slow job that everyone with vector search has.",
+      "impact": 6,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "make-kubectl-safer-for-yourself-without-breaking-anyones-scr",
+      "source": "kubernetes",
+      "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+      "because": "A small file that prevents expensive mistakes.",
+      "impact": 5,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "22-new-tools-check-the-same-thing-faster-the-authors-challen",
+      "source": "hillel-wayne",
+      "url": "https://buttondown.com/hillelwayne/archive/my-challenge-to-everyone-making-tla-model-checkers/",
+      "because": "A sharp observation about what AI makes easy, and what it doesn't.",
+      "impact": 5,
+      "importance": 6.5,
+      "also": []
+    },
+    {
+      "id": "edit-markdown-together-on-your-own-server-with-ai-agents-all",
+      "source": "show-hn",
+      "url": "https://github.com/mr-karan/paraph",
+      "because": "A careful design for people and agents who share documents.",
+      "impact": 6,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "bosch-opens-its-heat-pumps-to-your-own-software-even-without",
+      "source": "hacker-news",
+      "url": "https://developer.bosch-homecomfortgroup.com/",
+      "because": "An official, local way to control a device many homes have.",
+      "impact": 5,
+      "importance": 8.2,
+      "also": []
+    },
+    {
+      "id": "is-it-still-worth-learning-to-code-sebastian-raschkas-short",
+      "source": "raschka",
+      "url": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
+      "because": "A thoughtful reply to a question many beginners ask.",
+      "impact": 4,
+      "importance": 5.3,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "kimi",
+      "title": "Kimi K3.2 Flash Tech Blog: Cost-Efficient and Fast AI",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "reason": "This model already has a story on 24 December."
+    },
+    {
+      "source": "raschka",
+      "title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
+      "url": "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
+      "reason": "A podcast episode, with little to read on the page."
+    },
+    {
+      "source": "docker",
+      "title": "How to Sandbox Claude Code: Run It Unattended, Safely",
+      "url": "https://www.docker.com/blog/how-to-sandbox-claude-code/",
+      "reason": "The page gave us a list of other posts, not the article."
+    },
+    {
+      "source": "show-hn",
+      "title": "600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+      "url": "https://mesmer.tools/free-tools/tts-generator",
+      "reason": "The page is a list of tools, with little about the model itself."
+    }
+  ]
+}

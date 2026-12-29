@@ -1,0 +1,57 @@
+{
+  "day": "2026-12-25",
+  "at": "2026-12-25T18:30:00.000Z",
+  "offered": {
+    "github-changelog": 1,
+    "ruby": 1,
+    "rails": 1,
+    "vercel": 2,
+    "simon-willison": 4,
+    "latent-space": 1,
+    "murat": 1,
+    "techcrunch-ai": 1,
+    "hf-papers": 5,
+    "show-hn": 5,
+    "hacker-news": 25
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "freenet-1-0-a-web-of-apps-that-need-no-servers-and-belong-to",
+      "source": "hacker-news",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "because": "A real, running alternative to how the web works today.",
+      "impact": 6,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "proving-that-fast-real-world-rust-code-does-what-the-design",
+      "source": "murat",
+      "url": "https://muratbuffalo.blogspot.com/2026/12/reflex-verifying-real-world-distributed.html",
+      "because": "A clear guide to a result that brings proofs closer to daily work.",
+      "impact": 5,
+      "importance": 7.1,
+      "also": []
+    },
+    {
+      "id": "kiri-a-small-mac-editor-that-opens-a-log-of-many-gigabytes-a",
+      "source": "show-hn",
+      "url": "https://github.com/ErikHellman/kiri/",
+      "because": "A focused tool for a job that everyone who writes code has.",
+      "impact": 5,
+      "importance": 7.7,
+      "also": []
+    },
+    {
+      "id": "draw-pixel-art-and-animations-in-the-browser-or-let-your-ai",
+      "source": "show-hn",
+      "url": "https://microsprite.com/",
+      "because": "An easy start for people who make games or like to draw.",
+      "impact": 4,
+      "importance": 7.3,
+      "also": []
+    }
+  ],
+  "passed": []
+}

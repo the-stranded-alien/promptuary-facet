@@ -22,7 +22,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50740554",
-      "importance": 9.2,
+      "importance": 8.5,
       "published": "2026-12-02T00:00:00.000Z",
       "tags": [
         "security",
@@ -54,7 +54,7 @@
         "novelty": 7,
         "utility": 8
       },
-      "importance": 5.3,
+      "importance": 6,
       "published": "2026-12-01T18:59:25.000Z",
       "tags": [
         "reliability"
@@ -78,7 +78,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.6,
+      "importance": 7.3,
       "published": "2026-12-02T00:00:00.000Z",
       "plain": {
         "title": "Is using AI bad for you? It depends how",
@@ -105,7 +105,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50723511",
-      "importance": 7.7,
+      "importance": 7,
       "published": "2026-12-02T00:40:17.000Z",
       "tags": [
         "security"
@@ -129,7 +129,7 @@
         "novelty": 7,
         "utility": 4
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-02T18:00:15.000Z",
       "tags": [
         "security"
@@ -155,7 +155,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-02T00:00:00.000Z",
       "tags": [
         "reliability"
@@ -179,7 +179,7 @@
         "novelty": 6,
         "utility": 8
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-02T08:00:00.000Z"
     },
     {
@@ -202,7 +202,7 @@
         "novelty": 5,
         "utility": 7
       },
-      "importance": 5.3,
+      "importance": 4.6,
       "published": "2026-12-02T16:00:00.000Z",
       "plain": {
         "title": "Instagram gets stricter about fake-looking-real pictures",
@@ -231,7 +231,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50796259",
-      "importance": 6.8,
+      "importance": 6.1,
       "published": "2026-12-02T15:17:48.000Z",
       "tags": [
         "security"
@@ -257,7 +257,7 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 5.3,
+      "importance": 4.6,
       "published": "2026-12-02T14:00:00.000Z"
     },
     {
@@ -279,8 +279,177 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50724381",
-      "importance": 7.1,
+      "importance": 7.8,
       "published": "2026-12-02T02:50:06.000Z"
+    },
+    {
+      "id": "next-js-16-5-compiles-from-cold-about-four-times-faster-and",
+      "title": "Next.js 16.5 compiles from cold about four times faster, and can upgrade itself in CI",
+      "url": "https://nextjs.org/blog/next-16-5",
+      "authors": [
+        "Vercel"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if you run Next.js, especially with slow builds or memory limits in your build containers.",
+      "summary": "The main gain is in Turbopack. Vercel measured its own dashboard on a 30-core machine: a cold compile went from 183 seconds in 16.4.6 to 44 seconds, with 38% less memory and a 14% smaller disk cache. Old cache files are now cleaned up by default. Cold starts matter more now because coding agents often work from a fresh checkout.\n\nFunctions marked `'use cache: remote'` can reuse results from an earlier deployment when their code hasn't changed. `next build --analyze` makes a bundle report from the real production build, and `next upgrade --ci` sets up a workflow where a coding agent opens the upgrade pull request. Two parts are experimental: a safer image optimizer that runs in a sandbox, and Route Handlers written in Go. The speed figures are Vercel's, on one large app.",
+      "gist": "On Vercel's dashboard, a cold compile fell from 183 to 44 seconds and used 38% less memory.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 8.3,
+      "published": "2026-12-02T18:00:00.000Z"
+    },
+    {
+      "id": "kotlin-2-5-0-kotlin-wasm-is-stable-and-swift-export-reaches",
+      "title": "Kotlin 2.5.0: Kotlin/Wasm is stable, and Swift export reaches beta",
+      "url": "https://blog.jetbrains.com/kotlin/2026/12/kotlin-2-5-0-released/",
+      "authors": [
+        "Aleksandra Epanchintseva"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "engineering",
+      "art": "layers",
+      "whyRead": "Read this if you write Kotlin for more than Android and are deciding what's safe to use in production.",
+      "summary": "Kotlin 2.5.0 marks Kotlin/Wasm as stable, so web targets built on it come with the project's usual promises. In the language itself, destructuring by name is stable in its only-syntax mode, and so is a checker that warns when a function's return value is ignored.\n\nSwift export, which lets iOS code call Kotlin more naturally, moves to beta with a new DSL. The release also supports Java 28, adds an es2020 target for JavaScript and brings a new publication format for multiplatform libraries. To update, get the latest IntelliJ IDEA or Android Studio and change the version in your build scripts. The post is only a list of highlights, so check the full notes before upgrading a multiplatform library.",
+      "gist": "Kotlin/Wasm is now stable, and version 2.5.0 adds a check for return values you forgot to use.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-02T12:15:24.000Z"
+    },
+    {
+      "id": "see-what-your-coding-agents-did-grafana-labs-open-sources-ag",
+      "title": "See what your coding agents did: Grafana Labs open-sources agento11y",
+      "url": "https://grafana.com/blog/agento11y-open-source-safety-and-observability-for-local-coding-agents-by-grafana-labs/",
+      "authors": [
+        "Ivana Huckova"
+      ],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you couldn't say which commands your coding agents ran last week, or what they cost.",
+      "summary": "Claude Code, Codex, Cursor, Copilot and Pi all read files and run shell commands, but each keeps its history in a different format and folder. agento11y is an open source command line tool that plugs into the agents you already use. It records sessions locally and opens a local app that shows usage, cost, tokens, tools, skills and MCP servers.\n\nIt also has guardrails that catch risky actions before they happen. Grafana Labs says nothing leaves your machine unless you choose to send it. The post points to GitGuardian's finding that 3.2% of public commits assisted by Claude Code leaked a secret, compared with 1.5% across public GitHub commits generally. That shows why people worry, not that this tool fixes it: the post doesn't measure how much its guardrails catch.",
+      "gist": "agento11y records sessions from Claude Code, Cursor, Codex and others on your own machine.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 8.3,
+      "published": "2026-12-02T17:03:57.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "every-step-was-safe-to-retry-and-the-customer-was-still-char",
+      "title": "Every step was safe to retry, and the customer was still charged three times",
+      "url": "https://temporal.io/blog/idempotent-workflows-temporal",
+      "authors": [
+        "Temporal"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if you use idempotency keys in any workflow engine, and check which layer creates yours.",
+      "summary": "A checkout has three steps: reserve stock, charge the card, send the receipt. Each one passes an idempotency key, so a retry of that step is safe. Then the receipt step fails, the whole workflow is started again, and every step gets a new key. The payment provider sees a new charge.\n\nThe lesson is that a key only protects the layer that created it. The fix in Temporal is to use a business ID, such as the order number, as the workflow's ID, and to build every step's key from it. A second run, a reset or a duplicate start then sends the same key as before. The code is TypeScript for Temporal, but the mistake is just as easy to make with queues, cron jobs or a homemade retry loop.",
+      "gist": "Keys made fresh in each run don't protect you when the whole workflow runs again.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-02T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "tinygo-0-45-runs-on-the-new-esp32-p4-and-gets-a-much-fuller",
+      "title": "TinyGo 0.45 runs on the new ESP32-P4 and gets a much fuller reflect package",
+      "url": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0",
+      "authors": [
+        "TinyGo"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "engineering",
+      "art": "smaller",
+      "whyRead": "Read this if you'd like to write Go for microcontrollers, or stopped last time because a library needed reflection.",
+      "summary": "TinyGo compiles Go for microcontrollers and WebAssembly. Version 0.45 fills in much of the `reflect` package: you can create types while running, call functions and methods by value, and use channels. That matters because many ordinary Go libraries depend on it. The compiler builds faster and keeps more values on the stack.\n\nOn the hardware side there's first support for the ESP32-P4, a scheduler that uses both cores of the original ESP32, and extra memory on several ESP32 and Pico boards. The ESP32-C6 gains WiFi, and there are new boards from Waveshare, Elecrow and Adafruit, plus the Arduino Nano R4. It now needs Go 1.26 or newer, so update your toolchain first. The ESP32-P4 support is described as initial.",
+      "gist": "TinyGo's biggest release so far has more than 560 commits, new boards and better escape analysis.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50724771",
+      "importance": 8,
+      "published": "2026-12-02T03:49:59.000Z"
+    },
+    {
+      "id": "warpspec-checks-tla-designs-on-a-graphics-card-up-to-4-600-t",
+      "title": "Warpspec checks TLA+ designs on a graphics card, up to 4,600 times faster",
+      "url": "https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/",
+      "authors": [
+        "Praveen Perera"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this if you've given up on checking a design because the run took hours.",
+      "summary": "TLA+ lets you describe a distributed protocol and have a checker walk through every state it can reach. The standard checker, TLC, interprets the spec with values of any shape, which is flexible and slow. Warpspec compiles the spec into a small Rust state machine that packs each state into a few integers, then searches on an NVIDIA GPU or on all CPU cores.\n\nOn one commit protocol with 1.36 billion states, TLC with 24 workers took 4 hours 40 minutes, the CPU version 74.9 seconds and the GPU 3.65 seconds. The author treats any difference from TLC's state counts as a bug. It prints failures in TLC's own format and is open source under Apache 2.0. The times are the author's own, TLC's include more than the search itself, and states must fit a fixed size, so not every spec will work.",
+      "gist": "A check that took TLC 4 hours 40 minutes finished in 3.65 seconds on an RTX 5090.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50730725",
+      "importance": 8.3,
+      "published": "2026-12-02T15:51:19.000Z"
+    },
+    {
+      "id": "shopify-made-delivery-predictions-almost-four-times-faster-b",
+      "title": "Shopify made delivery predictions almost four times faster by not asking the same question twice",
+      "url": "https://shopify.engineering/treewalker",
+      "authors": [
+        "Shopify"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "tree",
+      "whyRead": "Read this if you score tree models under a tight time limit, or like finding work a program repeats.",
+      "summary": "To predict when a parcel arrives, Shopify asks a tree model about each possible day. The weight, carrier and address stay the same while only the date changes, yet a normal engine walks every tree again for each day. At checkout this happens for several shipping methods at once, inside a small time budget.\n\nTreeWalker is Shopify's own engine, written in Rust. It makes the decisions on fixed facts once and shares them, and reuses tests that appear in several trees. In internal measurements it was 3.96 times faster than the current evaluator with the same trees and the same results. The article starts from how a single decision tree works, so it's easy to follow. The gain depends on having many related rows, so a model that scores unrelated items would see less.",
+      "gist": "TreeWalker scores the same model 3.96 times faster by sharing decisions across dates and trees.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.9,
+      "published": "2026-12-02T14:22:05.000Z"
     }
   ]
 }

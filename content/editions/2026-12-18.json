@@ -54,7 +54,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50960304",
-      "importance": 9.1,
+      "importance": 8.4,
       "published": "2026-12-18T00:00:00.000Z",
       "tags": [
         "breaking"
@@ -79,7 +79,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50953345",
-      "importance": 8.9,
+      "importance": 9.6,
       "published": "2026-12-18T16:15:01.000Z"
     },
     {
@@ -101,7 +101,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50953208",
-      "importance": 8.4,
+      "importance": 9.1,
       "published": "2026-12-18T08:00:00.000Z",
       "plain": {
         "title": "ChatGPT can watch through your camera and talk you through a job",
@@ -128,7 +128,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50942178",
-      "importance": 8.1,
+      "importance": 7.4,
       "published": "2026-12-17T19:30:00.000Z",
       "tags": [
         "security"
@@ -179,7 +179,7 @@
         "novelty": 5,
         "utility": 9
       },
-      "importance": 6.3,
+      "importance": 5.6,
       "published": "2026-12-18T00:00:00.000Z"
     },
     {
@@ -200,7 +200,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-18T08:00:00.000Z",
       "tags": [
         "security"
@@ -225,7 +225,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50965110",
-      "importance": 7.8,
+      "importance": 8.5,
       "published": "2026-12-18T00:00:00.000Z",
       "plain": {
         "title": "How a blind programmer hears and pictures code",
@@ -252,7 +252,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50961089",
-      "importance": 7.8,
+      "importance": 8.5,
       "published": "2026-12-18T12:00:00.000Z",
       "tags": [
         "security"
@@ -277,7 +277,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50947421",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-18T05:40:48.000Z"
     },
     {
@@ -298,7 +298,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 5.9,
+      "importance": 6.6,
       "published": "2026-12-17T21:00:00.000Z"
     },
     {
@@ -344,8 +344,227 @@
         "novelty": 5,
         "utility": 6
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-17T22:16:36.000Z"
+    },
+    {
+      "id": "uv-0-14-stores-each-python-package-once-however-many-indexes",
+      "title": "uv 0.14 stores each Python package once, however many indexes it came from",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+      "authors": [
+        "Astral"
+      ],
+      "source": "github",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you use uv, above all in CI or on machines where its cache has grown large.",
+      "summary": "uv used to keep a separate copy of a package for every index it came from. In 0.14.0 it stores one, identified by its contents, and on file systems with hard links it can share identical files between packages too. You don't have to clear anything. Old entries stay as they are, and only new ones are shared.\n\nThe release marks many changes as breaking, though the team expects most people to upgrade without doing anything. One to know about: uv now refuses packages that contain two entries for the same path, even when they're identical. If a dependency fails for that reason, tell its maintainer. There's an environment variable that switches the check off for a while, but its name includes the word INSECURE for good reason.",
+      "gist": "The cache now goes by a package's contents, so identical files can be shared.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.6,
+      "published": "2026-12-17T22:59:47.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "test-your-coding-agents-with-work-your-team-has-already-done",
+      "title": "Test your coding agents with work your team has already done",
+      "url": "https://www.warp.dev/blog/how-to-eval-your-coding-agents",
+      "authors": [
+        "Warp"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this before you let an agent work unwatched or merge its own changes.",
+      "summary": "People used to watch a coding agent at every step. As agents run on schedules and even merge their own work, you need another way to know they're good enough. This guide shows how to build a set of tests from your own past work, not from a public benchmark.\n\nAn eval is a real task, run in a controlled place and graded against clear rules. Merged pull requests are the easiest source. Grade first with things that can't argue, such as builds, linters and tests, and use a model as a judge only for quality. Then change one thing at a time in your agent's setup and compare. Warp describes gains in code review, risk checks and writing specs. It sells tools for this, but you can begin with ten old pull requests and a script.",
+      "gist": "Finished pull requests make good test tasks, because you know what the right answer looked like.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 7.9,
+      "published": "2026-12-17T18:30:00.000Z"
+    },
+    {
+      "id": "smaller-gifs-that-still-open-everywhere-from-a-new-encoder",
+      "title": "Smaller GIFs that still open everywhere, from a new encoder",
+      "url": "https://github.com/jordanful/supergif",
+      "authors": [
+        "jordanful"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if you put GIFs in documentation or chats and keep running into size limits.",
+      "summary": "The GIF format is old, but it plays almost anywhere. Supergif is a new encoder, written in Rust, that makes ordinary GIF files. As it chooses the colour of each pixel, it considers how well the choice will compress. It also makes a palette for each scene, and reuses parts of the last frame that haven't changed.\n\nThe project compared it with gifski, FFmpeg and gifsicle. One five-second sunset came to 3.42 MB against 4.54 MB. A single setting, `--rate`, trades detail for size. On a Mac or Linux you can install it with Homebrew. It needs FFmpeg and Python, and about 1.5 GB of temporary space for each minute of small video, so use short clips. If your readers' browsers allow video, a video file will still be much smaller.",
+      "gist": "In tests on 11 clips, Supergif's files were 26 to 32% smaller at similar quality.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50950997",
+      "importance": 7.9,
+      "published": "2026-12-18T13:13:40.000Z",
+      "plain": {
+        "title": "Make smaller GIFs with this free tool",
+        "whyRead": "Read this if your GIFs are too big to send or upload.",
+        "summary": "Supergif turns a short video into a GIF that is about a quarter smaller than other tools make, with similar quality. The GIFs open anywhere, like any other.\n\nYou use it by typing a command, on a Mac or Linux computer. Keep your clips short, because it needs a lot of free disk space while it works."
+      }
+    },
+    {
+      "id": "an-error-message-for-an-agent-should-name-the-next-command",
+      "title": "An error message for an agent should name the next command",
+      "url": "https://www.langchain.com/blog/building-a-cli-for-coding-agents",
+      "authors": [
+        "LangChain"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you build a command line tool and agents have started to use it.",
+      "summary": "LangChain made its LangSmith tool for engineers. Now coding agents send most of its traffic. The team watched where they got stuck and rebuilt it around what an agent needs.\n\nA person shrugs at a vague error. An agent guesses, and every guess is another call to the model with the whole conversation attached. So each failure now says what kind it was and which command fixes it, and each exit code has one meaning: bad input, sign in, not found, try later. Commands can be repeated without harm. Common jobs that took many steps became a single command, such as `langsmith investigate`. The new exit codes are optional until 1.0, since old scripts may rely on the current ones. Nearly all of this advice makes a tool better for people too.",
+      "gist": "LangChain's rebuilt tool used 30 to 78% fewer tokens on common debugging jobs.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-18T01:20:00.000Z"
+    },
+    {
+      "id": "teach-githubs-code-scanner-to-find-the-mistakes-only-your-pr",
+      "title": "Teach GitHub's code scanner to find the mistakes only your project makes",
+      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if the same kind of bug keeps coming back in your code and reviews don't catch it.",
+      "summary": "GitHub's code scanning looks for well-known holes. It can't know that in your project a certain function must never get unchecked input. CodeQL lets you add that. It reads your code into a database of facts, and a query searches it for a pattern.\n\nThe article shows how to move from the default setup to the advanced one, which is an ordinary workflow file, and add your own queries. It uses real open source projects as examples. Scanning is free for open source repositories on GitHub. Most projects are fine with the default, and writing queries takes some learning. A good first step is a bug you've already fixed twice: write the query, check that it finds the old version, and then let it guard every pull request.",
+      "gist": "CodeQL turns code into a database, so you can write a query that finds a risky pattern.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-18T16:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "the-keeper-of-a-library-inside-countless-programs-is-drownin",
+      "title": "The keeper of a library inside countless programs is drowning in AI bug reports",
+      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
+      "authors": [
+        "libjpeg-turbo"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if you report bugs with AI, or your product depends on work that few people pay for.",
+      "summary": "libjpeg-turbo handles JPEG pictures in a huge amount of software. Its maintainer writes that the project's future is very uncertain. Reports have grown at least tenfold. They're more often correct than they used to be, but many describe cases that real programs would never meet.\n\nThe work of checking hasn't become any faster. Reports written by a model are often long, and take more effort to read than to dismiss. The author says years' worth of them arrived within months, and has closed public access to pull requests and security reports because of spam. If you find something with AI, make a small example, check that it matters, keep it short, and offer a fix. If your company relies on such a library, think about paying for its care.",
+      "gist": "Finding bugs now takes seconds. Checking whether a report matters still takes a person real effort.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50951802",
+      "importance": 7.6,
+      "published": "2026-12-18T14:18:32.000Z"
+    },
+    {
+      "id": "kubernetes-1-38-can-place-a-group-of-pods-together-or-not-at",
+      "title": "Kubernetes 1.38 can place a group of pods together, or not at all",
+      "url": "https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/",
+      "authors": [
+        "Antoni Zawodny",
+        "Dominik Marciński",
+        "Heba Elayoty",
+        "Maciej Wyrzuc",
+        "Matt Matejczyk"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "agreement",
+      "whyRead": "Read this if you run training or batch jobs where half the pods are no use without the rest.",
+      "summary": "A training job that needs all its workers is useless if only some can start. They'd hold their machines and wait. For such work, the scheduler should treat the group as one: start all of it or none, keep it close together on the network, and remove it as a whole.\n\nKubernetes has been adding this since v1.35. In v1.38, placement by network layout reaches beta, joining gang scheduling and preemption for whole groups. A Job can use it, also in beta, and Deployments get a first version in alpha. Much of the work went into making it dependable: failures are now reported on the object you'd look at first, and it stays fast in large clusters because it no longer tries every possible placement. Beta features can still change, so don't build everything on them yet.",
+      "gist": "All the main parts of workload-aware scheduling are now in beta.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.5,
+      "published": "2026-12-17T18:30:00.000Z"
+    },
+    {
+      "id": "which-way-should-the-hole-in-a-coffee-lid-point-a-physics-to",
+      "title": "Which way should the hole in a coffee lid point? A physics toy with an answer",
+      "url": "https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "ring",
+      "whyRead": "Read this for fun, and for a good example of turning a silly question into a model.",
+      "summary": "The author always walks with the hole of the lid pointing sideways, and wanted to know whether that's best. The page simulates it. You choose the cup, the drink, your walking speed and how you hold it, and see how much coffee escapes for each direction of the hole. You can also drive.\n\nWhat makes it worth a look is the explanation underneath. The main wave is treated like a pendulum, a method engineers use for fuel in rocket tanks. The leak is worked out from the height of the coffee above the hole. Corners add forces of their own. Each simplification is stated, so you can disagree with it. It was made with Claude, as a small experiment. It's a nice reminder that a clear question and a few honest assumptions go a long way.",
+      "gist": "A simulator of sloshing coffee lets you change your speed, your cup and how you carry it.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50952125",
+      "importance": 6.9,
+      "published": "2026-12-18T14:41:45.000Z"
+    },
+    {
+      "id": "python-or-swift-for-watching-a-camera-same-speed-half-the-pr",
+      "title": "Python or Swift for watching a camera? Same speed, half the processor use",
+      "url": "https://www.swift.org/blog/whats-new-in-swift-december-2026/",
+      "authors": [],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you run AI on a small board where the model and your program share memory.",
+      "summary": "Mihai Chiorean parks a motorcycle on the street and wanted to know if somebody touched it. A $20 camera in the window sends video to a small Jetson board, which looks for the bike in each frame. The first version was in Python. The second is in Swift.\n\nBoth kept up with the camera, so the speed of the language didn't matter there. The difference was in what was left over. Swift used about half the processor time and 15% less memory, and on a board with 8 GB shared by everything, that's room for a larger model. A nice detail: the children bumped the camera, so the program now checks fixed landmarks and corrects small shifts. This opens the monthly Swift digest, which also lists releases and talks. It's one person's project, not a benchmark.",
+      "gist": "Both versions handled 21 frames a second, but Swift used about 15% less memory.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 7,
+      "published": "2026-12-18T13:30:00.000Z"
     }
   ]
 }

@@ -24,7 +24,7 @@
         "utility": 10
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50734452",
-      "importance": 9.6,
+      "importance": 10,
       "published": "2026-12-02T19:03:44.975Z",
       "also": [
         {
@@ -56,7 +56,7 @@
         "utility": 10
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50756729",
-      "importance": 8.9,
+      "importance": 8.2,
       "published": "2026-12-03T00:00:00.000Z",
       "tags": [
         "security",
@@ -87,7 +87,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50744609",
-      "importance": 8.7,
+      "importance": 8,
       "published": "2026-12-03T12:13:29.000Z",
       "tags": [
         "security"
@@ -114,7 +114,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50736464",
-      "importance": 9,
+      "importance": 8.3,
       "published": "2026-12-02T21:26:00.000Z",
       "also": [
         {
@@ -147,7 +147,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50748168",
-      "importance": 8.6,
+      "importance": 9.3,
       "published": "2026-12-03T15:23:02.000Z"
     },
     {
@@ -197,7 +197,7 @@
         "novelty": 8,
         "utility": 5
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-03T09:00:00.000Z"
     },
     {
@@ -219,7 +219,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50749376",
-      "importance": 8.3,
+      "importance": 9,
       "published": "2026-12-03T17:32:51.000Z"
     },
     {
@@ -240,7 +240,7 @@
         "novelty": 5,
         "utility": 6
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-03T17:11:00.000Z"
     },
     {
@@ -262,7 +262,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50751970",
-      "importance": 7.7,
+      "importance": 8.4,
       "published": "2026-12-03T00:00:00.000Z"
     },
     {
@@ -286,7 +286,7 @@
         "utility": 3
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50758542",
-      "importance": 7.5,
+      "importance": 8.2,
       "published": "2026-12-03T16:30:00.000Z"
     },
     {
@@ -307,7 +307,7 @@
         "novelty": 5,
         "utility": 7
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-03T12:00:00.000Z",
       "tags": [
         "reliability"
@@ -333,7 +333,7 @@
         "novelty": 5,
         "utility": 6
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-03T16:00:02.000Z",
       "tags": [
         "reliability"
@@ -360,7 +360,7 @@
         "utility": 4
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50757517",
-      "importance": 7.1,
+      "importance": 6.4,
       "published": "2026-12-02T18:30:00.000Z"
     },
     {
@@ -382,8 +382,157 @@
         "utility": 2
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50742477",
-      "importance": 7.7,
+      "importance": 8.4,
       "published": "2026-12-03T08:18:38.000Z"
+    },
+    {
+      "id": "ai-sdk-7-1-lets-you-steer-an-agent-mid-run-and-adds-a-fixed",
+      "title": "AI SDK 7.1 lets you steer an agent mid-run and adds a fixed release calendar",
+      "url": "https://vercel.com/blog/ai-sdk-7-1",
+      "authors": [
+        "Gregor Martynus"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you build agents in TypeScript, or still run AI SDK 5, whose support ends with 2026.",
+      "summary": "AI SDK 7.1 is about agents that run for a long time. You can send a correction while an agent is working or queue a follow-up. Streams can retry after an error, a large set of tools can be searched instead of loaded all at once, and a durable run shows up as one OpenTelemetry trace. Text and images can also be generated in background batches.\n\n`HarnessAgent`, one API for running existing coding agents, now also covers Cline, Cursor, fx, GitHub Copilot and Grok Build. From now on there's a minor release each month and one major version a year, in June. Old majors get a year of full support, so AI SDK 5 ends with 2026 and AI SDK 6 on June 1, 2027. The typed decision feature is still marked experimental.",
+      "gist": "Version 7.1 adds steering, stream retries, tool search and adapters for five more coding agents.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-03T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "flux-3-1-image-edits-only-the-part-you-brush-over-for-1-5-ce",
+      "title": "FLUX 3.1 Image edits only the part you brush over, for 1.5 cents an image",
+      "url": "https://bfl.ai/blog/flux-3-1",
+      "authors": [],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you generate or edit images in a product and are comparing price, speed and control.",
+      "summary": "Black Forest Labs says FLUX 3.1 Image makes a 1-megapixel picture in 3 seconds and a 16-megapixel one in under 15. The most useful addition is mask editing: paint over an area, describe the change, and everything outside stays as it was. That suits teams changing one detail in an approved picture, such as a jacket or the colour of a chair.\n\nThere are two modes with the same features. Fast costs $0.015 an image at 1 megapixel, and quality costs $0.030 for better lettering, fine detail and consistency across several reference pictures. Input images are included. Companies can also license the weights and train them on their own products. The claim that it beats Nano Banana 2.1 rests on rankings the company describes as third-party, so test it with your own pictures.",
+      "gist": "FLUX 3.1 makes a 1-megapixel image in about 3 seconds and can limit edits to a painted mask.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50750293",
+      "importance": 8.2,
+      "published": "2026-12-03T00:00:00.000Z",
+      "plain": {
+        "title": "A picture tool that changes only the part you paint over",
+        "whyRead": "Read this to see how AI picture editing is getting more precise.",
+        "summary": "A company called Black Forest Labs has a new version of its picture maker. You brush over one part of a photo, say what you want, and it changes only that part. You could make a chair's seat yellow, for example, and leave everything else alone.\n\nThe company says a picture takes about 3 seconds and costs businesses $0.015, or $0.030 for finer detail. It's sold to companies, for things like shop catalogues and trying on clothes on screen."
+      }
+    },
+    {
+      "id": "arktype-3-builds-your-typescript-validators-ahead-of-time-an",
+      "title": "ArkType 3 builds your TypeScript validators ahead of time and beats Zod in every test it ran",
+      "url": "https://arktype.io/docs/blog/3.0",
+      "authors": [
+        "ArkType"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "engineering",
+      "art": "smaller",
+      "whyRead": "Read this if input checks show up in your profiles or bundle size, or you're choosing a validator now.",
+      "summary": "Validators check that data has the shape your code expects. ArkType 3 adds a build plugin that turns each definition into a standalone function, while the code you write stays the same. In the project's own benchmark it was faster than Zod 4 in all 32 scenarios, by a median of 15 times, and 5.3 times faster than Zod's own compile option.\n\nDefinitions read like TypeScript types, and the compiler checks them as you type. For people moving from Zod there's a skill for coding agents: it converts each schema, runs your tests, and compares old and new on the same inputs where tests are missing. Where a library accepts only Zod, it stays. The announcement also lists what doesn't carry over. As the numbers come from ArkType, measure your own schemas before you switch.",
+      "gist": "Precompiled ArkType was a median of 15 times faster than Zod 4 across the project's 32 tests.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50749041",
+      "importance": 8.2,
+      "published": "2026-12-03T17:15:40.000Z"
+    },
+    {
+      "id": "if-a-user-has-to-type-continue-your-mcp-server-has-a-bug",
+      "title": "If a user has to type “continue”, your MCP server has a bug",
+      "url": "https://sourcegraph.com/blog/your-mcp-server-has-a-user-experience",
+      "authors": [
+        "Constantin Nicolae"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you're building an MCP server for work that takes longer than one reply.",
+      "summary": "Sourcegraph lets a coding agent hand over changes that span many repositories, then follow them through MCP. Such a job outlives the reply that started it. In tests, the job asked the user a question, the user answered, and the agent then simply stopped watching until someone told it to go on.\n\nThe team's lessons are easy to copy. Keep the state of the run on the server, not in the conversation. Give each start request a key, so a retry after a lost response finds the same run instead of beginning another. Say in every response whether work is still going, needs an answer or has failed, because the agent picks its next step from that text. And use the client's own form for questions: when the model rewrote an optional text field as choices, the field was lost.",
+      "gist": "Sourcegraph found that agents stopped following a job after the user answered, and treats that as a bug.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 8.1,
+      "published": "2026-12-03T00:00:00.000Z"
+    },
+    {
+      "id": "sentrys-python-sdk-3-0-sends-spans-as-they-finish-so-big-tra",
+      "title": "Sentry's Python SDK 3.0 sends spans as they finish, so big traces stop losing data",
+      "url": "https://blog.sentry.io/python-sdk-3/",
+      "authors": [],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this if you use Sentry with Python, since the tracing API and the privacy settings both changed.",
+      "summary": "Before 3.0, Sentry held all the spans of a transaction in memory and sent them together at the end. Long ones hit a limit and extra spans were thrown away, or the whole package was too large and was dropped. Now each span is queued as soon as it finishes, and the server puts the tree back together.\n\nThe API is smaller too. There are no transactions and no `start_child()`: you call `start_span()`, and a span with no parent becomes a top-level one. Tags and data are replaced by attributes. The single setting for personal data, `send_default_pii`, gives way to a choice for each category. You can try streaming first on version 2.66 or later by setting `trace_lifecycle=\"stream\"`. Any custom tracing code will need changes when you upgrade.",
+      "gist": "Transactions are gone in 3.0: one start_span() does everything, and spans are streamed.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-03T09:00:00.000Z",
+      "tags": [
+        "breaking",
+        "reliability"
+      ]
+    },
+    {
+      "id": "minimax-m4-is-announced-2-74-trillion-parameters-a-1m-token",
+      "title": "MiniMax-M4 is announced: 2.74 trillion parameters, a 1M-token context and weights to follow",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "authors": [
+        "MiniMax"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you follow open models, and to see how one lab gets around a shortage of fast memory.",
+      "summary": "MiniMax-M4 is a mixture-of-experts model that handles more than text. It has 2.74 trillion parameters, of which 66 billion are active for each token, and a context of 1 million tokens. MiniMax says it competes on long coding and agent tasks.\n\nThe interesting part is how it copes with limited fast memory. A new sparse attention method is paired with a cache that can be moved straight to SSDs, which the company says doesn't hurt response time. For training, it grew specialised models in parallel on several clusters, then merged their skills into one. It also reports that M4 runs faster on the Ascend 950DT than many smaller open models do on the GB300. When we read the page, the weights weren't out, so nobody outside could check these results.",
+      "gist": "MiniMax describes M4 as open-weight, but its page says the weights will come soon.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50747624",
+      "importance": 8.6,
+      "published": "2026-12-03T15:52:34.000Z"
     }
   ]
 }

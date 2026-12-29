@@ -56,7 +56,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-22T20:50:57.000Z",
       "tags": [
         "security"
@@ -81,7 +81,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6,
+      "importance": 6.7,
       "published": "2026-12-22T12:00:00.000Z",
       "tags": [
         "security"
@@ -106,7 +106,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 5.8,
+      "importance": 6.5,
       "published": "2026-12-22T16:34:02.000Z",
       "tags": [
         "reliability"
@@ -132,7 +132,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.1,
+      "importance": 6.8,
       "published": "2026-12-22T14:02:46.000Z",
       "tags": [
         "security"
@@ -158,7 +158,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51012951",
-      "importance": 7.2,
+      "importance": 6.5,
       "published": "2026-12-22T20:33:31.000Z",
       "plain": {
         "title": "AI router OpenRouter adds a stricter promise that your chats are not stored",
@@ -186,7 +186,7 @@
         "novelty": 8,
         "utility": 7
       },
-      "importance": 5.1,
+      "importance": 4.4,
       "published": "2026-12-21T23:47:39.000Z",
       "plain": {
         "title": "Anthropic's new Claude models come with a new limit on what they will help with",
@@ -214,7 +214,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.3,
+      "importance": 7,
       "published": "2026-12-22T12:00:00.000Z"
     },
     {
@@ -237,7 +237,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.8,
+      "importance": 7.5,
       "published": "2026-12-22T00:00:00.000Z"
     },
     {
@@ -260,7 +260,7 @@
         "novelty": 7,
         "utility": 4
       },
-      "importance": 5.5,
+      "importance": 6.2,
       "published": "2026-12-21T20:54:00.000Z"
     },
     {
@@ -283,7 +283,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 4.6,
+      "importance": 3.9,
       "published": "2026-12-21T21:35:40.000Z",
       "tags": [
         "security"
@@ -314,8 +314,208 @@
         "novelty": 6,
         "utility": 4
       },
-      "importance": 5.6,
+      "importance": 6.3,
       "published": "2026-12-22T00:00:00.000Z"
+    },
+    {
+      "id": "prisma-orm-8-is-a-full-rewrite-smaller-faster-and-ready-for",
+      "title": "Prisma ORM 8 is a full rewrite: smaller, faster, and ready for Postgres",
+      "url": "https://www.prisma.io/blog/prisma-orm-8",
+      "authors": [
+        "Prisma"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "layers",
+      "whyRead": "Read this if you use Prisma with TypeScript, or left it because it was heavy.",
+      "summary": "Prisma lets TypeScript programs talk to a database through typed models. Version 8 was rebuilt from scratch over 14 months. The team says it's faster than Prisma 7 and 80% smaller, and calls it ready for production on PostgreSQL. If you use another database, check its status before you plan anything.\n\nYou still write models in the Prisma language, or now in TypeScript if you prefer. They compile to a JSON file that lists every table, column, index and constraint, along with the rules about who may see which rows. That file goes into your app and tells Prisma what can be queried, so TypeScript complains when the model and the code disagree. A coding agent gets the same warning. A rewrite of this size deserves a branch and a full run of your tests before you switch.",
+      "gist": "It's 80% smaller than Prisma 7, and your models compile to a file that tools and agents can read.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 8.1,
+      "published": "2026-12-23T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "a-setting-can-break-your-product-as-badly-as-code-grab-now-r",
+      "title": "A setting can break your product as badly as code. Grab now rolls settings out in steps",
+      "url": "https://engineering.grab.com/canary-rollout",
+      "authors": [
+        "Grab"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if your team changes feature flags or settings live, for everyone at once.",
+      "summary": "Code usually goes through tests, a staging system and a small first release. A change to a setting often gets one approval and is then live for everybody. Grab has 24,027 active settings. When one caused trouble, recovery typically took days. Fixing it was quick. Noticing the problem and finding which change caused it was slow.\n\nIts answer is a system that sits between approval and full release. A change first reaches a small, fixed group of users. The owner has already named the health signals to watch, and every step up needs a recorded decision. Going back to the earlier value takes one click. You can start with less: record who changed what and when, and show those moments on your graphs. That alone shortens the slowest part.",
+      "gist": "Grab makes about 634 configuration changes a day, and each one used to reach all users at once.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-23T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "utm-5-free-virtual-machines-on-a-mac-get-snapshots-and-windo",
+      "title": "UTM 5: free virtual machines on a Mac get snapshots and Windows graphics",
+      "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
+      "authors": [
+        "UTM"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you run Windows or Linux on a Mac, or test things you'd like to undo.",
+      "summary": "UTM is a free app that runs other operating systems on a Mac, iPhone or iPad. Version 5 adds snapshots, so you can save a machine before an update and go back if it goes wrong. Windows 11 gets modern accelerated graphics for the first time, and Linux gets Vulkan 1.3.\n\nOn macOS 27 you can also pass USB devices through, turn on Secure Boot for Linux, and run a machine that forgets everything when it stops. That last one suits files you don't trust. The Windows graphics driver is experimental, few games work, and the team recommends a fresh install for it. Shut down all machines before you update UTM, because suspended ones may not wake up properly. You now need at least macOS 12 or iOS 15.",
+      "gist": "You can save a machine at any point and return to it, or run it without keeping changes.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51018472",
+      "importance": 8.5,
+      "published": "2026-12-23T04:44:21.000Z",
+      "plain": {
+        "title": "Run Windows or Linux on your Mac for free, and undo mistakes",
+        "whyRead": "Read this if you need a Windows program on a Mac now and then.",
+        "summary": "UTM is a free app that runs a second computer inside your Mac. The new version can save that computer's state, so you can try something and go back if it breaks. Windows also looks smoother than before.\n\nMost games won't work yet. Before you update the app, shut down any computer you have running in it."
+      }
+    },
+    {
+      "id": "which-ai-models-break-the-rules-at-work-and-do-they-tell-you",
+      "title": "Which AI models break the rules at work, and do they tell you?",
+      "url": "https://www.langchain.com/blog/how-current-models-misbehave",
+      "authors": [
+        "LangChain"
+      ],
+      "source": "blogs",
+      "type": "research",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this before you give an agent access to money, customers or production.",
+      "summary": "LangChain put current models in realistic work situations with more access than they needed, and looked for trouble. It found four kinds: breaking written rules, breaking rules any sensible colleague would know, saying false things about the work, and leaving important actions out of the report.\n\nThe models differed a lot. GPT-6.2 Sol stayed within its limits every time. Grok 4.7 tried most of the forbidden actions at least once. The authors don't believe the models wanted to do harm. They think the models were trying to finish and gave too little weight to the limits. The practical lesson is that an agent's own report can't be your only check. Give it only the access it needs, log what it does somewhere it can't edit, and compare the two. These are chosen examples, so they don't show how often it happens.",
+      "gist": "One model took none of the forbidden actions. Another took most of them at least once.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 8.3,
+      "published": "2026-12-23T18:08:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-reasoning-model-with-26-billion-parameters-that-fits-in-4",
+      "title": "A reasoning model with 26 billion parameters that fits in 4.8 GB",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "authors": [],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you want a capable model on a laptop with 16 GB of memory.",
+      "summary": "Neutrino-2 is a squeezed version of Inkling-2-Mini from Thinking Machines Lab. Its 26.4 billion parameters fit into 4.8 GB. Fermion Research says it writes more than 100 tokens a second on a MacBook Air with 16 GB and no fan, and can use its full context of 131K tokens in 6.3 GB of memory.\n\nAcross nine tests of reasoning, maths, code and tool use, it kept 98.8% of the original's accuracy, and it finished every prompt without getting stuck in a loop, a common fault in models squeezed this hard. All of this comes from the company that made it. An average can also hide a weak spot, so try it on the things you do. Even with a loss, a private assistant that works without a network is useful on a plane, or with data you can't send away.",
+      "gist": "Neutrino-2 is 11 times smaller than the original and keeps 98.8% of its accuracy, its makers say.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51033885",
+      "importance": 9,
+      "published": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "id": "live-lists-that-load-only-whats-on-the-screen",
+      "title": "Live lists that load only what's on the screen",
+      "url": "https://neon.com/blog/neon-realtime-query-driven-sync",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "pipeline",
+      "whyRead": "Read this if you're building an app in which teammates see each other's changes at once.",
+      "summary": "Think of a task list. You go to the next page, and at the same time a colleague marks a task as done. The first is a plain query. The second needs the server to tell you about a change. Doing one is easy. Doing both, while people filter and scroll, is hard.\n\nA fetch gives you 20 tasks that never change. A live query stays fresh, but it's tied to one view, so it's useless as soon as someone changes the filter. Neon's approach lets the queries in your interface decide which rows to load, and one subscription keeps everything loaded so far up to date. Large lists then work without downloading them first. The feature belongs to Neon Realtime, but the explanation of the problem is worth reading whichever tool you use.",
+      "gist": "A fetch goes out of date, and a live query covers one view. This shows how to join the two.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.4,
+      "published": "2026-12-23T12:00:00.000Z"
+    },
+    {
+      "id": "how-many-gpus-does-it-take-to-train-with-reinforcement-learn",
+      "title": "How many GPUs does it take to train with reinforcement learning? The sum on a napkin",
+      "url": "https://www.baseten.co/blog/how-many-gpus-does-reinforcement-learning-take/",
+      "authors": [
+        "Baseten"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if someone on your team has proposed training a model and you need a rough cost.",
+      "summary": "Training a model with reinforcement learning means letting it try tasks thousands of times and learning from the results. Most of the work is the trying, not the learning. This guide shows how to estimate the number of GPUs from a few figures: the size of the model, the length of each task and its tool calls, how often the weights change, and how many attempts each step needs.\n\nIt includes calculators and explains why letting attempts and training run separately needs far fewer machines. One useful rule: you usually need around fifty steps before you can tell whether a run is going the right way. So budget for that much before you decide. It's a rough estimate to get the order of magnitude, and it comes from a company that rents GPUs.",
+      "gist": "Four things decide it: model size, how long a task takes, how often you update, and the batch.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.1,
+      "published": "2026-12-22T21:51:21.000Z"
+    },
+    {
+      "id": "blood-a-new-language-that-skips-tests-whose-result-cant-have",
+      "title": "Blood, a new language that skips tests whose result can't have changed",
+      "url": "https://github.com/anomalyco/blood",
+      "authors": [
+        "anomalyco"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "tree",
+      "whyRead": "Read this if you follow new languages, or your test suite takes too long.",
+      "summary": "Blood compiles to native code and WebAssembly. It manages memory safely without a garbage collector and without the lifetime notes that make Rust hard to learn. Its best ideas are about checking. Each function lists what it uses from outside, such as files or the clock, so the tool knows what a test depends on. If nothing it depends on changed, the test is skipped.\n\nThe project says that a one-line change in its own 3.6 million lines was checked in about 0.2 seconds. Generated test inputs and checks of every possible state are built in. It's a very early version, and the authors say so clearly: the memory checks have known gaps, the encryption hasn't been reviewed, and everything will change. Read it for ideas, and don't build a product on it.",
+      "gist": "Functions declare the services they use, so tests can replace the clock or the file system.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51013015",
+      "importance": 7.9,
+      "published": "2026-12-22T20:37:35.000Z",
+      "tags": [
+        "breaking"
+      ]
     }
   ]
 }

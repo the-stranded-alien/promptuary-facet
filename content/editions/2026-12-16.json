@@ -24,7 +24,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50914441",
-      "importance": 9,
+      "importance": 9.7,
       "published": "2026-12-16T03:00:29.000Z",
       "tags": [
         "security",
@@ -56,7 +56,7 @@
         "novelty": 8,
         "utility": 8
       },
-      "importance": 6,
+      "importance": 5.3,
       "published": "2026-12-16T17:39:53.000Z",
       "plain": {
         "title": "Schools and parents can soon turn off AI in Google",
@@ -163,7 +163,7 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-16T14:01:07.000Z",
       "plain": {
         "title": "Most visitors to websites aren't people any more",
@@ -190,7 +190,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50921547",
-      "importance": 8.4,
+      "importance": 9.1,
       "published": "2026-12-16T00:00:00.000Z",
       "tags": [
         "security"
@@ -217,7 +217,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50924548",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-15T22:23:00.000Z",
       "tags": [
         "security"
@@ -249,7 +249,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50909348",
-      "importance": 8,
+      "importance": 8.7,
       "published": "2026-12-15T19:02:00.000Z"
     },
     {
@@ -273,7 +273,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-16T14:00:00.000Z"
     },
     {
@@ -298,7 +298,7 @@
         "novelty": 7,
         "utility": 8
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-16T14:00:00.000Z",
       "tags": [
         "security"
@@ -324,7 +324,7 @@
         "novelty": 4,
         "utility": 8
       },
-      "importance": 5.9,
+      "importance": 6.6,
       "published": "2026-12-16T00:00:00.000Z"
     },
     {
@@ -345,7 +345,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 5.9,
+      "importance": 6.6,
       "published": "2026-12-16T00:00:00.000Z"
     },
     {
@@ -368,13 +368,229 @@
         "novelty": 6,
         "utility": 8
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-16T14:00:00.000Z",
       "plain": {
         "title": "Photoshop without AI: there's now a switch",
         "whyRead": "Read this if you edit photos and don't want AI to change them. It takes one click after an update.",
         "summary": "Adobe has added a setting that turns off all tools that invent parts of a picture. Photographers had asked for this, because newspapers need to know that a photo shows what was really there.\n\nUpdate Photoshop or Lightroom, open Settings and look for “Enable generative AI features”. Tools that only help you select something stay on."
       }
+    },
+    {
+      "id": "good-habits-for-claude-code-are-now-about-your-setup-not-you",
+      "title": "Good habits for Claude Code are now about your setup, not your prompt",
+      "url": "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      "authors": [],
+      "source": "labs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if your CLAUDE.md is still full of IMPORTANT and reminders to keep going.",
+      "summary": "At the start of the year, a session with Claude Code meant short bursts, many corrections and an approval for almost every action. You always knew what it was doing, because you were part of each step. Models now work for hours, and people run several sessions at once.\n\nLydia Hallie, who works on Claude Code, argues that this moves the effort. Clever wording matters less. What counts is that a long session can't do damage, and that its code has to pass checks you defined before you see it. The article explains the reason for each part of such a setup, and ends with a prompt that has Claude put it in place. Read the reasons first, since the right choices depend on your project. It's about Anthropic's tool, but limits and checks suit any coding agent.",
+      "gist": "Models run for hours now, so safety and automatic checks matter more than the perfect request.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-16T00:00:00.000Z"
+    },
+    {
+      "id": "next-js-17-will-drop-webpack-in-early-2027-check-your-custom",
+      "title": "Next.js 17 will drop webpack in early 2027. Check your custom config now",
+      "url": "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack",
+      "authors": [
+        "Vercel"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "tools",
+      "art": "topple",
+      "whyRead": "Read this if your Next.js project has a webpack section in its config, or a plugin that needs one.",
+      "summary": "More than 90% of production builds on Next.js 16 already use Turbopack. In early 2027, version 17 will make it the only choice and remove webpack. The team is saying so ahead of time, and will support version 16 for at least 18 months after 17 ships, through late 2028.\n\nIn projects that ran both on the same number of cores, Turbopack cut the median build time by 70% on 4-core machines and by up to 85% on 30 cores. One finding is useful: more than half of the development sessions still on webpack have no custom configuration at all, so those teams may only need to switch. If you do rely on loaders or plugins, there's a migration guide. Try it this winter, while you still have a version to go back to.",
+      "gist": "Turbopack will be the only bundler, and version 16 gets fixes until late 2028.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 6.9,
+      "published": "2026-12-16T18:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "drop-a-data-file-into-dux-and-ask-questions-about-it-without",
+      "title": "Drop a data file into dux and ask questions about it, without sending it anywhere",
+      "url": "https://duckdb.org/2026/12/16/dux-preview.html",
+      "authors": [],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "databases",
+      "art": "search",
+      "whyRead": "Read this if you like DuckDB but not the terminal, or your data isn't allowed in a cloud AI.",
+      "summary": "DuckDB is a fast database that reads files such as CSV and Parquet directly. Most people use it from the command line, which puts many others off. dux is a new app for macOS and Windows from the same team. You drag in a file and ask questions in plain language. The AI runs on your laptop, so the data stays there.\n\nThere's also a modern SQL editor that shows results at once, and a plain terminal for those who prefer it. The app is open source and a preview, so expect rough edges. A local model is smaller than the ones in the cloud and will get some questions wrong. Look at the SQL it wrote before you trust a number, as you would with any assistant.",
+      "gist": "dux is a free desktop app that joins DuckDB with an AI model on your own computer.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 9
+      },
+      "importance": 8.1,
+      "published": "2026-12-16T00:00:00.000Z",
+      "plain": {
+        "title": "Ask your spreadsheet questions on your own computer",
+        "whyRead": "Read this if you have a big data file and don't want to upload it to a chatbot.",
+        "summary": "dux is a free app for Mac and Windows. You drop in a data file, ask a question in everyday words, and it finds the answer. The AI runs on your own computer, so your data doesn't leave it.\n\nIt's an early version and will sometimes be wrong, so check important numbers another way."
+      }
+    },
+    {
+      "id": "a-model-made-for-one-job-reading-everything-your-agent-did-a",
+      "title": "A model made for one job: reading everything your agent did and judging it",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "authors": [
+        "LangChain"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you only check a small sample of your agent's runs because checking all costs too much.",
+      "summary": "The full record of an agent's run shows what it really did. For long jobs, that record is often hundreds of thousands of tokens, so judging every one with a large model is slow and expensive. Most teams look at a sample and never see the rest. Cheaper decision models exist, but they may have to cut a long record short and miss the part that matters.\n\nLangChain built raven-1 for these records. You ask things like “Was the user frustrated?” or “Did the agent get stuck in a loop?”, and it answers and shows where it found the proof. That last part matters, because you can check it. It's free at launch through LangSmith and OpenRouter. The claims about accuracy and cost are LangChain's own, so compare it with runs you've judged yourself.",
+      "gist": "raven-1 reads runs of millions of tokens, answers several questions and points to its evidence.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2026-12-16T16:49:00.000Z"
+    },
+    {
+      "id": "does-your-copilot-skill-really-work-write-a-small-test-for-i",
+      "title": "Does your Copilot skill really work? Write a small test for it",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you've written a skill for a coding assistant and only tried it once or twice.",
+      "summary": "A skill that works once may fail with another input or another model. This walkthrough shows how to find out. You pick a task from your own work, write down what a good result looks like, and turn that into an eval with GitHub Copilot Evals. Then you build the skill, run the eval, fix what fails and compare models.\n\nThe order is the lesson: describe success before you write the skill. Otherwise it's easy to accept whatever comes out. You can do it all by chatting with Copilot or on a visual canvas. Each run uses Copilot credits, and so do graders that ask a model for a verdict, so use plain checks where you can, such as whether a file exists. The steps are for Copilot, but skills for other agents can be tested in the same way.",
+      "gist": "An eval runs your task, compares the result with what you expected, and does it for several models.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 7.9,
+      "published": "2026-12-16T17:31:44.000Z"
+    },
+    {
+      "id": "patroni-5-knows-which-site-each-postgres-server-is-in",
+      "title": "Patroni 5 knows which site each Postgres server is in",
+      "url": "https://www.postgresql.org/about/news/patroni-500-released-3494/",
+      "authors": [
+        "Patroni Contributors"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "ring",
+      "whyRead": "Read this if you run Postgres with Patroni in more than one data centre.",
+      "summary": "Patroni keeps Postgres available by choosing a new leader when the old one fails. In version 5.0.0 you can give each server a site. New replicas are then copied from a server nearby, and a failover stays at the former leader's site when the candidates are equally up to date. For planned moves there's `patronictl switchover --site`.\n\nIt's a preference and not a promise. If nobody at the requested site can take over, a server elsewhere may be promoted. A separate setting controls where synchronous copies live, from local only to remote only. You can also give primaries and replicas different settings, and one cluster can manage several Citus databases. Some behaviour around synchronous replication and promotion has changed, and the team asks administrators to read the notes before they upgrade.",
+      "gist": "After a failure, Patroni prefers a new leader at the same site when the candidates are equally fresh.",
+      "scores": {
+        "interest": 5,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.6,
+      "published": "2026-12-16T00:00:00.000Z",
+      "tags": [
+        "reliability",
+        "breaking"
+      ]
+    },
+    {
+      "id": "build-agents-in-java-where-the-model-cant-skip-a-step",
+      "title": "Build agents in Java where the model can't skip a step",
+      "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
+      "authors": [
+        "Google"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you work on Java backends and need approvals and policy checks an AI can't talk its way past.",
+      "summary": "It's fine to let a model decide what comes next when the task is open. In a bank or a shop, some steps must always happen: a policy check, a limited number of retries, a person's approval. Google's Agent Development Kit for Java 2.0 lets you draw those steps as a graph. The model works inside some nodes, and your code decides the route.\n\nA node can be an agent, a Java method, a tool or another workflow. Inputs and outputs have Java types that are checked when the graph is built, so a mismatch shows up before anything runs. It needs Java 17 or later. The older way, in which agents hand work to each other, is still there for open-ended tasks. As a rule of thumb, use the graph where a skipped step would hurt someone.",
+      "gist": "ADK for Java 2.0 joins models, tools and plain Java methods in one typed graph.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 7.2,
+      "published": "2026-12-16T00:00:00.000Z"
+    },
+    {
+      "id": "send-messages-between-phones-with-sound-no-wi-fi-or-mobile-s",
+      "title": "Send messages between phones with sound, no Wi-Fi or mobile signal needed",
+      "url": "https://sparkyniner.github.io/undertone/",
+      "authors": [],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "ring",
+      "whyRead": "Read this if you enjoy clever uses of ordinary hardware. You can try it in a browser.",
+      "summary": "Undertone is a web app that uses the speaker and microphone to exchange text at high frequencies, between about 15 and 20 kHz. Public posts are signed and travel from phone to phone as long as the app is open, so a message can cross a crowd without a network. You can also hide a message in a tune.\n\nThe speeds tell you what it's for: 4 bytes a second in a room, and around 105 when two phones lie side by side. That's enough for a short note. There are modes that move away from noise and jamming. Younger people may hear a faint whine. It's a fascinating demonstration, and a good way to learn how data travels as sound. It comes from one developer, so don't rely on its encryption where your safety depends on it.",
+      "gist": "Undertone passes encrypted messages between nearby phones in tones most people can't hear.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50914988",
+      "importance": 7.4,
+      "published": "2026-12-16T04:43:43.000Z"
+    },
+    {
+      "id": "opensky-a-free-assistant-that-works-your-computer-by-voice-w",
+      "title": "Opensky: a free assistant that works your computer by voice, with your choice of AI",
+      "url": "https://github.com/saadkamal/opensky",
+      "authors": [
+        "Saad Kamal"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you're curious about AI that clicks and types for you, but don't want one company's app.",
+      "summary": "OpenAI's Skydive operates a computer while you talk to it. Opensky is an open source alternative. Tell it what you want by voice or text, and it opens apps, points at buttons, clicks, scrolls and types. You can sign in with ChatGPT, use your own API key, or run a private model locally.\n\nVoice works straight after you install it on a Mac or a Windows PC, and the project lists 74 languages. The Mac and Windows downloads are signed. An agent that can click anything can also click the wrong thing, or follow instructions hidden in a web page. Start with harmless tasks, close windows with private data, and don't leave it alone with email or payments. It's at version 0.9.20, so it's still changing quickly.",
+      "gist": "It runs on macOS, Windows and Linux, and can keep everything on your own computer.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=50920909",
+      "importance": 8.7,
+      "published": "2026-12-16T15:19:06.000Z",
+      "tags": [
+        "security"
+      ]
     }
   ]
 }

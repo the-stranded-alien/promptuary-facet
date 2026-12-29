@@ -1,0 +1,103 @@
+{
+  "day": "2026-12-29",
+  "at": "2026-12-29T18:30:00.000Z",
+  "offered": {
+    "google-blog-ai": 2,
+    "ai21": 1,
+    "factory": 1,
+    "langchain": 1,
+    "vllm": 3,
+    "pytorch": 1,
+    "github-releases": 1,
+    "android": 1,
+    "postgresql": 4,
+    "github-engineering": 1,
+    "clickhouse": 1,
+    "duckdb": 1,
+    "latent-space": 1,
+    "aws-ml": 2,
+    "databricks": 2,
+    "honeycomb": 1,
+    "motherduck": 1,
+    "arxiv-ai": 422,
+    "arxiv-systems": 107,
+    "techcrunch-ai": 5,
+    "ieee-spectrum": 1,
+    "show-hn": 3,
+    "hacker-news": 26
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "split-a-song-into-voice-drums-bass-and-the-rest",
+      "source": "show-hn",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "because": "A strong free tool that's useful well beyond programming.",
+      "impact": 6,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "a-voice-in-254-kb-speech-made-on-a-chip-that-costs-very-litt",
+      "source": "show-hn",
+      "url": "https://kantiai.com/",
+      "because": "Makes spoken messages possible on very cheap hardware.",
+      "impact": 6,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "pgbadger-14-reads-postgres-logs-up-to-eight-times-faster-and",
+      "source": "postgresql",
+      "url": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506/",
+      "because": "A free, much faster report with a useful new question answered.",
+      "impact": 5,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "marlin-make-a-small-model-better-by-letting-it-loop-and-reme",
+      "source": "hacker-news",
+      "url": "https://github.com/simeronAI/marlin",
+      "because": "A new idea for small models, with data that others can check.",
+      "impact": 5,
+      "importance": 8.1,
+      "also": []
+    },
+    {
+      "id": "a-bug-from-1998-found-by-ai-in-2026-and-the-person-who-wrote",
+      "source": "github-engineering",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "because": "A human view of a change that affects all old software.",
+      "impact": 5,
+      "importance": 6,
+      "also": []
+    },
+    {
+      "id": "androids-plan-for-quantum-safe-connections-and-the-dates-app",
+      "source": "android",
+      "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+      "because": "Dates and one concrete check for anyone who ships an Android app.",
+      "impact": 7,
+      "importance": 6.9,
+      "also": []
+    },
+    {
+      "id": "when-everyone-writes-to-the-same-place-sort-first-a-speedup",
+      "source": "pytorch",
+      "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "because": "A general lesson about contention, with a striking result.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "clickhouse",
+      "title": "New functions you might have missed in 2026",
+      "url": "https://clickhouse.com/blog/new-functions-2026",
+      "reason": "Mostly a catalogue for people who already use ClickHouse."
+    }
+  ]
+}

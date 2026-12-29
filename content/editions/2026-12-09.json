@@ -51,7 +51,7 @@
         "novelty": 8,
         "utility": 6
       },
-      "importance": 5.7,
+      "importance": 5,
       "published": "2026-12-08T19:45:07.000Z",
       "tags": [
         "security"
@@ -76,7 +76,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50826306",
-      "importance": 9,
+      "importance": 8.3,
       "published": "2026-12-09T00:00:00.000Z",
       "tags": [
         "security"
@@ -101,7 +101,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50828791",
-      "importance": 8.5,
+      "importance": 9.2,
       "published": "2026-12-09T09:00:00.000Z",
       "plain": {
         "title": "Does asking AI waste water? Here are real numbers",
@@ -129,7 +129,7 @@
         "novelty": 6,
         "utility": 4
       },
-      "importance": 5.4,
+      "importance": 4.7,
       "published": "2026-12-08T23:06:51.000Z"
     },
     {
@@ -151,7 +151,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50818064",
-      "importance": 8.1,
+      "importance": 8.8,
       "published": "2026-12-09T03:30:24.000Z"
     },
     {
@@ -172,7 +172,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-09T17:32:58.000Z",
       "tags": [
         "reliability"
@@ -198,7 +198,7 @@
         "novelty": 5,
         "utility": 6
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-09T17:01:50.000Z",
       "tags": [
         "security"
@@ -224,7 +224,7 @@
         "novelty": 8,
         "utility": 5
       },
-      "importance": 5.3,
+      "importance": 6,
       "published": "2026-12-09T05:00:00.000Z"
     },
     {
@@ -247,7 +247,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.2,
+      "importance": 5.5,
       "published": "2026-12-09T14:00:00.000Z",
       "plain": {
         "title": "A pink card that listens to you and everyone around you",
@@ -274,7 +274,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50917761",
-      "importance": 8.2,
+      "importance": 8.9,
       "published": "2026-12-09T00:00:00.000Z",
       "plain": {
         "title": "Can AI read your X-ray? Partly, says a doctor who tested it",
@@ -303,7 +303,121 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50921804",
+      "importance": 6.9,
+      "published": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "slacks-own-coding-agent-merges-over-half-of-the-pull-request",
+      "title": "Slack's own coding agent merges over half of the pull requests in its main repositories",
+      "url": "https://slack.engineering/speck-we-moved-the-agent-not-the-work/",
+      "authors": [
+        "Alex Elman"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if you're thinking of building an internal coding agent, and want to see what changed along the way.",
+      "summary": "Engineers at Slack were copying context from chat into a terminal agent, then carrying questions back to chat by hand. Speck moves the agent instead. A task starts as a message, and the team plans, reviews and merges in the same channel.\n\nIt's made from parts anyone can get. The first version was a normal Slack app started by a few people in February 2026. It ran the Claude Agent SDK beside an engineer's remote development environment. Three versions and nine months later, it's a harness built on an open source framework and an engine for durable workflows, with small virtual machines coming next. The article explains where each version reached its limit. Slack sells the channel feature it's built on, so the praise for that part is expected.",
+      "gist": "Speck merged more than 5,000 pull requests in the first week of December, all started from messages.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 8.3,
+      "published": "2026-12-09T18:24:35.000Z"
+    },
+    {
+      "id": "dbt-v2-has-its-own-sql-linter-up-to-100-times-faster-and-wit",
+      "title": "dbt v2 has its own SQL linter, up to 100 times faster and with your old rules",
+      "url": "https://docs.getdbt.com/blog/dbt-lint",
+      "authors": [
+        "dbt Labs"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "gate",
+      "whyRead": "Read this if your dbt project uses SQLFluff, or skipped linting because it was slow to set up.",
+      "summary": "A linter checks that SQL follows your team's style, so reviews can be about whether the logic is right. dbt v2 now has one built in, with `lint` and `format` commands. The team says it's up to 100 times faster than before. It reads the `.sqlfluff` file you already have, so there's nothing to translate.\n\nIt's also in the VS Code extension, where a model is checked and formatted each time you save it. You can give a coding agent the same treatment with a hook that runs when it saves a file. There's one Python package less to manage, on your machine and in CI. You need dbt v2, so for people on an older version the upgrade is the real work. The speed figure is dbt's own and a best case.",
+      "gist": "dbt lint reads your existing .sqlfluff file and keeps the same rule codes.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 9
+      },
       "importance": 7.6,
+      "published": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "why-planetscale-wont-run-postgres-19-0-in-production-and-wha",
+      "title": "Why PlanetScale won't run Postgres 19.0 in production, and what to check if you might",
+      "url": "https://planetscale.com/blog/whats-the-rush-postgres-19-0-at-planetscale",
+      "authors": [],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "databases",
+      "art": "barriers",
+      "whyRead": "Read this before you plan an upgrade to Postgres 19, for three bugs that were reported within days.",
+      "summary": "Postgres 19.0 came out on November 19, 2026. PlanetScale offers it for testing only, and will wait for 19.1, which it expects in the first quarter of 2027. In the first six days, people reported more than a dozen bugs.\n\nThree stand out. With `auto_explain.log_analyze` on, a certain `EXPLAIN (BUFFERS)` crashes the server for every session. `pg_upgrade` from 18 fails on some parent tables with inheritance. And planning can be up to 4 times slower on tables with many indexes that use SQL functions. A major upgrade can't be undone with `pg_upgrade`, so waiting costs little. PlanetScale also praises the work in this version. If you host Postgres yourself, try 19.0 on a copy and look for these three cases first.",
+      "gist": "More than a dozen bugs in 19.0 were reported in six days, including a crash and a blocked upgrade.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 9
+      },
+      "importance": 6.7,
+      "published": "2026-12-09T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "follow-one-fact-through-an-agents-memory-from-the-moment-its",
+      "title": "Follow one fact through an agent's memory, from the moment it's said to the day it's forgotten",
+      "url": "https://redis.io/blog/how-agent-memory-works-from-capture-to-forgetting/",
+      "authors": [],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you're adding memory to an agent and think of it as one feature rather than five.",
+      "summary": "A customer tells a billing agent that refunds should go by bank transfer. A week later they ask a different agent where the money is. This article follows that one fact in between, through five steps: capture, extraction, update, retrieval and forgetting.\n\nOnly capture and retrieval happen while the customer waits. The rest run in the background, which has a consequence: just after the message is saved, another agent that searches won't find it. Each step costs something different and fails in its own way. One detail deserves care. The ID saved with the first message decides who owns every memory made from it, so never take that ID from something the customer typed. The examples use Redis's own memory product, but the five steps are a good checklist for any design.",
+      "gist": "Agent memory has five steps, and only two of them happen while someone waits.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.6,
+      "published": "2026-12-09T00:00:00.000Z"
+    },
+    {
+      "id": "test-whether-your-coding-agents-memory-finds-the-right-answe",
+      "title": "Test whether your coding agent's memory finds the right answer, with 676 real questions",
+      "url": "https://huggingface.co/blog/recall-eval",
+      "authors": [
+        "Hugging Face"
+      ],
+      "source": "labs",
+      "type": "tool",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you use or build a memory tool for coding agents and can't tell whether it works.",
+      "summary": "Memory tools promise that a coding agent will remember earlier sessions. A common benchmark, LongMemEval, is built from chat histories, but a coding session is mostly tool calls and their results. Hugging Face made `recall-eval` to fill that gap while it was improving its own tool, funes.\n\nThe dataset has 676 questions in English, Chinese and Portuguese, based on real sessions from agents such as Claude Code, Codex and pi. Each answer is linked to the message that holds it. A scorer with no dependencies and a simple baseline are included, so you can test your own tool against something. One set comes from sessions about building funes itself, so look at the scores set by set and not only at the average.",
+      "gist": "recall-eval uses real agent sessions, which are mostly tool calls and not conversation.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.2,
       "published": "2026-12-09T00:00:00.000Z"
     }
   ]

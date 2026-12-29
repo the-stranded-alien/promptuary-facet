@@ -28,7 +28,7 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-24T05:00:00.000Z",
       "plain": {
         "title": "A new test shows AI coding helpers often say they are finished when they are not",
@@ -59,7 +59,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.1,
+      "importance": 6.8,
       "published": "2026-12-24T05:00:00.000Z"
     },
     {
@@ -85,7 +85,7 @@
         "novelty": 7,
         "utility": 6
       },
-      "importance": 6.1,
+      "importance": 6.8,
       "published": "2026-12-24T05:00:00.000Z"
     },
     {
@@ -108,7 +108,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 6.2,
+      "importance": 6.9,
       "published": "2026-12-24T07:00:00.000Z"
     },
     {
@@ -131,7 +131,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51037898",
-      "importance": 7.1,
+      "importance": 7.8,
       "published": "2026-12-24T14:10:34.000Z",
       "tags": [
         "breaking"
@@ -156,7 +156,7 @@
         "novelty": 6,
         "utility": 6
       },
-      "importance": 5.5,
+      "importance": 6.2,
       "published": "2026-12-23T21:49:43.000Z"
     },
     {
@@ -211,7 +211,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51043148",
-      "importance": 8,
+      "importance": 8.7,
       "published": "2026-12-24T21:42:31.000Z",
       "tags": [
         "security"
@@ -221,6 +221,99 @@
         "whyRead": "Read this to see why iPhone owners are told to keep updating, even when AirDrop is limited to contacts.",
         "summary": "Security researchers at a firm called Calif say a flaw Apple recently fixed did more than let someone spy on web traffic. They say it could also be used to attack an iPhone through AirDrop, with nobody tapping anything, even when AirDrop is set to Contacts Only.\n\nIn their demo, a laptop sent a Christmas card, which was really a booby-trapped file, to a phone running iOS 27.3. The researchers say the phone was fully taken over. They are holding back details of the last three steps.\n\nThe practical point is to install Apple's latest update. The researchers also published signs that show whether a phone was attacked this way."
       }
+    },
+    {
+      "id": "freenet-1-0-a-web-of-apps-that-need-no-servers-and-belong-to",
+      "title": "Freenet 1.0: a web of apps that need no servers and belong to nobody",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "authors": [
+        "Ian Clarke"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "ring",
+      "whyRead": "Read this if you care about who controls the sites you use, or like distributed systems.",
+      "summary": "On the normal web, somebody owns the server and can change the rules or switch it off. Freenet has none. Everyone who takes part gives a little bandwidth, storage and processing, and apps live on all those computers. The more people use an app, the more copies there are. You open them in your usual browser.\n\nThere's already group chat, forums, chess, file sharing and search, with more than 180 projects in its directory. The network has run for a year, and version 1.0 follows a year of fixing. Ian Clarke, who wrote the announcement, says it's still experimental in many ways, with open problems left. The hard questions come with success: nobody can remove an app, including a harmful one. Try it to see a different idea of the web, and don't move anything important yet.",
+      "gist": "People who run Freenet share a little storage and power, and together they host every app.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51052051",
+      "importance": 8.7,
+      "published": "2026-12-25T00:00:00.000Z"
+    },
+    {
+      "id": "proving-that-fast-real-world-rust-code-does-what-the-design",
+      "title": "Proving that fast, real-world Rust code does what the design says",
+      "url": "https://muratbuffalo.blogspot.com/2026/12/reflex-verifying-real-world-distributed.html",
+      "authors": [],
+      "source": "blogs",
+      "type": "research",
+      "topic": "engineering",
+      "art": "agreement",
+      "whyRead": "Read this if you work on distributed systems and think formal proof is only for toy examples.",
+      "summary": "Bugs in distributed systems hide in rare orders of messages and crashes, where tests seldom look. A proof covers all of them, but there has been a catch. Proofs wanted code shaped like the simple design, while real code groups work together, waits on many things at once and uses fine locks to be fast.\n\nThis paper review explains REFLEX, a method that proves the fast code still matches the design, without rewriting either. It keeps a record that exists only for the proof, so the running program hardly slows down. Murat explains the idea step by step, starting from how TLA+ relates a detailed model to an abstract one. The paper's authors used it on six Rust projects. You still need to know what the system should do, and to write that down. No tool does that for you.",
+      "gist": "REFLEX was applied to six real systems, including raft-rs and TiKV's transaction layer.",
+      "scores": {
+        "interest": 7,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 7.1,
+      "published": "2026-12-24T21:34:13.619Z"
+    },
+    {
+      "id": "kiri-a-small-mac-editor-that-opens-a-log-of-many-gigabytes-a",
+      "title": "Kiri: a small Mac editor that opens a log of many gigabytes at once",
+      "url": "https://github.com/ErikHellman/kiri/",
+      "authors": [
+        "Erik Hellman"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you often need to look at a file quickly and your main editor is too heavy.",
+      "summary": "Kiri isn't meant to replace your main editor. It's for the moments between: open a file, change a line, go back to work. It colours the common languages, shows a live preview of Markdown, and only changes a file when you save. Text you haven't saved survives a crash.\n\nA log of many gigabytes opens at once for reading, and you can search it and follow it as it grows. You can edit files up to 250 MB, or 1 GB on a Mac with enough memory. It connects to other computers with the SSH keys you already have, which is handy for a quick fix on a server. It also shows PDFs, fonts, certificates and the raw bytes of any file. It needs macOS 26, and it's a new app from one developer, so keep copies of important files.",
+      "gist": "It starts in about half a second and can edit files on other computers over SSH.",
+      "scores": {
+        "interest": 7,
+        "depth": 3,
+        "novelty": 5,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51051509",
+      "importance": 7.7,
+      "published": "2026-12-25T17:15:56.000Z"
+    },
+    {
+      "id": "draw-pixel-art-and-animations-in-the-browser-or-let-your-ai",
+      "title": "Draw pixel art and animations in the browser, or let your AI draft them",
+      "url": "https://microsprite.com/",
+      "authors": [
+        "Microsprite"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this if you make small games, or want to try pixel art without installing anything.",
+      "summary": "Microsprite is a free editor for small pixel pictures and animations. It has the usual tools, such as a pen, fill, shapes and mirroring, and some that beginners will like: lines that stay clean, shading along your palette, and rotation without blur. You see the last frame faintly beneath the one you're drawing, and the animation plays as you work.\n\nIt exports for the game engines Godot and Phaser. You can also connect an AI assistant through MCP and ask for a “green slime that bounces”. The result lands in your account as an ordinary sprite, so you can fix it by hand. The agent only gets access to the sprites in that account. For learning, draw the first few yourself: a 16×16 picture takes minutes, and shows why every pixel counts.",
+      "gist": "Microsprite exports GIFs and sprite sheets, and connects to Claude and ChatGPT.",
+      "scores": {
+        "interest": 8,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51051388",
+      "importance": 7.3,
+      "published": "2026-12-25T17:03:56.000Z"
     }
   ]
 }

@@ -22,7 +22,7 @@
         "utility": 8
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50783316",
-      "importance": 7.9,
+      "importance": 7.2,
       "published": "2026-12-06T00:00:00.000Z"
     },
     {
@@ -44,7 +44,7 @@
         "utility": 9
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50783703",
-      "importance": 8.4,
+      "importance": 9.1,
       "published": "2026-12-06T13:36:11.000Z"
     },
     {
@@ -66,7 +66,7 @@
         "utility": 2
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50785014",
-      "importance": 7.6,
+      "importance": 8.3,
       "published": "2026-12-06T00:00:00.000Z"
     },
     {
@@ -88,7 +88,7 @@
         "utility": 3
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50778976",
-      "importance": 7.3,
+      "importance": 8,
       "published": "2026-12-05T23:13:03.000Z"
     },
     {
@@ -110,7 +110,7 @@
         "utility": 3
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50780204",
-      "importance": 8.1,
+      "importance": 8.8,
       "published": "2026-12-06T02:14:12.000Z",
       "plain": {
         "title": "The biggest map of our galaxy yet",
@@ -138,7 +138,7 @@
         "novelty": 6,
         "utility": 5
       },
-      "importance": 4.9,
+      "importance": 4.2,
       "published": "2026-12-05T18:51:03.000Z",
       "plain": {
         "title": "YouTube stops paying for songs made only by AI",
@@ -166,7 +166,7 @@
         "novelty": 5,
         "utility": 8
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-06T16:32:36.000Z"
     },
     {
@@ -188,7 +188,7 @@
         "utility": 5
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50778049",
-      "importance": 7.1,
+      "importance": 7.8,
       "published": "2026-12-05T21:31:51.000Z"
     },
     {
@@ -210,7 +210,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50803168",
-      "importance": 7.9,
+      "importance": 8.6,
       "published": "2026-12-06T11:14:24.000Z",
       "tags": [
         "security"
@@ -235,7 +235,7 @@
         "utility": 6
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=50793627",
-      "importance": 6.9,
+      "importance": 7.6,
       "published": "2026-12-06T00:00:00.000Z"
     }
   ]

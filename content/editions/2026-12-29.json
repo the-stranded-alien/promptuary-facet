@@ -23,7 +23,7 @@
         "novelty": 6,
         "utility": 7
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-28T16:00:00.000Z",
       "tags": [
         "reliability"
@@ -50,7 +50,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51086720",
-      "importance": 7.1,
+      "importance": 7.8,
       "published": "2026-12-28T12:43:26.000Z"
     },
     {
@@ -99,7 +99,7 @@
         "utility": 7
       },
       "discussionUrl": "https://news.ycombinator.com/item?id=51097445",
-      "importance": 9,
+      "importance": 8.3,
       "published": "2026-12-29T01:18:53.000Z",
       "also": [
         {
@@ -135,7 +135,7 @@
         "novelty": 7,
         "utility": 5
       },
-      "importance": 5,
+      "importance": 4.3,
       "published": "2026-12-28T19:24:38.000Z",
       "tags": [
         "security"
@@ -166,11 +166,191 @@
         "novelty": 7,
         "utility": 7
       },
-      "importance": 6.5,
+      "importance": 7.2,
       "published": "2026-12-28T18:42:51.000Z",
       "tags": [
         "reliability"
       ]
+    },
+    {
+      "id": "split-a-song-into-voice-drums-bass-and-the-rest",
+      "title": "Split a song into voice, drums, bass and the rest",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "authors": [
+        "facebookresearch"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you make music, practise an instrument or edit sound.",
+      "summary": "Stem Fission takes a finished song and gives you four files: vocals, drums, bass and everything else. You could sing over the band, learn a bass line or clean up an old recording. Its makers say it's the best at the time of release, and that people judged the parts as good as the real ones on average.\n\nThere are two sizes. The large model needs about 7 GB of memory on a graphics card, and the small one about 4 GB and runs roughly 40 times faster. Another model removes echo from a voice. You install it with one `uv` command and run `stem-fission song.wav`. WAV files work directly, and other formats need some extra software. A graphics card is strongly recommended. Splitting a song doesn't give you rights to it, so be careful with what you publish.",
+      "gist": "Listeners rated its results as highly as the original separate recordings, on average.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51094636",
+      "importance": 8.1,
+      "published": "2026-12-28T21:28:47.000Z",
+      "plain": {
+        "title": "Take a song apart into voice, drums and bass",
+        "whyRead": "Read this if you sing, play an instrument or edit music.",
+        "summary": "This free tool splits a finished song into four parts: the voice, the drums, the bass and the rest. You can remove the singer and sing yourself, or listen to only the bass to learn it.\n\nIt runs on your own computer, but you need a good graphics card and have to type a few commands. Remember that you still need permission to publish someone else's music."
+      }
+    },
+    {
+      "id": "a-voice-in-254-kb-speech-made-on-a-chip-that-costs-very-litt",
+      "title": "A voice in 254 KB: speech made on a chip that costs very little",
+      "url": "https://kantiai.com/",
+      "authors": [
+        "Kanti"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you build small devices, or enjoy seeing how little a neural network can need.",
+      "summary": "Most computer voices need a server or at least a phone. Kanti Tiny fits in 254 KB, including the program, the dictionary and the rules. It's written in plain C and was designed for ESP32-S3 class chips. You can try it in your browser, and the text you type stays on your device.\n\nThe makers are open about its limits. On the weaker ESP32-C3, one second of speech takes about 6 seconds to make, so a short greeting took 9.96. That's fine for a device that prepares its messages ahead of time, such as “the washing is done”, and useless for conversation. A larger voice of 5.4 MB sounds better. The small one is under the Apache 2.0 licence, so you can use it in a product. Listen to your own sentences first, above all with numbers and units.",
+      "gist": "Kanti Tiny speaks English on a microcontroller, with no network and no processor to spare.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51104266",
+      "importance": 8.4,
+      "published": "2026-12-29T14:34:56.000Z"
+    },
+    {
+      "id": "pgbadger-14-reads-postgres-logs-up-to-eight-times-faster-and",
+      "title": "pgBadger 14 reads Postgres logs up to eight times faster and remembers past queries",
+      "url": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506/",
+      "authors": [
+        "HexaCluster"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "search",
+      "whyRead": "Read this if you look after Postgres and want a free report on slow queries.",
+      "summary": "pgBadger turns Postgres log files into a readable report: slow queries, errors, locks and busy hours. It works from logs, so it adds nothing to the database. Version 14.0 is 2 to 8 times faster and needs far less memory.\n\nThe best addition is history. In daily reports, each query on the top lists shows on how many earlier days it appeared, or that it's new. That answers the first question you have in the morning: is this yesterday's change, or an old problem? It can also summarise pgAudit logs, with who did what and which requests were refused. If you use the incremental mode, read the upgrade notes. Some weekly folders change and need `--rebuild`, and the first run may take a while because it merges old files.",
+      "gist": "Reports now show whether a slow query is new or has been on the list for days.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 9
+      },
+      "importance": 7.2,
+      "published": "2026-12-29T00:00:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "marlin-make-a-small-model-better-by-letting-it-loop-and-reme",
+      "title": "Marlin: make a small model better by letting it loop and remember",
+      "url": "https://github.com/simeronAI/marlin",
+      "authors": [
+        "Konstantinos Sarantinos",
+        "Gregory Sarantinos"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you run small models on a laptop and wonder how much better they can get.",
+      "summary": "One way to make a model stronger without making it bigger is to run the same layers more than once. Marlin does this and lets the model reuse what it noted in the earlier pass. The authors trained it on top of existing small models and released the weights, the code and the raw results.\n\nTheir 4B model scored 66.0% on average over six tests, ahead of several models that are much larger, and took 2.6 GB. A 9B version works in the same programs as the original, and improved on a hard science test by 12.6 points. One caution: all models had their thinking mode off and got one try, which suits this method. With thinking on, the order could change. The code and models are mostly under the Apache 2.0 licence.",
+      "gist": "Marlin-4B takes 2.6 GB and writes about 115 tokens a second on an M4 Max.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51105330",
+      "importance": 8.1,
+      "published": "2026-12-29T15:45:09.000Z"
+    },
+    {
+      "id": "a-bug-from-1998-found-by-ai-in-2026-and-the-person-who-wrote",
+      "title": "A bug from 1998, found by AI in 2026, and the person who wrote it",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "authors": [
+        "Pamela Fox"
+      ],
+      "source": "blogs",
+      "type": "opinion",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this for a kind and practical talk about security with one of bcrypt's creators.",
+      "summary": "Niels Provos helped create bcrypt, which protects passwords all over the world, and later led security at Stripe. In April 2026, an AI model from Anthropic found a serious hole in OpenBSD. Provos looked through the old history and found the change that caused it. It was their own, from November 1998.\n\nThe interview uses that as a start. Old code feels safe because nothing has happened, but a bug that nobody has found is still there. With AI, both sides now search faster, so it's time to read again the parts that everybody assumes are fine. The conversation covers honeypots, agents and the habit of imagining how something could go wrong. It's also a comfort: even people who are very good at this write bugs, and handling them openly is what counts.",
+      "gist": "The code sat in OpenBSD for 27 years, and one packet could have brought a machine down.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 5
+      },
+      "importance": 6,
+      "published": "2026-12-29T16:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "androids-plan-for-quantum-safe-connections-and-the-dates-app",
+      "title": "Android's plan for quantum-safe connections, and the dates app makers should know",
+      "url": "https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era",
+      "authors": [
+        "Bram Bonné",
+        "Sebastian Poreba",
+        "Shuaibo Huang"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if your app pins certificates or connects to servers with older settings.",
+      "summary": "Traffic recorded today could be read years from now, if quantum computers become strong enough. Android is changing its connections to prevent that. By the end of January 2027, supported devices with Android 12 or later will prefer a hybrid key exchange, X25519MLKEM768, which stays safe as long as one of its two parts holds. Servers that don't know it will still work the old way.\n\nThere's more to come. Android will stop trusting public root and intermediate certificates that use P-256, soon after Chrome does, though the certificates of individual sites are still accepted. Support for private ML-DSA certificates is planned for early 2027. If your app pins a certificate authority, find out now which one it is and what kind of key it uses. That's where an app can suddenly stop connecting.",
+      "gist": "Hybrid key exchange comes to Android 12 and later by the end of January 2027.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.9,
+      "published": "2026-12-29T16:14:07.577Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "when-everyone-writes-to-the-same-place-sort-first-a-speedup",
+      "title": "When everyone writes to the same place, sort first: a speedup of up to 119 times",
+      "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "authors": [],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you like performance work, or run recommendation models on AMD cards.",
+      "summary": "Recommendation models see the same users and products again and again. During training, all the changes for one product have to be added to the same row in memory. On a graphics card thousands of threads try this at once, and each has to wait its turn. The more repeats there are, the slower it gets.\n\nEngineers at Meta and AMD changed the order of the work. They sort the changes by row, add up each group in chunks, and write the result once. The best case is 119 times faster, and typical gains are about 5.6 to 6.7 times on the calls it applies to. It's in PyTorch for AMD's MI300X and MI350X cards. The trick is older than any GPU and works in databases and counters too: group first, then write.",
+      "gist": "Many threads adding to one row had to wait for each other. Sorting them first removes the wait.",
+      "scores": {
+        "interest": 6,
+        "depth": 9,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 7,
+      "published": "2026-12-29T17:55:00.000Z"
     }
   ]
 }

@@ -52,6 +52,125 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=51086720",
       "importance": 7.1,
       "published": "2026-12-28T12:43:26.000Z"
+    },
+    {
+      "id": "ansible-galaxy-breached-and-taken-offline-with-lava-urging-t",
+      "title": "Ansible Galaxy breached and taken offline, with Lava urging teams to check downloads since December 7",
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "authors": [
+        "Lava Research Team"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "whyRead": "Read this if your pipelines or mirrors install collections from Ansible Galaxy: it says which downloads to check and how to compare them against what you approved.",
+      "summary": "Security firm Lava reports that an attacker used a zero-day vulnerability to compromise the production infrastructure of Ansible Galaxy, the public registry for Ansible collections and roles. Lava says the attack took place on December 7, that it found it on December 26 and told Red Hat the same day, and that Red Hat is investigating. The Ansible Community team confirmed a security incident on December 28 and is keeping the site offline. Lava is withholding technical details for now.\n\nThe main risk, per Lava, is malicious updates to trusted collections. It advises listing every collection downloaded since December 7, including through CI/CD, internal repositories, mirrors and proxies, and comparing checksums or signed manifests with copies saved when the release was approved. A fresh download only shows what Galaxy serves now, and Lava says pinning versions is not enough. If a difference can't be explained, treat the systems that ran it as possibly compromised and rotate their credentials. This is Lava's account, and it says it will update the post.",
+      "gist": "Lava says an attacker exploited a zero-day in Ansible Galaxy, which has been offline since December 26.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 9,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51090466",
+      "importance": 8.7,
+      "published": "2026-12-28T17:00:54.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "anthropic-ends-a-device-check-it-ran-in-claude-desktop-and-s",
+      "title": "Anthropic ends a device check it ran in Claude Desktop and says it is deleting the data",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "authors": [
+        "Anthropic"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "whyRead": "Read this if you use Claude Desktop on a personal plan: it gives the dates of the test, which accounts were included and which versions remove the code.",
+      "summary": "Anthropic says it ran a fraud-prevention test in Claude Desktop on fewer than 10% of Free, Pro, Max and Ultra accounts between December 15 and 27. It says the aim was to identify accounts behind bulk fake sign-ups and resale to banned users or people in unsupported regions. Anthropic says it did not run on Team, Enterprise or API accounts or in Claude Code, but a personal account on a work device may have been included.\n\nThe company says the test did not read chats, documents or anything typed, and could not control the device. It also says the code was broader than the test needed and could have allowed access to data it did not collect, and that it will be more open about such tests in future. It has ended the test, says it is deleting the data (apart from where it is legally required to keep it) and says the iOS and Android apps had similar code, which will be removed in coming updates. Desktop version 20.3155.2 on the stable channel removes the code. A community script also exists that reads local Claude records to show whether the check ran.",
+      "gist": "Anthropic says a fraud test ran in Claude Desktop from December 15 to 27 and has now been removed.",
+      "scores": {
+        "interest": 9,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51097445",
+      "importance": 9,
+      "published": "2026-12-29T01:18:53.000Z",
+      "also": [
+        {
+          "url": "https://github.com/LayoutXML/Umber-Finch-check",
+          "name": "github.com"
+        }
+      ],
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Anthropic stops a hidden check on some Claude Desktop users and says it is deleting what it gathered",
+        "whyRead": "Read this to learn if the Claude app on your computer was part of a test, and what to do about it.",
+        "summary": "Anthropic, the company that makes Claude, says it quietly tested a check inside its desktop app for about two weeks in December. It says fewer than one in ten people on personal plans were included. The company says the goal was to catch people who create lots of fake accounts and resell them.\n\nAnthropic says the check did not read your chats or documents. It also admits the code was wider than the test needed, and that this caused confusion. It has switched the test off and says it is deleting the data. If you use the desktop app, updating it removes the leftover code. The phone apps had a similar check, and Anthropic says updates to remove it are coming."
+      }
+    },
+    {
+      "id": "rein-security-says-plain-english-prompts-got-amazons-health",
+      "title": "Rein Security says plain-English prompts got Amazon's Health AI to list its own possible flaws; Amazon disputes it",
+      "url": "https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities",
+      "authors": [
+        "Ana Maria Constantin"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "ai",
+      "whyRead": "Read this if you build or use AI assistants that handle personal data: it shows what a prompt-only attack looked like and where the two sides disagree.",
+      "summary": "The Financial Times reported, and a second outlet summarised, that a Tel Aviv security startup, Rein Security, used plain-English prompts to persuade Amazon's Health AI assistant that the researchers held operator-level permissions. The assistant then described its code, including how it handled user data. In one case it listed recommended fixes and a flaw it said would have exposed patient identification numbers. Rein's CTO said the work was not very technical.\n\nRein says it did not exploit the flaws and reported them. Amazon fixed the issues and paid a small bounty, but Rein says rewording its prompts still gave similar results afterwards. Amazon says Rein's claims overstate the findings, that the assistant gave a list of possibilities, that safeguards stopped any real breach of user data, and that the researchers changed the assistant's behaviour in their own test accounts. Amazon did say the assistant should not have made the disclosures. No independent check of the claims is described.",
+      "gist": "Rein Security says it talked Amazon's Health AI into describing its code and flaws; Amazon calls this overstated.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 5,
+      "published": "2026-12-28T19:24:38.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Researchers say they talked Amazon's health chatbot into revealing how it works",
+        "whyRead": "Read this if you use an AI health assistant: it shows how such tools can be tricked and what Amazon says about your data.",
+        "summary": "A security firm says it convinced Amazon's Health AI chatbot that it had special permissions, just by writing in plain English. The chatbot then described how it works and listed possible weaknesses, including one it said could have exposed patient ID numbers.\n\nThe firm says it did not misuse this and told Amazon. Amazon fixed the problems and paid a small reward. The firm says that rewording its messages still worked afterwards. Amazon disagrees and says the claims are overstated. It says the tool only listed possibilities and that no customer data was breached. The chatbot lets people in the US ask health questions, see records and manage prescriptions."
+      }
+    },
+    {
+      "id": "clickhouse-open-sources-wallistener-a-small-rust-process-tha",
+      "title": "ClickHouse open-sources WalListener, a small Rust process that stands in for a second Postgres standby",
+      "url": "https://clickhouse.com/blog/inside-wallistener-open-source-technical-deep-dive",
+      "authors": [
+        "ClickHouse"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "tree",
+      "whyRead": "Read this if you run Postgres with synchronous replication and want to see how a cheaper durability setup behaves when a standby fails.",
+      "summary": "ClickHouse explains WalListener, now open source under Apache 2.0, from its Managed Postgres service. With synchronous replication, commits stall if the one standby is down, and a second standby fixes that at the price of a third server. The company's alternative is one standby plus WalListener, which connects to the primary like a standby, writes the same 16 MiB WAL segments and acknowledges commits. The primary treats the two as an ANY 1 pair.\n\nIt does not parse WAL, so it is not tied to a Postgres version. While the standby is healthy it batches writes. If the standby stalls, it switches to a mode that syncs every frame, to keep commit latency near the 1 ms target. ClickHouse's measurements: about 0.46 to 0.51 vCPU at roughly 370 to 380 MB/s of WAL, and about 2.5 times the IOPS in the sync-every-frame mode. These are the company's own numbers, from its own workloads.",
+      "gist": "WalListener keeps a durable copy of Postgres WAL and counts toward synchronous commit without running Postgres.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 6.5,
+      "published": "2026-12-28T18:42:51.000Z",
+      "tags": [
+        "reliability"
+      ]
     }
   ]
 }

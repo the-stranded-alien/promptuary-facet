@@ -1,0 +1,221 @@
+{
+  "day": "2026-12-29",
+  "at": "2026-12-29T06:30:47.594Z",
+  "offered": {
+    "hacker-news": 17,
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "hf-papers": 8,
+    "arxiv-ai": 0,
+    "arxiv-systems": 0,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 1,
+    "meta-engineering": 1,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 0,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 3,
+    "duckdb": 1,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 0,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 2,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 0,
+    "murat": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "krebs": 0,
+    "github-trending": 11,
+    "techcrunch-ai": 5,
+    "mit-tech-review": 2,
+    "404-media": 1,
+    "ieee-spectrum": 1,
+    "mit-news": 0,
+    "quanta": 0,
+    "eff": 1,
+    "google-blog-ai": 1,
+    "mozilla": 0
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "ansible-galaxy-breached-and-taken-offline-with-lava-urging-t",
+      "source": "hacker-news",
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "because": "Teams that pull Ansible collections in CI need to know which downloads to check and how.",
+      "impact": 8,
+      "importance": 8.7,
+      "also": []
+    },
+    {
+      "id": "anthropic-ends-a-device-check-it-ran-in-claude-desktop-and-s",
+      "source": "hacker-news",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "because": "Users of Claude Desktop can see what ran, on whom, and which versions removed it.",
+      "impact": 7,
+      "importance": 9,
+      "also": [
+        {
+          "source": "hacker-news",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        }
+      ]
+    },
+    {
+      "id": "rein-security-says-plain-english-prompts-got-amazons-health",
+      "source": "web",
+      "url": "https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities",
+      "because": "A concrete example of an AI assistant being talked into disclosing internals, with both sides' claims.",
+      "impact": 5,
+      "importance": 5,
+      "also": []
+    },
+    {
+      "id": "clickhouse-open-sources-wallistener-a-small-rust-process-tha",
+      "source": "clickhouse",
+      "url": "https://clickhouse.com/blog/inside-wallistener-open-source-technical-deep-dive",
+      "because": "Explains a design for durable synchronous commits without a third server, with measured CPU and IOPS.",
+      "impact": 6,
+      "importance": 6.5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "netflix",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4",
+      "reason": "Only the feed's description could be read (HTTP 403), so there was not enough to judge or summarise it."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/261228/p24#a261228p24",
+      "result": "none",
+      "reason": "A funding round, which is on the skip list."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/261228/p23#a261228p23",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/261228/p22#a261228p22",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/261228/p21#a261228p21",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/261228/p20#a261228p20",
+      "result": "none",
+      "reason": "Not searched for; a product feature with little detail on how it works."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/261228/p19#a261228p19",
+      "result": "none",
+      "reason": "Politics and funding, on the skip list."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/261228/p18#a261228p18",
+      "result": "none",
+      "reason": "A product review, not relevant to the list."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/261228/p17#a261228p17",
+      "result": "none",
+      "reason": "Politics, not changing how software is built."
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/261228/p16#a261228p16",
+      "result": "none",
+      "reason": "Politics and defence, not on the list."
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/261228/p15#a261228p15",
+      "result": "none",
+      "reason": "A commentary on someone else's report; no original article found."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/261228/p14#a261228p14",
+      "result": "none",
+      "reason": "Investor and revenue news, on the skip list."
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/261228/p13#a261228p13",
+      "result": "none",
+      "reason": "Not about the AI and software topics on the list."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2026-12-28",
+      "result": "none",
+      "reason": "Too vague to find the original article."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2026-12-28",
+      "result": "none",
+      "reason": "Business deals, on the skip list."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2026-12-28",
+      "result": "none",
+      "reason": "Too vague to find the original article."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2026-12-28",
+      "result": "none",
+      "reason": "Social media posts and gossip, not an article."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2026-12-28",
+      "result": "none",
+      "reason": "A rumour about a launch."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2026-12-28",
+      "result": "none",
+      "reason": "Commentary on user reports, no original article found."
+    }
+  ]
+}

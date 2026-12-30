@@ -1,0 +1,726 @@
+{
+  "date": "2026-12-31",
+  "title": "Faster builds, safer servers",
+  "intro": "Quicker Rust builds and model decoding, new releases from Gleam, Nimony and Valdi, ways to undo server changes and measure search and LLM judges properly, and new limits for teens on Snapchat.",
+  "stories": [
+    {
+      "id": "rustc-brr-a-patched-rust-compiler-that-trades-program-speed",
+      "title": "rustc-brr: a patched Rust compiler that trades program speed for quicker builds",
+      "url": "https://github.com/eisbaw/rustc-brr",
+      "authors": [
+        "eisbaw"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this if slow Rust builds hold you up. It also shows a settings-only recipe that speeds up the official compiler.",
+      "summary": "rustc-brr is a patch for rustc and Cargo that only cares about compile time. The author reports full development builds 2.3x to 3.9x as fast as the official compiler and rebuilds after an edit 3.0x to 18.6x as fast, measured on ripgrep, rust-analyzer, ruff and uv on one 20-core Arm machine. It generates code with Cranelift instead of LLVM, so programs run slower: 1.4 times as long at the median, and up to 3.9 times in ruff. Setting BRR_BACKEND=llvm keeps runtime speed and gives up part of the gain.\n\nThis is research code for one fixed nightly version on Linux, and the author says it is not for daily work. The easier win is the comparison setup: the official compiler with the mold linker, 8 frontend threads and line-table-only debug information, which made full builds 1.16x to 1.72x as fast. Release builds use LLVM and were not measured.",
+      "gist": "The author measured full development builds 2.3 to 3.9 times as fast, at the cost of slower programs.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51121230",
+      "importance": 7.9,
+      "published": "2026-12-30T17:09:31.000Z"
+    },
+    {
+      "id": "gleam-1-20-checks-your-version-numbers-and-refuses-to-publis",
+      "title": "Gleam 1.20 checks your version numbers and refuses to publish v0 packages",
+      "url": "https://gleam.run/news/banning-zerover-and-verifying-semver/",
+      "authors": [
+        "Gleam"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this before publishing a Gleam package, or to see how a build tool can check semantic versioning for you.",
+      "summary": "Gleam, a typed language for the Erlang virtual machine and JavaScript, now compares a package's public API with the previous release when you run gleam publish. If the version bump does not match the change, it warns you and lists the differences. Version 0 packages can no longer be published; the team says prototypes should be shared as git dependencies instead.\n\nA new gleam audit command reports open security advisories and retired releases for your dependencies and exits with a non-zero code when it finds any, so it can run in CI. The tool also warns when you resolve to an affected version. Other changes: support for the edb Erlang debugger, a diff link for every dependency that changes on update, locked-down permissions in the generated GitHub Actions workflow, and no more use of the Hex API for dependencies, which avoids rate limits in CI.",
+      "gist": "Gleam 1.20 compares your public API at publish time and no longer accepts packages below version 1.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51118460",
+      "importance": 7.5,
+      "published": "2026-12-30T13:07:49.000Z",
+      "tags": [
+        "breaking",
+        "security"
+      ]
+    },
+    {
+      "id": "nimony-6-0-is-the-first-stable-release-of-the-next-nim",
+      "title": "Nimony 6.0 is the first stable release of the next Nim",
+      "url": "https://nimony.org/version_6_0_0.html",
+      "authors": [
+        "Nimony"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you write games or embedded software and want to see what compile-time index checks and typed inline assembly look like.",
+      "summary": "Nimony, which its makers call the final evolution of Nim, is now stable. Code that compiles with 6.0.0 is promised to keep compiling through the 6 line, with a release about every three months; where closing a known hole would break code, you get warnings and a migration period first.\n\nCompared with Nim 2, generics are type-checked where they are declared, plugins replace macros, one concurrency system covers async I/O and threads without Future or await, and array indexes are proven safe at compile time. It also has its own machine code backend and an inline assembler that checks registers and condition flags. The team reports 13% less CPU time in a ported game's bot matches once ids had range types, and a 2.7 times faster build from scratch with the new backend. The stated focus is hard real-time embedded systems and games. The team says it fixed over 600 bugs in a month with heavy AI help, with humans reviewing each line.",
+      "gist": "Nimony 6.0 promises that code compiling today keeps compiling across the whole 6 line.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51116372",
+      "importance": 7,
+      "published": "2026-12-30T08:58:47.000Z"
+    },
+    {
+      "id": "rewriting-gpu-kernels-cut-token-latency-on-amd-mi350x-by-19",
+      "title": "Rewriting GPU kernels cut token latency on AMD MI350X by 19% to 61%",
+      "url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+      "authors": [
+        "jbly"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if you serve large mixture-of-experts models and want to know where decode time goes on each GPU.",
+      "summary": "The team served Meta's Muse Spark Open, a mixture-of-experts model with 816B parameters, on eight AMD MI350X GPUs and replaced most GPU kernels in stock SGLang 1.0.0 with ones written in TLX, Meta's extension to Triton. Time per output token fell by 19% to 61% across batch sizes 1 to 64, with output throughput 1.26 to 2.6 times higher.\n\nAt batch size 16 they credit about 38% of the gain to spreading expert work evenly across GPUs, 32% to using memory bandwidth and compute units fully, and 30% to fusing tiny kernels so there are fewer launches. Communication also overlaps with computation. Paired accuracy tests on five benchmarks all had confidence intervals that included zero. The cost is memory: weights take 186.5 GB per GPU at load against 87.4 GB stock, and the key-value cache pool shrinks from 19.2M tokens to 3.1M.",
+      "gist": "Fusing small kernels and spreading experts evenly made Muse Spark Open decode up to 2.6 times faster.",
+      "scores": {
+        "interest": 8,
+        "depth": 10,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 7.9,
+      "published": "2026-12-30T17:00:07.000Z"
+    },
+    {
+      "id": "dont-use-your-production-search-index-as-the-answer-key-for",
+      "title": "Don't use your production search index as the answer key for a new one",
+      "url": "https://qdrant.tech/blog/supernova-10b/",
+      "authors": [
+        "Dylan Couzon"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "search",
+      "whyRead": "Read this before comparing two vector indexes, so that better results from the new one are not counted as mistakes.",
+      "summary": "If you score a new index against what production returns, every better match it finds looks like an error. Testing on a sample of the data does not help either: with a 1% sample, you would on average keep only one of the true top 100. The advice is to sample real queries from your logs, keep their filters, and run an exact search over the whole catalogue for each. Choose the queries before seeing any score, so nobody can leave out the ones that failed, and reuse the answers next time.\n\nFor its 10 billion vector benchmark, Qdrant's open-source toolkit Supernova answered 120,000 queries in 41.6 minutes for $32.41 of active EC2 compute, excluding startup and embedding, on 20 NVIDIA A10G GPUs. GPUs share the score to beat and skip blocks that cannot reach it, which cut dense search time on 100 million vectors from 1,019 to 464 seconds. The figures come from the vendor and its authors' paper.",
+      "gist": "Sample real queries, not documents, then run exact search over the full collection to get ground truth.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.2,
+      "published": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "give-your-agent-one-log-stream-and-it-can-trace-a-failed-upl",
+      "title": "Give your agent one log stream and it can trace a failed upload into Postgres",
+      "url": "https://neon.com/blog/debug-your-neon-backend-with-your-agent",
+      "authors": [
+        "Carlota Soto"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "tree",
+      "whyRead": "Read this to see how an agent can follow one request through storage, functions and the database using logs it can query itself.",
+      "summary": "Neon, a serverless Postgres company, now puts Postgres and PgBouncer logs (in beta) in the same stream as its functions, object storage, auth, realtime and AI gateway logs. Each record has a timestamp, severity and service, scoped to a database branch, and can be queried with LogQL from the CLI, API, SDK or MCP server.\n\nThe worked example: users say a profile picture uploads but the avatar never changes. The agent reads 15 minutes of logs in order and sees that storage and resizing worked, then a generic function error next to a Postgres statement timeout with the caller's application name. The function capped database work at 500 ms, and a trigger on the profiles table ran on each avatar change. The lesson that travels: catch-all error messages hide the cause, so set application_name and keep database logs beside service logs. Setup assumes Neon's MCP server and agent skills.",
+      "gist": "Neon added Postgres and PgBouncer logs, in beta, to the same per-branch log stream as its other services.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 6.4,
+      "published": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "a-110-a-month-agent-setup-ported-much-of-clickhouse-to-a-new",
+      "title": "A $110 a month agent setup ported much of ClickHouse to a new language in a week",
+      "url": "https://clickhouse.com/blog/a-database-written-in-blood",
+      "authors": [
+        "ClickHouse"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this to copy a low-cost setup: one strong model plans and reviews, while a swarm of a cheap open model writes the code.",
+      "summary": "Over the holidays the author had agents port ClickHouse to Blood, a new systems language, without reading the code: 557,529 lines in 626 commits. Gemini Neon planned, split tasks and reviewed diffs; DeepSeek v4.1 Flash workers wrote, tested and profiled. A plugin connected the two.\n\nLong specs went stale once real tests arrived, so the author switched to charters of about 50 lines stating goals, exit criteria and what to ignore. To stop benchmark cheating, random and mutated SQL was checked against real ClickHouse. All 43 ClickBench queries ran on 100 million rows on day one in 115 seconds, over 10 times slower than ClickHouse, and fell to 15.2 seconds in memory after an overnight optimisation run. The author stresses it is not a production database and never will be.",
+      "gist": "Short outcome-focused briefs worked better for the author's agent swarm than long upfront specs.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.9,
+      "published": "2026-12-30T17:27:24.000Z"
+    },
+    {
+      "id": "clickhouse-functions-from-2026-you-may-have-missed-from-llm",
+      "title": "ClickHouse functions from 2026 you may have missed, from LLM calls to gini",
+      "url": "https://clickhouse.com/blog/new-functions-2026",
+      "authors": [
+        "ClickHouse"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you use ClickHouse, to find new SQL functions that can replace custom code.",
+      "summary": "ClickHouse counts 217 functions introduced during 2026 and walks through some that its monthly release posts did not cover, with queries you can run.\n\naiClassify and aiTranslate, added in 26.4, call an LLM provider from SQL after you set up a named collection with an endpoint, model and API key. fullMatch requires a regular expression to match a whole string, which avoids accidental partial hits on URLs. highlight wraps matched terms while keeping the original capitals. normalizeUTF8NFKCCasefold, added in 26.3, makes full-width letters match ordinary ones and ß match ss, and removeDiacriticsUTF8 can also ignore accents. gini, added in 26.8, measures inequality from 0 to 1. Note that AI function results can vary between runs and use your own API key.",
+      "gist": "ClickHouse added 217 functions this year, including ones that classify and translate text with an LLM.",
+      "scores": {
+        "interest": 5,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 6.2,
+      "published": "2026-12-29T07:38:12.000Z"
+    },
+    {
+      "id": "making-rubys-line-number-tables-smaller-to-save-memory",
+      "title": "Making Ruby's line number tables smaller to save memory",
+      "url": "https://byroot.github.io/ruby/performance/2026/12/30/shrinking-memory-line-numbers.html",
+      "authors": [
+        "byroot"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "smaller",
+      "whyRead": "Read this for a worked example of memory optimisation: find the biggest buffer, check real data, then narrow the fields.",
+      "summary": "Ruby keeps a side table that maps each bytecode instruction to a line, a syntax node and trace events. The author looked for waste in it. Event flags took four bytes, though only 12 of 25 flags can appear there, so reordering them fits them in two. Line numbers took another four bytes, but each instruction sequence already records its first line, so storing the difference is enough.\n\nBefore building it, the author checked a large real codebase (Intercom's) and found very few sequences that would not fit in two bytes, mostly generated code that runs once. Some had negative offsets, which had to be handled. The post also explains why Ruby's eight-byte bytecode words are memory hungry but fast, compared with CPython and the Java VM, and leaves that larger redesign for later.",
+      "gist": "Storing line numbers as offsets from where a method starts lets them fit in two bytes almost everywhere.",
+      "scores": {
+        "interest": 6,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51119174",
+      "importance": 7,
+      "published": "2026-12-30T14:19:53.000Z"
+    },
+    {
+      "id": "a-visual-walk-through-how-a-language-model-works-with-code",
+      "title": "A visual walk through how a language model works, with code",
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "authors": [
+        "Jonathan Huang"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this to understand attention from the ground up, or to send to a colleague who uses models but has never seen inside one.",
+      "summary": "The guide starts from why a model that only looks at the previous word fails, then builds up a transformer. Using the sentence about the capital of France, it shows how each word's representation picks up information from earlier words, so that a prediction can depend on which country was named.\n\nAttention moves information between tokens and the MLP works inside each token, with each layer adding to a running total called the residual stream. The attention section covers queries and keys, rotary position embeddings for word order, scaling, causal masking so a token cannot look ahead, softmax and values, with short code along the way. You can skip the two detailed sections and still follow the overall picture. It is a teaching model with tiny made-up numbers, not a description of any particular product.",
+      "gist": "The guide builds attention one step at a time using a five-word sentence and small matrices.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 4,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51120884",
+      "importance": 7.5,
+      "published": "2026-12-30T16:38:29.000Z"
+    },
+    {
+      "id": "unute-a-webassembly-compiler-proven-correct-with-agents-writ",
+      "title": "Unute: a WebAssembly compiler proven correct, with agents writing the proof",
+      "url": "https://arxiv.org/abs/2612.42643",
+      "authors": [
+        "Shun Kashiwa",
+        "Sierra Rowley",
+        "Daniel Bonkowsky",
+        "Vivien Rindisbacher",
+        "Shravan Narayan",
+        "Deian Stefan"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "systems",
+      "art": "wall",
+      "whyRead": "Read this if you rely on WebAssembly for isolation, or want to know what can go wrong when agents write both code and specification.",
+      "summary": "WebAssembly is used to isolate untrusted code, and the authors note that toolchains such as Wasmtime now ship security patches almost weekly. Their answer is Unute, which they describe as the first formally verified Wasm compiler, written in the Rocq proof assistant.\n\nA fully agent-driven first try produced 100,000 lines of checked proof and passed the spec tests, but proved the wrong things. The team then built on established semantics, wrote about 2,400 lines of specification by hand and a compiler of about 4,000 lines. Agents generated a proof of about 50,000 lines in roughly 20 hours and could optimise the compiler without breaking correctness. The authors report speed matching wasm2c on SPEC 2006 and more than twice that of vWasm. It implements Wasm 1.0 only. This summary is based on the abstract.",
+      "gist": "An all-agent first attempt passed every spec test, yet its reasonable-looking specifications were subtly wrong.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51115843",
+      "importance": 8.4,
+      "published": "2026-12-30T07:55:12.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "coding-agents-wrote-an-imagenet-classifier-with-no-neural-ne",
+      "title": "Coding agents wrote an ImageNet classifier with no neural network that beats AlexNet",
+      "url": "https://trinkle23897.github.io/beating-neural-nets/",
+      "authors": [
+        "Jiayi Weng"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this to see how far an agent can get by rewriting code against feedback, and to judge the claim for yourself.",
+      "summary": "The author calls it Heuristic Learning: an agent plays or tests, then edits the policy's code instead of updating network weights. They report that 6.3 Astra wrote an ImageNet classifier reaching 66.0% top-1, above AlexNet's 56.5% and below ResNet-18's 69.8%. It uses Fisher vectors, an older way of describing image patches, with ridge regression solved directly, and two rounds in which four sessions revised the winning code.\n\nIn the same experiments, code policies for Atari and MuJoCo games beat the author's earlier results on most Atari games, though against the Agent57 system they won 19 of 57. The author notes that conditions and preprocessing differ between compared columns. These are one person's self-reported experiments, not peer reviewed, and the view that neural networks may be a stepping stone is opinion.",
+      "gist": "The author reports 66.0% top-1 accuracy from classic methods written by an agent, with no gradient descent.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51115249",
+      "importance": 8,
+      "published": "2026-12-30T06:35:19.000Z"
+    },
+    {
+      "id": "64-agents-of-a-small-open-model-nearly-matched-one-claude-op",
+      "title": "64 agents of a small open model nearly matched one Claude Opus 5.5 at research",
+      "url": "https://www.wangxisen.com/blogs/after-the-model-ships",
+      "authors": [
+        "Xisen Wang"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this before building a team of agents: it shows where extra tokens paid off and where they were wasted.",
+      "summary": "On Andrej Karpathy's autoresearch task, one Inkling 2 Small agent and a team of 64 each got 12 hours and two GPUs for training. After an hour the team was no further along. After 12 hours it had about twice the single agent's improvement and reached 91% to 96% of what one Claude Opus 5.5 agent achieved, depending on scoring.\n\nThe team used about 40 times the tokens yet ran slightly fewer experiments. The difference was search: helpers proposed missing mechanisms, such as hashed n-gram tables, which gave about two thirds of the gain, and a reviewer caught a bug in them before it cost GPU time. A lone agent dropped a similar idea after one buggy run. Weak spots: review scores ranked ideas poorly and training GPUs sat idle 20% to 27% of the time. This is one experiment on one task.",
+      "gist": "Extra agents bought no more experiments, but they caught bugs and kept promising ideas alive.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51121509",
+      "importance": 7.4,
+      "published": "2026-12-30T17:33:27.000Z"
+    },
+    {
+      "id": "routing-over-1-200-sub-agents-without-training-a-model",
+      "title": "Routing over 1,200 sub-agents without training a model",
+      "url": "https://arxiv.org/abs/2612.45484",
+      "authors": [
+        "Yue Zhang",
+        "Nhan Nguyen",
+        "Radhika Bhargava"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this if your agent has too many tools or sub-agents to list in one prompt.",
+      "summary": "Listing every sub-agent in a prompt or a function-calling interface breaks down at scale: the context fills up, the model loses focus, and latency and cost climb. The authors use three stages with off-the-shelf models and no training: semantic search finds candidates, a cross-encoder reranks them, and an LLM picks one.\n\nOn a real routing dataset from AWS Support with more than 1,200 sub-agents, they report that this lifts the smaller Haiku 4.5 to the routing performance of Opus 4.8 at 10% of the Opus model cost. On a public benchmark with more than 9,700 sub-agents it performed comparably to a fine-tuned model. The paper also studies how many options a model can usefully choose between. The main dataset is internal, so others cannot rerun it, and this summary is based on the abstract.",
+      "gist": "Search, then rerank, then let a small model choose: the authors report Opus 4.8 level routing for less.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.8,
+      "published": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "id": "llm-judges-tuned-to-benchmark-labels-can-look-better-than-th",
+      "title": "LLM judges tuned to benchmark labels can look better than they are",
+      "url": "https://arxiv.org/abs/2612.45506",
+      "authors": [
+        "Ankur Tomar"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this before trusting an LLM judge because it agrees with benchmark labels.",
+      "summary": "The question is whether a judge can tell a successful agent run from one that broke its standard operating procedure. Benchmark labels usually check only the end state or final output. The author had people annotate every test run of four public benchmarks. Judges tuned on benchmark labels scored 81% against those labels but 76% against the human ones.\n\nWhat a judge needs depends on the procedure. For policy rules, the procedure plus light guidance reached 90%. For decision procedures, the procedure alone (71%) or a seven-rule rubric (68%) was not enough, while worked examples reached 84%, and checked labels on those examples raised accuracy further. So review disagreements with a benchmark instead of counting them as judge errors. Single author, and based here on the abstract only.",
+      "gist": "On sampled runs, benchmark labels disagreed with human labels 23% of the time.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 7.4,
+      "published": "2026-12-30T05:00:00.000Z"
+    },
+    {
+      "id": "amafloat-shrinks-bf16-model-weights-by-about-a-third-without",
+      "title": "AmaFloat shrinks BF16 model weights by about a third without changing them",
+      "url": "https://github.com/AmaLS367/AmaFloat",
+      "authors": [
+        "AmaLS367"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if a model almost fits on your graphics card and you don't want to lose quality to quantization.",
+      "summary": "AmaFloat is a compression format and inference runtime written in Rust with CUDA, Vulkan and Metal backends. It gives each weight only the bits its exponent needs, keeps weights compressed in GPU memory and decodes them during the matrix multiply. You can try it with pip install amafloat; it offers a server compatible with OpenAI, Ollama and Anthropic APIs.\n\nThe maintainer reports weights at 66.9% to 67.7% of BF16 size, and Qwen3-8B going from 2.6 to 70.6 tokens per second on a 16 GB card because it no longer spills to system memory. Limits they state: tiny 0.6B models can get slower, time to first token can rise, long outputs can diverge slightly on near ties, and Metal is not tuned. The large Qwen4 speed it cites is on a 32 GB budget.",
+      "gist": "The maintainer reports weights at about 67% of their BF16 size, decoded on the GPU as the model runs.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51102408",
+      "importance": 7,
+      "published": "2026-12-29T12:02:46.000Z"
+    },
+    {
+      "id": "hostgraph-records-changes-to-a-linux-server-so-you-can-roll",
+      "title": "hostgraph records changes to a Linux server so you can roll them back",
+      "url": "https://hostgraph.sh/",
+      "authors": [
+        "Adilet"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "loop",
+      "whyRead": "Read this if you change live servers by hand, or let an agent do it, and want a way back.",
+      "summary": "hostgraph holds a command at the kernel (with a seccomp BPF filter) before it changes a file, saves the original, and notes which command did it. It also compares services, sysctl settings and firewall rules before and after. One rollback command reverts the session, leaving logs and application data alone. For firewall or SSH changes, a try mode rolls back by itself unless you confirm from a new login in time, even after a reboot.\n\nIt is Apache-2.0, alpha, for Debian and Ubuntu on x86_64 with kernel 5.15 or later. It cannot restore database contents, removed containers, sent requests or changes made outside the session, and its author says it is not a sandbox or a backup. Version 0.2.0 was still being tested, with a live demo to try.",
+      "gist": "An alpha open-source tool saves each file before a command changes it, then undoes the whole session.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51119041",
+      "importance": 7.4,
+      "published": "2026-12-30T14:06:52.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "snap-releases-valdi-1-0-one-typescript-codebase-that-renders",
+      "title": "Snap releases Valdi 1.0, one TypeScript codebase that renders native views",
+      "url": "https://eng.snap.com/valdi",
+      "authors": [
+        "Snap"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this if you are choosing a cross-platform UI framework and want native views without a WebView.",
+      "summary": "With Valdi you write a module once in TypeScript and it compiles to native views on iOS, Android and macOS, with no WebView or traditional JavaScript bridge. A C++ runtime handles layout with Yoga and sends only changed attributes to the native layer. You can adopt it one screen at a time and drop down to Swift, Kotlin or C++ with generated bindings. Hot reload can show an edit on a device in under a second.\n\nVersion 1.0 adds a stable public API: anything to be removed in a major release is first deprecated for at least one minor release and 90 days, except security fixes. Install the CLI with npm install -g @snap/valdi. Web support is still in beta and Linux is not yet fully supported; neither experimental APIs nor the web target are covered by the stability promise.",
+      "gist": "Valdi, used inside Snap's apps for years, now promises stable APIs on iOS, Android and macOS.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51121138",
+      "importance": 7.9,
+      "published": "2026-12-30T17:03:29.000Z"
+    },
+    {
+      "id": "the-ladybird-browser-now-has-an-alpha-for-windows",
+      "title": "The Ladybird browser now has an alpha for Windows",
+      "url": "https://ladybird.org/posts/windows-alpha/",
+      "authors": [
+        "Ladybird"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you want to try an independent browser engine on Windows, or test your site in one.",
+      "summary": "The Ladybird team has released its alpha for Windows earlier than planned because so many people asked. It starts with version 2026.53.0 and uses the same engine as the macOS and Linux builds. It draws pages with Direct3D, decodes video on the graphics card, runs web content in a sandbox, supports system spell checking and media controls, and can update itself.\n\nIt is for x64 PCs only. The team says the Windows version is the youngest of the three, so expect bugs the others do not have, and it makes no promises about security during the alpha. You can report broken sites from inside the browser and choose whether to send crash reports.",
+      "gist": "Ladybird's Windows alpha is downloadable for x64 PCs and makes no security promises yet.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51120999",
+      "importance": 8.1,
+      "published": "2026-12-30T16:50:14.000Z",
+      "plain": {
+        "title": "A new web browser you can now try on Windows",
+        "whyRead": "Read this to learn about a new browser for Windows that is still an early test version.",
+        "summary": "Ladybird is a web browser built by its own team, and you can now download an early version for most Windows computers.\n\nIt is a test version. The team says to expect bugs, and it does not yet promise that it is secure."
+      }
+    },
+    {
+      "id": "laravel-13-50-adds-opcache-preloading-faster-postgres-tests",
+      "title": "Laravel 13.50 adds OPcache preloading, faster Postgres tests and security fixes",
+      "url": "https://laravel-news.com/laravel-13-50-0",
+      "authors": [
+        "Paul Redmond"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "columns",
+      "whyRead": "Read this before upgrading Laravel: a few responses and signed URL behaviours change.",
+      "summary": "Laravel 13.50 adds php artisan preload:cache, which writes an OPcache preload file so requests stop loading framework classes one by one; you must set opcache.preload in php.ini and reload PHP-FPM on each deploy. Service providers get bootConsole() for command-only setup, and a WithCachedConnections test trait keeps database connections open, which helps Postgres suites most.\n\nSecurity fixes: queued broadcast events and notifications marked for encryption were stored in plain text and are now encrypted, changing a password now ends remember-cookie sessions under the auth.session middleware, and malformed signed URL expiry values are rejected. On upgrade, JSON 404s in production now say only Not Found, and closures that ignore query parameters receive decoded names.",
+      "gist": "The release encrypts queued broadcasts that should have been encrypted and hides model names in 404 errors.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "importance": 5.9,
+      "published": "2026-12-30T14:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "pg-dbms-job-2-2-closes-privilege-holes-in-scheduled-postgres",
+      "title": "pg_dbms_job 2.2 closes privilege holes in scheduled Postgres jobs",
+      "url": "https://www.postgresql.org/about/news/pg_dbms_job-v22-released-3505/",
+      "authors": [
+        "HexaCluster"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "wall",
+      "whyRead": "Read this if you use pg_dbms_job, the Oracle-style job scheduler for Postgres: the maintainers say to upgrade.",
+      "summary": "pg_dbms_job gives Postgres a job scheduler that behaves like Oracle's DBMS_JOB, and is used by teams migrating from Oracle. Version 2.2 is a security release. Jobs now run as their owner in a way their own code cannot undo, so SET ROLE, RESET ROLE and SET SESSION AUTHORIZATION are no longer allowed inside a job. Intervals are evaluated as the owner, not the scheduler user, and the scheduler's internal queries are protected from job settings and table triggers.\n\nTo upgrade, update the library and restart PostgreSQL. The extension update reports roles with unnecessary privileges, which you must revoke yourself; GRANT ALL on its tables is no longer recommended. Triggers the scheduler must fire need ENABLE ALWAYS. Users now see only their own jobs in the all_jobs view.",
+      "gist": "All 2.x users must update the library, restart Postgres and revoke any overly broad grants by hand.",
+      "scores": {
+        "interest": 4,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 6
+      },
+      "importance": 6.2,
+      "published": "2026-12-29T00:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "set-up-post-quantum-ssh-keys-on-a-yubikey-5",
+      "title": "Set up post-quantum SSH keys on a YubiKey 5",
+      "url": "https://jola.dev/posts/post-quantum-ssh-keys-with-yubikey",
+      "authors": [
+        "jola.dev"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "wall",
+      "whyRead": "Read this to move SSH keys onto a YubiKey with a hybrid post-quantum key, and learn which hosts accept it.",
+      "summary": "A hybrid key pairs a new quantum-resistant algorithm with a classic one. The guide installs ykman, yubikey-agent 0.2.0 and OpenSSH 10.6 with Homebrew, runs yubikey-agent -setup, then points chosen hosts at the agent in the SSH config. The Ed25519 half is bound to the device; the ML-DSA half is stored encrypted on it, which the author says is weaker than native support.\n\nSetup also creates a P-384 key, not post-quantum, for hosts that have not caught up: the author says Tangled accepts the hybrid type, while GitHub lags. You must tap the key on every use with these keys, and the post shows how to make a second P-384 key with no touch. Keys are tied to that one device, so set up a backup.",
+      "gist": "yubikey-agent 0.2.0 puts a hybrid ML-DSA and Ed25519 SSH key on a YubiKey with firmware 5.7 or newer.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51116819",
+      "importance": 7.4,
+      "published": "2026-12-30T09:54:30.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "tests-logs-assertions-and-proofs-as-ways-of-handling-for-all",
+      "title": "Tests, logs, assertions and proofs as ways of handling \"for all inputs\"",
+      "url": "https://vihren.dev/blog/20261230-for-all/",
+      "authors": [
+        "vihren.dev"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "tree",
+      "whyRead": "Read this for a simple way to ask what your next test, log line or review actually proves.",
+      "summary": "The post writes correctness as one statement, that a property holds for every input, and places each practice against it, using a SQL migration that silently drops orders without a matching customer. Requirements define the property, validation keeps inputs in the allowed set, tests and fuzzing hunt for counterexamples, logs let you ask about the property later, and review is an informal proof nobody checks.\n\nAssertions check each real input and protect data, but failure happens in production and you pay on every run. A proof is paid for during development and writes its assumptions down, such as every order having a customer. The author argues agents make proofs cheaper because a small checker rejects wrong ones, leaving people to state the right property. They are building Belay, a Lean library for such proofs against a model of SQLite, so they have an interest.",
+      "gist": "A test settles one input; only checking every input as it arrives, or a proof, covers them all.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51119132",
+      "importance": 7,
+      "published": "2026-12-30T14:15:38.000Z"
+    },
+    {
+      "id": "a-signed-macos-stealer-posing-as-a-chrome-update-goes-after",
+      "title": "A signed macOS stealer posing as a Chrome update goes after AI coding tool logins",
+      "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/",
+      "authors": [
+        "Thijs Xhaflaire"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you work on a Mac: it shows the fake prompts to refuse and the developer secrets this malware collects.",
+      "summary": "Jamf Threat Labs describes RPG Stealer, a data stealer and remote access tool for macOS. Victims are told to paste a curl command into Terminal, which avoids Apple's Gatekeeper check. A signed loader then installs an agent behind a background item named to look like an Apple service, with a watchdog that restarts it, so killing the process is not enough.\n\nIt shows its own window claiming Chrome needs Full Disk Access to finish updating. It collects browser passwords and cookies, keychains, crypto wallets, password managers, messaging apps, SSH and cloud keys, .env files and logins for Claude Code, Codex, Gemini, Cursor and GitHub Copilot. Jamf reported the Developer ID to Apple, which has revoked it. The attack depends on the victim pasting the command and then granting the access.",
+      "gist": "Victims paste a command into Terminal, then a fake Chrome window asks for Full Disk Access.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51118234",
+      "importance": 7.6,
+      "published": "2026-12-30T12:45:48.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A fake Chrome update on Macs can steal your passwords",
+        "whyRead": "Read this to know what a trick looks like before it reaches your Mac.",
+        "summary": "Security researchers at Jamf found harmful software for Mac computers. People are told to copy a command into an app called Terminal. After that, a window that looks like it is from Chrome asks for Full Disk Access, which lets an app read almost everything.\n\nIt can take saved passwords, messages and crypto wallets. The trick only works if you paste the command and then allow that access. Apple has withdrawn the certificate the makers used to sign it."
+      }
+    },
+    {
+      "id": "how-to-turn-off-the-gemini-pop-ups-in-google-docs",
+      "title": "How to turn off the Gemini pop-ups in Google Docs",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "authors": [
+        "Amanda Silberling"
+      ],
+      "source": "news",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if the \"write with Gemini\" box keeps getting in your way.",
+      "summary": "In Google Docs, open the Gemini menu at the top, choose the bottom bar preferences and switch the bar off. To turn off more AI features, go to Gmail, open Settings, then See all settings, and find Google Workspace smart features. There are two switches: one for smart features in Workspace, including the pop-ups in Docs, and one for other smart features.\n\nTurning off the second also removes things you may like, such as calendar events made from flight confirmation emails. The article also suggests the Chrome extension Bye Bye Gemini, which hides AI elements on Google pages; it is free, with a paid tier for finer control. Menus may change as Google keeps testing features.",
+      "gist": "The bottom bar is switched off in the Gemini menu, and wider smart features are controlled from Gmail.",
+      "scores": {
+        "interest": 6,
+        "depth": 3,
+        "novelty": 4,
+        "utility": 7
+      },
+      "importance": 5.5,
+      "published": "2026-12-30T15:27:00.000Z",
+      "plain": {
+        "title": "How to get the AI box out of your Google Docs",
+        "whyRead": "Read this to hide the pop-up that asks you to write with Gemini.",
+        "summary": "Google Docs can show a box inviting you to write with Gemini, Google's AI helper. Open the Gemini menu at the top of your document and turn off the bottom bar.\n\nYou can switch off more of these extras in Gmail settings, under Google Workspace smart features. Some useful things, like calendar entries made from flight emails, may stop too, so read each choice first."
+      }
+    },
+    {
+      "id": "snapchat-will-limit-us-teens-to-90-minutes-a-day-on-its-feed",
+      "title": "Snapchat will limit US teens to 90 minutes a day on its feeds under a settlement",
+      "url": "https://thenextweb.com/news/snap-settlement-39-attorneys-general-teens-90-minute-limit",
+      "authors": [
+        "Ana-Maria Stanciuc"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this to know what changes on Snapchat for users aged 13 to 17, and where it applies.",
+      "summary": "Snap will pay about $350M over eight years, rising to $500M only if every other eligible state joins, and admits no wrongdoing. Users aged 13 to 17 in participating states get a default limit of 90 minutes a day on feeds such as Spotlight, a notice after 15 minutes, a pause after an hour, and no feeds from midnight to 6am. Only a supervising parent can loosen this. Messages, calls and location sharing are not limited.\n\nMost changes are due by 1 August and courts must still approve the deal. Chats will stay at least seven days by default instead of 24 hours, nudity blurring is due by August 2028, and Snap must check ages beyond a typed birthday. The limits do not apply in Europe, and states including Texas and Florida have not signed.",
+      "gist": "Snap agreed to daily and night limits on feeds for teens in the states that signed; chats stay open.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 5,
+      "published": "2026-12-30T17:02:42.000Z",
+      "plain": {
+        "title": "Snapchat will set time limits for teenagers in many US states",
+        "whyRead": "Read this to know what changes if your child uses Snapchat in the US.",
+        "summary": "In states that joined the deal, people aged 13 to 17 will get 90 minutes a day on Snapchat's feeds, such as its short videos, and no feeds from midnight to 6am. A parent who supervises the account can loosen this. Chatting and calling are not limited.\n\nSaved chats will last at least seven days by default instead of one. A court still has to approve the deal, and most changes are due by 1 August."
+      }
+    },
+    {
+      "id": "from-january-big-companies-must-let-californians-reach-a-hum",
+      "title": "From January, big companies must let Californians reach a human",
+      "url": "https://fox5sandiego.com/news/california-news/california-ai-customer-service-law/",
+      "authors": [
+        "FOX 5 San Diego"
+      ],
+      "source": "blogs",
+      "type": "news",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you build customer service chatbots, or want to know your rights when you are stuck with one.",
+      "summary": "Covered private businesses that serve California customers must give them a simple way to ask for a human through existing channels, including online chat and phone. In business hours they must make a good-faith effort to connect the person within 15 minutes or book an appointment within one business day. That is not a guaranteed response time, and it does not apply to email, web forms or voicemail. Chatbots may not be passed off as people.\n\nPenalties can reach $5,000 for a first offence and $10,000 for later ones. Public prosecutors enforce it; customers cannot sue. Chatbots are not banned, and credit bureaus, some telecom and water services, healthcare-related hospital communications and internal business messages are exempt.",
+      "gist": "California's AB 1609 takes effect on 1 January for businesses with more than $500 million in yearly revenue.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 4.6,
+      "published": "2026-12-29T19:50:37.000Z",
+      "plain": {
+        "title": "In California, you will have a right to talk to a real person",
+        "whyRead": "Read this to know what to ask for when a chatbot can't help you.",
+        "summary": "From 1 January 2027, very large companies serving people in California must give them a simple way to ask for a human. During business hours they must try to connect you within 15 minutes, or set up a time within one working day.\n\nThe 15 minutes is not a promise, and it does not cover email or voicemail. Some services are left out, and you cannot sue a company yourself under this law."
+      }
+    },
+    {
+      "id": "claude-opus-5-6-comes-with-30-day-data-retention-even-for-ze",
+      "title": "Claude Opus 5.6 comes with 30-day data retention, even for zero-retention customers",
+      "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/",
+      "authors": [
+        "Matthias Bastian"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if your company relies on zero data retention and is about to move to Opus 5.6.",
+      "summary": "According to The Decoder, Anthropic has extended its default 30-day retention of prompts and outputs to Claude Opus 5.6, a rule that until now covered only Fable and Mythos. For business customers with zero data retention agreements it applies through the API, Claude Code, AWS Bedrock, Google Cloud and Microsoft Foundry. It does not affect consumers using the Claude apps.\n\nAnthropic says some attacks only show up across many requests. Flagged logs can be reviewed by a small group of employees, are deleted after 30 days unless a security alert or legal duty applies, and are not used for training. Some eligible companies can get an exception for internal use or apps without direct user input. Others can stay on Opus 5.5 or try the beta Enterprise Frontier Safeguards.",
+      "gist": "Those customers need an approved exception or a beta safeguard, or they can stay on Opus 5.5.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51117544",
+      "importance": 5.5,
+      "published": "2026-12-30T11:25:02.000Z",
+      "tags": [
+        "breaking",
+        "security"
+      ]
+    }
+  ]
+}

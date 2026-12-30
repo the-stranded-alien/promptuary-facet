@@ -101,6 +101,522 @@
         "whyRead": "Read this to learn what changed in PlayStation's privacy rules and when.",
         "summary": "Sony changed the privacy rules for PlayStation. They now say Sony may use players' personal information to build and train AI systems. The new rules started on September 29, but Sony only emailed players in late December.\n\nThe website Notebookcheck reports there is no special way to opt out. Sony's email says players do not need to do anything for the change to apply. Older versions of the policy did not mention AI."
       }
+    },
+    {
+      "id": "a-glibc-bug-dating-to-1999-gives-local-users-root-and-a-fix",
+      "title": "A glibc bug dating to 1999 gives local users root, and a fix is out",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "authors": [
+        "Yigit Colakoglu",
+        "Toon Kling",
+        "Ozgun Kultekin",
+        "Taha Biyikli"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you run Linux machines with local users: it explains a root exploit and the two-line idea behind the fix.",
+      "summary": "Wakefield researchers report that glibc let users set OUTPUT_CHARSET, which picks the encoding of translated messages, even for setuid programs that run as root. Converting to UTF-7 left a message without its ending, and because the translated text was used as a format string, attacker-controlled bytes could be read as one. They say they got root shells on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch.\n\nThe patch drops the variable before setuid programs start and makes gettext ignore it in secure mode. The glibc team and distributions released it on December 8, 2026, so update glibc if you haven't. The authors say most systems were still vulnerable when they wrote.",
+      "gist": "An unfiltered environment variable let a setuid program like su be tricked into handing out a root shell.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51109070",
+      "importance": 9,
+      "published": "2026-12-29T20:01:30.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "confusedtcp-a-remote-linux-kernel-memory-bug-with-some-stabl",
+      "title": "ConfusedTCP: a remote Linux kernel memory bug, with some stable branches still unpatched",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "authors": [
+        "Juan Agustin Niccolini"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this before your next kernel update if your servers accept both IPv4 and IPv6 connections.",
+      "summary": "CVE-2026-157840 lets an unauthenticated attacker send a forged ICMP message that makes the kernel save an IPv4 route on an IPv6 socket, then read a pointer out of bounds. Servers that support both protocols are vulnerable. The attacker usually has to guess a value first; in one test on a 4 vCPU virtual machine that took 48 minutes and ended in a kernel panic. Code execution was shown only in a lab with address randomisation turned off.\n\nThe fix is in 7.4, 7.3.11 and 6.18.71. As of December 29 there was no patch for 6.12, 6.6 or 6.1. The reporter gives an iptables rule that blocks the two attacks on default setups; it does not survive a reboot.",
+      "gist": "A forged ICMP error can corrupt Linux kernel memory remotely; 6.12, 6.6 and 6.1 had no patch on December 29.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 9,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51109304",
+      "importance": 8.6,
+      "published": "2026-12-29T20:17:47.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "livewire-4-4-14-fixes-a-flaw-that-lets-anyone-run-code-on-a",
+      "title": "Livewire 4.4.14 fixes a flaw that lets anyone run code on a Laravel server",
+      "url": "https://laravel-news.com/livewire-rce-vulnerability",
+      "authors": [
+        "Eric L. Barnes"
+      ],
+      "source": "blogs",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this now if your Laravel app uses Livewire 4: the fix is one command, and you may need to rotate keys.",
+      "summary": "Livewire is a framework for building interactive pages in Laravel. Versions 4.3.2 through 4.4.13 are affected when an attacker can reach any component that uses the WithPagination trait, including ones behind a login if anyone can register. An attacker could get the server to sign crafted data, then use it to create arbitrary objects, expose APP_KEY, read database records or execute PHP.\n\nRun composer update livewire/livewire and confirm you're on 4.4.14 or later. Upgrading is the only fix listed. If you think you were targeted, rotate APP_KEY and the credentials in your configuration. The advisory has no CVE ID yet and doesn't say whether the bug has been exploited.",
+      "gist": "Livewire 4.3.2 to 4.4.13 let attackers run PHP on the server through paginated components; update to 4.4.14.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "importance": 6,
+      "published": "2026-12-29T15:15:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "mailcow-patches-a-webmail-flaw-that-exposes-every-mailbox-wi",
+      "title": "Mailcow patches a webmail flaw that exposes every mailbox without a login",
+      "url": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b",
+      "authors": [
+        "mailcow"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "art": "shelf",
+      "whyRead": "Read this if you self-host mail with mailcow: there are reports the bug is already being exploited.",
+      "summary": "SOGo is the webmail and calendar part of mailcow, a self-hosted mail server. A bug in it lets anyone read files in the SOGo container without logging in and, with them, get into every mailbox. All installations with SOGo enabled, which is the default, are affected. The fix had been public in SOGo's source for more than three weeks without a SOGo release, so mailcow applied it itself.\n\nUpdate to the 2026-12b release, and change DOVECOT_MASTER_PASS if you had set it. If you can't update yet, set SKIP_SOGO=y, which turns off webmail, calendar and contact sync and ActiveSync, or add the nginx rules in the release notes.",
+      "gist": "A SOGo bug lets anyone read files and reach every mailbox; mailcow 2026-12b ships the fix.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51107909",
+      "importance": 7.6,
+      "published": "2026-12-29T18:39:28.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "bunkerbuster-a-linux-ipv6-bug-slips-connections-past-the-hos",
+      "title": "BunkerBuster: a Linux IPv6 bug slips connections past the host firewall",
+      "url": "https://ikotaslabs.com/en/news/2026-12-28",
+      "authors": [
+        "Ikotas Labs"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "search",
+      "whyRead": "Read this if you rely on the Linux firewall to keep a port closed on a server with a public IPv6 address.",
+      "summary": "Ikotas Labs found that when the Linux kernel reassembled an IPv6 packet with certain extension headers, it could record the wrong position for the header holding the destination port. The firewall then judged one port while the TCP stack delivered to another. The researchers reached an SSH port that ip6tables explicitly blocked, though the service's own login still applied.\n\nThe attack needs IPv6 fragments from the internet to reach an unpatched host and be reassembled by connection tracking. Fixed releases exist for the 6.6, 6.12, 6.18 and 7.3 branches, as well as 7.4. Distributions may also backport the change, so check your distribution's advisory for the CVE.",
+      "gist": "Crafted IPv6 fragments reached a blocked SSH port; kernel updates fix CVE-2026-157642.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51112575",
+      "importance": 7.6,
+      "published": "2026-12-30T00:39:32.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-kids-phone-service-let-any-logged-in-user-reach-other-chil",
+      "title": "A kids' phone service let any logged-in user reach other children's data",
+      "url": "https://pentester.ca/blog/troomi",
+      "authors": [
+        "pentester.ca"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this to see how a missing ownership check on an API can expose every account, and why to test for it.",
+      "summary": "Troomi sells phones for children with parental controls. A researcher reports that in December 2025 its parent portal API checked that a request had a valid token but not that the token's owner had any right to the device or user asked for. With sequential ID numbers, any user could read other children's call logs and contacts, change device settings, or take over accounts.\n\nThe writer reported it then, saw a partial patch the next day, and says the endpoints appear to check ownership now. The company offered payment, later stopped replying, and according to the post never told users. The lesson for builders: check ownership on every object an API returns or changes.",
+      "gist": "Troomi's parent portal checked for a login but not for ownership; the researcher says it now appears fixed.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51108351",
+      "importance": 7.7,
+      "published": "2026-12-29T19:11:52.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A phone service for children left kids' data open to other users",
+        "whyRead": "Read this if your child has a phone with parental controls, to know what questions to ask the company.",
+        "summary": "Troomi sells phones for children that parents can manage online. A security researcher says that, a year ago, anyone with an account could see other children's call logs and contacts and change settings on their phones.\n\nThe researcher told the company and believes the problem now appears to be fixed. They also say the company never told families about it. If you use a service like this, you can ask the company whether it has ever had a security problem and how it would tell you."
+      }
+    },
+    {
+      "id": "french-tax-office-says-property-registry-data-was-stolen-int",
+      "title": "French tax office says property registry data was stolen; intruder claims 81 million records",
+      "url": "https://www.turkiyetoday.com/region/french-tax-office-hit-by-cyberattack-as-intruder-claims-81-million-property-records-3235528",
+      "authors": [
+        "Türkiye Today"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if you own French property or handle French customer data, to know what may now be used in scams.",
+      "summary": "The French economy ministry disclosed on Monday that someone took property registry data on the night of December 23. It shut the registry website off a day later. It said the data appeared to include information on properties and their owners, and did not say how many people are affected.\n\nFrenchBreaches, a site that tracks hacks, says an intruder claims to have taken 81 million property records, including login details for 35 million people and nearly 3.5 million legal entities. That is the attacker's figure, and records are not the same as people. The ministry asks those possibly affected to be alert to fraud.",
+      "gist": "France's economy ministry confirmed a theft from the property registry; the size is still only the attacker's claim.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 5
+      },
+      "importance": 5.2,
+      "published": "2026-12-29T21:58:10.000Z",
+      "also": [
+        {
+          "url": "https://www.arabnews.pk/world/data-of-millions-of-france-property-owners-stolen-in-cyberattack-specialized-site-3011430",
+          "name": "arabnews.pk"
+        }
+      ],
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Hackers took property owners' data from the French tax office",
+        "whyRead": "Read this if you own a French home or land, so you can spot messages from scammers.",
+        "summary": "The French government says data about properties and their owners was stolen in late December. It has not said how many people are affected. A hacker claims to have a very large number of records, but that has not been confirmed.\n\nThe government is asking people to watch out for fraud. A message that knows details about your property is not proof that it comes from the tax office."
+      }
+    },
+    {
+      "id": "trl-1-21-halves-attention-time-and-memory-for-long-agent-rol",
+      "title": "TRL 1.21 halves attention time and memory for long agent rollouts",
+      "url": "https://github.com/huggingface/trl/releases/tag/v1.21.0",
+      "authors": [
+        "Hugging Face"
+      ],
+      "source": "github",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this before upgrading TRL, especially if you use Online DPO or vLLM with tensor parallelism.",
+      "summary": "TRL is Hugging Face's library for training language models with reinforcement learning and related methods. In 1.21, AsyncGRPO packs samples that share a prefix into one tree and attention reads each path once. On a 127-turn agent rollout, the notes report forward plus backward time falling from 48.8 ms to 25.3 ms and peak memory from 22.8 to 11.8 GiB. Samples that only share a prompt cost the same as before. It can also sync just a LoRA adapter to vLLM.\n\nWatch the changes: the experimental Online DPO trainer is gone (use GRPOTrainer), and with vLLM and a tensor-parallel size above 1, ranks can still produce different completions without an error.",
+      "gist": "Tree attention reads each sample's shared path once, cutting one test from 48.8 ms to 25.3 ms.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.5,
+      "published": "2026-12-29T07:03:57.000Z"
+    },
+    {
+      "id": "kubernetes-1-38-lifts-pod-write-throughput-2-7-times-by-allo",
+      "title": "Kubernetes 1.38 lifts Pod write throughput 2.7 times by allocating less memory",
+      "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+      "authors": [
+        "Kubernetes"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this to learn why garbage collection can cap a Go server, and how to find and cut the allocations.",
+      "summary": "Even a tiny status change makes kube-apiserver decode, merge and re-encode the whole object, allocating up to 150 times its size. Go's garbage collector hits a ceiling around 6 to 8 GB/s of allocations, and hitting it pushes the server into fallbacks that allocate even more. Contributors attacked both: cheaper request paths, such as sharing repeated strings in memory, and fewer expensive fallbacks.\n\nThe project reports per-request allocations down 30%, the healthy ceiling for Pod writes up from 1,800 to 4,800 per second, and API server CPU at 1,000 writes per second down 54%, without changing etcd. It describes this as the first major step of a longer effort.",
+      "gist": "In large clusters the limit is Go garbage collection in kube-apiserver, not etcd.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.9,
+      "published": "2026-12-29T18:30:00.000Z"
+    },
+    {
+      "id": "claude-code-now-writes-shorter-file-notes-when-it-compacts-a",
+      "title": "Claude Code now writes shorter file notes when it compacts a long session",
+      "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html",
+      "authors": [
+        "Drew Breunig"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if your coding agent seems to forget details after auto-compaction: one user measured what changed.",
+      "summary": "Compaction is when a coding agent summarises its thread to free up context. Drew Breunig checked session logs and Claude Code's public source and reports that the prompt no longer asks for an analysis section before the summary, removed for good on December 9. Median compaction time on Opus 5.5 went from 62 seconds with analysis to 36 without, though the latter covers only two runs.\n\nThe summaries changed too. The median files and code section fell from 4,972 characters with Opus 5.5 to 2,658 with Opus 5.6, turning detailed notes into pointers to look up again. These are one person's logs across changing models, so treat the cause as likely rather than proven.",
+      "gist": "Claude Code dropped a scratchpad step from compaction; one user's logs show file notes about half as long.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51110228",
+      "importance": 8,
+      "published": "2026-12-29T21:22:36.000Z"
+    },
+    {
+      "id": "ai21-finds-reward-hacks-before-training-by-pitting-a-cheatin",
+      "title": "AI21 finds reward hacks before training by pitting a cheating agent against the grader",
+      "url": "https://www.ai21.com/blog/find-reward-hacks-before-rl-training/",
+      "authors": [
+        "Assaf Gerner"
+      ],
+      "source": "labs",
+      "type": "research",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you score agents with automated graders: it shows how to make the grader survive deliberate cheating.",
+      "summary": "A reward hack is when a model satisfies the grader without doing the task. AI21's Adversarial Data Refiner looks for these without training anything. One optimiser writes strategies for an agent to cheat, a judge checks whether passing answers really did the work, and a second optimiser tightens the grader until hacks fail and honest answers still pass. The loop repeats until a round finds nothing new.\n\nOn a document drafting task the company found a hack after 92 rollouts on average, against about 5,800 during reinforcement learning. These are AI21's own measurements on its own tool, and it notes no list of known hacks is ever complete.",
+      "gist": "An offline search found a grader shortcut after 92 rollouts that training took about 5,800 to reveal.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 7.6,
+      "published": "2026-12-29T09:07:54.000Z"
+    },
+    {
+      "id": "letta-compares-agent-swarms-the-way-theyre-organised-can-mat",
+      "title": "Letta compares agent swarms: the way they're organised can matter more than the model",
+      "url": "https://www.letta.com/blog/studying-swarm-architectures/",
+      "authors": [
+        "Letta"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "ring",
+      "whyRead": "Read this before designing a multi-agent setup, to compare a shared message board, a manager and coded workflows.",
+      "summary": "Letta tested three ways to run a group of agents: a shared message board they post to, one manager agent that hands out work, and a program written by an orchestrator that spawns workers. The tasks were speeding up model serving in vLLM and building memory files from past agent runs.\n\nThe message board and coded workflows did best and the manager design clearly worse. Letting workers message each other helped them share failed ideas and catch bugs early, but chatter can cost much more on long runs. Coded workflows depend on the model writing good code. This covers two tasks and three frontier models, so test on your own work.",
+      "gist": "On a vLLM speed-up task, changing only the harness moved Opus 5.5's gain from 12.6% to 42.3%.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51111931",
+      "importance": 7.9,
+      "published": "2026-12-29T23:34:01.000Z"
+    },
+    {
+      "id": "why-linux-connect-can-get-much-slower-depending-on-which-con",
+      "title": "Why Linux connect() can get much slower depending on which connections you closed",
+      "url": "https://octri.dev/blog/what-happens-if-you-randomly-close-1024-tcp-connections",
+      "authors": [
+        "Emad Khair"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "search",
+      "whyRead": "Read this if a proxy or load test opens many short connections and connect() is unexpectedly slow.",
+      "summary": "While cutting costs on servers behind nginx, Emad Khair timed connect() after closing 1,024 of 3,072 connections. When the server closed the oldest ones, new connections took about 1.71 µs; the newest, about 15.31 µs. The reason is that Linux searches one half of the port range, the even ports in this test, before trying any of the other half, so freed odd ports cost a scan of every even one.\n\nThe post also explains why keeping connections open avoids the cost, and why Octri still opened one per request: nginx can safely retry elsewhere if a restarting process refuses it. The numbers come from a small Python test on one Linux virtual machine.",
+      "gist": "Linux tries even source ports first, so reusable odd ports are only found after a long scan.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51112352",
+      "importance": 7.4,
+      "published": "2026-12-30T00:12:01.000Z"
+    },
+    {
+      "id": "warp-cut-a-test-suite-from-102-seconds-to-17-5-so-agents-can",
+      "title": "Warp cut a test suite from 102 seconds to 17.5 so agents can check their own work",
+      "url": "https://www.warp.dev/blog/fix-your-agent-verification-loop",
+      "authors": [
+        "Warp"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "pipeline",
+      "whyRead": "Read this if agents write piles of slow tests in your codebase and you still don't trust their pull requests.",
+      "summary": "Warp argues that the review bottleneck comes from not trusting verification. It suggests three steps: delete tests tied to implementation details or built on unrealistic mocks, and cover critical flows with real browser tests; move to faster tools such as Vitest and Oxlint and run tests in parallel; then add a QA agent, property tests and, for critical backends, model checkers such as TLA+.\n\nOn its marketing site, pruning took the suite from 340 tests to 122 and CI time from 102 to 17.5 seconds. Agents copy the testing habits they find, so bad examples spread. Warp also sells cloud sandboxes for this, which it mentions.",
+      "gist": "Trim brittle tests, make checks fast, then add browser agents and property tests.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.4,
+      "published": "2026-12-29T17:00:00.000Z"
+    },
+    {
+      "id": "pt-binlog-backfill-replays-writes-that-landed-on-the-wrong-d",
+      "title": "pt-binlog-backfill replays writes that landed on the wrong database server",
+      "url": "https://www.percona.com/blog/replaying-binlog-changes-with-pt-binlog-backfill/",
+      "authors": [
+        "Arunjith Aravindan"
+      ],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "databases",
+      "art": "tree",
+      "whyRead": "Read this before your next switchover, so you have a plan for writes left on the wrong server.",
+      "summary": "Percona-Lab has released an open-source utility, pt-binlog-backfill, that handles three cases: rolling back a switchover, a failed failover, and changes made straight to a read-only copy. The tool digs those out of the binary logs, then replays the original row events on the servers that miss them, table by table. It ships as one static Go binary and needs only mysqlbinlog.\n\nBefore changing anything, a conflicts command lists rows on the target that differ from what's expected, and apply is a dry run unless you add --execute. Afterwards verify checks the final state of every changed row. You still decide what to do about conflicting rows.",
+      "gist": "The open-source tool finds stray writes in binary logs, previews conflicts and replays them with checks.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 6.9,
+      "published": "2026-12-29T01:26:51.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "how-databricks-splits-postgres-compute-from-storage-in-lakeb",
+      "title": "How Databricks splits Postgres compute from storage in Lakebase",
+      "url": "https://www.databricks.com/blog/deconstructing-lakebase",
+      "authors": [
+        "Databricks"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "agreement",
+      "whyRead": "Read this to understand how serverless Postgres commits safely, adds replicas without copying data and branches.",
+      "summary": "Lakebase, built on the Neon design, is Databricks' managed Postgres. Instead of writing its log to a local disk, Postgres streams it to three Safekeeper servers in different availability zones, and a commit returns once two confirm it. Pageservers replay that log to rebuild data pages and store them in cloud object storage. Because pages are kept with their history, a branch or a read replica needs no data copy.\n\nThe post warns that comparing commit latency with Postgres on a local drive is unfair unless both survive losing a zone. It also covers work on resizing shared buffers without a restart. This is the vendor describing its own product.",
+      "gist": "Commits wait for two of three log servers across zones; pages are rebuilt from the log and kept in object storage.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 5
+      },
+      "importance": 6.8,
+      "published": "2026-12-28T23:23:59.000Z"
+    },
+    {
+      "id": "sbcl-2-7-0-brings-breakpoints-and-stepping-to-every-supporte",
+      "title": "SBCL 2.7.0 brings breakpoints and stepping to every supported platform",
+      "url": "https://sbcl.org/news.html#2.7.0",
+      "authors": [
+        "SBCL"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this before upgrading SBCL if your code runs scripts or relies on canonical runtime paths.",
+      "summary": "SBCL is a Lisp compiler. Version 2.7.0 adds breakpoint support on riscv, loongarch and arm and fixes it on ppc, sparc and mips, so all platforms now have it. Stepping now uses the same breakpoint machinery as the debugger, with lower overhead, and gains STEP-IN and STEP-OUT. Foreign callbacks now work on riscv, and many miscompilation bugs are fixed.\n\nThere are small incompatible changes: --script runs no longer report startup warnings by themselves, derived runtime paths may not be canonical, and three symbols are no longer exported from SB-UNICODE.",
+      "gist": "The Lisp compiler adds STEP-IN and STEP-OUT and breakpoints on RISC-V, LoongArch and ARM.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51108402",
+      "importance": 7.4,
+      "published": "2026-12-29T19:14:39.000Z"
+    },
+    {
+      "id": "tinyasr-runs-speech-recognition-for-75-languages-in-models-o",
+      "title": "TinyASR runs speech recognition for 75 languages in models of about 30 to 38 MiB",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "authors": [
+        "dkaraush"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "tokens",
+      "whyRead": "Read this if you want speech to text that runs on the phone or in the browser without sending audio to a server.",
+      "summary": "TinyASR is a Rust library and a set of 4-bit quantised Zipformer speech models for mobile, desktop and browsers through WebAssembly. Each model is a download of about 30 to 38 MiB. It adds punctuation, word timestamps, voice activity detection and language identification, and offers live streaming with a second, more accurate pass. The author reports about 48 times faster than real time on a Galaxy Z Fold7.\n\nThe code and models are under Apache 2.0, and there is a web demo. In the author's benchmarks it often beats MLKit, but accuracy varies a lot by language, with word error rates above 20% in some.",
+      "gist": "Apache-licensed models and a Rust library transcribe on device, using around 120 MiB of memory.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51112880",
+      "importance": 7.9,
+      "published": "2026-12-30T01:16:59.000Z"
+    },
+    {
+      "id": "oncebitten-turns-a-correction-into-a-rule-your-coding-agent",
+      "title": "oncebitten turns a correction into a rule your coding agent can't ignore",
+      "url": "https://github.com/bcmyguest/oncebitten",
+      "authors": [
+        "bcmyguest"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you keep telling your coding agent not to run the same command.",
+      "summary": "Instructions in a file such as CLAUDE.md are context, not enforcement. With oncebitten you describe a rule in a sentence, see which spellings of the command it would block, and approve it. The agent's hook then refuses matching commands and names the alternative, and pushes that add banned code can be refused too. It works with Claude Code, Codex, Cursor, Copilot, opencode and pi, under Apache 2.0.\n\nIts limits are stated plainly: it is not a sandbox, the agent runs as you and could remove the hooks, and it only stops forms a rule matches. It also records your corrections locally, and the file formats may change before 1.0.",
+      "gist": "An approved rule makes the agent's own hook refuse a command before it runs.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51108750",
+      "importance": 7.4,
+      "published": "2026-12-29T19:40:43.000Z"
+    },
+    {
+      "id": "mundus-dev-generates-walkable-3d-scenes-on-a-single-consumer",
+      "title": "Mundus Dev generates walkable 3D scenes on a single consumer GPU",
+      "url": "https://speridlabs.com/research/mundus",
+      "authors": [
+        "Speridlabs Research Team"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you want to turn text, photos or a rough block layout into a 3D scene on your own machine.",
+      "summary": "Mundus is a model that generates or reconstructs 3D scenes from written prompts, a handful of pictures, a panoramic image or a block-out of a layout. You can walk through the result, edit it with words and export it to other 3D tools. The maker says a scene takes about a minute on an RTX 4090, and a walkable one 11 to 15 minutes.\n\nMundus Dev runs locally and needs Linux and an NVIDIA GPU with 24 GB of memory. It's free for research, and companies with under $5 million in yearly revenue may sell what they make with it, so read the licence first. A separate, stronger Mundus Pro is offered as a hosted product.",
+      "gist": "Speridlabs' open model builds editable 3D scenes on an RTX 4090 in minutes.",
+      "scores": {
+        "interest": 8,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51111478",
+      "importance": 7.4,
+      "published": "2026-12-29T22:55:27.000Z"
     }
   ]
 }

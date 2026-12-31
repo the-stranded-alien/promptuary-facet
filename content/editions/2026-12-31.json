@@ -721,6 +721,494 @@
         "breaking",
         "security"
       ]
+    },
+    {
+      "id": "nist-now-deprecates-p-256-and-ed25519-and-will-disallow-them",
+      "title": "NIST now deprecates P-256 and Ed25519, and will disallow them after 2027",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "authors": [
+        "NIST"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this before choosing a signing or key exchange algorithm: the curves most software defaults to now have an end date.",
+      "summary": "NIST's transition page, updated December 30, marks P-256, Ed25519 and other elliptic curves under 384 bits as deprecated, and advises migrating away immediately. After December 31, 2027 they are disallowed, except for checking old signatures and recovering keys for data already protected. Some older parameter sets for Diffie-Hellman and MQV, those of the FIPS 186 type, can no longer be used at all.\n\nRSA and larger curves such as P-384 are deprecated after 2028, and quantum-vulnerable public-key algorithms are planned to be disallowed after 2032. NIST points to recent cryptanalysis from US AI labs as one reason, and says it remains confident in ML-KEM, ML-DSA and SLH-DSA, the post-quantum standards to move to. NIST’s rules bind US government agencies, and many companies follow them too.",
+      "gist": "NIST deprecates curves under 384 bits now and disallows them for new use after December 31, 2027.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51125724",
+      "importance": 8.9,
+      "published": "2026-12-30T22:47:32.000Z",
+      "also": [
+        {
+          "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
+          "name": "thenextweb.com"
+        },
+        {
+          "url": "https://vercel.com/blog/vercels-response-to-the-nsa-guidance-on-post-quantum-cryptography",
+          "name": "vercel.com"
+        }
+      ],
+      "tags": [
+        "security",
+        "breaking"
+      ],
+      "plain": {
+        "title": "The US says to move off some widely used encryption sooner",
+        "whyRead": "Read this to understand why apps and websites will be changing how they protect data.",
+        "summary": "The US standards agency says some very common ways of protecting data online should be replaced now. It will stop approving them after 2027.\n\nIt gives two reasons: progress toward quantum computers, and recent findings from US AI labs. Newer methods already exist, and the agency says it still trusts them."
+      }
+    },
+    {
+      "id": "ui-tars-mcp-servers-on-npm-are-being-attacked-and-still-unpa",
+      "title": "UI-TARS MCP servers on npm are being attacked and still unpatched",
+      "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+      "authors": [
+        "Ionut Arghire"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "ai",
+      "art": "wall",
+      "whyRead": "Read this if you or your agents run ByteDance's UI-TARS MCP servers from npm: the published packages never received the fix.",
+      "summary": "CVE-2026-81735 is a missing authentication flaw in UI-TARS, ByteDance's open source agent that operates computers by reading the screen. In HTTP mode its MCP servers listen on all network interfaces, not only localhost, so anyone who can connect can run shell commands or read and write files. VulnCheck flagged it as exploited on December 26.\n\nByteDance fixed the default on GitHub on July 1 but never pushed it to npm, and archived the repository on November 9. Affected versions include mcp-http-server 1.2.4 and the @agent-infra command and filesystem servers at 1.2.29. Pluto Security, which found the bug, says patched source builds are still open to DNS rebinding, where a web page repoints its domain at your own machine.",
+      "gist": "A CVSS 10 flaw lets anyone who can reach these servers run shell commands, and npm still ships it.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 8
+      },
+      "importance": 5.8,
+      "published": "2026-12-30T08:22:42.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "37signals-a-key-left-in-public-code-exposed-about-76-000-acc",
+      "title": "37signals: a key left in public code exposed about 76,000 accounts",
+      "url": "https://37signals.com/notice/2026-12-30",
+      "authors": [
+        "37signals"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this if you use Basecamp, HEY or Fizzy, or as a reminder to search your public repositories for live keys.",
+      "summary": "37signals says that on December 30 someone used one of its internal keys to read details of about 76,000 accounts across Basecamp, HEY, Fizzy and older products. Every affected account had the owner's name and email exposed. Some also had billing address, invoice amounts, and card brand, last four digits and expiry. Passwords, full card numbers and product data were not accessed.\n\nThe key had been public in code for over a year. It was shut off the same day. Logs go back only about a month and show no outside use before December 30, so earlier use can't be ruled out. The company is emailing account owners; you don't need to change anything, but treat billing emails with care.",
+      "gist": "An internal key published by mistake was used to read account and billing details.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51126497",
+      "importance": 7.2,
+      "published": "2026-12-31T00:03:39.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Basecamp and HEY maker says customer details were seen by an outsider",
+        "whyRead": "Read this to know what to watch for if you use these products.",
+        "summary": "The company behind Basecamp and HEY says it left a secret key in public by mistake. Someone used it to read details of about 76,000 accounts, including names and email addresses, and in some cases billing details.\n\nPasswords and full card numbers were not seen. Watch out for fake emails about your account or bill. The company says it will never ask for your password or card number by email."
+      }
+    },
+    {
+      "id": "a-dozen-libreoffice-logic-bugs-let-documents-read-files-and",
+      "title": "A dozen LibreOffice logic bugs let documents read files and run code",
+      "url": "https://codean.io/2026/12/libreoffice-attack-paths/",
+      "authors": [
+        "Thomas Rinsma",
+        "Edoardo Geraci"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this before running LibreOffice on files from strangers, especially in a server that converts uploads to PDF.",
+      "summary": "Researchers at Codean describe a new set of logic bugs in LibreOffice, with proof of concept files. One lets a spreadsheet pull in any local or remote text file through a data mapping that skips the usual link-update prompt. Another reads environment variables and ini file values and sends them to an attacker when the document loads. Their map of attack paths also ends in file writes and code execution.\n\nThe file-read case matters most for headless services: an uploaded document could reach internal web addresses or secrets on the server. Fixes arrived across releases 26.2.5 to 26.2.7 and 26.8.0 to 26.8.2, so move to 26.2.7 or 26.8.2 or later.",
+      "gist": "Opening a crafted document can leak local files and environment variables, so update LibreOffice.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51124639",
+      "importance": 8.8,
+      "published": "2026-12-30T21:27:27.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Update LibreOffice: a booby-trapped document could read your files",
+        "whyRead": "Read this to know why to update if you use this free office software.",
+        "summary": "Researchers found several flaws in LibreOffice, a free alternative to Microsoft Office. A specially made document could read files on your computer and send information to an attacker.\n\nFixes are out. Update to version 26.2.7, 26.8.2 or newer, and be careful with documents from people you don't know."
+      }
+    },
+    {
+      "id": "judge-lets-californias-under-16-social-media-feed-law-take-e",
+      "title": "Judge lets California's under-16 social media feed law take effect",
+      "url": "https://kwsn.com/2026/12/30/judge-rejects-google-meta-tiktok-bid-to-block-california-youth-social-media-law/",
+      "authors": [
+        "Jonathan Stempel"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this to see what social platforms may no longer offer California children under 16.",
+      "summary": "US District Judge Edward Davila rejected requests by Google, Meta and TikTok to stop California enforcing Assembly Bill 1709, which takes effect on Friday. The law bars platforms from offering children under 16 features that could lead to compulsive use, such as personal recommendations and autoplaying video, and requires them to delete children's accounts that have those features.\n\nThe judge found the companies unlikely to show it breaks the First Amendment or Section 230, and said the personalised feed algorithms were not protected expression. Google and Meta say they will appeal. Meta says it would have to remove age-appropriate features or cut thousands of teens off.",
+      "gist": "A court refused to block California's ban on addictive features for under-16s while the companies appeal.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 5,
+      "published": "2026-12-30T22:56:24.000Z",
+      "plain": {
+        "title": "California's new social media rules for under-16s can go ahead",
+        "whyRead": "Read this to understand what may change on a child's apps in California.",
+        "summary": "A judge refused to stop a California law that limits social media for children under 16. It targets things that keep people scrolling, such as videos that play on their own and feeds picked for each person.\n\nIt starts on Friday. Google and Meta say they will appeal, so this may not be the last word."
+      }
+    },
+    {
+      "id": "a-linker-that-writes-the-same-bytes-as-lld-in-less-than-half",
+      "title": "A linker that writes the same bytes as lld in less than half the time",
+      "url": "https://maskray.me/blog/should-auld-lld-be-forgot",
+      "authors": [
+        "MaskRay"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "smaller",
+      "whyRead": "Read this for concrete data layout and parallelism lessons, and for a strict way to check code written by agents.",
+      "summary": "A longtime lld maintainer had coding agents rewrite its ELF linker as auld, with one rule: the output must match lld byte for byte. That makes every difference a bug and stops the new linker getting faster by leaving work out. Linking a release build of clang on 8 threads takes lld 119 ms and auld 50 ms, using 36K lines of code where lld uses 33K for equivalent features, with another 8.2K standing in for LLVM libraries.\n\nThe post walks through where the time went. Worker threads hash symbol names while one serial pass keeps lld's ordering rules, and relocations are read twice from the input instead of being stored, which avoids allocating and filling close to 100 MB in that link. auld lacks some lld targets and options.",
+      "gist": "auld, written by coding agents under close direction, links clang in 50 ms where lld takes 119 ms.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51128641",
+      "importance": 7.9,
+      "published": "2026-12-31T04:26:38.000Z"
+    },
+    {
+      "id": "build-a-tiny-proof-checker-to-see-what-lean-is-doing-underne",
+      "title": "Build a tiny proof checker to see what Lean is doing underneath",
+      "url": "https://bernsteinbear.com/blog/tiny-proof/",
+      "authors": [
+        "Max Bernstein"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "tree",
+      "whyRead": "Read this if Lean's tactics feel like magic: you build a small checker and see that a proof is a program that type checks.",
+      "summary": "Lean is a programming language that also checks proofs. Max Bernstein starts with a proof that implication is transitive and strips away its tactics one step at a time, until only a plain function is left whose type is the theorem. If the program type checks, the theorem is proven, without ever running it.\n\nThen comes a small checker in OCaml over the simply-typed lambda calculus: two kinds of types, three kinds of expression, and one function that works out the type of an expression by following the textbook rules. It is a learning model, far smaller than Lean itself, with no calculus of constructions.",
+      "gist": "A few lines of OCaml on the simply-typed lambda calculus show how checking a proof is checking a type.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51122682",
+      "importance": 7.4,
+      "published": "2026-12-30T19:03:38.000Z"
+    },
+    {
+      "id": "make-an-ai-code-reviewer-read-only-with-the-linux-kernel-not",
+      "title": "Make an AI code reviewer read-only with the Linux kernel, not a prompt",
+      "url": "https://gitverdict.dev/notes/bubblewrap-ai-review/",
+      "authors": [
+        "gitverdict"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "wall",
+      "whyRead": "Read this before trusting a reviewing agent told not to edit files: the post shows how to enforce it with bubblewrap.",
+      "summary": "Asking an agent to stay read-only is not isolation: test helpers, linters and git commands can still change files. The gitverdict authors first copy the exact bytes under review, including uncommitted work, into a snapshot named by its SHA-256 hash. Reviewers get it through bubblewrap's read-only bind, with one writable path for the verdict. The implementing agent works in a separate copy.\n\nTwo traps: Ubuntu 24.04 and later restrict unprivileged namespaces, so run a real probe at startup instead of checking that bwrap exists; and inside another sandbox the probe fails falsely. This is the makers' own design and needs Linux.",
+      "gist": "Freeze a hashed snapshot of the code and mount it read-only, so reviewers cannot change your checkout.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51128032",
+      "importance": 7.9,
+      "published": "2026-12-31T02:59:40.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "tested-at-length-the-caveman-proxy-saved-little-or-cost-more",
+      "title": "Tested at length, the Caveman proxy saved little or cost more",
+      "url": "https://quesma.com/blog/does-caveman-make-ai-coding-cheaper/",
+      "authors": [
+        "Jacek Migdal",
+        "Bartosz Kotrys"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this before adding a token-saving proxy to your coding agent, and to see why one run per task proves little.",
+      "summary": "Caveman promises to make agentic coding 42.9% cheaper, partly with a proxy that trims what the model reads. Quesma found that figure came from one model and one run per task, then spent about $1,600 rerunning tasks five times each way. On Terminal-Bench 2.1, GPT-6.3 Astra in Codex was 7% cheaper, while Qwen4 Max paid 7% more and DeepSeek V4.1 Flash 14% more in OpenCode. Pass rates did not change much.\n\nCheaper calls were often offset by extra ones: an agent that loses lines it needs goes back for them, or runs in circles. The authors say the sample is too small to settle savings across many models.",
+      "gist": "On Terminal-Bench 2.1 Caveman saved 7% with GPT-6.3 Astra and cost more with two cheaper models.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51123264",
+      "importance": 8.3,
+      "published": "2026-12-30T19:44:02.000Z"
+    },
+    {
+      "id": "three-speech-to-text-fixes-that-made-transcripts-worse",
+      "title": "Three speech-to-text fixes that made transcripts worse",
+      "url": "https://vomo.ai/research/production-multilingual-stt-pitfalls",
+      "authors": [
+        "VOMO AI"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this if you feed custom word lists or boosted audio to Whisper or Qwen speech models.",
+      "summary": "VOMO AI, which makes a transcription product, tested three common tricks on public benchmarks with Whisper-large-v3-turbo and Qwen3-ASR-1.7B. A 60-term custom word list changed 32% of spoken clips on Whisper, and during noise Qwen repeated the whole list back on 40 of 40 clips. Boosting quiet audio barely helped and made Whisper invent words on every noise clip.\n\nRe-transcribing short gaps raised the error rate on all 3 meeting calls, mostly by duplicating words. Their advice: keep decoding unprompted and fix names in a later text step, skip local gain, and only redo gaps of 3 seconds or more. The samples are small.",
+      "gist": "Word lists, loudness boosts and short gap re-runs added errors or invented words in these tests.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51128319",
+      "importance": 7.9,
+      "published": "2026-12-31T03:40:15.000Z"
+    },
+    {
+      "id": "reset-codes-that-passed-eight-randomness-tests-were-just-the",
+      "title": "Reset codes that passed eight randomness tests were just the clock",
+      "url": "https://annihilon.com/research/reset-codes-from-the-clock",
+      "authors": [
+        "Brandon Audeh"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this to check how your reset, invite and verification codes are made, not only how they look.",
+      "summary": "The author ran an old version of Anuko Time Tracker on their own machine and recorded 2,099 password reset codes. Each was the MD5 hash of the server clock to the microsecond. All passed eight standard randomness tests, yet writing down the possible values for that second found a real code at line 38,899, about six minutes of guessing against this copy.\n\nThe fix is to use the operating system's secure random source. Search your code for clocks, counters or simple generators near reset, invite, token and verify. This is a known bug, fixed in version 1.19.24 in 2021, and the author sells a security testing tool.",
+      "gist": "Password codes built with md5(uniqid()) looked random but could be listed from the request time.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51123841",
+      "importance": 7.9,
+      "published": "2026-12-30T20:21:41.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "coding-agents-often-miss-when-subagents-would-save-time-or-m",
+      "title": "Coding agents often miss when subagents would save time or money",
+      "url": "https://arxiv.org/abs/2612.41716",
+      "authors": [
+        "Xingdi Yuan",
+        "Zhengyan Shi"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "tree",
+      "whyRead": "Read this before telling your coding agent to always use subagents.",
+      "summary": "The Solo or Spawn benchmark has 15 tasks that repair failing continuous integration runs. The authors let 8 coding systems decide when to delegate, then compared that with working alone and with a fixed parallel split on the same model and harness. Five systems fixed everything, yet each had a task where another strategy also always succeeded while cutting estimated time or model cost at least in half.\n\nAsking Claude Opus 5.5 to use subagents made it delegate reliably, but only one of three tasks got clearly faster on the same CPU budget. I read only the abstract, and the task set is small.",
+      "gist": "On CI repair tasks, a different split of the work sometimes halved time or cost with the same success.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51122799",
+      "importance": 7.4,
+      "published": "2026-12-30T19:11:59.000Z"
+    },
+    {
+      "id": "kimi-k3-2-flash-moonshots-first-flash-model-arrives-on-firew",
+      "title": "Kimi K3.2 Flash, Moonshot’s first Flash model, arrives on Fireworks",
+      "url": "https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/",
+      "authors": [
+        "Fireworks AI"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "columns",
+      "whyRead": "Read this if you want a low-priced model that reads text and screenshots, calls tools and holds 1M tokens.",
+      "summary": "Kimi K3.2 Flash is Moonshot AI's first Flash model, built for document processing, real-time assistants and browser use. It takes text and screenshots, calls tools and has a 1M-token context. On Fireworks it costs $0.30 per million input tokens, $0.006 cached and $1.20 output. A second host lists identical prices.\n\nFireworks reports it ranked first on Harvey's contracts benchmark at $1.02 per attempt against $4.68 for Gemini 4 Carbon. It trailed Kimi K3.1 Pro on a company-data benchmark, where it ran out of time on 30 of 128 tasks. The scores are the host's own runs.",
+      "gist": "Moonshot's first Flash model costs $0.30 per million input tokens and $1.20 per million output.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 7
+      },
+      "importance": 7.5,
+      "published": "2026-12-30T00:00:00.000Z",
+      "also": [
+        {
+          "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-audited-zdr-in-ai-gateway",
+          "name": "vercel.com"
+        }
+      ]
+    },
+    {
+      "id": "sagemaker-can-now-benchmark-llm-serving-settings-on-your-hyp",
+      "title": "SageMaker can now benchmark LLM serving settings on your HyperPod cluster",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "authors": [
+        "Ayush Kumar"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "pipeline",
+      "whyRead": "Read this if you tune LLM serving on HyperPod by deploying, load testing and changing one setting at a time.",
+      "summary": "Amazon SageMaker AI inference recommendations now run on HyperPod clusters on EKS. You give a model, a description of your traffic and one goal: throughput, time to first token or cost. It picks containers, GPU splits and batch sizes, can add speculative decoding or kernel tuning, benchmarks each with NVIDIA AIPerf and saves the winning Kubernetes manifests to S3.\n\nSetup is one CloudFormation stack per cluster. A node is added for the run and removed after, counting against your quota meanwhile, and the load generator runs as a training job in your account. One run takes one instance type.",
+      "gist": "A job tests serving configurations on a temporary node and returns ranked Kubernetes manifests.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 7.4,
+      "published": "2026-12-30T23:30:18.000Z"
+    },
+    {
+      "id": "which-modal-audit-log-signals-an-agent-should-watch-for-stol",
+      "title": "Which Modal audit log signals an agent should watch for stolen tokens",
+      "url": "https://modal.com/blog/agent-ready-audit-logs-detecting-suspicious-activity-on-modal",
+      "authors": [
+        "Modal"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "search",
+      "whyRead": "Read this to set up an agent that watches cloud audit logs and knows when to page a person.",
+      "summary": "Modal 1.7.0 added audit logs to its SDK and command line, with a Lucene-like search, so an agent can query them. The post suggests building a baseline of the IP addresses each user or service comes from, over the last thirty days. A new address alone may be a changed build runner; one that then lists secrets and volumes deserves an alert; a deployment on top calls for containment.\n\nLet the agent revoke tokens by itself for non-production users, and ask a person first for production. Also set expiry dates on tokens and separate environments. The details are specific to Modal.",
+      "gist": "A new IP address, then listing volumes and secrets, is Modal's suggested sign of a stolen token.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 6.8,
+      "published": "2026-12-30T00:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "tern-is-an-open-source-rust-terminal-whose-sessions-follow-y",
+      "title": "Tern is an open source Rust terminal whose sessions follow you",
+      "url": "https://github.com/stencil-hq/tern",
+      "authors": [
+        "Stencil Labs"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this if you want a terminal that keeps panes alive across reboots and devices without tmux or Electron.",
+      "summary": "Tern is an MIT-licensed multiplexing terminal from Stencil Labs, drawn by its own Rust UI stack with no web view. Panes live in a per-user daemon, so after closing the window or rebooting they return in their directory with their screen. It runs on macOS, Windows and Linux, with phone apps and a browser client, and reaches servers over QUIC.\n\nIt renders Markdown, diffs and diagrams, turns output from git, docker or kubectl into tables, and hosts coding agents such as Claude Code and Codex. The speed comparisons with Ghostty are the makers' own, and remote connections start through their relay.",
+      "gist": "Tern keeps sessions in a background daemon that windows, phones and browsers can attach to.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51125252",
+      "importance": 7.4,
+      "published": "2026-12-30T22:12:02.000Z"
+    },
+    {
+      "id": "lock-stops-coding-agents-editing-the-parts-of-a-repo-you-fre",
+      "title": "Lock stops coding agents editing the parts of a repo you freeze",
+      "url": "https://lock.dariodaddamio.com/",
+      "authors": [
+        "Lock"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "wall",
+      "whyRead": "Read this if agents keep rewriting text or code that was meant to stay as it is.",
+      "summary": "Lock protects a few lines or a whole file that you mark with comments. Claude Code, Codex and Cursor can each run it as a hook, and Git can run it before a commit. A change by an edit tool, shell command or commit is blocked or reverted, the agent is told why, and you approve or reject the diff from your terminal.\n\nIt goes further than a rule in AGENTS.md, which an agent can forget, or read-only permissions, which cover whole files only. The maker reports 1 to 10 ms added to an edit. Version 0.5.1 is MIT licensed. The project page lists limits separately, so check them before relying on it.",
+      "gist": "Marker comments lock lines or files, and a change waits until you approve it.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51125098",
+      "importance": 7.4,
+      "published": "2026-12-30T22:02:37.000Z"
+    },
+    {
+      "id": "open-data-duck-lets-you-query-public-datasets-by-name-in-duc",
+      "title": "Open Data Duck lets you query public datasets by name in DuckDB",
+      "url": "https://nikmarch.github.io/open-data-duck/",
+      "authors": [
+        "nikmarch"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you lose time finding and cleaning government data files before you can query them.",
+      "summary": "Open Data Duck is a free DuckDB extension that knows where public files are and how to read them. You install it from the community repository, attach it, search its index and query tables named by publisher and release, joining across publishers in normal SQL. It lists 646 sources and 1,376 tables from 84 countries, with data fetched from the original publisher.\n\nEach table carries notes on its traps, and a daily job checks for sources that moved, changed or went down. Its example shows DuckDB's default settings failing on a US Census file that isn't UTF-8. Coverage and licences differ by source.",
+      "gist": "A free DuckDB community extension reads public tables straight from their publishers.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51122296",
+      "importance": 7,
+      "published": "2026-12-30T18:36:44.000Z"
     }
   ]
 }

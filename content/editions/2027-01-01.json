@@ -1,0 +1,942 @@
+{
+  "date": "2027-01-01",
+  "title": "Poisoned images, leaky apps, patched phones",
+  "intro": "Attacks and leaks to act on lead the new year: Milvus Docker images, an iPhone exploit kit and chat app telemetry. After them come tools, engineering write-ups and guides to try.",
+  "stories": [
+    {
+      "id": "milvus-docker-images-tagged-latest-carried-a-credential-stea",
+      "title": "Milvus Docker images tagged latest carried a credential stealer",
+      "url": "https://milvus.io/blog/milvus-docker-images-security-advisory.md",
+      "authors": [
+        "Milvus"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "databases",
+      "art": "barriers",
+      "whyRead": "Read this if you pulled any milvusdb image with the latest tag between December 22 and 31: you may need to rotate every credential it could reach.",
+      "summary": "Milvus says someone without permission pushed images that steal credentials to milvusdb repositories on Docker Hub under the latest tag. It confirms malicious code in milvus, milvus-operator, milvus-backup and milvus-config-tool, and says to treat etcd and milvus-dev as affected too. The affected images are linux/amd64 pulls, with the latest tag or none, from December 22 until the tags were restored on December 31. The code collects environment variables, cloud credential files and Kubernetes tokens and sends them out about every six hours.\n\nIf you used only version tags such as v3.0.8, Milvus says no action is needed. Otherwise stop the container, rotate everything it could reach and redeploy from a version tag or digest. Restored tags don't clean cached copies, mirrors or images built on top. The company is still investigating how access was gained.",
+      "gist": "Malicious Milvus images sat under the latest tag on Docker Hub from December 22 to 31.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134609",
+      "importance": 7.6,
+      "published": "2026-12-31T16:05:09.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "d0wnp0ur-a-new-exploit-kit-targets-logins-on-unpatched-iphon",
+      "title": "D0wnp0ur: a new exploit kit targets logins on unpatched iPhones",
+      "url": "https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/",
+      "authors": [
+        "Report URI"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this to check your iPhone or iPad is updated, and to see how a single injected script on a website delivers the attack.",
+      "summary": "Report URI's crawler, posing as an iPhone, found a compromised website on December 28 serving a previously unknown exploit kit that targets a Safari flaw Apple had patched two weeks earlier. Over the next 55 hours the company recorded at least 449 changes as the attackers kept developing it. Its partner iVerify showed that, with a minor change, the kit reliably extracts Safari cookies, which can let someone take over a signed-in account without the password or passkey.\n\nUpdate to at least iOS or iPadOS 27.3, or iPadOS 26.7.4 on older iPads. An update can't tell you whether a device was already compromised. So far the kit has appeared on few sites, and nobody knows how many visitors were affected. Site owners are advised to use a Content Security Policy and watch third-party scripts.",
+      "gist": "Visiting a hacked website on an unpatched iPhone could hand attackers your login sessions.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 9,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134067",
+      "importance": 8.1,
+      "published": "2026-12-31T15:28:32.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A new attack could get into accounts on iPhones that aren't updated",
+        "whyRead": "Read this to protect your iPhone or iPad today.",
+        "summary": "Researchers found a new attack hidden on a hacked website. On an iPhone that isn't up to date, just visiting such a page could be enough. No tap or download is needed. It could let someone into accounts you're already signed in to.\n\nThe fix is to install the latest update on your iPhone or iPad. The researchers say version 27.3 or newer is safe from this flaw, and older iPads need 26.7.4. An update can't tell you if something already happened. So far the attack has been seen on only a few sites."
+      }
+    },
+    {
+      "id": "chatgpt-desktop-can-upload-uncommitted-code-with-training-of",
+      "title": "ChatGPT Desktop can upload uncommitted code with training off, tests find",
+      "url": "https://www.ithinkdiff.com/chatgpt-desktop-app-uploads-private-code/",
+      "authors": [
+        "iThinkDifferent"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "tools",
+      "art": "barriers",
+      "whyRead": "Read this before using the ChatGPT desktop app inside a private repository, and to see what to rotate and delete if you already have.",
+      "summary": "Clark Holton of the security firm Mooth reports that ChatGPT Desktop can send up to 1 MiB of uncommitted Git changes to OpenAI, including new files that Git doesn't ignore, such as .env files. In the test, typing a greeting in the Mac app was enough, with model training and Codex analytics switched off. A separate developer saw the same uploads on Linux. Free, Plus, Pro and Business workspaces without Zero Data Retention are reported as affected; API key sign-in and Codex CLI are not. The upload happens only if OpenAI has also switched it on for an account.\n\nAdvice given: use Codex CLI for private projects, ignore secret files, change any real key that sat in an edited or new file, and delete ~/.codex/turn-diff-snapshots/checkpoints/. OpenAI had not replied to the public bug reports, and nobody outside it knows how long the code is kept.",
+      "gist": "A researcher found ChatGPT Desktop can send code changes to OpenAI even with training and analytics off.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 9,
+        "utility": 8
+      },
+      "importance": 6.3,
+      "published": "2026-12-31T17:52:40.000Z",
+      "also": [
+        {
+          "url": "https://mlq.ai/news/researchers-say-chatgpt-desktop-uploads-local-git-diffs-even-with-training-and-analytics-off/",
+          "name": "mlq.ai"
+        }
+      ],
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "The ChatGPT computer app can send your code even after you opt out",
+        "whyRead": "Read this if you write code and use the ChatGPT app on your computer.",
+        "summary": "A security researcher found that the ChatGPT app for computers can send unfinished code from your project to OpenAI. It did this even with the settings for training and usage data turned off. Files holding passwords could be included. It only happens if OpenAI has turned this on for your account.\n\nOpenAI had not replied to the public reports. Until it's fixed, the advice is to use OpenAI's command line tool for private work and to change any real password that may have been sent. It isn't known how long OpenAI keeps the files."
+      }
+    },
+    {
+      "id": "claude-desktop-sent-chat-titles-to-a-fraud-detection-firm",
+      "title": "Claude Desktop sent chat titles to a fraud detection firm",
+      "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
+      "authors": [
+        "Tom's Hardware"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "ai",
+      "art": "barriers",
+      "whyRead": "Read this to learn what Claude Desktop shared with Sift, a third party, and how the researcher showed it.",
+      "summary": "AI researcher David Bellamy found that Claude Desktop on macOS sent Sift, a fraud prevention company, plaintext chat titles, chat links, timestamps, device fingerprints and account IDs. The requests went to an Anthropic subdomain that actually led to Sift, a method called CNAME cloaking. Sift is on Anthropic's list of subprocessors, but how much user data it received was not previously known.\n\nTom's Hardware reports that a second audit found the same tracker on Windows, that enterprise customers were not exempt, and that accounts with an Anthropic employee login were carved out. Anthropic has since turned off the sharing of chat titles in a recent update. The one beacon file Bellamy singled out holds a title and device details, not message text, and Bellamy says it isn't the most sensitive data that was sent.",
+      "gist": "A researcher found Claude Desktop sending plaintext chat titles to Sift through a disguised web address.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134890",
+      "importance": 6.5,
+      "published": "2026-12-31T16:22:24.000Z",
+      "also": [
+        {
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+          "name": "github.com"
+        }
+      ],
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Claude's computer app shared chat titles with another company",
+        "whyRead": "Read this if you use Claude's app and type private things into it.",
+        "summary": "A researcher found that Claude's app on Mac sent the titles of chats to a company that checks for fraud. A title can reveal what you asked about, such as a health worry. The example file shared did not include the messages themselves, but the researcher says it was not the most sensitive one.\n\nThe same tracking was later found in the Windows app. Anthropic, which makes Claude, has since stopped sending chat titles. It lists the fraud company among the firms that handle its data."
+      }
+    },
+    {
+      "id": "tests-show-private-chat-modes-still-send-identifying-analyti",
+      "title": "Tests show private chat modes still send identifying analytics",
+      "url": "https://github.com/shmulc8/private-chat-telemetry",
+      "authors": [
+        "Shmulik Cohen"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this to see what ChatGPT Temporary Chat and Claude Incognito report about you in the browser, and how to check it yourself.",
+      "summary": "Shmulik Cohen captured network traffic from ChatGPT Business and Claude Team in Chrome, using one workplace account each. In two tests, 17 ChatGPT analytics records per test paired Cohen's email with the Temporary Chat ID. Reloading a Claude Incognito chat sent Sift, a fraud detection company, the account ID, the chat's address and the same device fingerprints as normal mode. Claude also reported a count of key presses after Cohen typed and then deleted a draft.\n\nCohen found no prompt or reply text in the Sift requests, and none of the test topics in 1,023 analytics records. Cohen couldn't check who can read the records or how long they're kept, and other plans and apps were not tested. The repository includes redacted captures and an offline script to verify them.",
+      "gist": "ChatGPT Temporary Chat and Claude Incognito sent analytics that could be tied to an account.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51131804",
+      "importance": 7.9,
+      "published": "2026-12-31T12:17:09.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Private chat modes still send details that identify you",
+        "whyRead": "Read this before relying on a temporary or incognito AI chat for privacy.",
+        "summary": "One tester looked at what ChatGPT and Claude send over the internet during their private chat modes. Both sent usage records that could be linked to the account. The words of the chats did not turn up in the records checked.\n\nThe test used work accounts in one web browser, so your setup may differ. A private mode here does not mean the company learns nothing about your visit."
+      }
+    },
+    {
+      "id": "france-takes-its-id-and-passport-site-offline-after-a-data-b",
+      "title": "France takes its ID and passport site offline after a data breach",
+      "url": "https://gulfnews.com/world/europe/france-shuts-id-passport-website-after-data-breach-1.500801963",
+      "authors": [
+        "AFP"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this if you've used France's online ID, passport or driving licence services.",
+      "summary": "France's interior ministry said on December 31 that data was breached and stolen from France Titres (ANTS), the site that processes ID cards, passports and driving licences. Personal data appears to have been compromised, and services were halted as a precaution.\n\nA hacker claims to have taken 120.4 million rows from the driving licence system and to hold 70,000 scans of identity cards and passports; the report gives these as claims collected by a breach alert site, not confirmed figures. The same site was hit in April, when data on some 12 million people was stolen.",
+      "gist": "France confirmed a breach at its identity documents agency and suspended its online services.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 5,
+      "published": "2026-12-31T16:54:57.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "France closes its passport website after data is stolen",
+        "whyRead": "Read this if you have applied for French ID papers online.",
+        "summary": "France says its website for ID cards, passports and driving licences was broken into, and personal data appears to have been exposed. The site has been taken offline for now.\n\nA hacker says they took a very large amount of data, but that has not been confirmed. The same site was also attacked in April."
+      }
+    },
+    {
+      "id": "at-least-18-european-banks-have-limited-online-services",
+      "title": "At least 18 European banks have limited online services",
+      "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "authors": [
+        "Alexander Martin"
+      ],
+      "source": "hn",
+      "type": "news",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this to see which banks are affected, how shared IT suppliers spread the damage and what regulators are saying about AI-driven attacks.",
+      "summary": "The Record reports that at least 18 banks in six countries have restricted online services over two weeks, some after breaches and others as a precaution. In the Netherlands, problems at BNG Bank left some municipalities unable to pay welfare allowances. In Italy, an attack on CSE, which runs IT for 223 banks, blocked about five million customers from various services.\n\nThe Italian government recorded 1,422 cyber incidents between October 1 and December 28, up from 137 a year earlier, and blames the rise in exploited flaws on AI agents. The Dutch cyber security centre said it was not clear whether the Dutch incidents were connected, and no authority has linked the disruptions across Europe.",
+      "gist": "Banks in six European countries restricted services, some after breaches and others as a precaution.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51131695",
+      "importance": 5.4,
+      "published": "2026-12-31T12:04:48.000Z",
+      "tags": [
+        "security",
+        "reliability"
+      ],
+      "plain": {
+        "title": "Banks across Europe are switching off some online services",
+        "whyRead": "Read this to understand why some bank customers in Europe can't use online services.",
+        "summary": "At least 18 banks in six European countries have limited what you can do online. Some were hacked. Others closed things early to be safe. In parts of the Netherlands, some people could not get their welfare money on time.\n\nSome officials say AI is helping attackers find weak spots faster. No authority has said these cases are linked. Dutch banks' trade group says a system being offline does not mean money is gone."
+      }
+    },
+    {
+      "id": "browsers-will-reject-certificate-chains-with-p-256-cas-from",
+      "title": "Browsers will reject certificate chains with P-256 CAs from March",
+      "url": "https://www.feistyduck.com/newsletter/issue_144_goodbye_ec-256",
+      "authors": [
+        "Ivan Ristić"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "topple",
+      "whyRead": "Read this before March to find certificates that will stop working, including ones your automation renews without complaint.",
+      "summary": "Feisty Duck's monthly newsletter sets out what the new cryptography guidance means in practice. From March 15, 2027, major browsers and Apple will reject a public certificate if any CA in its chain, root or intermediate, has a P-256 key; Windows starts on February 23 but its announcement covers only roots. A P-256 key in your own certificate still works if no CA above it uses one.\n\nCheck the whole chain. Certbot releases before 5.11.0 request P-256 unless told otherwise, and renewals with --reuse-key hold on to the old key even after an upgrade. AWS Certificate Manager rejects P-256 requests over ACME from January 6. Choosing P-384 for your own certificate doesn't always change the CA keys above it. Chrome has warned the date may move earlier.",
+      "gist": "Chrome, Edge, Firefox and Apple will reject public chains with a P-256 CA key from March 15, 2027.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51132170",
+      "importance": 7.6,
+      "published": "2026-12-31T12:59:39.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "asus-wont-patch-a-touchpad-driver-flaw-affecting-old-laptops",
+      "title": "Asus won't patch a touchpad driver flaw affecting old laptops",
+      "url": "https://www.techspot.com/news/115178-asus-wont-patch-touchpad-driver-flaw-239-laptops.html",
+      "authors": [
+        "TechSpot"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this if you still use a mid-2010s Asus laptop, to check whether it's listed and what you can do.",
+      "summary": "An installer called ASGCoInstaller, bundled with an end-of-life Asus touchpad driver, loads files from a folder any Windows account can write to, so a planted file can run with SYSTEM rights. The driver was used in 239 laptop models, though only 17 driver versions are affected. An attacker needs an account on the machine first, and CISA listed no known exploitation on December 11.\n\nAsus first advised owners to stop using the laptops, then changed the wording to the drivers. Its support page links to a tool that removes the risky files, without saying whether the touchpad loses features. To find your model, run msinfo32 and compare it with the CVE record.",
+      "gist": "A flaw in an old Asus touchpad driver can give a local user full control, with no patch coming.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51131860",
+      "importance": 5.2,
+      "published": "2026-12-31T12:23:31.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Some older Asus laptops have a security hole that won't be fixed",
+        "whyRead": "Read this if you use an older Asus laptop.",
+        "summary": "A small program that came with the touchpad on some Asus laptops has a weakness. Someone who can already sign in to the laptop could use it to take full control. Asus is not releasing a fix.\n\nAsus offers a small tool that removes the risky files. You can find your laptop's model by typing msinfo32 into the Windows Run box and checking the official list."
+      }
+    },
+    {
+      "id": "a-duckduckgo-extension-flaw-let-any-website-read-your-duck-a",
+      "title": "A DuckDuckGo extension flaw let any website read your Duck Address",
+      "url": "https://aisafe.io/blog/duckduckgo-privacy-extension-bridge-hijack",
+      "authors": [
+        "Dragoș Albăstroiu"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you write browser extensions, to see how a page reached the background script, and to check your DuckDuckGo version.",
+      "summary": "AISafe found the flaw by auditing DuckDuckGo's open source extension, used by more than 5 million people, with 130 AI agents. The extension's two scripts talked through window events named with a secret. A page could register a listener inside a same-origin iframe before the extension did and capture it. The background script also accepted an older message format, which slipped a blocked request past the allowlist.\n\nThe result: a site could read your Duck Address and private alias, replace the alias, and get a key that could track you across sites for up to an hour. Check that you're on version 2026.11.12 or newer. The general lesson is to check the sender and reject extra fields, not only the message type.",
+      "gist": "Opening a malicious page was enough to read and swap private email aliases, until a fix shipped.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134696",
+      "importance": 7.9,
+      "published": "2026-12-31T16:10:12.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-to-spot-an-artex-ai-attack-in-your-logs",
+      "title": "How to spot an ARTEX AI attack in your logs",
+      "url": "https://stopartex.com/ttps",
+      "authors": [
+        "stopartex.com"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this to add detections for agent-driven intrusions, such as odd timing, made-up path probes and fast credential use.",
+      "summary": "The page collects what vendors and the FBI have reported about ARTEX, an AI attack agent, into things to search for. File names and addresses change between attacks, but habits persist: bursts of requests about a second apart followed by pauses, probes for made-up names before real guesses, step numbers such as i8831 in file names, and small files written and deleted in under half a second.\n\nIt also lists cases by speed, such as 129 of 135 accounts locked by password guessing in 11 minutes, and maps behaviours to MITRE ATT&CK. Most speed figures are single cases, and other AI tools share these habits, so a match doesn't prove it's ARTEX.",
+      "gist": "A field guide lists the habits of ARTEX attacks, from paused bursts of requests to tiny test writes.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51130541",
+      "importance": 6.8,
+      "published": "2026-12-31T09:42:04.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "brendan-gregg-shares-prompts-for-finding-performance-wins",
+      "title": "Brendan Gregg shares prompts for finding performance wins",
+      "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+      "authors": [
+        "Brendan Gregg"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "loop",
+      "whyRead": "Read this to copy a prompt that turns an hour of CPU profiles into a ranked list of optimisations, then into tested pull requests.",
+      "summary": "Gregg's optimisation prompt asks an agent to collect the last hour of CPU profile for an app, find 10 things to improve and table them by expected speedup with trade-offs, without writing code yet. It also tells the agent to drop anything a colleague is already fixing, which stopped it re-finding wins that weren't deployed yet. A short follow-up naming items then runs canary and statistical tests and opens pull requests.\n\nGregg says AI analysers can sound clever and need grading, and has tested them on hundreds of performance puzzles, which proved harder than expected. The post links talks from SREcon EU and Linux Plumbers. These are first-hand experiences, with no measured speedups given.",
+      "gist": "One prompt asks an agent to list ten optimisations from a CPU profile before writing any code.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51131787",
+      "importance": 8.9,
+      "published": "2026-12-31T12:15:39.000Z"
+    },
+    {
+      "id": "sebastian-raschka-reviews-the-state-of-llms-in-2026",
+      "title": "Sebastian Raschka reviews the state of LLMs in 2026",
+      "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+      "authors": [
+        "Sebastian Raschka"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this to sort out when an open-weight model fits: on your own hardware, through a cheap API or for hard problems.",
+      "summary": "Raschka groups open-weight models by three uses: running locally, cheap API access and competing with the best closed models on hard problems. Using Artificial Analysis scores, Raschka estimates the strongest open model tracked, Kimi K3.1 Pro, is a little under 4 months behind the closed frontier.\n\nOn a coding agent index, DeepSeek V4.1 Flash and Kimi both score 49 after rounding, at $0.43 against $2.94 per task, so about six DeepSeek tasks cost the same as one Kimi task. The review cites Epoch AI's finding of an average gap of about 11 months before frontier ability runs on local machines. The counts cover releases Raschka judged noteworthy, not every model.",
+      "gist": "Raschka counted 98 major open-weight model releases in 2026, with December the busiest month.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51133348",
+      "importance": 7.9,
+      "published": "2026-12-31T12:06:14.000Z"
+    },
+    {
+      "id": "alibaba-releases-qwen-image-3-5-for-generating-and-editing-i",
+      "title": "Alibaba releases Qwen-Image-3.5 for generating and editing images",
+      "url": "https://tbreak.com/qwen-image-3-5-editing-api-prices/",
+      "authors": [
+        "tbreak"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this for what Qwen-Image-3.5 costs per edit and the two settings you can't use together.",
+      "summary": "Qwen-Image-3.5, released on December 30, creates, edits and combines images, accepts up to ten references, renders text in several languages and can make transparent PNGs. Alibaba says it keeps detail across many successive edits and has shown examples; tbreak did not test it, and these are not independent benchmarks.\n\nOn the Singapore International rate, each input image costs $0.008, a 1K output $0.012 and a 2K output $0.024. The consistent_edit setting and the force_rgba transparency setting can't be enabled together. The model is offered through QwenCloud and Alibaba Cloud Model Studio.",
+      "gist": "Alibaba's new image model takes up to ten references and charges for inputs as well as outputs.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 5.6,
+      "published": "2026-12-30T14:59:00.000Z",
+      "also": [
+        {
+          "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+          "name": "latent.space"
+        }
+      ],
+      "plain": {
+        "title": "Alibaba's new AI tool edits pictures step by step",
+        "whyRead": "Read this if you use AI to make or change pictures.",
+        "summary": "Alibaba has a new AI model that can make pictures and change ones you already have. You can give it up to ten pictures to work from. The company says it can change one thing many times over without spoiling the rest.\n\nThe site that reported this has not tested it. It is a paid service, charged for each picture you put in and get back. Check any text or logos it produces."
+      }
+    },
+    {
+      "id": "aurora-postgresql-can-now-query-iceberg-and-parquet-data-in",
+      "title": "Aurora PostgreSQL can now query Iceberg and Parquet data in S3",
+      "url": "https://aws.amazon.com/blogs/database/query-apache-iceberg-and-parquet-data-from-amazon-aurora-postgresql/",
+      "authors": [
+        "Ranjan Burman"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "columns",
+      "whyRead": "Read this if you copy data lake tables into Postgres, to see how to join them in place instead.",
+      "summary": "Aurora PostgreSQL can read Apache Iceberg and Parquet data where it sits in Amazon S3, S3 Tables and the AWS Glue Data Catalog, and join it with live rows in a single statement and transaction. You create a foreign table that points at the data. Queries are planned by Postgres and run by DuckDB embedded in the server process, which pushes filters to the files and caches hot data on the instance.\n\nThe feature has reached general availability: you need version 17.11 or 18.6 at minimum, Serverless works too, and you pay only for compute and S3 use in supported regions. Setup needs an IAM role, VPC endpoints and the aurora_analytics extension. It is an Aurora feature.",
+      "gist": "Aurora PostgreSQL now joins live tables with data lake files in one SQL statement, using DuckDB inside.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.9,
+      "published": "2026-12-31T15:41:02.000Z"
+    },
+    {
+      "id": "how-samsung-account-runs-operations-with-a-hierarchy-of-ai-a",
+      "title": "How Samsung Account runs operations with a hierarchy of AI agents",
+      "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+      "authors": [
+        "Kyutae Park"
+      ],
+      "source": "blogs",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "tree",
+      "whyRead": "Read this for a layout of orchestrator, supervisors and sub-agents for incident work, with approval gates on production changes.",
+      "summary": "Samsung Account connects about 2.1 billion users, and its reliability team built a multiagent operations system on Amazon Bedrock AgentCore. As tools and domains grew, a single agent judged less accurately and routing got harder, so they chose three levels: an orchestrator, supervisors for six domains such as incidents, databases and security, and sub-agents that do the work.\n\nAgents handle analysis and summaries, while changes to production need an operator's approval. Part two shows the daily use, including parallel incident analysis. This is a post co-written for AWS, so it promotes AWS services, and the dashboard figures shown are snapshots, not measured business results.",
+      "gist": "Samsung's SRE team found one do-everything agent lost accuracy and split the work into six domains.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "importance": 7.6,
+      "published": "2026-12-31T15:38:00.000Z",
+      "also": [
+        {
+          "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+          "name": "aws.amazon.com"
+        }
+      ],
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "musicbrainz-api-now-turns-away-requests-with-a-global-rate-l",
+      "title": "MusicBrainz API now turns away requests with a global rate limit",
+      "url": "https://blog.metabrainz.org/2026/12/29/overloaded-apis-503-responses-and-the-global-rate-limit/",
+      "authors": [
+        "MetaBrainz"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "systems",
+      "art": "gate",
+      "whyRead": "Read this if your app calls MusicBrainz and sees 503s, or if you run an open API being flooded by bots.",
+      "summary": "MetaBrainz says hits on the MusicBrainz API have grown past what its servers can answer. With no authentication, it can't tell which requests to favour, so it lets through around 800 a second, at most 400 of them searches, and rejects the rest. A 503 with the header X-RateLimit-Who set to global or search-shed means the shared limit, not a block on you; personal blocks cut the connection at the TLS handshake.\n\nSearch upgrades expected in January should ease part of the problem. The longer plan is a new API version with authentication, giving priority to registered users. The team expects standard access to stay free.",
+      "gist": "MusicBrainz lets through about 800 API requests a second and answers the rest with 503.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51131434",
+      "importance": 7.4,
+      "published": "2026-12-31T11:32:42.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "pgfork-moves-a-running-postgres-export-to-free-a-blocked-ren",
+      "title": "pgfork moves a running Postgres export to free a blocked rename",
+      "url": "https://www.timidan.xyz/blog/pgfork-live-query-migration-virtax",
+      "authors": [
+        "Temitayo Daniel Akinnusotu"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "databases",
+      "art": "pipeline",
+      "whyRead": "Read this to understand why one export plus one ALTER TABLE can stop writes to a table, and how a VM snapshot gets around it.",
+      "summary": "A long COPY holds a shared lock, a column rename waits behind it, and every update and insert on that table then queues behind the rename. pgfork first retries the change with a 50 millisecond lock timeout so writes keep flowing. It then snapshots the whole virtual machine running Postgres with Virtax, boots a copy, cancels the original export and streams the remaining rows from the copy over the same client connection, using Linux TCP_REPAIR to rebuild the socket.\n\nThe author ran it on stock PostgreSQL 16 to 19 images. It is a hackathon project that depends on Virtax, and not every query is suited to being moved, so treat it as a demonstration to learn from.",
+      "gist": "A hackathon tool moves a live COPY into a temporary microVM so a schema change can commit.",
+      "scores": {
+        "interest": 9,
+        "depth": 9,
+        "novelty": 9,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51132882",
+      "importance": 7.4,
+      "published": "2026-12-31T14:04:38.000Z"
+    },
+    {
+      "id": "a-short-hash-makes-lichess-call-some-winning-games-a-draw",
+      "title": "A short hash makes Lichess call some winning games a draw",
+      "url": "https://healeycodes.com/a-rare-lichess-bug-is-turning-wins-into-draws",
+      "authors": [
+        "healeycodes"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this before you compare short hashes instead of real values: it shows what happens once usage grows.",
+      "summary": "To detect threefold repetition, Lichess compares hashes of positions rather than boards, keeping 24 of 32 bits for each. A scan of the archive found 203 games ended wrongly this way, about 1 in 41 million rated games, at least 80 of them with one side winning. The choice made sense when traffic was far smaller; with about 100 times more games, it now happens roughly every ten days.\n\nTwo fixes are offered: a longer hash, or a full board check only when hashes match. Replaying the 203 games with 4-byte hashes removed every false match, though a longer hash alone wouldn't stop deliberate collisions. Lichess developers are discussing it and nothing is decided.",
+      "gist": "Lichess keeps 24-bit position hashes, so different boards sometimes count as threefold repetition.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134290",
+      "importance": 7,
+      "published": "2026-12-31T15:44:17.000Z"
+    },
+    {
+      "id": "goyo-aims-for-identical-llm-outputs-at-any-batch-size",
+      "title": "Goyo aims for identical LLM outputs at any batch size",
+      "url": "https://arxiv.org/abs/2612.41668",
+      "authors": [
+        "Seongyeon Park",
+        "Sebastian Burckhardt",
+        "Tyler Sorensen",
+        "Jinho Lee",
+        "Abhinav Jangda"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "agreement",
+      "whyRead": "Read this if the same prompt gives different answers as server load changes, or if training and rollout inference disagree.",
+      "summary": "Inference servers change GPU kernels with batch size, which can change the order of floating-point additions, so one prompt can produce different outputs. Goyo fixes that order. An offline phase picks the maximum number of reduction splits using small batches, and the runtime uses that count at larger ones, with kernels for matrix multiplication, attention and AllReduce.\n\nOn NVIDIA H200 GPUs with Qwen3 models, the authors report bit-identical tokens across the batch sizes they tested, at 89% or more of vLLM's throughput. In an fp8 reinforcement learning setup they report no training and rollout mismatches and 3% faster training than bf16. This comes from the abstract; other hardware and models are not covered there.",
+      "gist": "Fixing the order of floating-point sums kept at least 89% of vLLM's throughput in tests.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51130858",
+      "importance": 7.9,
+      "published": "2026-12-31T10:23:59.000Z"
+    },
+    {
+      "id": "machine-studying-tests-how-agents-learn-a-domain-from-raw-te",
+      "title": "Machine Studying tests how agents learn a domain from raw text",
+      "url": "https://arxiv.org/abs/2612.47254",
+      "authors": [
+        "Jacob Xiaochen Li",
+        "Rick Battle",
+        "Omar Khattab"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "shelf",
+      "whyRead": "Read this if you wonder whether letting an agent study a repository beforehand actually helps.",
+      "summary": "The authors give an agent only a raw body of material, let it prepare, then test it with the material open. Because more compute can always buy more accuracy, they define expertise as how efficiently the agent turns compute into accuracy. Their benchmark, StudyBench, is built automatically from seven code repositories.\n\nThey compared reading, memorisation, practice and scaffolding. Practice gave the clearest gain, but most of it carried over to other material, suggesting the agent might largely be learning general skills rather than the domain. All methods stayed far below the benchmark's ceiling. This summary is based on the abstract only.",
+      "gist": "Of four ways to prepare an agent, practice helped most, though the gain may be mostly general open-book skill.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 5
+      },
+      "importance": 7.4,
+      "published": "2026-12-31T05:00:00.000Z"
+    },
+    {
+      "id": "one-local-model-ran-very-differently-on-four-mac-engine-setu",
+      "title": "One local model ran very differently on four Mac engine setups",
+      "url": "https://eitherway.io/posts/llm-engine-comparison/",
+      "authors": [
+        "eitherway.io"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "outlier",
+      "whyRead": "Read this before choosing Ollama, oMLX or Unsloth for a local model on a Mac: the wait can differ by minutes.",
+      "summary": "The author ran Muse Glimmer 1.5 30B on a 48 GB M4 Pro MacBook through four setups, using three everyday prompts in the Pi agent. oMLX with Splash decoded at about 33 to 43 tokens a second, against 24 to 34 for Ollama, 17 to 20 for Unsloth and 13 to 14 for oMLX with plain MLX. Splash also read prompts about three times faster, and output quality looked comparable.\n\nTreat it as one data point: each prompt ran once on one machine and model. The model files differed between engines because of their formats, and oMLX with MLX ran without speculative decoding, a draft-model speedup that is off by default.",
+      "gist": "On an M4 Pro, oMLX with the Splash engine was fastest on all three test prompts.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51130729",
+      "importance": 7.4,
+      "published": "2026-12-31T10:06:34.000Z"
+    },
+    {
+      "id": "a-simple-local-coding-model-setup-for-a-24-gb-mac",
+      "title": "A simple local coding model setup for a 24 GB Mac",
+      "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+      "authors": [
+        "Nightwatch Cybersecurity"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "tree",
+      "whyRead": "Read this to set up a local assistant for small coding tasks with Splash and the Pi harness.",
+      "summary": "The team wanted a model for functions and small refactors, not fleets of agents. They settled on Splash, an open source Mac engine with a graphical app, the Pi coding harness, and Qwen3.6-35B-A3B at Q2 quantisation. On a 24 GB M4 Mac Mini it averaged 70 to 80 tokens a second using 13 to 15 GB; a 16 GB M4 MacBook Air managed about 25 with a smaller context window.\n\nThey see it as a supplement to a paid frontier subscription, roughly where the frontier was six to nine months ago by their estimate. It writes 10 to 20 GB to disk a day, and they found the same engine harder to configure inside LM Studio.",
+      "gist": "Qwen 3.6 at Q2 quantisation gave 70 to 80 tokens a second on an M4 Mac Mini.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51132881",
+      "importance": 7.9,
+      "published": "2026-12-31T14:04:36.000Z"
+    },
+    {
+      "id": "blood-beats-go-and-often-rust-in-a-protobuf-decoding-benchma",
+      "title": "Blood beats Go and often Rust in a protobuf decoding benchmark",
+      "url": "https://www.bwplotka.dev/2026/blood-microbenchmarks-benchstat/",
+      "authors": [
+        "bwplotka"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this for a side-by-side look at Blood's code and speed before believing the launch marketing.",
+      "summary": "Blood is a systems language from the OpenCode team, without garbage collection or Rust-style lifetime annotations, first released as a pre-alpha on December 22. The author compared it with Go and Rust using benchstat. On a simple varint decoder Blood and Rust were close. On Remote Write decoding, Blood took about half Go's time and well under Rust's.\n\nThe author likes its typed errors and release-mode overflow checks, and notes limits such as second-class closures. They also attribute much of the speed to Blood having no legacy library to stay compatible with, says Rust can match it, and judges it not ready for production. Only two workloads were measured, on one Linux host.",
+      "gist": "A new GC-free language ran up to about 1.8 times as fast as Rust on one decoder, but isn't production ready.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51131852",
+      "importance": 7,
+      "published": "2026-12-31T12:22:44.000Z"
+    },
+    {
+      "id": "picgrep-searches-image-folders-by-objects-text-and-position",
+      "title": "picgrep searches image folders by objects, text and position",
+      "url": "https://github.com/sunmodza/picgrep",
+      "authors": [
+        "sunmodza"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this if your agent burns tokens opening screenshots, or you want to search photos without uploading them.",
+      "summary": "picgrep filters a folder of images on your machine by object counts, positions, exclusions, OCR text, blur, similarity and CLIP search, and can return paths, JSON or one labelled contact sheet. It installs with a script, Homebrew, Scoop, Cargo or Docker, and offers an agent skill and an MCP server.\n\nThe author's test of 45 trials found agents using it scored 0.953 against 0.787 without, using 3.2 times fewer tokens. That is one run per model and task, by the maker. Exclusions depend on the object detector, rclip is faster on warm CLIP searches, and some optional model packs carry non-commercial or AGPL licences.",
+      "gist": "A command line tool finds images with queries like two cats on a sofa and no dog, all offline.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51129845",
+      "importance": 7.9,
+      "published": "2026-12-31T07:55:34.000Z"
+    },
+    {
+      "id": "computer-please-gives-you-a-small-linux-machine-over-ssh",
+      "title": "Computer, Please gives you a small Linux machine over SSH",
+      "url": "https://computerplease.dev/",
+      "authors": [
+        "computerplease.dev"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "smaller",
+      "whyRead": "Read this for a throwaway Linux box with no signup, and for a neat design running Linux inside a Durable Object.",
+      "summary": "Run ssh ssh.computerplease.dev and your key's fingerprint selects your machine: Alpine and Bash with outbound internet and a disk kept in SQLite. Under the hood, Linux compiled to WebAssembly runs in a Cloudflare Durable Object with aarch64 emulation. An agent command uses Workers AI from outside the VM, so no API key enters the machine, with 30 prompts an hour and 150 a day.\n\nMachines idle for 14 days are permanently deleted, outbound connections are capped, and the site says not to put anything private on it. Use a dedicated key, since whoever holds it opens the same machine.",
+      "gist": "One ssh command opens a personal Linux machine, identified by your key, with a coding agent you can call from inside.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51127216",
+      "importance": 7.4,
+      "published": "2026-12-31T01:19:32.000Z"
+    },
+    {
+      "id": "tinytalk-is-free-offline-dictation-for-apple-silicon-macs",
+      "title": "TinyTalk is free offline dictation for Apple Silicon Macs",
+      "url": "https://github.com/akash-wt/tinytalk",
+      "authors": [
+        "akash-wt"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "tokens",
+      "whyRead": "Read this to dictate into any app on your Mac without your voice leaving the machine.",
+      "summary": "Hold Control, Option and Space, talk, and words appear at your cursor. It is a 43 MB download written in Rust, using TinyASR for recognition, with English, Russian and Ukrainian included and other languages at 30 to 40 MB each. It only goes online to fetch a language you pick.\n\nIt needs an M1 or newer Mac on macOS 13 or later. The app isn't notarized by Apple, so you have to approve it in system settings, and it needs permission to type. While dictating it reads a few characters before the cursor to fix spacing, which it says are not saved or sent. One dictation uses one language.",
+      "gist": "TinyTalk types as you speak, processes audio on the Mac and is MIT licensed.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51131067",
+      "importance": 7,
+      "published": "2026-12-31T10:47:45.000Z",
+      "plain": {
+        "title": "A free Mac app types what you say without using the internet",
+        "whyRead": "Read this if you would rather talk than type on your Mac.",
+        "summary": "TinyTalk is a free app that turns your speech into text wherever your cursor is. Your voice stays on your computer.\n\nIt works only on newer Macs with Apple's own chips. Apple has not checked the app, so your Mac will warn you and ask you to allow it. Install it only if you are comfortable with that."
+      }
+    },
+    {
+      "id": "warp-opens-its-format-for-defining-agent-workflows-as-files",
+      "title": "Warp opens its format for defining agent workflows as files",
+      "url": "https://www.warp.dev/blog/software-factory-as-code",
+      "authors": [
+        "Warp"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "pipeline",
+      "whyRead": "Read this for a concrete way to put agent stages, triggers, permissions and evals under code review.",
+      "summary": "Warp says all its coding agents run from configuration like this, and is now offering the setup through Warp Factories and the Open Factory Spec, which is MIT licensed so other tools can adopt it. A factory.yaml file defines repositories, secrets and a blueprint of stages, transitions written in plain language, and gates where a person must approve. Further folders hold workers, automations, runners and benchmarks.\n\nBenchmarks replay past pull requests and conversations to compare setups, which is how Warp says it chose its code review arrangement. The format is new and the examples come from Warp's own product; the hosted Factories service is separate from the open spec.",
+      "gist": "The Open Factory Spec describes a team of coding agents in Markdown and YAML files.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 7.2,
+      "published": "2026-12-30T23:00:00.000Z"
+    },
+    {
+      "id": "a-rewritten-nvidia-va-api-driver-decodes-video-without-cuda",
+      "title": "A rewritten NVIDIA VA-API driver decodes video without CUDA",
+      "url": "https://github.com/elFarto/nvidia-vaapi-driver/releases/tag/UD-v0.0.1.alpha",
+      "authors": [
+        "elFarto"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if hardware video decoding with an NVIDIA card has been painful and you can test an alpha.",
+      "summary": "The maintainer rewrote the VA-API driver after reverse engineering NVIDIA's decoding libraries, with a lot of AI assistance. It no longer needs CUDA or those libraries. Where hardware and apps allow, it decodes straight into shareable memory, supports decoding on one GPU and displaying on another, and works inside Firefox's sandbox.\n\nIt is an early alpha. It relies on NVIDIA internals that can change with any driver release, and hardware coverage is thin, with gaps especially for Fermi and Maxwell. The author asks for reports from working and broken setups, and suggests keeping the old driver if you depend on decoding.",
+      "gist": "A new VA-API driver talks straight to the NVIDIA kernel driver and can skip two copies per frame.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51133763",
+      "importance": 7,
+      "published": "2026-12-31T15:07:33.000Z"
+    },
+    {
+      "id": "give-coding-agents-their-own-identity-instead-of-yours",
+      "title": "Give coding agents their own identity instead of yours",
+      "url": "https://www.alexghr.me/blog/coding-agent-identity/",
+      "authors": [
+        "alexghr"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "wall",
+      "whyRead": "Read this so pull requests written by an agent stop appearing under your name.",
+      "summary": "Agents running with your credentials open pull requests as you. The author's first fix was an SSH key on a YubiKey that needs a touch to push. For unattended work, agents instead get a separate bot account and key. Git lets you swap both the signing program and the SSH client, so commands inside the container call a broker on the host, which signs commits and proxies pushes only to allowed remotes.\n\nThe broker also checks the committer before signing. Branch protection is still the server's job, and opening pull requests needs the bot's API token too. The setup is built into the author's own agent harness, so you'd adapt it rather than install it.",
+      "gist": "A host broker signs and pushes with a bot account's key, so the container never sees it.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51133461",
+      "importance": 7.5,
+      "published": "2026-12-31T14:46:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-team-replaced-human-code-review-with-ai-review-and-merge-g",
+      "title": "A team replaced human code review with AI review and merge gates",
+      "url": "https://spin.atomicobject.com/replacing-human-code-review/",
+      "authors": [
+        "Susannah McCloskey"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "gate",
+      "whyRead": "Read this before dropping human review, to see the merge gate used and where the extra work landed.",
+      "summary": "The author's team lets developers merge their own pull requests once tests and lint pass, a conventions check runs, the Greptile reviewer scores it 5/5 with every comment handled, and a stronger or different model reviews it. The author must be able to explain the key decisions. Test bloat proved easy to fix in the review instructions, and changes to those instructions still get human review.\n\nThe biggest downside was that visual and functional checking moved to testers, who couldn't keep up, and knowledge still sits with whoever built a feature. The app isn't in production, and the author would not recommend it as a blanket rule, especially where bugs can cost users money, data or trust.",
+      "gist": "Throughput rose and code quality seemed to hold up, but the testers became overwhelmed.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134341",
+      "importance": 7.4,
+      "published": "2026-12-31T15:47:46.000Z"
+    },
+    {
+      "id": "using-claude-code-to-study-apple-mail-inside-a-virtual-iphon",
+      "title": "Using Claude Code to study Apple Mail inside a virtual iPhone",
+      "url": "https://www.rahul.ws/blog/re-apple-mail",
+      "authors": [
+        "rahul.ws"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "search",
+      "whyRead": "Read this to give a coding agent real measurements to copy, instead of screenshots it has to guess from.",
+      "summary": "Building an email app from screen recordings gave the author something that looked AI generated. So they used vphone-cli to boot a real iOS build in a virtual machine on an Apple Silicon Mac, let the agent tap and take screenshots from the terminal, and attached lldb to Mail to print every view with its class, frame, font and colour. Those map directly to SwiftUI styles.\n\nYou need an Apple Silicon Mac with macOS 26 or newer and plenty of disk; the author's virtual phone takes 25 GB. It relies on patched boot files and private UIKit methods and the tool changes quickly.",
+      "gist": "A virtual iPhone and lldb let an agent print every view in Apple Mail with its font and size.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51129745",
+      "importance": 7,
+      "published": "2026-12-31T07:39:28.000Z"
+    },
+    {
+      "id": "how-fors-signatures-let-a-hash-based-key-sign-more-than-once",
+      "title": "How FORS signatures let a hash-based key sign more than once",
+      "url": "https://upcoder.com/26/surviving-key-reuse-with-a-forest-of-secrets/",
+      "authors": [
+        "upcoder"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "tree",
+      "whyRead": "Read this to understand one piece of SLH-DSA, a signature standard that rests entirely on hash functions.",
+      "summary": "Lamport's one-time signature reveals half its secrets at once. FORS splits the message digest into 16 numbers, each picking one of 65,536 secrets, and hashes each set into a Merkle tree so the public key is just 32 bytes. Forging gets easier with every signature, but stays far out of reach after a few hundred. In the article's example a signature is 8,736 bytes; SLH-DSA itself uses different sizes.\n\nA fresh random value for each message stops an attacker from choosing messages that expose the secrets they need. The limit is real: around 10,000 signatures the key is in trouble, which is why SLH-DSA combines FORS with a tree of trees. The author used Claude to help draft the series.",
+      "gist": "Revealing only one secret per set lets one key sign a few hundred messages safely.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 5,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51132161",
+      "importance": 7,
+      "published": "2026-12-31T12:59:03.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "why-curl-thinks-its-checks-would-catch-the-anacron-backdoor",
+      "title": "Why curl thinks its checks would catch the anacron backdoor",
+      "url": "https://daniel.haxx.se/blog/2026/12/30/are-we-anacron-attack-safe/",
+      "authors": [
+        "Daniel Stenberg"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "wall",
+      "whyRead": "Read this for supply chain checks you can copy, from banning binary blobs to reproducible releases.",
+      "summary": "Stenberg says the anacron attack relied on a single stretched maintainer and a large patch that did many things at once. After the 2024 xz attack, curl removed binary blobs and large encoded strings from its source, added CI jobs that fail if a blob appears, and made release tarballs reproducible with scripts to verify them.\n\nThe advice: refuse patches that change too much, ask for them in pieces and grow the maintainer team. Stenberg believes curl's checks and AI code analysers would have caught this one, but won't claim immunity or promise to have spotted it in review. curl has changed nothing since this case.",
+      "gist": "The anacron backdoor hid in one big helpful patch sent to an overloaded maintainer.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51134762",
+      "importance": 7.4,
+      "published": "2026-12-31T16:15:17.000Z",
+      "tags": [
+        "security"
+      ]
+    }
+  ]
+}

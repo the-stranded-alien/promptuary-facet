@@ -937,6 +937,788 @@
       "tags": [
         "security"
       ]
+    },
+    {
+      "id": "grok-5-arrives-in-beta-with-half-price-api-access",
+      "title": "Grok 5 arrives in beta with half-price API access",
+      "url": "https://spacexsi.com/news/grok-5",
+      "authors": [
+        "SpaceX Super Intelligence"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "whyRead": "Read this if you're choosing a model for coding or agent work and want to see what Grok 5 claims and how to get in.",
+      "summary": "Grok 5 is a new model for coding, engineering and knowledge work. The company says it is a 1.8 trillion parameter looped transformer, which runs more layers per token, and was trained on 100 trillion tokens. Access is a beta you apply to join, with API pricing 50% off during it and higher usage limits.\n\nThe company reports that it beats all public models on its own SpaceX and Tesla engineering benchmarks, and that a CodeBench 4.1 task costs $4.27 against $15.62 for Claude Opus 5.6. Those are the maker's figures. The engineering benchmarks are internal and haven't been checked independently.",
+      "gist": "Grok 5 launched in beta, and its maker says it costs far less per task than rival frontier models.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51138528",
+      "importance": 8.8,
+      "published": "2026-12-31T00:00:00.000Z",
+      "also": [
+        {
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+          "name": "simonwillison.net"
+        },
+        {
+          "url": "https://latent.space/p/ainews-grok-5/",
+          "name": "latent.space"
+        }
+      ],
+      "plain": {
+        "title": "There's a new, cheaper rival among the top AI models",
+        "whyRead": "Read this to know what Grok 5 is and why its price is getting attention.",
+        "summary": "SpaceX's AI group has released Grok 5 as a test version. It is meant for writing software, engineering and office work. You have to apply to try it.\n\nThe company says it does many jobs for much less money than other top models. It also says it is the best at some of SpaceX's and Tesla's own tests. Those are private tests, and no one outside has checked those results."
+      }
+    },
+    {
+      "id": "river-1-base-open-weights-with-2-66-trillion-parameters-few",
+      "title": "River-1-Base: open weights with 2.66 trillion parameters, few active",
+      "url": "https://river.ai/river-1-base",
+      "authors": [
+        "River AI"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this for how a four-person team trained a very large sparse model, and before you plan to run it.",
+      "summary": "River-1-Base is a mixture-of-experts model: each layer routes a token to 16 of 1,536 small experts, so 52.8 billion of 2.66 trillion parameters do work at a time. It has a 1M token context and two lookup tables that help it recall words and API names. The weights are on Hugging Face under a licence that asks downstream models to keep “River” in their name.\n\nRiver says a team of 4 built it in about 60 days for roughly $7.5M of GPU time, and that it had the lowest held-out code and scientific loss of the open models they tested. It is a base model, not tuned to follow instructions.",
+      "gist": "River released a model with 2.66 trillion parameters that uses only 52.8 billion of them for each token.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51136885",
+      "importance": 8.7,
+      "published": "2026-12-31T18:35:42.000Z"
+    },
+    {
+      "id": "meilisearch-cloud-master-keys-were-taken-and-projects-are-re",
+      "title": "Meilisearch Cloud master keys were taken, and projects are read-only",
+      "url": "https://status.meilisearch.com/en/incident/1171339",
+      "authors": [
+        "Meilisearch"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "databases",
+      "whyRead": "Read this if you use Meilisearch Cloud: writes are blocked until you rotate your master key.",
+      "summary": "Meilisearch says that on the evening of December 31 an outsider got into its internal systems and took data, including the master keys of Meilisearch Cloud projects. It says it has found the source and blocked the access.\n\nAll projects are in read-only mode: you can't add or update documents or change settings, while search requests still work. To write again you have to rotate the master key. Keys you set up for embedding providers such as OpenAI were not leaked and don't need rotating. The investigation is continuing.",
+      "gist": "An intruder copied Meilisearch Cloud master keys, so every project is now read-only until its key is rotated.",
+      "scores": {
+        "interest": 7,
+        "depth": 4,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51137746",
+      "importance": 7.7,
+      "published": "2026-12-31T19:37:23.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "zapier-an-intruder-queried-zap-settings-for-four-months",
+      "title": "Zapier: an intruder queried Zap settings for four months",
+      "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
+      "authors": [
+        "Zapier"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "whyRead": "Read this before the week starts if your Zaps contain API keys or passwords typed straight into a step.",
+      "summary": "Zapier says an outsider used a team member's account to get into Looker, its analytics tool, where they searched data on customers and how their Zaps were set up. This ran from March 30 to July 27, 2026. Names, email addresses, hashed passwords and some support ticket text were also queried.\n\nTreat any key, token or password typed into a Webhooks step, a Code step or a URL as exposed: rotate it at the issuing service, including for paused and deleted Zaps. Zapier has added a cleanup tool, but says a clean scan doesn't prove there are no keys. It has no evidence that credentials stored through App Connections were affected.",
+      "gist": "Someone used a staff account to read Zapier customer records and Zap settings between March and July 2026.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51140295",
+      "importance": 7.7,
+      "published": "2026-12-31T23:38:13.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "Zapier says an intruder looked through customer data",
+        "whyRead": "Read this if you or your workplace use Zapier to connect apps.",
+        "summary": "Zapier is a service that links apps so tasks run by themselves. It says someone got into one of its internal tools through a staff account, between March and July 2026. Names, email addresses and scrambled passwords were among the things looked at.\n\nIf you typed a password or secret key directly into one of your automations, change it. Zapier also suggests turning on two-step sign-in."
+      }
+    },
+    {
+      "id": "halopsa-login-bypass-is-being-exploited-cisa-warns",
+      "title": "HaloPSA login bypass is being exploited, CISA warns",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "authors": [
+        "CISA"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "systems",
+      "whyRead": "Read this if you or your IT provider run HaloPSA, and patch it first if it's reachable from the internet.",
+      "summary": "CISA, the US cyber defence agency, added CVE-2026-160777 in HaloPSA from Halo Service Solutions to its Known Exploited Vulnerabilities catalog, saying there is evidence of active exploitation. The flaw is an authentication bypass: an attacker gets around the login by using another path.\n\nThe order to fix listed flaws binds only US federal civilian agencies, but CISA encourages everyone to treat them as a priority. The alert itself doesn't give fixed version numbers, so check Halo's own advisory, and look for signs of compromise on servers that were exposed.",
+      "gist": "CISA added a HaloPSA authentication bypass to its list of flaws that attackers are already using.",
+      "scores": {
+        "interest": 6,
+        "depth": 3,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.9,
+      "published": "2026-12-31T12:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "supabase-lists-five-minute-security-checks-as-login-attacks",
+      "title": "Supabase lists five-minute security checks as login attacks rise",
+      "url": "https://supabase.com/blog/five-minute-security-checks",
+      "authors": [
+        "Supabase"
+      ],
+      "source": "blogs",
+      "type": "tutorial",
+      "topic": "databases",
+      "art": "barriers",
+      "whyRead": "Read this if your app runs on Supabase, or has a login page at all, and you haven't checked its settings lately.",
+      "summary": "Supabase says it is seeing a sharp rise in automated credential attacks, where bots try stolen or guessed passwords, against apps built on it. Start with your own account: require MFA (a second sign-in step) for every member, remove people who no longer need access and rotate long-lived keys, especially any pasted into a repo, ticket or chat.\n\nFor your app, it calls passkeys the most effective control and CAPTCHA on sign-up, sign-in and reset the next best. Also turn on leaked-password protection, tighten auth rate limits and confirm row-level security is on for every exposed table. Some of these need changes to your sign-in screens, so test before switching them on.",
+      "gist": "Supabase reports a sharp rise in automated password attacks on apps and lists settings that blunt them.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 9
+      },
+      "importance": 7.9,
+      "published": "2027-01-01T07:00:00.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "whatsapp-for-mac-keeps-detailed-records-about-each-chat-rese",
+      "title": "WhatsApp for Mac keeps detailed records about each chat, researchers find",
+      "url": "https://symbolic.software/blog/2026-12-30-whatsapp/",
+      "authors": [
+        "Symbolic Software"
+      ],
+      "source": "blogs",
+      "type": "research",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this to see how much analytics code can record about a relationship without reading a single message.",
+      "summary": "Symbolic Software traced the analytics code in WhatsApp's Mac app and tested it with fictional identifiers. One record for a chat has 198 fields, covering things such as when you open the contact's profile, whether disappearing messages expired unread and missed or declined calls. None of these needs the message text, and seven reports can share the same monthly chat ID.\n\nThe limits matter. The researchers couldn't confirm that some events reach WhatsApp's servers, didn't observe the reports being combined there and found no evidence that local history tables are uploaded. At least one kind of record is only sampled, by default 1 in 10,000, unless changed remotely.",
+      "gist": "Researchers found WhatsApp for Mac has a 198-field analytics record for a single chat.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 7.6,
+      "published": "2026-12-30T00:00:00.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "What WhatsApp on a Mac can note about your chats",
+        "whyRead": "Read this to know what can be recorded about you even when your messages stay private.",
+        "summary": "Security researchers looked inside WhatsApp's app for Mac computers. They found it can note many details about a chat, such as how often you open someone's profile, missed calls and messages that vanished before you read them. It doesn't need to read what you wrote.\n\nThey could not prove that all of this is sent to the company, or that the details are put together there. They tested it with made-up details."
+      }
+    },
+    {
+      "id": "eztaxreturn-breach-affects-about-2-6-million-tax-filers",
+      "title": "ezTaxReturn breach affects about 2.6 million tax filers",
+      "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+      "authors": [
+        "Eduard Kovacs"
+      ],
+      "source": "news",
+      "type": "incident",
+      "topic": "engineering",
+      "whyRead": "Read this if you've filed US taxes with ezTaxReturn, as names, Social Security numbers and wage forms were exposed.",
+      "summary": "State listings in Oregon and Wisconsin say online tax service ezTaxReturn was breached on December 10, affecting about 2.6 million customers. According to Wisconsin, Social Security numbers and customer names were exposed, along with pay information from W-2 forms and further tax paperwork. It says the public was notified on December 21.\n\nSecurityWeek reports that it's unclear how the breach happened or whether the data was actually taken. The company says its investigation is ongoing and that it will notify people directly if their information was involved.",
+      "gist": "A December breach at tax service ezTaxReturn exposed Social Security numbers for about 2.6 million customers.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 4.9,
+      "published": "2026-12-30T07:23:20.000Z",
+      "tags": [
+        "security"
+      ],
+      "plain": {
+        "title": "A tax filing website was broken into",
+        "whyRead": "Read this to check whether your tax details may be at risk.",
+        "summary": "ezTaxReturn helps people in the US file taxes online. State records say a break-in on December 10 affected about 2.6 million customers. Names, Social Security numbers and pay details were among the data.\n\nIt is not yet known how it happened or whether the data was copied. The company says it will contact people directly if their information was involved, so watch for that."
+      }
+    },
+    {
+      "id": "kubernetes-1-38-can-show-whether-a-node-drain-is-still-runni",
+      "title": "Kubernetes 1.38 can show whether a node drain is still running",
+      "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+      "authors": [
+        "Kubernetes"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you drain nodes for maintenance and your scripts have to guess when the drain has finished.",
+      "summary": "Kubernetes 1.38 adds two node conditions, DrainInProgress and Drained, which kubectl drain updates as it works, including when it fails or times out. Dashboards and maintenance controllers can read them instead of piecing the state together from cordons and pods.\n\nIt's alpha and off by default: set KUBECTL_DRAIN_NODE_CONDITIONS=true, and give the user patch permission on nodes/status. Drained only means that the criteria of that particular command were met, not that the node is empty or safe to shut down. A crashed process can leave a stale condition, and tools that use the drain library don't publish it automatically.",
+      "gist": "An alpha feature lets kubectl drain mark a node as draining or drained for other tools to read.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "importance": 7.4,
+      "published": "2026-12-31T18:30:00.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "svelte-deprecates-legacy-syntax-and-sveltekit-adds-typescrip",
+      "title": "Svelte deprecates legacy syntax and SvelteKit adds TypeScript 7",
+      "url": "https://svelte.dev/blog/whats-new-in-svelte-january-2027",
+      "authors": [
+        "Dani Sandoval"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "tools",
+      "art": "layers",
+      "whyRead": "Read this before you upgrade Svelte or the Cloudflare adapter, as old syntax now warns and configuration moved.",
+      "summary": "December's releases deprecate legacy mode, actions (use:) in favour of attachments, class: directives, {@const} and {@debug} tags, and older component APIs. Commands such as npx sv migrate class and sv migrate const rewrite some of it. SvelteKit, svelte-check and the VS Code extension gained TypeScript 7 support, marked experimental in the last two.\n\nTwo upgrades break things. Cloudflare deployments using the new adapter are configured with cloudflare.config.ts instead of a Wrangler file. svelte-package 4 needs TypeScript 7.1 or later and a recent Node.js, changes its output folders and no longer runs preprocessors.",
+      "gist": "Svelte now warns on actions, class: directives and legacy mode, and ships commands to migrate them.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 7.9,
+      "published": "2027-01-01T00:00:00.000Z",
+      "tags": [
+        "breaking"
+      ]
+    },
+    {
+      "id": "ai2s-vernier-sharpens-us-weather-forecasts-to-100-metre-squa",
+      "title": "Ai2's Vernier sharpens US weather forecasts to 100-metre squares",
+      "url": "https://allenai.org/blog/weather-downscaling",
+      "authors": [
+        "Ai2"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "search",
+      "whyRead": "Read this if you work on weather, fire or farming tools and need finer local detail than public forecasts give.",
+      "summary": "Vernier takes NOAA's 3-kilometre HRRR forecast for the next two days and refines it to 100-metre squares for wind, temperature and humidity across the continental US and nearby parts of Canada and Mexico, with a range of outcomes rather than one number. It learns how land shapes weather from stations and satellite embeddings, starting from a physics-based first guess that it only has to correct.\n\nAi2 reports 59% lower 10-metre wind error and 26% lower 2-metre temperature error at stations and months held out from training. It says it beat DeepMind's WeatherNext3 on wind and temperature but not dew point. It calls this an early research release; code and weights are open.",
+      "gist": "Ai2 released an open model that makes NOAA's two-day forecast 30 times finer.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 7.9,
+      "published": "2027-01-01T00:00:00.000Z",
+      "plain": {
+        "title": "A free AI tool that forecasts weather block by block",
+        "whyRead": "Read this to see how forecasts could soon tell one neighbourhood from the next.",
+        "summary": "Normal US forecasts give one reading for an area a few kilometres wide. That can miss how wind differs between a ridge and a valley. Ai2, a research institute, built an AI model that adds detail down to about a city block.\n\nIn its own tests it was closer to what weather stations measured. It is still an early research version, but it is free for others to use and study."
+      }
+    },
+    {
+      "id": "run-firecracker-microvms-directly-on-apple-silicon-macs",
+      "title": "Run Firecracker microVMs directly on Apple Silicon Macs",
+      "url": "https://github.com/exoharness/firecracker-macos",
+      "authors": [
+        "exoharness"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you deploy on Firecracker and want the same API on your Mac while you develop.",
+      "summary": "Firecracker is the small virtual machine monitor behind many sandbox services. This project adapts version 1.19.0 to use Apple's Hypervisor.framework, so each VM is one process with no Linux VM around it. The API, guest devices and snapshot code stay Firecracker's own, and a small built-in network replaces Linux's TAP devices.\n\nYou need Apple Silicon and macOS 15 or newer, and download a release with curl or build it yourself. It's for local development only: there is no jailer or seccomp filtering, snapshots don't move between Mac and Linux, recent writes can be lost on power failure, and the Firecracker team doesn't maintain it.",
+      "gist": "A port swaps Firecracker's Linux hypervisor layer for the one built into macOS.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51140099",
+      "importance": 7.7,
+      "published": "2026-12-31T23:20:07.000Z"
+    },
+    {
+      "id": "unkernel-runs-a-real-linux-kernel-compiled-to-webassembly",
+      "title": "unkernel runs a real Linux kernel compiled to WebAssembly",
+      "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+      "authors": [
+        "Simon Willison"
+      ],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "systems",
+      "art": "layers",
+      "whyRead": "Read this if you want a Linux sandbox that runs in a browser or inside your own process.",
+      "summary": "unkernel is a new project from Pooya Parsa, maintainer of Nitro and UnJS. Unlike v86, which emulates an entire computer, it compiles the Linux kernel itself to WebAssembly and handles system calls there, which Simon Willison describes as smaller and faster.\n\nThe unkernel-rs package runs Linux 7.x micro-VMs from Rust or Python using the Wasmtime engine, and the post has a uv one-liner to try it. It launched in November and is young. Willison calls its use as a server-side sandbox a potential, not something proven.",
+      "gist": "unkernel handles system calls in a Linux kernel built as WebAssembly instead of emulating a whole computer.",
+      "scores": {
+        "interest": 8,
+        "depth": 5,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51140847",
+      "importance": 6.1,
+      "published": "2026-12-31T23:47:39.000Z"
+    },
+    {
+      "id": "pocket-signer-keeps-ssh-signing-keys-on-your-iphone",
+      "title": "Pocket Signer keeps SSH signing keys on your iPhone",
+      "url": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
+      "authors": [
+        "Gavin Carothers"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if long-lived SSH keys sit on a laptop that also runs build scripts and coding agents.",
+      "summary": "Any script running as you can copy a key file on your laptop. Here the laptop makes a throwaway key each morning and asks your phone, where the real key stays in the Secure Enclave, to sign a certificate that lasts 12 hours. Servers need one cert-authority line in authorized_keys, with no root or identity server.\n\nPocket Signer is an open source SSH agent and iPhone app on GitHub, with its TestFlight build still in Apple review. The author says coding agents built it overnight. A stolen certificate still works until it expires that night.",
+      "gist": "An iPhone app signs 12-hour SSH certificates with Face ID so your laptop never holds a lasting key.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51141224",
+      "importance": 7.7,
+      "published": "2027-01-01T01:13:03.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "windfall-lets-macs-use-amd-and-nvidia-graphics-cards",
+      "title": "Windfall lets Macs use AMD and Nvidia graphics cards",
+      "url": "https://www.jeffgeerling.com/blog/2026/windfall-gpu-driver-for-macos/",
+      "authors": [
+        "Jeff Geerling"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this if you want more graphics memory for local models on a Mac and can use a test machine.",
+      "summary": "Windfall drives cards in a Thunderbolt dock on Macs running macOS 27, with Metal acceleration, video encoding and the ability to split a language model across both GPUs. Geerling ran a 33 GB model across an AMD 9070 XT and an M4's own GPU twice as fast as on the Mac alone.\n\nInstalling it currently means disabling System Integrity Protection, which Geerling advises against outside test machines, and setup is awkward. Only a base M4 Mac mini and MacBook Air have been validated, and the Thunderbolt link slows some work, such as video decoding, compared with the built-in GPU.",
+      "gist": "Jeff Geerling built a macOS driver that runs external AMD and Nvidia cards on Apple Silicon Macs.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51138525",
+      "importance": 7.9,
+      "published": "2026-12-31T20:43:18.000Z"
+    },
+    {
+      "id": "what-changed-in-rfc-10025-the-new-cookie-specification",
+      "title": "What changed in RFC 10025, the new cookie specification",
+      "url": "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/",
+      "authors": [
+        "Daniel Stenberg"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "whyRead": "Read this before you touch cookie handling, as the reference document has just been replaced.",
+      "summary": "RFC 10025 updates RFC 6265, published in 2011. Daniel Stenberg, who first added cookie support to curl in 1998, lists what stands out: cookie names are explicitly case sensitive, attributes such as HttpOnly are not, nameless cookies should not be sent, and the __Secure- and __Host- name prefixes and SameSite are covered.\n\nExpiry times should now be capped at 400 days ahead, values should be US-ASCII so encode anything else, and cookies may be evicted early. Stenberg still dislikes the split between rules for servers and for clients, and says a successor spec is already being worked on.",
+      "gist": "RFC 10025 replaces the 2011 cookie specification and caps how far ahead a cookie can expire.",
+      "scores": {
+        "interest": 6,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51140834",
+      "importance": 7.5,
+      "published": "2027-01-01T00:34:08.000Z"
+    },
+    {
+      "id": "merging-dozens-of-agent-pull-requests-an-hour-with-a-slow-ci",
+      "title": "Merging dozens of agent pull requests an hour with a slow CI suite",
+      "url": "https://ben3d.ca/blog/how-verifyscript-merges-dozens-of-agent-prs-an-hour",
+      "authors": [
+        "Ben3d"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "pipeline",
+      "whyRead": "Read this if coding agents open pull requests faster than your CI can test and merge them.",
+      "summary": "With a 20-minute suite, merging one pull request at a time lands 3 an hour. Here related issues are batched to one agent, which opens draft PRs that CI skips, merges them into an integration branch tested once, then lands that on a next branch. Main only fast-forwards to commits on next that passed, and failures are fixed forward, not reverted.\n\nIn the author's simulation, groups of 10 sustain 50 PRs an hour. These are simulated figures, assuming half of changes fail CI first time. Below about 12 PRs an hour, skip the groups. Grouping PRs written by different agents worked less well because of conflicts.",
+      "gist": "Testing agent pull requests in groups on a next branch lets main keep up without ever holding untested code.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51143094",
+      "importance": 7.9,
+      "published": "2027-01-01T05:02:45.000Z"
+    },
+    {
+      "id": "coral-is-a-formally-verified-framework-for-serving-language",
+      "title": "Coral is a formally verified framework for serving language models",
+      "url": "https://syfi.cs.washington.edu/blog/2026-12-30-coral/",
+      "authors": [
+        "Shihang Li",
+        "Keisuke Kamahori",
+        "Katie Hu",
+        "Thomas Anderson",
+        "Baris Kasikci",
+        "Simon Peter",
+        "Stephanie Wang"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "systems",
+      "art": "agreement",
+      "whyRead": "Read this if you run vLLM or SGLang and want to know where silent wrong outputs tend to come from.",
+      "summary": "Looking at a year of vLLM and SGLang issues, the authors counted 422 merged fixes for wrong output and traced 71% of them to the host side: scheduling, caches and how kernels are called. Coral, written in Rust and checked with the Verus verifier, proves that this layer runs the model's reference computation and keeps requests isolated from each other.\n\nGPU kernels sit behind declared contracts, so the proof relies on those holding; it allows rounding differences and doesn't promise identical outputs across runs. Serving a new model or scheduler needs no new proof, the authors say. It supports AMD and NVIDIA backends and the code is on GitHub.",
+      "gist": "Researchers found most fixed wrong-output bugs in two serving engines were in the CPU control code, not GPU kernels.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 8,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51140734",
+      "importance": 7.9,
+      "published": "2027-01-01T00:22:56.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "models-copy-missing-assumptions-when-they-write-real-time-sc",
+      "title": "Models copy missing assumptions when they write real-time schedulers",
+      "url": "https://arxiv.org/abs/2612.47509",
+      "authors": [
+        "Sanghyun Hong",
+        "Sibin Mohan",
+        "Thidapat Chantem"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you generate code from a written specification and trust the model to notice what it leaves out.",
+      "summary": "The authors' benchmark, ScheduleBench, has a model write a real-time scheduler and its test from a specification, then checks decisions against an exact oracle. Five models produced 75 programs and over 1.2 million runs. Models followed the specification closely and carried its hidden assumptions into the code, even when their answers stated when a test was valid.\n\nOnce the missing preconditions were written into the specification, 21 of 22 programs made no wrong decision. So state preconditions explicitly and test generated code on cases designed to break common shortcuts. This rests on one university course-level specification; only the abstract was read.",
+      "gist": "Four of five tested models wrote schedulers that call 23 to 35% of unschedulable task sets schedulable.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51137318",
+      "importance": 7.4,
+      "published": "2026-12-31T19:07:33.000Z"
+    },
+    {
+      "id": "anchorsort-a-readable-stable-sort-that-needs-no-extra-memory",
+      "title": "Anchorsort: a readable stable sort that needs no extra memory",
+      "url": "https://orlp.net/blog/anchorsort/",
+      "authors": [
+        "orlp"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "columns",
+      "whyRead": "Read this for a clear, worked explanation of stable in-place merging, with Rust code you can follow.",
+      "summary": "Stable sorting keeps equal items in their original order. Doing it in place in O(n log n) has long been possible but complicated. Anchorsort is a merge sort that cuts each side into blocks of O(log n) items, moves whole blocks into order while one anchor element per block stays put, then merges block by block from right to left.\n\nThe author believes the method is new and says it needs no search for unique elements and no fallback cases. It is built to be understood, not to be fast, so don't swap it in for your language's standard sort.",
+      "gist": "A new algorithm sorts stably and in place in O(n log n) time in under 100 lines of code.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 4
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51137522",
+      "importance": 7.8,
+      "published": "2026-12-31T19:20:25.000Z"
+    },
+    {
+      "id": "five-ways-to-downsample-telemetry-without-losing-what-matter",
+      "title": "Five ways to downsample telemetry without losing what matters",
+      "url": "https://liam.kinne.io/blog/telemetry-for-downsampling/",
+      "authors": [
+        "Liam Kinne"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "systems",
+      "art": "smaller",
+      "whyRead": "Read this when designing metrics for a device or service that can't store or send every sample.",
+      "summary": "Sampling too slowly can miss brief pulses such as a button press entirely. The fix depends on the question. Count events with a counter when the number matters more than the timing; sum a value over time; keep the minimum and maximum when bounds matter; and use histograms with fixed bins, which can be merged across windows by adding counts.\n\nIndivisible events, especially ones with extra detail, belong in a log, not a time series. The author's point is to decide at design time, because it can't be done after the fact. It is a short conceptual guide without code or measurements.",
+      "gist": "Choose to count, sum, keep min and max, build histograms or log events, based on what you can afford to lose.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 5,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51141354",
+      "importance": 7.4,
+      "published": "2027-01-01T01:23:47.000Z"
+    },
+    {
+      "id": "trying-minicpm-o-5-5-an-open-model-that-talks-while-it-works",
+      "title": "Trying MiniCPM-o 5.5, an open model that talks while it works",
+      "url": "https://reautomator.org/a-model-that-talks-while-it-works.html",
+      "authors": [
+        "re: Automator"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this before you build a voice assistant on a model that listens and speaks at the same time.",
+      "summary": "OpenBMB released MiniCPM-o 5.5, free to download and use commercially. It takes sound and pictures every second and decides itself whether to speak. Most early problems came from the team's own turn-taking code, such as a loudness detector that cut the model off.\n\nWhat remained: it joins in on others' talk unless a separate voice filter is added, sometimes claims actions it did not take, and passed 3 of 8 small coding tasks against 8 of 8 for the model it replaced, on one try each and run at 4 bits. The team went back to that model. Claude drafted their post.",
+      "gist": "MiniCPM-o 5.5 answers in about a second and fits on two 16 GB cards, but can't tell who is talking to it.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51141199",
+      "importance": 7.4,
+      "published": "2027-01-01T01:10:29.000Z"
+    },
+    {
+      "id": "pragtical-3-17-makes-large-file-editing-far-faster",
+      "title": "Pragtical 3.17 makes large-file editing far faster",
+      "url": "https://pragtical.dev/blog/pragtical-v3170-release",
+      "authors": [
+        "Pragtical"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "outlier",
+      "whyRead": "Read this if heavy editors struggle with your large files and you want a light one to try.",
+      "summary": "Pragtical is a lightweight code editor. Version 3.17 speeds up multi-cursor editing, search and highlighting in large files, gets its SDL GPU renderer working on macOS, and adds scrollbar markers, floating notifications and a SQLite API for plugins.\n\nThe project's own comparison on one Linux laptop has it using far less memory than VS Code or Zed. Those runs used a development snapshot and particular settings, and the project says they are not an overall ranking. Wrapping a very long single line still takes some time.",
+      "gist": "In one test, selecting 19,421 matches fell from about 44 seconds to 44 milliseconds.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51142353",
+      "importance": 7,
+      "published": "2027-01-01T03:09:34.000Z"
+    },
+    {
+      "id": "unsloths-new-quantisation-aims-to-keep-qwen4-sharp-at-small",
+      "title": "Unsloth's new quantisation aims to keep Qwen4 sharp at small sizes",
+      "url": "https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs",
+      "authors": [
+        "Unsloth"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this before picking a compressed Qwen4 file for a local coding agent.",
+      "summary": "Quantising shrinks a model by storing its numbers with fewer bits. Unsloth Dynamic v3.5 GGUF files for Qwen4-35B-A3B work with llama.cpp. Unsloth reports they score higher on Terminal Bench and think 10% to 20% less than other providers' files, which is closer to the uncompressed model. These are its own tests; larger sizes are not updated yet.\n\nA practical warning: keep preserve_thinking on, which is Qwen4's default. When old reasoning is removed from the chat history, the model can copy the empty pattern and stop thinking. Unsloth also says time limits skew benchmarks, as faster serving alone raises scores.",
+      "gist": "Unsloth says its new Qwen4 35B files reason closer to the full model and score higher on agent tasks.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51143208",
+      "importance": 7.4,
+      "published": "2027-01-01T05:20:18.000Z"
+    },
+    {
+      "id": "morodb-is-a-json-database-that-lives-in-your-s3-bucket",
+      "title": "morodb is a JSON database that lives in your S3 bucket",
+      "url": "https://github.com/0xB1a60/morodb",
+      "authors": [
+        "0xB1a60"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "databases",
+      "art": "shelf",
+      "whyRead": "Read this if you keep configuration or state as loose JSON files in a bucket and need safe concurrent writes.",
+      "summary": "Every write is stored in object storage before it is acknowledged, and conditional requests decide between concurrent writers. Each instance reads from a local copy. It offers versioning, transactions with checks, queries, watches, expiry, HTTP and gRPC APIs, an MCP server and a web UI, as a Go library or a container with a Helm chart.\n\nThe project says it suits data that is read and written now and then, such as configuration, profiles or audit records, not constant traffic. Building needs a C compiler because it uses SQLite, and only one instance compacts at a time.",
+      "gist": "Several instances share one bucket as a database, with no cluster or consensus service to run.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51138400",
+      "importance": 7,
+      "published": "2026-12-31T20:30:57.000Z"
+    },
+    {
+      "id": "pudding-checks-whether-a-design-can-ever-break-your-rules",
+      "title": "Pudding checks whether a design can ever break your rules",
+      "url": "https://github.com/KellerAI/pudding",
+      "authors": [
+        "KellerAI"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this if you want to prove that no chain of calls lets an agent get around a permission.",
+      "summary": "You write down the parts of a system, who may do what and the properties that must always hold. Pudding tries to prove each one for every behaviour the design allows, and shows a concrete sequence of events when one fails. Attached tests can tie statements to real code. It is written in Rust, needs Z3 4.13.3 and is Apache 2.0.\n\nIt is a research preview with known cases of wrong answers, including designs it accepts that it should not. It doesn't read source code, and a proof covers only what your model says. The flag that trusts evidence runs commands named in the file, so read a design first.",
+      "gist": "Pudding describes a design, then proves its rules with the Z3 solver or shows the events that break them.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51139719",
+      "importance": 7,
+      "published": "2026-12-31T22:38:51.000Z"
+    },
+    {
+      "id": "many-named-security-flaws-have-no-cve-number-to-search-for",
+      "title": "Many named security flaws have no CVE number to search for",
+      "url": "https://flawharbor.com/blog/named-vulnerabilities-no-cve.html",
+      "authors": [
+        "Jascha Wanger"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if your patching depends on a scanner that only knows CVE numbers.",
+      "summary": "The author's site, cve.bz, checked twice a day from November 20 for new vulnerability names. Of 48, 30 arrived with a CVE ID, 3 got one later and 15 were still waiting. Of those, six were fully fixed and three partly, often with only a vendor advisory, so a list of CVEs would never tell you to patch them.\n\nFollow vendor and GitHub security advisories as well as CVE feeds, and be wary of IDs attached to a name by third parties: the post lists several that belong to different flaws. The author says the list is not a census.",
+      "gist": "Of 48 newly named flaws found in about six weeks, 15 still had no CVE ID on December 29.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51137237",
+      "importance": 7.4,
+      "published": "2026-12-31T19:01:39.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "raxis-rebuilds-pytorchs-core-in-code-small-enough-to-read",
+      "title": "Raxis rebuilds PyTorch's core in code small enough to read",
+      "url": "https://github.com/pgmesa/raxis",
+      "authors": [
+        "pgmesa"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "ai",
+      "art": "layers",
+      "whyRead": "Read this if you want to understand how tensors and autograd work by following real, running code.",
+      "summary": "Raxis rebuilds the core of PyTorch with Python bindings, keeping the techniques that make it fast without its breadth. A series of articles puts PyTorch and Raxis code side by side. Install it with pip install raxis, plus a CUDA package for NVIDIA GPUs; AI tools helped in places.\n\nThe author measured it within 10% of PyTorch on transformer training on an RTX 5070 Ti, but slower on convolutions because it skips cuDNN. The status is alpha, with CPU and CUDA only and enough operations for small networks, vision transformers and GPT-2. Treat it as a learning tool.",
+      "gist": "Raxis reimplements PyTorch's tensor library and autograd in C++20 and trains small GPT-2 models.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51119028",
+      "importance": 6.9,
+      "published": "2026-12-30T14:05:21.000Z"
+    },
+    {
+      "id": "zerocdc-keeps-database-copies-in-sync-without-reading-the-ch",
+      "title": "ZeroCDC keeps database copies in sync without reading the change log",
+      "url": "https://arxiv.org/abs/2612.49671",
+      "authors": [
+        "Andreas Andreakis"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "databases",
+      "art": "ring",
+      "whyRead": "Read this if you need to keep a search index in step with a database whose change log you can't access.",
+      "summary": "Change data capture normally follows a database's transaction log, which some systems won't expose and which only holds recent changes. ZeroCDC instead reads the source in chunks with read-only primary-key queries. One hub is the sole writer to each copy, so backfills, updates and repairs queue together and can't overwrite newer data. A separate audit finds drift and rewrites only the rows that differ.\n\nIt is built in Rust, with safety and convergence checked in Lean 4 and TLA+. It replicates current values, not every intermediate change. Tests were in local containers, and only the abstract was read.",
+      "gist": "One hub reads the source with primary-key queries and is the only writer to every copy, then audits for drift.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 5
+      },
+      "importance": 7,
+      "published": "2027-01-01T05:00:00.000Z"
+    },
+    {
+      "id": "how-to-keep-growing-as-an-engineer-when-agents-write-the-cod",
+      "title": "How to keep growing as an engineer when agents write the code",
+      "url": "https://copyconstruct.substack.com/p/how-to-grow-as-an-engineer-when-you",
+      "authors": [
+        "Cindy Sridharan"
+      ],
+      "source": "hn",
+      "type": "opinion",
+      "topic": "engineering",
+      "whyRead": "Read this if you ship more than ever with coding agents but suspect you're learning less.",
+      "summary": "Writing from infrastructure work, Sridharan reports no longer writing code by hand since some point in 2026, while still reviewing every pull request. The worry is not the typing but that building things no longer guarantees technical ability.\n\nThe argument is that the skill to sharpen is judgement about what to build and how, including what not to build, and that teams should measure goodput: valuable software delivered for the effort spent, not the count of lines or pull requests. This is one experienced engineer's view, not evidence from a study, with a warning that it may not suit every domain.",
+      "gist": "Cindy Sridharan argues producing software no longer builds expertise, so engineers must train judgement on purpose.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 5,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51136992",
+      "importance": 6.1,
+      "published": "2026-12-31T18:42:39.000Z"
     }
   ]
 }

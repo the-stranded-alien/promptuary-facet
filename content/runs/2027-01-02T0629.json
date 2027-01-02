@@ -1,0 +1,859 @@
+{
+  "day": "2027-01-02",
+  "at": "2027-01-02T06:29:45.385Z",
+  "offered": {
+    "anthropic-news": 0,
+    "anthropic-research": 0,
+    "openai": 0,
+    "deepmind": 0,
+    "google-research": 0,
+    "meta-ai": 0,
+    "mistral": 0,
+    "microsoft-research": 0,
+    "hugging-face": 0,
+    "bair": 0,
+    "google-blog-ai": 0,
+    "claude-dev": 0,
+    "claude-articles": 0,
+    "openai-developers": 0,
+    "google-developers": 0,
+    "xai": 0,
+    "cohere": 0,
+    "kimi": 0,
+    "ai2": 5,
+    "ai21": 0,
+    "liquid": 0,
+    "thinking-machines": 0,
+    "sakana": 0,
+    "black-forest-labs": 0,
+    "stability": 0,
+    "elevenlabs": 0,
+    "prime-intellect": 0,
+    "apple-ml": 0,
+    "amazon-science": 0,
+    "ibm-research": 0,
+    "metr": 0,
+    "cursor": 0,
+    "cursor-blog": 0,
+    "cognition": 0,
+    "amp": 0,
+    "factory": 0,
+    "warp": 0,
+    "zed": 0,
+    "sourcegraph": 0,
+    "langchain": 0,
+    "llamaindex": 0,
+    "mcp": 0,
+    "letta": 0,
+    "exa": 0,
+    "vllm": 0,
+    "pytorch": 0,
+    "ollama": 0,
+    "together": 0,
+    "fireworks": 0,
+    "baseten": 0,
+    "modal": 0,
+    "replicate": 0,
+    "groq": 0,
+    "cerebras": 0,
+    "qdrant": 0,
+    "pinecone": 0,
+    "snorkel": 0,
+    "github-releases": 0,
+    "show-hn": 8,
+    "github-changelog": 0,
+    "vscode": 0,
+    "typescript": 0,
+    "dotnet": 0,
+    "python": 0,
+    "node": 0,
+    "deno": 0,
+    "bun": 0,
+    "react": 0,
+    "nextjs": 0,
+    "svelte": 0,
+    "vite": 0,
+    "astro": 0,
+    "angular": 0,
+    "tailwind": 0,
+    "astral": 0,
+    "swift": 0,
+    "kotlin": 0,
+    "android": 0,
+    "ruby": 0,
+    "rails": 0,
+    "django": 0,
+    "elixir": 0,
+    "zig": 0,
+    "webassembly": 0,
+    "web-dev": 0,
+    "kubernetes": 0,
+    "opentelemetry": 0,
+    "docker": 0,
+    "postgresql": 5,
+    "supabase": 0,
+    "prisma": 0,
+    "expo": 0,
+    "linear": 0,
+    "github-trending": 8,
+    "cloudflare": 0,
+    "github-engineering": 0,
+    "netflix": 0,
+    "meta-engineering": 0,
+    "aws-architecture": 0,
+    "nvidia-developer": 0,
+    "stripe": 0,
+    "discord": 0,
+    "spotify": 0,
+    "dropbox": 0,
+    "fly": 0,
+    "tailscale": 0,
+    "vercel": 1,
+    "planetscale": 0,
+    "neon": 0,
+    "clickhouse": 0,
+    "duckdb": 0,
+    "rust": 0,
+    "go": 0,
+    "webkit": 0,
+    "chrome": 0,
+    "simon-willison": 2,
+    "danluu": 0,
+    "lilian-weng": 0,
+    "latent-space": 1,
+    "interconnects": 0,
+    "import-ai": 0,
+    "raschka": 1,
+    "murat": 0,
+    "mozilla": 0,
+    "github-ai": 0,
+    "aws": 0,
+    "aws-ml": 0,
+    "aws-database": 0,
+    "google-cloud": 0,
+    "databricks": 0,
+    "shopify": 0,
+    "slack": 0,
+    "datadog": 0,
+    "grafana": 0,
+    "sentry": 0,
+    "honeycomb": 0,
+    "fastly": 0,
+    "lyft": 0,
+    "instacart": 0,
+    "canva": 0,
+    "grab": 0,
+    "razorpay": 0,
+    "zerodha": 0,
+    "zalando": 0,
+    "yelp": 0,
+    "faire": 0,
+    "notion": 0,
+    "temporal": 0,
+    "warpstream": 0,
+    "redis": 0,
+    "tigerbeetle": 0,
+    "pganalyze": 0,
+    "motherduck": 0,
+    "dbt": 0,
+    "jane-street": 0,
+    "oxide": 0,
+    "qwen": 0,
+    "deepseek": 0,
+    "nous": 0,
+    "unsloth": 0,
+    "epoch": 0,
+    "portswigger": 0,
+    "github-security-lab": 0,
+    "letsencrypt": 0,
+    "cisa": 0,
+    "spring": 0,
+    "inside-java": 0,
+    "laravel-news": 0,
+    "php": 0,
+    "sqlite": 0,
+    "turso": 0,
+    "tigerdata": 0,
+    "paradedb": 0,
+    "fzakaria": 0,
+    "boringsql": 0,
+    "percona": 0,
+    "hazy-research": 0,
+    "matklad": 0,
+    "tigris": 0,
+    "turbopuffer": 0,
+    "questdb": 0,
+    "victoriametrics": 0,
+    "railway": 0,
+    "all-things-distributed": 0,
+    "marc-brooker": 0,
+    "martin-fowler": 0,
+    "eugene-yan": 0,
+    "hamel": 0,
+    "phil-schmid": 0,
+    "answer-ai": 0,
+    "armin-ronacher": 0,
+    "sean-goedecke": 2,
+    "hillel-wayne": 0,
+    "julia-evans": 0,
+    "antirez": 0,
+    "karpathy": 0,
+    "addy-osmani": 0,
+    "mitchell-hashimoto": 0,
+    "project-zero": 0,
+    "trail-of-bits": 0,
+    "socket": 0,
+    "chainguard": 0,
+    "wiz": 0,
+    "hacker-news": 7,
+    "hf-papers": 6,
+    "arxiv-ai": 8,
+    "arxiv-systems": 0,
+    "krebs": 0,
+    "techcrunch-ai": 3,
+    "ieee-spectrum": 1,
+    "mit-news": 0,
+    "quanta": 0,
+    "hacker-news-new": 349
+  },
+  "failed": [],
+  "picked": [
+    {
+      "id": "rocket-chat-account-takeover-is-being-exploited-patch-now",
+      "source": "hacker-news-new",
+      "url": "https://github.com/RocketChat/Rocket.Chat/security/advisories/GHSA-c4hh-x6mf-88r9",
+      "because": "Anyone who runs Rocket.Chat has to upgrade and check for intruders.",
+      "impact": 7,
+      "importance": 7.6,
+      "also": []
+    },
+    {
+      "id": "qts-tls-name-check-can-be-bypassed-on-ipv6-with-no-fix-yet",
+      "source": "hacker-news-new",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/31/17",
+      "because": "Developers of Qt apps that connect to IPv6 addresses can patch or avoid the exposure.",
+      "impact": 6,
+      "importance": 7.2,
+      "also": []
+    },
+    {
+      "id": "a-crafted-text-file-can-run-commands-in-terminal-vim",
+      "source": "hacker-news-new",
+      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "because": "Nearly every developer has Vim, and a file opened in it can run commands until it is upgraded.",
+      "impact": 7,
+      "importance": 6.2,
+      "also": []
+    },
+    {
+      "id": "credcheck-6-1-fixes-password-leaks-in-its-postgresql-rules",
+      "source": "postgresql",
+      "url": "https://www.postgresql.org/about/news/credcheck-v61-has-been-released-3511/",
+      "because": "Teams using credcheck's password reuse or login trigger need to upgrade and run extra SQL.",
+      "impact": 5,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "any-cloudflare-workers-deploy-token-can-reach-your-storage",
+      "source": "hacker-news-new",
+      "url": "https://allenpike.com/2026/cloudflare-workers-surprise/",
+      "because": "Workers users can trim the default build token and plan around what deploy rights really allow.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "almalinux-takes-its-bug-tracker-offline-after-a-breach",
+      "source": "hacker-news-new",
+      "url": "https://status.almalinux.org/incidents/3e179f55-579c-4ff1-88aa-f2ade2ab038d",
+      "because": "AlmaLinux users with tracker accounts must reset passwords and know the build system was not found affected.",
+      "impact": 4,
+      "importance": 6.3,
+      "also": []
+    },
+    {
+      "id": "arcee-releases-two-open-base-models-one-of-them-looped",
+      "source": "web",
+      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+      "because": "Teams that fine-tune get two new open-weight checkpoints with published specs and an independent test.",
+      "impact": 6,
+      "importance": 8,
+      "also": [
+        {
+          "source": "web",
+          "url": "https://news.sulat.com/2027/01/02/arcee-neo/"
+        }
+      ]
+    },
+    {
+      "id": "pi-hole-7-0-beta-adds-encrypted-dns-and-clustering",
+      "source": "hacker-news-new",
+      "url": "https://pi-hole.net/blog/2027/01/01/calling-all-pioneers-help-us-test-pi-hole-v7-0/",
+      "because": "Home and small network admins can try the beta and see which settings and API calls change.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "branchkit-gives-each-git-branch-its-own-local-postgres-copy",
+      "source": "postgresql",
+      "url": "https://www.postgresql.org/about/news/branchkit-open-source-database-branching-for-your-local-postgresql-3508/",
+      "because": "Developers running several branches or agents can stop migrations from breaking each other.",
+      "impact": 5,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "pg-ebr-brings-oracle-style-editions-to-postgresql",
+      "source": "postgresql",
+      "url": "https://www.postgresql.org/about/news/pg_ebr-v10-has-been-released-3510/",
+      "because": "Teams can run two releases of database code side by side during upgrades or an Oracle migration.",
+      "impact": 5,
+      "importance": 6.8,
+      "also": []
+    },
+    {
+      "id": "building-a-production-agent-harness-on-temporal-piece-by-pie",
+      "source": "hacker-news-new",
+      "url": "https://dansvetlov.me/agent-harness/",
+      "because": "It shows with code how to make agent loops in a product survive crashes and deploys.",
+      "impact": 6,
+      "importance": 7.9,
+      "also": []
+    },
+    {
+      "id": "ikeaht-a-hash-table-built-to-use-far-less-memory",
+      "source": "hacker-news-new",
+      "url": "https://consurgent.net/blog/2026-12-31-a-hash-table-for-data-intensive-work/",
+      "because": "It explains why probe misses cost so much and shows a design with measured gains.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "how-much-speed-a-program-loses-when-branches-mispredict",
+      "source": "hacker-news-new",
+      "url": "https://samwho.dev/measuring-branch-prediction/",
+      "because": "It gives a repeatable way to measure misprediction cost and a number worth remembering.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "an-avx-512-qoi-image-encoder-that-reaches-6-gb-s",
+      "source": "hacker-news-new",
+      "url": "https://blend2d.com/blog/qoi-avx512-encoding.html",
+      "because": "It shows how to vectorise a format whose hash table forces ordering, with benchmarks.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "a-9x9-go-player-trained-with-1-105-600-of-alphago-zeros-comp",
+      "source": "hacker-news-new",
+      "url": "https://wenhaochai.com/blogs/go-up-and-down.html",
+      "because": "The ablations show which choices save compute in self-play training, with code to try.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "telegrams-34-mb-speech-model-holds-up-against-bigger-ones",
+      "source": "hacker-news-new",
+      "url": "https://www.theunwindai.com/p/telegram-tinyasr-vs-small-speech-models",
+      "because": "Anyone adding voice input can see accuracy, speed and failure cases side by side.",
+      "impact": 5,
+      "importance": 7.5,
+      "also": []
+    },
+    {
+      "id": "swapping-whisper-for-parakeet-made-cpu-speech-to-text-far-fa",
+      "source": "hacker-news-new",
+      "url": "https://framehold.app/notes/parakeet-cpu-asr/",
+      "because": "It gives measured numbers and production bugs that others using these models will hit.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "a-voice-detector-in-18-kib-of-c-with-no-neural-network",
+      "source": "hacker-news",
+      "url": "https://arxiv.org/abs/2612.49265",
+      "because": "Builders of voice apps get a small, readable detector and an honest account of where it loses.",
+      "impact": 5,
+      "importance": 8,
+      "also": []
+    },
+    {
+      "id": "ooopsie-lets-you-watch-a-processor-run-code-out-of-order",
+      "source": "show-hn",
+      "url": "https://ooopsie.dev/",
+      "because": "It makes branch guessing and reordering visible for several real processor designs.",
+      "impact": 4,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "simon-willison-reviews-the-year-llms-became-tools-in-a-loop",
+      "source": "simon-willison",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "because": "It sums up how models and software work changed in 2026, from someone who tracked it closely.",
+      "impact": 6,
+      "importance": 8.4,
+      "also": []
+    },
+    {
+      "id": "2026s-cve-count-rose-167-but-exploited-bugs-rose-far-less",
+      "source": "hacker-news-new",
+      "url": "https://jerrygamblin.com/2027/01/01/2026-cve-data-review/",
+      "because": "It shows why severity scores alone are a poor way to decide what to patch.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "how-to-steer-your-feed-on-threads-instagram-tiktok-and-blues",
+      "source": "techcrunch-ai",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "because": "Readers can change what their social apps show them today using settings that already exist.",
+      "impact": 4,
+      "importance": 5.4,
+      "also": []
+    },
+    {
+      "id": "assayer-ships-small-edge-agents-only-after-they-pass-a-relea",
+      "source": "arxiv-ai",
+      "url": "https://arxiv.org/abs/2612.49335",
+      "because": "It suggests testing compressed agents for harmful actions, and by request type, before release.",
+      "impact": 5,
+      "importance": 7.4,
+      "also": []
+    },
+    {
+      "id": "contracts-on-reacts-code-turned-up-six-bugs",
+      "source": "hacker-news-new",
+      "url": "https://verifyscript.org/docs/case-studies/react/",
+      "because": "It shows what formal contracts catch in a mature, heavily used JavaScript library.",
+      "impact": 4,
+      "importance": 7,
+      "also": []
+    },
+    {
+      "id": "california-now-has-phones-and-pcs-ask-for-your-age-at-setup",
+      "source": "web",
+      "url": "https://bsc.news/news/california-age-verification-law-phones-setup",
+      "because": "Operating system makers and app developers have new duties, and users will see a new question.",
+      "impact": 6,
+      "importance": 5,
+      "also": []
+    }
+  ],
+  "passed": [
+    {
+      "source": "simon-willison",
+      "title": "Quoting Ben Collins",
+      "url": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+      "reason": "A short quotation about New Year resolutions, with nothing to use or learn."
+    },
+    {
+      "source": "postgresql",
+      "title": "pg_statement_rollback v1.7 has been released",
+      "url": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/",
+      "reason": "An urgent fix, but for a niche extension and the third release from one company; credcheck was chosen."
+    },
+    {
+      "source": "postgresql",
+      "title": "DBblue Phase 1 Released - A PostgreSQL-Based Database Server for Business Applications",
+      "url": "https://www.postgresql.org/about/news/dbblue-phase-1-released-a-postgresql-based-database-server-for-business-applications-3504/",
+      "reason": "A first release from a vendor with many claimed features and no measurements yet."
+    },
+    {
+      "source": "vercel",
+      "title": "River-1-Base now available on AI Gateway",
+      "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway",
+      "reason": "River-1-Base is already on the page from yesterday; this only adds a gateway listing."
+    },
+    {
+      "source": "github-trending",
+      "title": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "reason": "A popular older project; the page gives no date for its new cluster mode."
+    },
+    {
+      "source": "github-trending",
+      "title": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "reason": "MiniCPM-o 5.5 is already covered on yesterday's page."
+    },
+    {
+      "source": "github-trending",
+      "title": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "reason": "An established project that is trending again, with nothing shown as new."
+    },
+    {
+      "source": "show-hn",
+      "title": "I built a local-first typesetting studio, Manicule",
+      "url": "https://vnymay.github.io/Manicule/",
+      "reason": "A writing app with a feature list and no account of how it was built."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Fil-C's Legacy Capability Models",
+      "url": "https://fil-c.org/legacy_capability_models",
+      "reason": "A deep history of abandoned designs, but undated and about what no longer ships."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Outperforming Rust's HashMap with 300 Lines of C",
+      "url": "https://fredric-cover.me/outperforming-rusts-hashmap-with-300-lines-of-c/",
+      "reason": "Older than 48 hours."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Gemini 4 Neon is in a sustained nerf",
+      "url": "https://www.nerfcheck.com/",
+      "reason": "A dashboard of crowd complaints; it does not show that the model itself changed."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Gandi.net outage, looks to be a security incident",
+      "url": "https://status.gandi.net/",
+      "reason": "A status page with no stated cause, limited to one host's virtual server customers."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Anthropic shared chat titles and location data with Sift for 18 months",
+      "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+      "reason": "Claude's sharing of chat titles with Sift is already on yesterday's page."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "A scam center was about to sell him for $15,000. He asked ChatGPT for help",
+      "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+      "reason": "Could not be read (HTTP 403)."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "A Lean introduction to dependent types",
+      "url": "https://eli.thegreenplace.net/2026/a-lean-introduction-to-dependent-types/",
+      "reason": "A brief, undated introduction to a long-established idea."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Drop in compression library makes use of small language model to dominate",
+      "url": "https://github.com/ListeningPost/lpgz",
+      "reason": "Big claims on only eight small files, slower than zstd in most rows, under an unusual licence."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Futhark 1.0 Released",
+      "url": "https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html",
+      "reason": "Older than 48 hours."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Show HN: Elephant-1, a 123M model with 1M context and 512 bytes/token KV cache",
+      "url": "https://github.com/francozanardi/elephant",
+      "reason": "A small personal research model judged mostly on retrieval tests at small sample sizes."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "In-Context Abliteration: Refusal Suppression Through Conversation Priming",
+      "url": "https://blog.madhukaraphatak.in/in-context-abliteration",
+      "reason": "Mainly a recipe for getting a model past its refusals, shown on reproducing copyrighted lyrics."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Post-quantum hybrid signing hit Cloudflare's limit (14 KB headers)",
+      "url": "https://www.mlescaille.com/writing/a2a-auth-broker/",
+      "reason": "Older than 48 hours."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "GitHub Copilot reviews were expensive, so I replaced it",
+      "url": "https://thetechenabler.substack.com/p/github-copilot-reviews-were-expensive",
+      "reason": "A short personal setup with no numbers on cost or review quality."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "The Nimble File Format is a new columnar file format",
+      "url": "https://github.com/facebookincubator/nimble",
+      "reason": "A project that is not new and gives no stability guarantees or benchmarks in its README."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "ProjectDiscovery's AI agents shipped a signed credential stealer in 3 hours",
+      "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+      "reason": "The ProjectDiscovery incident is already on today's page with what to rotate."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "RFC 10025: Cookies: HTTP State Management Mechanism",
+      "url": "https://www.rfc-editor.org/rfc/rfc10025.html",
+      "reason": "Older than 48 hours."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Qwen App improved Spot GPU utilization by 30% with Karmada",
+      "url": "https://karmada.io/docs/next/casestudies/qwen/",
+      "reason": "Older than 48 hours."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Fairness, Fairness and More Fairness in LLM Async RL",
+      "url": "https://joyemang33.github.io/blog/2026/fairness-in-async-rl/",
+      "reason": "Older than 48 hours."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "Do we still need UIs in the age of agents?",
+      "url": "https://neha759608.substack.com/p/do-we-still-need-uis-in-the-age-of",
+      "reason": "An opinion on chat against screens with no evidence beyond examples."
+    },
+    {
+      "source": "hacker-news-new",
+      "title": "MCP Security Risks: Why \"Requires Approval\" Isn't a Control",
+      "url": "https://www.opsinsecurity.com/blog/mcp-security-risks-why-requires-approval-isnt-a-control",
+      "reason": "Older than 48 hours."
+    },
+    {
+      "source": "arxiv-ai",
+      "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
+      "url": "https://arxiv.org/abs/2612.49216",
+      "reason": "A narrow caching result for small models, seen only as an abstract; Assayer was chosen instead."
+    },
+    {
+      "source": "arxiv-ai",
+      "title": "FullStackArena: Evaluating Browser Agents in Dynamic and Temporally Evolving Full-Stack Environments",
+      "url": "https://arxiv.org/abs/2612.49404",
+      "reason": "A new browser agent benchmark, but the abstract gives little a builder can apply yet."
+    }
+  ],
+  "leads": [
+    {
+      "lead": "techmeme-1",
+      "url": "https://www.techmeme.com/270102/p2#a270102p2",
+      "result": "none",
+      "reason": "Talk of possible copyright changes, with nothing decided."
+    },
+    {
+      "lead": "techmeme-2",
+      "url": "https://www.techmeme.com/270102/p1#a270102p1",
+      "result": "none",
+      "reason": "Satellite licences, with nothing for readers to use or learn yet."
+    },
+    {
+      "lead": "techmeme-3",
+      "url": "https://www.techmeme.com/270101/p18#a270101p18",
+      "result": "none",
+      "reason": "An obituary, outside what this newsletter covers."
+    },
+    {
+      "lead": "techmeme-4",
+      "url": "https://www.techmeme.com/270101/p17#a270101p17",
+      "result": "none",
+      "reason": "A personal essay and opinion, not about building or using software."
+    },
+    {
+      "lead": "techmeme-5",
+      "url": "https://www.techmeme.com/270101/p16#a270101p16",
+      "result": "none",
+      "reason": "The article found refused automated reading (HTTP 403)."
+    },
+    {
+      "lead": "techmeme-6",
+      "url": "https://www.techmeme.com/270101/p15#a270101p15",
+      "result": "none",
+      "reason": "A draft law that changes nothing for builders yet."
+    },
+    {
+      "lead": "techmeme-7",
+      "url": "https://www.techmeme.com/270101/p14#a270101p14",
+      "result": "none",
+      "reason": "Funding totals, which are on the skip list."
+    },
+    {
+      "lead": "techmeme-8",
+      "url": "https://www.techmeme.com/270101/p13#a270101p13",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-9",
+      "url": "https://www.techmeme.com/270101/p12#a270101p12",
+      "result": "picked"
+    },
+    {
+      "lead": "techmeme-10",
+      "url": "https://www.techmeme.com/270101/p11#a270101p11",
+      "result": "none",
+      "reason": "Already on the page: the Plaud intrusion."
+    },
+    {
+      "lead": "techmeme-11",
+      "url": "https://www.techmeme.com/270101/p10#a270101p10",
+      "result": "passed"
+    },
+    {
+      "lead": "techmeme-12",
+      "url": "https://www.techmeme.com/270101/p9#a270101p9",
+      "result": "none",
+      "reason": "A politician's call for a pause, with no change yet."
+    },
+    {
+      "lead": "tldr-tech-1",
+      "url": "https://tldr.tech/tech/2027-01-01",
+      "result": "none",
+      "reason": "A rumoured or teased product with nothing to use."
+    },
+    {
+      "lead": "tldr-tech-2",
+      "url": "https://tldr.tech/tech/2027-01-01",
+      "result": "none",
+      "reason": "Already published: Grok 5 was on yesterday's page."
+    },
+    {
+      "lead": "tldr-tech-3",
+      "url": "https://tldr.tech/tech/2027-01-01",
+      "result": "none",
+      "reason": "Predictions, with nothing to use or learn."
+    },
+    {
+      "lead": "tldr-ai-1",
+      "url": "https://tldr.tech/ai/2027-01-01",
+      "result": "none",
+      "reason": "Already published: Grok 5 was on yesterday's page."
+    },
+    {
+      "lead": "tldr-ai-2",
+      "url": "https://tldr.tech/ai/2027-01-01",
+      "result": "none",
+      "reason": "Already published: the ChatGPT Desktop upload was on yesterday's page."
+    },
+    {
+      "lead": "tldr-ai-3",
+      "url": "https://tldr.tech/ai/2027-01-01",
+      "result": "none",
+      "reason": "A sighting of an unreleased model, which is a rumour."
+    },
+    {
+      "lead": "daily-diff-1",
+      "url": "https://tdd.cat/2027-01-01/",
+      "result": "passed"
+    },
+    {
+      "lead": "daily-diff-2",
+      "url": "https://tdd.cat/2027-01-01/",
+      "result": "none",
+      "reason": "No original paper from this window was found by searching."
+    },
+    {
+      "lead": "daily-diff-3",
+      "url": "https://tdd.cat/2027-01-01/",
+      "result": "picked"
+    },
+    {
+      "lead": "daily-diff-4",
+      "url": "https://tdd.cat/2027-01-01/",
+      "result": "none",
+      "reason": "Already on the page: the Klio backup write-up."
+    },
+    {
+      "lead": "daily-diff-5",
+      "url": "https://tdd.cat/2027-01-01/",
+      "result": "picked"
+    },
+    {
+      "lead": "google-ai-1",
+      "url": "https://news.google.com/topics/CAAqJAgKIh5DQkFTRUFvSEwyMHZNRzFyZWhJRlpXNHRSMElvQUFQAQ?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "A glossary of terms, a thin listicle."
+    },
+    {
+      "lead": "google-ai-2",
+      "url": "https://news.google.com/topics/CAAqJAgKIh5DQkFTRUFvSEwyMHZNRzFyZWhJRlpXNHRSMElvQUFQAQ?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "Follow-up on the Claude data sharing already published."
+    },
+    {
+      "lead": "google-ai-3",
+      "url": "https://news.google.com/topics/CAAqJAgKIh5DQkFTRUFvSEwyMHZNRzFyZWhJRlpXNHRSMElvQUFQAQ?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "A draft law that changes nothing for builders yet."
+    },
+    {
+      "lead": "google-ai-4",
+      "url": "https://news.google.com/topics/CAAqJAgKIh5DQkFTRUFvSEwyMHZNRzFyZWhJRlpXNHRSMElvQUFQAQ?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "A trend report about car buyers with little a reader can act on."
+    },
+    {
+      "lead": "google-ai-5",
+      "url": "https://news.google.com/topics/CAAqJAgKIh5DQkFTRUFvSEwyMHZNRzFyZWhJRlpXNHRSMElvQUFQAQ?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "One person's opinion without evidence."
+    },
+    {
+      "lead": "google-ai-6",
+      "url": "https://news.google.com/topics/CAAqJAgKIh5DQkFTRUFvSEwyMHZNRzFyZWhJRlpXNHRSMElvQUFQAQ?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "General advice; no new development behind it."
+    },
+    {
+      "lead": "google-technology-1",
+      "url": "https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "Already published: the Asus driver flaw was on yesterday's page."
+    },
+    {
+      "lead": "google-technology-2",
+      "url": "https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "A history of the App Store, not new."
+    },
+    {
+      "lead": "google-technology-3",
+      "url": "https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "A driver performance review of one graphics card over a year."
+    },
+    {
+      "lead": "google-technology-4",
+      "url": "https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "Same driver performance review as the lead before it."
+    },
+    {
+      "lead": "google-technology-5",
+      "url": "https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "A game award, outside what this newsletter covers."
+    },
+    {
+      "lead": "google-technology-6",
+      "url": "https://news.google.com/topics/CAAqJggKIiBDQkFTRWdvSUwyMHZNRGRqTVhZU0FtVnVHZ0pWVXlnQVAB?hl=en-US&gl=US&ceid=US:en",
+      "result": "none",
+      "reason": "An executive's prediction without evidence."
+    }
+  ],
+  "searches": [
+    "new AI model or API release pricing announced January 1 2027",
+    "coding agent, MCP server or agent framework release announced December 31 2026",
+    "open source project launch or new major version GitHub January 1 2027",
+    "language, framework and database release notes December 31 2026: Julia, Gleam, Nim, Elixir, SQLite, Ghostty, Zig, Dart",
+    "LLM context engineering, evals, retrieval and inference technique blog January 2027",
+    "engineering blog system design database performance deep dive December 31 2026",
+    "AI startup or cloud platform feature generally available December 31 2026",
+    "hands-on tutorial new AI developer tool January 2027",
+    "security vulnerability actively exploited, outage postmortem, breaking change January 1 2027",
+    "new AI app feature for everyone and AI news affecting people January 1 2027",
+    "Arcee Neo-Flash Neo-Lite open-weight models January 1 2027",
+    "Anthropic chat titles shared with Sift notice",
+    "Grok 5 announcement December 31 2026 pricing",
+    "HaloPSA CVE-2026-160777 advisory",
+    "silent LLM serving failures paper December 2026",
+    "state tech laws effective January 1 2027 California age check"
+  ],
+  "read": 47
+}

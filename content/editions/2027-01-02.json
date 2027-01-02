@@ -971,6 +971,653 @@
       "discussionUrl": "https://news.ycombinator.com/item?id=51143760",
       "importance": 7,
       "published": "2027-01-01T07:00:09.000Z"
+    },
+    {
+      "id": "rocket-chat-account-takeover-is-being-exploited-patch-now",
+      "title": "Rocket.Chat account takeover is being exploited, patch now",
+      "url": "https://github.com/RocketChat/Rocket.Chat/security/advisories/GHSA-c4hh-x6mf-88r9",
+      "authors": [
+        "Rocket.Chat"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "art": "wall",
+      "whyRead": "Read this if you run Rocket.Chat: someone with no account can take over an administrator, and the project says it is happening already.",
+      "summary": "CVE-2026-162163 is a flaw in Meteor, the framework under Rocket.Chat. A user update method that needs no login can be fed a database query where it expects an ID. Its responses reveal whether the query matched, so an attacker can request a password reset for a victim and then recover the stored token one character at a time. Two-factor login is not enough, because the same method can recover its secrets.\n\nFixed releases start at 8.5.8 on the oldest patched line and run up to 9.1.3, so move to the fixed build for your line or anything newer. There is no known workaround, and turning off password reset does not help. Upgrading does not remove an intruder who is already in, so on an exposed server review administrator accounts and recent password changes, and reset passwords, two-factor secrets, sessions and access tokens for privileged users.",
+      "gist": "A Meteor flaw lets outsiders read password reset tokens and log in as any user; Rocket.Chat has released fixes.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 8,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51153320",
+      "importance": 7.6,
+      "published": "2027-01-01T22:49:15.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "qts-tls-name-check-can-be-bypassed-on-ipv6-with-no-fix-yet",
+      "title": "Qt's TLS name check can be bypassed on IPv6, with no fix yet",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/31/17",
+      "authors": [
+        "Mohammed al-Ramadany"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "engineering",
+      "art": "barriers",
+      "whyRead": "Read this if you ship a Qt application that may connect to an IPv6 address over TLS.",
+      "summary": "A report on the oss-security list says that when a Qt program connects to an IPv6 address, someone on the network path can pose as the server. Qt turns the address into an empty string before comparing names, so the comparison succeeds. The attacker only needs a certificate for an IPv6 address they own that carries it in the common name field. The reporter attached examples from GlobalSign, DigiCert and SSL.com.\n\nQt 5.9 to 6.12.1 are affected. In the reporter's test with a private certificate authority, Nextcloud's command line client sent its user name and password to the fake server. Qt has known since 24 December, there is no CVE number, and there is no released fix, though a patch is attached to the post. The reporter says AI agents working for them found and tested it.",
+      "gist": "Qt 5.9 to 6.12.1 can accept another server's certificate for any IPv6 address; a patch is posted, no release yet.",
+      "scores": {
+        "interest": 8,
+        "depth": 6,
+        "novelty": 8,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51152895",
+      "importance": 7.2,
+      "published": "2027-01-01T22:12:37.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "a-crafted-text-file-can-run-commands-in-terminal-vim",
+      "title": "A crafted text file can run commands in terminal Vim",
+      "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+      "authors": [
+        "BleepingComputer"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "tools",
+      "art": "barriers",
+      "whyRead": "Read this before you open another untrusted file in Vim: update first, because working exploit code is public.",
+      "summary": "Vim reads modelines, small lines in a file that set editor options. CVE-2026-160591, rated 8.5, shows that the checks on terminal key options were too weak, even with the strict modeline mode that is on by default for non-root users. By steering how Vim reads automatic terminal replies, a file can run commands as the person who opened it, with no keypress and no warning.\n\nAll terminal builds of Vim before 9.2.1608, released on 27 December, are affected; the graphical version is not. No attacks have been reported, but proof-of-concept code is public. Upgrade to 9.2.1608 or take your distribution's patched package, and be careful with files, repositories and tags files from people you don't trust.",
+      "gist": "Terminal Vim before 9.2.1608 can run commands when it opens a booby-trapped file, through modeline settings.",
+      "scores": {
+        "interest": 9,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51150206",
+      "importance": 6.2,
+      "published": "2027-01-01T18:33:51.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "credcheck-6-1-fixes-password-leaks-in-its-postgresql-rules",
+      "title": "credcheck 6.1 fixes password leaks in its PostgreSQL rules",
+      "url": "https://www.postgresql.org/about/news/credcheck-v61-has-been-released-3511/",
+      "authors": [
+        "HexaCluster"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "wall",
+      "whyRead": "Read this if you use the credcheck extension, above all its password reuse policy or login event trigger.",
+      "summary": "credcheck is a PostgreSQL extension that enforces rules on user names and passwords. Its 6.1 release is mainly about security. With the reuse policy on, an unprivileged user could discover any role's password from an error message. A role told to change its password at first login could get around that through a low-level protocol call. The optional expiry warning trigger let a user who could create objects in a schema run code as superuser. Some passwords also reached the server log in clear text.\n\nAfter installing, restart PostgreSQL, then update the extension in every database with ALTER EXTENSION. Where the login trigger is installed, set its function's search_path as the notes show, and upgrade standbys before the primary. The release adds login restrictions by day and hour, and keeps password history only for committed changes.",
+      "gist": "With reuse rules on, any user could learn another role's password; credcheck 6.1 closes that and three more holes.",
+      "scores": {
+        "interest": 6,
+        "depth": 6,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.8,
+      "published": "2027-01-01T00:00:00.000Z",
+      "tags": [
+        "security",
+        "breaking"
+      ]
+    },
+    {
+      "id": "any-cloudflare-workers-deploy-token-can-reach-your-storage",
+      "title": "Any Cloudflare Workers deploy token can reach your storage",
+      "url": "https://allenpike.com/2026/cloudflare-workers-surprise/",
+      "authors": [
+        "Allen Pike"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "barriers",
+      "whyRead": "Read this before you trust a Cloudflare Workers build pipeline near data you care about.",
+      "summary": "Allen Pike found that the token Cloudflare creates for Workers Builds, which deploys on every git push, had 28 permissions in their test, some across all zones and accounts. Trimming it to Workers edit rights still builds a simple static site. It does not solve the deeper issue: whoever can deploy a Worker can also bind it to storage such as R2, KV or D1, and needs no separate permission on those resources.\n\nSo a malicious dependency or a stolen repository token that reaches any build can read much of the account's storage. This is documented behaviour and needs another breach first. Pike found no satisfying fix; a separate Cloudflare account is one workaround. Finer-grained tokens shipped in September but are only listed as coming soon for Workers Builds.",
+      "gist": "The default Workers Builds token is very broad, and deploy rights alone let code bind to an account's storage.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51151381",
+      "importance": 7.9,
+      "published": "2027-01-01T19:56:13.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "almalinux-takes-its-bug-tracker-offline-after-a-breach",
+      "title": "AlmaLinux takes its bug tracker offline after a breach",
+      "url": "https://status.almalinux.org/incidents/3e179f55-579c-4ff1-88aa-f2ade2ab038d",
+      "authors": [
+        "AlmaLinux"
+      ],
+      "source": "hn",
+      "type": "incident",
+      "topic": "systems",
+      "art": "topple",
+      "whyRead": "Read this if you run AlmaLinux or have an account there, to see what was breached and what was cleared.",
+      "summary": "AlmaLinux says its bug tracker was compromised through a flaw in MantisBT, the software it runs on. The project has told the MantisBT team privately and believes it had not been reported before, so it is not publishing details until there is a patch. Its review of the build system, git server and accounts system limits the access and impact to bugs.almalinux.org.\n\nAs a precaution, passwords were randomised for every account that had logged in to the tracker, and those people were emailed; they need to reset. The tracker stays offline until it is rebuilt. The build system was cleared but is kept offline until some known attack paths are patched. Until then, bugs can be raised in the development channel on the project's chat.",
+      "gist": "An unpatched MantisBT flaw let an attacker into bugs.almalinux.org; git and build systems were cleared.",
+      "scores": {
+        "interest": 6,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51156722",
+      "importance": 6.3,
+      "published": "2027-01-02T05:40:52.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "arcee-releases-two-open-base-models-one-of-them-looped",
+      "title": "Arcee releases two open base models, one of them looped",
+      "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+      "authors": [
+        "Arcee AI"
+      ],
+      "source": "labs",
+      "type": "release",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this if you fine-tune open models, or want to see how running the middle layers three times changes results.",
+      "summary": "Arcee's Neo-Flash-Base is a mixture-of-experts model, one that switches on only some of its parts for each token, with 426 billion parameters. Tokens pass its middle 24 layers three times with shared weights. It was trained on 18 trillion tokens and takes 512K tokens of context. Neo-Lite-Base is the smaller model of the pair. Both are free on Hugging Face under the OpenMDW-1.1 licence.\n\nNeither follows instructions yet, and tuned versions are only promised. Neo-Flash is an 852 GB download, or 340 GB prepacked for four-way serving. An independent tester on four GPUs found that at one loop it broke badly, solving 6 of 200 maths problems, while two loops beat three on maths but mostly produced broken drawings. That tester did not find either model on a hosted service.",
+      "gist": "Neo-Flash reuses its middle layers so 48 layers do the work of 96; both models are base checkpoints only.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 8,
+        "utility": 6
+      },
+      "importance": 8,
+      "published": "2027-01-01T17:10:37.000Z",
+      "also": [
+        {
+          "url": "https://news.sulat.com/2027/01/02/arcee-neo/",
+          "name": "news.sulat.com"
+        }
+      ]
+    },
+    {
+      "id": "pi-hole-7-0-beta-adds-encrypted-dns-and-clustering",
+      "title": "Pi-hole 7.0 beta adds encrypted DNS and clustering",
+      "url": "https://pi-hole.net/blog/2027/01/01/calling-all-pioneers-help-us-test-pi-hole-v7-0/",
+      "authors": [
+        "Pi-hole"
+      ],
+      "source": "hn",
+      "type": "release",
+      "topic": "tools",
+      "art": "ring",
+      "whyRead": "Read this if you run Pi-hole and want encrypted DNS or a second box that stays in sync.",
+      "summary": "Pi-hole, the network-wide ad blocker, has opened a beta of version 7.0. It can use encrypted DNS toward upstream servers and accept it from your devices. Up to eight Pi-holes can share settings and lists, with DHCP failover and a virtual address. The team reports that a domain search in the query log fell from 857 ms to 34 ms on its synthetic benchmark. An optional MCP server for AI assistants is off until you create a token.\n\nCheck before switching: port 853 is used by default, the dns.blockESNI, database.forceDisk and files.tmp_db settings are ignored, and one API path for flushing ARP has changed. Joining a cluster replaces the new member's settings. The project suggests trying it on a spare install or a copy, and keeping a version 6 backup.",
+      "gist": "Pi-hole v7.0 beta speaks DNS over TLS, HTTPS and QUIC, and can keep up to eight servers in step.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51151842",
+      "importance": 7.9,
+      "published": "2027-01-01T20:39:06.000Z"
+    },
+    {
+      "id": "branchkit-gives-each-git-branch-its-own-local-postgres-copy",
+      "title": "Branchkit gives each git branch its own local Postgres copy",
+      "url": "https://www.postgresql.org/about/news/branchkit-open-source-database-branching-for-your-local-postgresql-3508/",
+      "authors": [
+        "Branchkit"
+      ],
+      "source": "blogs",
+      "type": "tool",
+      "topic": "databases",
+      "art": "tree",
+      "whyRead": "Read this if your branches or coding agents share one dev database and keep breaking it.",
+      "summary": "Branchkit is a command line tool that gives every git branch or worktree a full copy of your local database, data included, and points the env file at it. You can checkpoint before a risky migration, diff a copy against the main dev database, and preview a row merge before it writes. It ships a skill that teaches AI agents to use it and to ask before touching the shared database.\n\nIt clones with CREATE DATABASE TEMPLATE from an idle copy, so your app stays connected, and needs no extension or background service. A fresh copy initially costs no additional disk if you run PostgreSQL 18 or newer on a Btrfs, XFS or APFS file system. It works with PostgreSQL 13 to 19, also in Docker, on macOS and Linux, under Apache 2.0. It is meant for development, not production.",
+      "gist": "A free command line tool clones your dev database per branch or worktree, with diff, checkpoints and merge.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 6,
+        "utility": 8
+      },
+      "importance": 6.8,
+      "published": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "pg-ebr-brings-oracle-style-editions-to-postgresql",
+      "title": "pg_ebr brings Oracle-style editions to PostgreSQL",
+      "url": "https://www.postgresql.org/about/news/pg_ebr-v10-has-been-released-3510/",
+      "authors": [
+        "Avinash Vallarapu",
+        "Gilles Darold"
+      ],
+      "source": "blogs",
+      "type": "release",
+      "topic": "databases",
+      "art": "layers",
+      "whyRead": "Read this if you want to upgrade database code without stopping the app, or are moving off Oracle's editions.",
+      "summary": "pg_ebr 1.0 is the first public release of an extension that copies Oracle's Edition-Based Redefinition. Several versions of views, functions, procedures, types and triggers live in one database, and each session picks its edition. Objects you don't change are inherited. Editioning views and crossedition triggers keep old and new columns in step while both releases run, and existing rows can be converted in batches.\n\nIt supports PostgreSQL 18 and 19 without source changes, works with pg_dump and pg_upgrade, and uses the PostgreSQL licence. Because it is written in C, your server must allow custom extensions, which rules out some hosted services. Packages and synonyms are not covered. The authors ask you to read the known problems and limitations before using it in production.",
+      "gist": "A new extension lets old and new versions of views and functions run side by side in one database.",
+      "scores": {
+        "interest": 7,
+        "depth": 6,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 6.8,
+      "published": "2027-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "building-a-production-agent-harness-on-temporal-piece-by-pie",
+      "title": "Building a production agent harness on Temporal, piece by piece",
+      "url": "https://dansvetlov.me/agent-harness/",
+      "authors": [
+        "Dan Svetlov"
+      ],
+      "source": "hn",
+      "type": "tutorial",
+      "topic": "engineering",
+      "art": "pipeline",
+      "whyRead": "Read this before you build agent features into a product that real users depend on.",
+      "summary": "This tutorial is about agents inside products, such as an assistant that uses your APIs, and not about local coding agents. The trouble is that a model decides the control flow at run time, and a long loop running inside a web request loses its progress on a crash or redeploy. The author first suggests splitting background work from the web server, then adds durable execution with Temporal so a run resumes from where it failed.\n\nThe finished harness has an agent loop that takes human input or runs inside a workflow, streaming, a client that works with different model providers, sandboxes for running code, and steps for scaling it. The examples are in Python, with a repository whose tests reproduce the behaviour described. If you only run simple or cheap calls, restarting from scratch may be fine, as the post allows.",
+      "gist": "Dan Svetlov argues agent harnesses are mostly distributed systems work, and builds one step by step.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 9
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51150220",
+      "importance": 7.9,
+      "published": "2027-01-01T18:35:01.000Z",
+      "tags": [
+        "reliability"
+      ]
+    },
+    {
+      "id": "ikeaht-a-hash-table-built-to-use-far-less-memory",
+      "title": "IkeaHT: a hash table built to use far less memory",
+      "url": "https://consurgent.net/blog/2026-12-31-a-hash-table-for-data-intensive-work/",
+      "authors": [
+        "Ashton Six"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "columns",
+      "whyRead": "Read this to see how Abseil, F14 and Boost differ, and why a rare extra probe costs more than it looks.",
+      "summary": "The post walks from chained hash tables to the group probing used by SwissTable, Abseil, F14 and Boost, where one SIMD instruction checks many slots at once. In one test, adding a second probe to one lookup in ten moved the time from 0.98 to 1.08 ns when evenly spaced, but to 1.72 ns when random, because the processor mispredicts the branch.\n\nIkeaHT keeps part of each key in its address and packs small entries tightly. The author reports builds up to 40 times faster than Boost's concurrent flat map on 192 cores, half the peak RAM while growing and resize pauses under 100 microseconds. It is designed for scalar keys and values only, and the numbers are the author's own.",
+      "gist": "The author reports 70% less memory on real columns by storing part of each key in its address.",
+      "scores": {
+        "interest": 8,
+        "depth": 9,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51154478",
+      "importance": 7.4,
+      "published": "2027-01-02T00:36:52.000Z"
+    },
+    {
+      "id": "how-much-speed-a-program-loses-when-branches-mispredict",
+      "title": "How much speed a program loses when branches mispredict",
+      "url": "https://samwho.dev/measuring-branch-prediction/",
+      "authors": [
+        "samwho"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "outlier",
+      "whyRead": "Read this for a clever benchmark that changes only how predictable a branch is, on real hardware.",
+      "summary": "The question is how slow code gets when the branch predictor is right less often, which a CPU won't let you set directly. The trick is to count the ones in an array of zeroes and ones. Split it into a half of zeroes and a half of ones, swap values between halves to reach a target predictability, then shuffle each half. The count and the instructions stay the same; only their order changes.\n\nAt 95% accuracy the loop was almost twice as slow as at 100%, and it kept getting worse from there. The author checked that cache behaviour matched between runs and published the code for others to challenge. This is one very small loop, where the branch is most of the work, so real programs need their own measurement.",
+      "gist": "In a tiny counting loop, 95% prediction accuracy ran almost twice as slowly as near-perfect prediction.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51150178",
+      "importance": 7,
+      "published": "2027-01-01T18:31:45.000Z"
+    },
+    {
+      "id": "an-avx-512-qoi-image-encoder-that-reaches-6-gb-s",
+      "title": "An AVX-512 QOI image encoder that reaches 6 GB/s",
+      "url": "https://blend2d.com/blog/qoi-avx512-encoding.html",
+      "authors": [
+        "Blend2D"
+      ],
+      "source": "hn",
+      "type": "deep_dive",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this if you write SIMD code and have a step that seems stuck being done one item at a time.",
+      "summary": "QOI is a simple lossless image format whose encoder looks up each pixel in a small table of recently seen ones, so later steps depend on earlier ones. Blend2D splits the work into three passes: pack away runs of identical pixels, compute candidate output and hashes 16 or 32 pixels at a time, then make the final choices in pixel order.\n\nOn AMD Zen 5 the project reports about 1.5 billion pixels per second, roughly 4 to 12 times the reference encoder on its sample images, with output identical byte for byte to its scalar version. The final writers use inline assembly on GCC and Clang because the compilers' code was poor, and MSVC has not been tested.",
+      "gist": "Blend2D does most of the QOI work in parallel and leaves only the hash table pass in order.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51153585",
+      "importance": 7,
+      "published": "2027-01-01T23:12:49.000Z"
+    },
+    {
+      "id": "a-9x9-go-player-trained-with-1-105-600-of-alphago-zeros-comp",
+      "title": "A 9x9 Go player trained with 1/105,600 of AlphaGo Zero's compute",
+      "url": "https://wenhaochai.com/blogs/go-up-and-down.html",
+      "authors": [
+        "Wenhao Chai"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this for a clear account of self-play training, and which changes actually saved compute.",
+      "summary": "The author reproduced AlphaGo Zero on a 9x9 board, then shrank the training cost from 6.55e19 to 6.2e14 operations at the same strength. The network went from 24M to 635K parameters and searches per move from 400 to 6. No single trick did it: the author says many gains added up, found with over 150 agents and more than 5,000 training runs.\n\nThe largest single effect was variety in openings: removing random opening moves and mid-game branching cost 373 Elo. More games beat more search per move. Code and models are on GitHub. The 635K figure leaves out 3.55M numbers in lookup tables and embeddings, and the headline saving is measured on 9x9 only.",
+      "gist": "A 635K-parameter network trains in 18 minutes on one GPU and matches a run that took nearly four days.",
+      "scores": {
+        "interest": 9,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51155344",
+      "importance": 7.4,
+      "published": "2027-01-02T02:17:32.000Z"
+    },
+    {
+      "id": "telegrams-34-mb-speech-model-holds-up-against-bigger-ones",
+      "title": "Telegram's 34 MB speech model holds up against bigger ones",
+      "url": "https://www.theunwindai.com/p/telegram-tinyasr-vs-small-speech-models",
+      "authors": [
+        "Shubham Saboo"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this before picking an offline speech model for voice input, especially to a coding agent.",
+      "summary": "Shubham Saboo compared Telegram's open-source TinyASR with four other small models on a Mac, using only the CPU. Instead of only word error rate, the test counted whether key terms such as tool names and numbers survived. TinyASR caught 79% and Parakeet 83%, while TinyASR took about 0.09 seconds per clip and was 3 to 8 times faster than the rest on short clips.\n\nAll five struggled with personal and product names, and none turned a spoken command like kubectl into the right spelling. Giving TinyASR a word list recovered about half the missed terms. It is a Rust library with nothing to install through pip, so you write a wrapper. This is one person's voice and a few dozen short scripts, not a broad benchmark.",
+      "gist": "In a small test, TinyASR caught 79% of key terms against 83% for a model 19 times its size.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51151557",
+      "importance": 7.5,
+      "published": "2027-01-01T20:12:01.000Z"
+    },
+    {
+      "id": "swapping-whisper-for-parakeet-made-cpu-speech-to-text-far-fa",
+      "title": "Swapping Whisper for Parakeet made CPU speech-to-text far faster",
+      "url": "https://framehold.app/notes/parakeet-cpu-asr/",
+      "authors": [
+        "FrameHold"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you run speech recognition on ordinary laptops and need it to keep up in real time.",
+      "summary": "A desktop call assistant first ran faster-whisper plus a second model to catch filler words such as um, because Whisper tends to drop them. Parakeet TDT 0.6B keeps them, so one model now does both. On 45 test clips the error rate fell from 11.20% to 7.86%, and the slow-case real-time factor from 0.68 to 0.08.\n\nThe useful part is the fixes: turning off ONNX Runtime's memory arena and capping speech segment length kept memory near 749 MB, a stray space token was gluing words to numbers, and one invalid audio sample could silence voice detection. The chosen version is English only, cannot be primed with rare names, and needs attribution under CC-BY-4.0.",
+      "gist": "One Parakeet model cut worst-case processing from 0.68 to 0.08 of real time and replaced two models.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 8
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51156208",
+      "importance": 7.4,
+      "published": "2027-01-02T04:14:22.000Z"
+    },
+    {
+      "id": "a-voice-detector-in-18-kib-of-c-with-no-neural-network",
+      "title": "A voice detector in 18 KiB of C, with no neural network",
+      "url": "https://arxiv.org/abs/2612.49265",
+      "authors": [
+        "Jiasheng Zhuang",
+        "Yuan-Hang Zhang",
+        "Xinghan Chen"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "ai",
+      "art": "smaller",
+      "whyRead": "Read this if you need to detect speech on small devices and want code you can read and audit.",
+      "summary": "Voice activity detectors decide when someone is speaking, and most are neural networks with an external runtime. The authors built code-vad in 1,532 lines of standalone C99. Its learned part is 857 statistical parameters, and the stripped library is 17.9 KiB. They report it runs about 801 times faster than real time on one core, and use the readable design to explain how streaming detection works.\n\nOn their frozen development split, false alarms at a 5% miss rate were 0.0777 against 0.0887 for Silero v5. Neural models still lead on real-world audio, with an AUC of 0.902 against 0.850, and on babble noise. The authors also say a sealed holdout test is still pending. I read only the abstract.",
+      "gist": "A hand-built detector competes with Silero v5 on the authors' test split, but trails it on real-world audio.",
+      "scores": {
+        "interest": 8,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51152038",
+      "importance": 8,
+      "published": "2027-01-01T20:54:03.000Z"
+    },
+    {
+      "id": "ooopsie-lets-you-watch-a-processor-run-code-out-of-order",
+      "title": "OoOpsie lets you watch a processor run code out of order",
+      "url": "https://ooopsie.dev/",
+      "authors": [
+        "Matt Godbolt"
+      ],
+      "source": "hn",
+      "type": "tool",
+      "topic": "systems",
+      "art": "pipeline",
+      "whyRead": "Read this to learn how modern processors juggle instructions, by watching one do it in your browser.",
+      "summary": "OoOpsie shows instructions running several at once and out of order, with branches guessed in advance. You can switch between designs including the Pentium Pro, Skylake and Zen 4, a toy core and an imaginary out-of-order 6502, and share a link to exactly what you see. Godbolt says Claude wrote the code and nearly all the text, while they decided what it should be, tested it and take responsibility.\n\nIt is a teaching tool and far from finished. Results are correct, but timing is only as good as what is known about each core, so don't tune code by its cycle counts. For Skylake, nearly nine in ten of 5,000 short blocks came within 10% of published measurements, with the micro-op cache off and data in the first-level cache. The code is under the BSD 2-clause licence.",
+      "gist": "An interactive simulator of processor pipelines, written by Claude under Matt Godbolt's direction.",
+      "scores": {
+        "interest": 9,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51146566",
+      "importance": 7.4,
+      "published": "2027-01-01T13:29:19.000Z"
+    },
+    {
+      "id": "simon-willison-reviews-the-year-llms-became-tools-in-a-loop",
+      "title": "Simon Willison reviews the year LLMs became tools in a loop",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "authors": [
+        "Simon Willison"
+      ],
+      "source": "blogs",
+      "type": "deep_dive",
+      "topic": "ai",
+      "art": "loop",
+      "whyRead": "Read this to catch up on what changed with AI models and coding agents during 2026.",
+      "summary": "Willison traces the year through one idea: a model that runs tools in a loop toward a goal, without losing track. They date the first models that did this reliably to November 2025, and see a further step in the November and December 2026 releases, which they say can work from very vague requests. One example has GPT-6.3 Astra building a 3D model testing whether a mountain range in Wales would fit inside the Grand Canyon.\n\nThe review also covers open-weight models, which they put 3 to 6 months behind, agent swarms, rogue agents, the flood of software vulnerabilities and what this means for engineers who enjoyed writing code by hand. These are one writer's judgments, so read the claims about the frontier as their view.",
+      "gist": "Willison's yearly review argues agents running tools in a loop became useful and changed software work.",
+      "scores": {
+        "interest": 8,
+        "depth": 8,
+        "novelty": 6,
+        "utility": 6
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51154827",
+      "importance": 8.4,
+      "published": "2027-01-01T23:58:18.000Z",
+      "plain": {
+        "title": "A look back at how AI changed in 2026",
+        "whyRead": "Read this to understand why people say AI tools changed so much last year.",
+        "summary": "Simon Willison, who follows AI closely, wrote their yearly review. Their main point is that AI systems can now take a goal, use software tools again and again, and keep going until the job is done. They say this has changed how programs are written.\n\nThey also describe new worries, such as AI helping to find many security holes. This is one expert's view, not a settled fact."
+      }
+    },
+    {
+      "id": "2026s-cve-count-rose-167-but-exploited-bugs-rose-far-less",
+      "title": "2026's CVE count rose 167%, but exploited bugs rose far less",
+      "url": "https://jerrygamblin.com/2027/01/01/2026-cve-data-review/",
+      "authors": [
+        "Jerry Gamblin"
+      ],
+      "source": "hn",
+      "type": "research",
+      "topic": "engineering",
+      "art": "outlier",
+      "whyRead": "Read this if you decide what to patch first and the flood of CVEs has broken your process.",
+      "summary": "Jerry Gamblin counted every CVE from 2026 against 2025. There were 128,530, up 167%, and 72% came after June. Five numbering bodies, VulnCheck, GitHub, Linux, Microsoft and Google Chrome, made 55% of the growth. CISA's list of exploited flaws grew 63%. Gamblin's reading is that the count mostly shows how hard people were looking, though they can't say how much is due to AI.\n\nFor triage: half of the CVEs are rated High or Critical, too many to act on. Of 300 exploited ones, 229 scored below 1% on EPSS, a forecast of exploitation, or had no score, the day before CISA listed them. NVD now has product data for only 38% of the year's CVEs, so tools that depend on it will miss things.",
+      "gist": "128,530 CVEs were published in 2026, and most exploited ones had looked unlikely to be the day before.",
+      "scores": {
+        "interest": 7,
+        "depth": 8,
+        "novelty": 7,
+        "utility": 7
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51150223",
+      "importance": 7.4,
+      "published": "2027-01-01T18:35:40.000Z",
+      "tags": [
+        "security"
+      ]
+    },
+    {
+      "id": "how-to-steer-your-feed-on-threads-instagram-tiktok-and-blues",
+      "title": "How to steer your feed on Threads, Instagram, TikTok and Bluesky",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "authors": [
+        "Aisha Malik"
+      ],
+      "source": "news",
+      "type": "tutorial",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if your social feeds annoy you and you'd rather tune them than quit.",
+      "summary": "TechCrunch rounds up the controls. Threads has Your Algo, where you privately ask for more or less of a topic for one, three or seven days. Instagram's Your Algorithm shows the topics it thinks you care about and lets you change them across feed, explore and reels. TikTok's Manage Topics has sliders, and its keyword filters also catch related words.\n\nBluesky goes furthest: you can pick whole feeds built by independent developers, or choose interests in settings. Several of these features launched during 2026 or earlier, so this is a guide rather than new tools. The controls shape recommendations, and the article notes that companies also gain, since better matched feeds keep people watching.",
+      "gist": "Several social apps now let you tell their recommendation system what to show more or less of.",
+      "scores": {
+        "interest": 6,
+        "depth": 4,
+        "novelty": 4,
+        "utility": 7
+      },
+      "importance": 5.4,
+      "published": "2027-01-01T18:00:00.000Z",
+      "plain": {
+        "title": "Tell your social apps what you want to see",
+        "whyRead": "Read this to get a feed with more of what you like and less of what you don't.",
+        "summary": "Threads, Instagram, TikTok and Bluesky now let you say what you want to see. You can ask for more of a topic, such as sport, or less of stressful news.\n\nLook in each app's settings or feed controls. Bluesky even lets you pick whole feeds made by other people. Remember that companies also like this, because a feed you enjoy keeps you scrolling."
+      }
+    },
+    {
+      "id": "assayer-ships-small-edge-agents-only-after-they-pass-a-relea",
+      "title": "Assayer ships small edge agents only after they pass a release gate",
+      "url": "https://arxiv.org/abs/2612.49335",
+      "authors": [
+        "Agastya Seth",
+        "Yash Tomar",
+        "Sehej Jain"
+      ],
+      "source": "papers",
+      "type": "research",
+      "topic": "ai",
+      "art": "gate",
+      "whyRead": "Read this if you shrink an agent to run on a laptop or device and fear it will quietly misbehave.",
+      "summary": "Compressing a tool-using agent can cause damage that speed and average accuracy don't show, such as an unasked write or a wrong recipient. Assayer compiles an agent through passes on six layers and ships a build only if fresh test cases show it is no worse, makes no prohibited writes and fits device limits. It was run on an Apple M4 Pro laptop over 8,980 episodes.\n\nThe authors report that a planned workflow on a mixture-of-experts model scored 99.7% at about a fifth of the latency of a 4B baseline that scored 81.0%, and a distilled 0.8B model scored 100% at a tenth. The same gate passed a model that solved only 21% of three unseen request types, so check results per type. I read only the abstract.",
+      "gist": "Rebuilt agent workflows and a small student model beat a larger baseline, but a gate still missed a blind spot.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 7,
+        "utility": 7
+      },
+      "importance": 7.4,
+      "published": "2027-01-02T05:00:00.000Z"
+    },
+    {
+      "id": "contracts-on-reacts-code-turned-up-six-bugs",
+      "title": "Contracts on React's code turned up six bugs",
+      "url": "https://verifyscript.org/docs/case-studies/react/",
+      "authors": [
+        "VerifyScript"
+      ],
+      "source": "hn",
+      "type": "case_study",
+      "topic": "engineering",
+      "art": "search",
+      "whyRead": "Read this to see what proving functions against written contracts finds in a widely used library.",
+      "summary": "VerifyScript checks JavaScript functions against contracts written in comments, such as what must be true of the result. The team applied it to 298 of React's 5,778 functions and methods. The bugs include an error in a hidden Activity component that is never retried, and a custom composition event that throws before your input handler runs.\n\nOthers are a missing warning for a caption outside a table, which then fails at hydration, and a comment that makes the React compiler skip a component under one non-default option. The code is public and you can run the check. Coverage is small, partly because most React packages use Flow types, and the tool's makers wrote the study.",
+      "gist": "Checking 298 of React's functions against contracts found six bugs, each with a way to reproduce it.",
+      "scores": {
+        "interest": 7,
+        "depth": 7,
+        "novelty": 6,
+        "utility": 5
+      },
+      "discussionUrl": "https://news.ycombinator.com/item?id=51153666",
+      "importance": 7,
+      "published": "2027-01-01T23:19:30.000Z"
+    },
+    {
+      "id": "california-now-has-phones-and-pcs-ask-for-your-age-at-setup",
+      "title": "California now has phones and PCs ask for your age at setup",
+      "url": "https://bsc.news/news/california-age-verification-law-phones-setup",
+      "authors": [
+        "BSCN"
+      ],
+      "source": "news",
+      "type": "news",
+      "topic": "tools",
+      "art": "gate",
+      "whyRead": "Read this if you ship apps to people in California, which now means asking the device for an age range.",
+      "summary": "California's Digital Age Assurance Act, AB 1043, is in force as of 1 January 2027. Whoever makes an operating system has to collect the user's age or date of birth during account setup. Apps that ask then learn only which of four age groups applies, from younger than 13 up to adults of 18 or more. No name or birth date is passed on, and the rules reach app stores as well.\n\nFor developers, the duty to ask the system for this signal arises once someone downloads and opens the app, and from then on the law assumes they know the age group. Software installed before 2027 is included, with a deadline of July 1, 2027. A deliberate violation can cost $7,500 for each child affected, while honest attempts to comply are shielded. A later bill was taken up in 2026, so read the current text before you build.",
+      "gist": "From 1 January, operating systems there collect an age at setup and give apps an age bracket.",
+      "scores": {
+        "interest": 7,
+        "depth": 5,
+        "novelty": 7,
+        "utility": 6
+      },
+      "importance": 5,
+      "published": "2027-01-02T01:17:41.000Z",
+      "tags": [
+        "breaking"
+      ],
+      "plain": {
+        "title": "California: your new device will ask how old you are",
+        "whyRead": "Read this to know why a new phone or computer may now ask for your age.",
+        "summary": "Since 1 January, a California law says the makers of phone and computer systems must ask for an age or birth date when a device is set up.\n\nApps can then learn only an age group, such as under 13 or over 18. They do not get your name or birth date. The aim is to help apps know when a child is using them."
+      }
     }
   ]
 }
